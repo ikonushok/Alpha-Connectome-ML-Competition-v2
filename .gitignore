@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Local machine configuration and generated outputs.
+configs/paths.local.toml
+artifacts/
+build/
+dist/
+*.zip
+
+# Competition data stay outside this repository.
+datasets/
+

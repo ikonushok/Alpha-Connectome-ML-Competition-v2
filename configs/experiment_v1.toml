@@ -1,0 +1,38 @@
+[experiment]
+id = "global_scale_specialists_residual_v1"
+status = "draft_requires_split_and_budget_freeze"
+seed = 17
+
+[split]
+manifest = "configs/splits_v1.json"
+base_sequences = 6144
+meta_sequences = 2048
+screen_sequences = 256
+
+[base_models]
+family = "gru"
+count = 5
+layers = 2
+hidden_size = 64
+epochs = 10
+outputs = ["t0", "t1"]
+
+[scale_classifier]
+classes = 4
+allowed_steps = "0..98"
+use_predicted_scale_outside_base = true
+
+[residual_models]
+family = "gru"
+count = 2
+layers = 2
+hidden_size = 32
+folds = 4
+inputs = "raw112 + scale_one_hot4 + global_t0_t1 + selected_specialist_t0_t1"
+targets = ["clipped_t0_minus_global_t0", "clipped_t1_minus_global_t1"]
+
+[controls]
+linear_residual = true
+simple_average = true
+historical_submission_22_is_numeric_only = true
+

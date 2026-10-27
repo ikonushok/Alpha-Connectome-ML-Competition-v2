@@ -1,0 +1,18 @@
+{
+  "schema": "global_scale_specialists_residual_split_v1",
+  "status": "not_frozen",
+  "source": "train.parquet",
+  "seed": 17,
+  "counts": {
+    "base": 6144,
+    "meta": 2048,
+    "screen": 256
+  },
+  "seq_ix": {
+    "base": [],
+    "meta": [],
+    "screen": []
+  },
+  "note": "До fit заполнить точные непересекающиеся списки seq_ix и закрепить SHA manifest. Пустой manifest не разрешает обучение."
+}
+
