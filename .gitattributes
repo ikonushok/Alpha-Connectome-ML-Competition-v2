@@ -1,0 +1,5 @@
+# Source/config byte hashes must survive checkout on Windows.
+*.py text eol=lf
+*.cpp text eol=lf
+*.toml text eol=lf
+*.json text eol=lf

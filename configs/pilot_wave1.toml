@@ -1,0 +1,308 @@
+# Six specified P1 recipes. This is a protocol, not an implemented runner.
+[protocol]
+id = "pilot_wave1_v1"
+status = "specified_not_frozen_not_implemented"
+created = "2026-11-01"
+methodology = "docs/methodology.md"
+split_manifest = "configs/pilot_wave1_split.json"
+stage = "P1"
+seed = 17
+recipe_order = ["W1-R0", "W1-R1", "W1-LGB", "W1-MLP", "W1-GRU", "W1-TCN"]
+primary_control = "W1-GRU"
+run_permission = false
+external_data_permission = "separate_explicit_scope_only"
+budget_policy = "open_by_user_request"
+future_stages_authorized = false
+
+[scope]
+scale_features = false
+scale_stratification_claim = false
+specialists = false
+residual_fit = false
+base_kfold = false
+meta_predictions = false
+screen = false
+official_valid = false
+submission = false
+automatic_second_seed = false
+automatic_retry_with_new_hyperparameters = false
+
+[data]
+source = "train.parquet"
+feature_order = "src/alpha_connectome/features.py:FEATURE_NAMES"
+targets = ["t0", "t1"]
+sequence_length = 20000
+warmup_steps = 99
+mask = "need_prediction"
+process_all_rows = true
+sequence_id_as_feature = false
+step_as_feature = false
+target_history_as_feature = false
+read_one_row_group_at_a_time = true
+row_subsampling = false
+row_shuffle = false
+nonfinite_inputs_or_scored_targets = "fail"
+fit_order = "manifest active_seq_ix.fit"
+evaluation_order = "manifest active_seq_ix.tune / compare"
+neural_epoch_order = "SHA256('pilot_wave1_v1/epoch\\n17\\n<epoch_1_based>\\n<seq_ix>\\n'), then numeric seq_ix; ascending"
+
+[features.X0]
+dimension = 112
+blocks = ["raw112"]
+
+[features.X1]
+dimension = 448
+blocks = ["raw112", "difference_lag1_112", "ema16_112", "ema128_112"]
+ema_periods = [16, 128]
+ema_alpha = "2 / (period + 1)"
+ema_includes_current_row = true
+ema_initialization = "first raw row of the same sequence"
+difference_first_row = "zero vector"
+compute_before_scaling = true
+state_dtype = "float32"
+state_reset = "at each seq_ix boundary only"
+
+[scaler]
+fit_part = "P1 Fit128 only"
+fit_rows = "all 20000 input rows, including warmup"
+per_representation = true
+mean = "population mean per expanded feature"
+variance = "population variance, ddof=0"
+accumulator_dtype = "float64"
+serialized_dtype = "float32"
+constant_feature_scale = 1.0
+zero_std_after_cast_scale = 1.0
+prediction_formula = "(float32(feature) - float32(mean)) / float32(scale)"
+feature_clipping = "none"
+refit_on_tune_or_compare = false
+
+[loss]
+target_transform = "float32 then clip to [-2, 2]"
+weight = "abs(clipped original target), separately per target"
+fit_weight_mean = "sum weights / number of Fit scored rows, separately per target"
+zero_fit_weight_for_any_target = "fail; recipe is not scored as valid"
+neural = "sum_k sum_valid_rows((w_k / fit_weight_mean_k) * (raw_output_k - clipped_target_k)^2) / (2 * valid_rows_in_batch)"
+prediction_clipped_during_gradient = false
+empty_loss_batch = "update state; skip optimizer update"
+target_weight_mean_from_tune_or_compare = false
+
+[evaluation]
+scorer = "alpha_connectome.metric.GlobalWeightedPearson"
+cast_before_clip = "float32"
+clip = [-2.0, 2.0]
+outputs = ["wp_t0", "wp_t1", "wp", "rows", "undefined_targets"]
+undefined_target_policy = "fail; do not rank"
+selection_part = "tune"
+selection_score = "global mean WP"
+tie_break = "earliest checkpoint / smallest boosting iteration"
+compare_after_all_recipe_choices_locked = true
+compare_calls_per_selected_model = 1
+fit_or_tune_based_on_compare = false
+screen_or_confirm_for_checkpoint_selection = false
+per_sequence_moments = true
+paired_bootstrap_unit = "whole seq_ix"
+paired_bootstrap_repetitions = 1000
+paired_bootstrap_seed = 17
+paired_bootstrap_interval = 0.95
+bootstrap_interpretation = "exploratory after multiple model comparisons"
+automatic_promotion_to_P2 = false
+
+[neural_common]
+dtype = "float32"
+mixed_precision = false
+tf32 = false
+epochs = 3
+checkpoint_epochs = [1, 3]
+batch_sequences = 8
+chunk_steps = 256
+last_chunk = "32 steps; no extra state updates or padded loss"
+optimizer = "AdamW"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay = 0.0001
+decay_parameters = "tensors with ndim >= 2 only; no bias decay"
+amsgrad = false
+foreach = false
+fused = false
+scheduler = "none; constant learning rate"
+gradient_accumulation = 1
+gradient_norm_clip = 1.0
+gradient_norm_type = 2.0
+nonfinite_gradient_or_loss = "fail; no automatic hyperparameter change"
+dropout = 0.0
+batch_normalization = false
+optimizer_state_initialization = "zero; no checkpoint resume"
+initialization_device = "CPU"
+initialization_rng = "new CPU torch.Generator with manual_seed(17) per recipe"
+save_initial_weight_sha = true
+reset_state_on_evaluation = true
+evaluation_mode = "eval, no gradients, weights fixed for entire sequence"
+deterministic_algorithms = true
+cudnn_benchmark = false
+determinism_error = "fail; no silent nondeterministic fallback"
+
+[recipes.W1-R0]
+family = "ridge"
+representation = "X0"
+scaler = "shared Fit-only X0 scaler"
+outputs = 2
+separate_coefficients_per_target = true
+fit_intercept = true
+ridge_lambda = 0.001
+objective_per_target = "sum(w * squared_error) / sum(w) + lambda * squared_l2_norm(coefficients)"
+intercept_penalty = 0.0
+solver = "weighted centered normal equations, float64 Cholesky"
+solve_failure = "fail; no automatic jitter or lambda change"
+prediction_coefficients_dtype = "float32"
+prediction_arithmetic = "float32"
+checkpoint = "single closed-form solution"
+control = "current-row linear baseline"
+
+[recipes.W1-R1]
+family = "ridge"
+representation = "X1"
+scaler = "shared Fit-only X1 scaler"
+outputs = 2
+separate_coefficients_per_target = true
+fit_intercept = true
+ridge_lambda = 0.001
+objective_per_target = "sum(w * squared_error) / sum(w) + lambda * squared_l2_norm(coefficients)"
+intercept_penalty = 0.0
+solver = "weighted centered normal equations, float64 Cholesky"
+solve_failure = "fail; no automatic jitter or lambda change"
+prediction_coefficients_dtype = "float32"
+prediction_arithmetic = "float32"
+checkpoint = "single closed-form solution"
+control = "W1-R0; contribution of explicit causal history"
+
+[recipes.W1-LGB]
+family = "lightgbm"
+representation = "X1"
+scaler = "shared Fit-only X1 scaler, same values as W1-R1"
+outputs = 2
+models = "one independent booster per target"
+boosting_type = "gbdt"
+objective = "regression_l2"
+metric = "None; custom global clipped Weighted Pearson only"
+sample_weight = "w_k / fit_weight_mean_k"
+num_boost_round = 300
+learning_rate = 0.05
+num_leaves = 31
+max_depth = 8
+min_data_in_leaf = 1000
+min_sum_hessian_in_leaf = 0.001
+min_gain_to_split = 0.0
+lambda_l1 = 0.0
+lambda_l2 = 1.0
+max_bin = 63
+bin_construct_sample_cnt = 200000
+feature_fraction = 1.0
+bagging_fraction = 1.0
+bagging_freq = 0
+boost_from_average = true
+linear_tree = false
+extra_trees = false
+feature_pre_filter = false
+zero_as_missing = false
+use_missing = false
+device_type = "cpu"
+num_threads = 4
+deterministic = true
+force_col_wise = true
+seed = 17
+data_random_seed = 17
+feature_fraction_seed = 17
+bagging_seed = 17
+early_stopping_rounds = 30
+early_stopping_min_delta = 0.0
+early_stopping_part = "Tune64 only"
+checkpoint = "highest Tune WP independently per target; earliest on tie"
+binning_fit_part = "Fit128 only; Tune uses Dataset reference=Fit"
+prediction = "fixed selected trees; float32 output before scorer"
+control = "W1-R1; nonlinear interactions on the same feature values"
+
+[recipes.W1-MLP]
+family = "mlp"
+representation = "X0"
+scaler = "shared Fit-only X0 scaler"
+layer_dimensions = [112, 128, 128, 2]
+hidden_activation = "ReLU"
+output_activation = "identity"
+bias = true
+normalization = "none"
+hidden_weight_initialization = "Kaiming uniform, a=0, fan_in, nonlinearity=relu"
+head_weight_initialization = "Xavier uniform, gain=1"
+bias_initialization = "zero"
+initialization_order = ["hidden1.weight", "hidden2.weight", "head.weight"]
+temporal_state = "none"
+control = "W1-R0; nonlinear current-row model"
+
+[recipes.W1-GRU]
+family = "gru"
+representation = "X0"
+scaler = "shared Fit-only X0 scaler"
+input_size = 112
+hidden_size = 64
+num_layers = 2
+bidirectional = false
+bias = true
+head = "Linear(64, 2), bias=true, identity output"
+gate_order = ["reset", "update", "new"]
+gate_equations = "PyTorch GRU reset-after affine hidden transform; W_ih and W_hh both have biases"
+gru_parameter_initialization = "each weight and bias Uniform(-1/sqrt(64), +1/sqrt(64))"
+head_weight_initialization = "Xavier uniform, gain=1"
+head_bias_initialization = "zero"
+initialization_order = ["layer0.weight_ih", "layer0.weight_hh", "layer0.bias_ih", "layer0.bias_hh", "layer1.weight_ih", "layer1.weight_hh", "layer1.bias_ih", "layer1.bias_hh", "head.weight"]
+initial_state = "zeros, shape [2, batch_sequences, 64]"
+training_state = "carry across all chunks within each sequence; detach at chunk boundaries"
+optimizer_updates = "once per chunk with nonempty scored mask"
+evaluation_state = "carry every row; reset only at a new sequence"
+inference_contract = "one C++ GRU core; no independent Python inference implementation"
+native_parity_required_before_comparative_score = true
+control = "W1-MLP and W1-R1; learned temporal state"
+
+[recipes.W1-TCN]
+family = "tcn"
+representation = "X0"
+scaler = "shared Fit-only X0 scaler"
+blocks = 6
+channels = 64
+kernel_size = 3
+stride = 1
+dilations = [1, 2, 4, 8, 16, 32]
+convolutions_per_block = 2
+block = "causal Conv1d -> ReLU -> causal Conv1d -> ReLU -> add residual -> ReLU"
+residual = "1x1 projection in first block (112->64), identity in later blocks"
+left_padding_per_conv = "(kernel_size - 1) * dilation"
+right_padding = 0
+weight_normalization = false
+normalization = "none"
+head = "pointwise Linear(64,2), bias=true, identity output"
+receptive_field = 253
+hidden_weight_initialization = "Kaiming uniform, a=0, fan_in, nonlinearity=relu"
+head_weight_initialization = "Xavier uniform, gain=1"
+bias_initialization = "zero"
+initialization_order = "blocks 0..5: conv1.weight, conv2.weight, optional residual.weight; head.weight last"
+training_context = "recompute up to 252 preceding real inputs with current weights for every chunk; loss only on the new chunk"
+sequence_start_context = "zero left padding after scaling"
+streaming_state = "per-convolution input buffers; reset at seq_ix; update on every real row"
+chunked_streaming_parity_required = true
+control = "W1-MLP and W1-GRU; finite causal convolutional history"
+
+[execution_binding]
+trainer_implemented = false
+model_training_backends_installed = false
+versions_locked = false
+required_before_run = [
+  "user approval of exact protocol and membership SHA",
+  "explicit fit/data command for this wave",
+  "Python/NumPy/PyArrow/Torch/LightGBM/compiler versions and backend fixed",
+  "actual device and foreign-process preflight; no automatic device fallback",
+  "initial weights, scaler, data and code SHA binding",
+  "causal/reset/chunk/scorer checks and required native parity",
+]
+observed_metadata_python = "3.12.10"
+observed_metadata_numpy = "2.5.4"
+observed_metadata_pyarrow = "18.1.0"
+observed_environment_is_training_lock = false

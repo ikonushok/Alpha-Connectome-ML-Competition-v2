@@ -14,6 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9"]
+research = ["torch==2.11.0", "lightgbm==4.7.0", "scipy>=1.15,<2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
