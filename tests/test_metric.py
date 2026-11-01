@@ -34,4 +34,3 @@ def test_combined_mask_excludes_unselected_nonfinite_rows() -> None:
     )
     assert result["rows"] == 2
     assert result["wp"] == pytest.approx(1)
-

@@ -17,7 +17,13 @@ fixtures, without creating experiment evidence or reading external data.
 ``protocol_path=None`` retains the original W1 TOML and validation. An explicit
 absolute JSON/TOML path must resolve below EVIDENCE_ROOT. Its complete sections
 ``scope/data/features.X0/scaler/loss/evaluation/neural_common`` retain the W1
-scientific and optimizer contracts (no defaults are merged). Only scaler.fit_part
+scientific and optimizer contracts (no defaults are merged). The only loss
+extension is ``loss.neural_kind="mse"`` with the exact MSE_NEURAL_DESCRIPTION
+in ``loss.neural``. Missing neural_kind retains the complete legacy weighted
+contract; explicit "weighted_mse" is equivalent. Both objectives clip targets
+but leave outputs raw, average over both targets and scored rows, and skip empty
+optimizer steps. Target-derived weight metadata remains bound for provenance;
+MSE does not use those weights in its arithmetic. Only scaler.fit_part
 is a stage-specific nonempty description; seed-dependent order/RNG descriptions
 must name the chosen seed. protocol requires id, status="frozen",
 run_permission=true, seed (17 or 19), and split_manifest (repository-relative or
@@ -63,6 +69,10 @@ from .features import FEATURE_NAMES
 ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL_PATH = ROOT / "configs" / "pilot_wave1.toml"
 EVIDENCE_ROOT = ROOT / "artifacts" / "runs" / "research_20261101"
+MSE_NEURAL_DESCRIPTION = (
+    "sum_k sum_valid_rows((raw_output_k - clipped_target_k)^2) / "
+    "(2 * valid_rows_in_batch)"
+)
 
 
 def _read_document(path: Path) -> tuple[dict, str]:
@@ -143,6 +153,34 @@ def weighted_mse(
     return loss
 
 
+def mse(
+    prediction: torch.Tensor, target: torch.Tensor, mask: torch.Tensor,
+) -> torch.Tensor | None:
+    """Unit-weight MSE on masked rows, with clipped targets and raw outputs.
+
+    Mask before arithmetic so unscored NaN/Inf cannot affect loss or gradients.
+    An empty mask still lets the trainer advance state without an AdamW step.
+    """
+    if prediction.ndim != 3 or prediction.shape[-1] != 2:
+        raise ValueError("prediction must have shape [batch, time, 2]")
+    if target.shape != prediction.shape or mask.shape != prediction.shape[:2]:
+        raise ValueError("target/mask shapes do not match prediction")
+    if prediction.dtype != torch.float32 or mask.dtype != torch.bool:
+        raise ValueError("prediction must be float32 and mask must be bool")
+    rows = int(mask.sum().item())
+    if not rows:
+        return None
+    selected_target = target[mask].to(dtype=torch.float32)
+    selected_prediction = prediction[mask]
+    if not torch.isfinite(selected_target).all() or not torch.isfinite(selected_prediction).all():
+        raise FloatingPointError("scored target/prediction contains NaN or Inf")
+    clipped = selected_target.clamp(-2.0, 2.0)
+    loss = (selected_prediction - clipped).square().sum() / (2 * rows)
+    if not torch.isfinite(loss):
+        raise FloatingPointError("nonfinite MSE")
+    return loss
+
+
 def detach_state(state):
     if state is None:
         return None
@@ -199,8 +237,15 @@ def train_epoch(
     batch_sequences: int = 8, chunk_steps: int = 256,
     expected_steps: int | None = 20_000, warmup_steps: int = 99,
     gradient_norm_clip: float = 1.0, gradient_norm_type: float = 2.0,
+    loss_kind: str = "weighted_mse",
 ) -> dict:
-    """One ordered epoch; batch slots always contain entire separate sequences."""
+    """One ordered epoch; batch slots always contain entire separate sequences.
+
+    Real fits get loss_kind from the validated frozen protocol in train_neural.
+    The keyword is also available for synthetic CPU tests; no callable dispatch.
+    """
+    if not isinstance(loss_kind, str) or loss_kind not in ("weighted_mse", "mse"):
+        raise ValueError("loss_kind must be weighted_mse or mse")
     if not ordered_ids or len(set(ordered_ids)) != len(ordered_ids):
         raise ValueError("epoch membership must be nonempty and unique")
     if batch_sequences <= 0 or chunk_steps <= 0:
@@ -239,7 +284,8 @@ def train_epoch(
                 if prediction.dtype != torch.float32:
                     raise ValueError("model predictions must be float32")
                 prediction = prediction[:, start - left:]
-                loss = weighted_mse(prediction, y, mask, weight_mean)
+                loss = (weighted_mse(prediction, y, mask, weight_mean)
+                        if loss_kind == "weighted_mse" else mse(prediction, y, mask))
             state = None if context_steps else detach_state(next_state)
             rows += len(batch_ids) * (stop - start)
             count = int(mask.sum().item())
@@ -259,7 +305,8 @@ def train_epoch(
     return {
         "sequences": len(ordered_ids), "rows": rows, "scored_rows": scored_rows,
         "optimizer_steps": updates, "empty_chunks": empty_chunks,
-        "weighted_mse": loss_sum / scored_rows if scored_rows else None,
+        "loss_kind": loss_kind,
+        loss_kind: loss_sum / scored_rows if scored_rows else None,
         "maximum_preclip_gradient_norm": max_gradient_norm,
         "wall_seconds": time.perf_counter() - started,
     }
@@ -438,6 +485,23 @@ def _split_source(protocol) -> Path:
     return path
 
 
+def _validate_loss_contract(protocol, reference, *, explicit: bool) -> None:
+    actual = protocol.get("loss")
+    if not isinstance(actual, dict):
+        raise ValueError("missing/incomplete protocol section: loss")
+    kind = actual.get("neural_kind", "weighted_mse")
+    if not isinstance(kind, str) or kind not in ("weighted_mse", "mse"):
+        raise ValueError("loss.neural_kind must be weighted_mse or mse")
+    if kind == "mse" and not explicit:
+        raise ValueError("MSE requires an explicit frozen protocol")
+    expected = dict(reference["loss"])
+    # Mode is the sole optional legacy field. No other missing field is merged.
+    expected.pop("neural_kind", None)
+    if kind == "mse":
+        expected["neural"] = MSE_NEURAL_DESCRIPTION
+    _require_contract(actual, expected, "loss")
+
+
 def _validate_explicit_recipe(protocol, recipe_id, model) -> None:
     header = protocol.get("protocol")
     if not isinstance(header, dict):
@@ -487,8 +551,9 @@ def _validate_explicit_recipe(protocol, recipe_id, model) -> None:
     # The complete W1 scientific contract is canonical. These are validation
     # comparisons only: no missing execution option is filled from that document.
     reference = load_protocol()
-    for section in ("scope", "loss", "evaluation"):
+    for section in ("scope", "evaluation"):
         _require_contract(protocol.get(section), reference[section], section)
+    _validate_loss_contract(protocol, reference, explicit=True)
     _require_contract(protocol.get("features", {}).get("X0"), reference["features"]["X0"], "features.X0")
     data_contract = dict(reference["data"])
     data_contract["neural_epoch_order"] = data_contract["neural_epoch_order"].replace("\\n17\\n", f"\\n{seed}\\n")
@@ -548,6 +613,7 @@ def _validate_explicit_store(store, protocol, protocol_sha: str, split_path: Pat
 def _validate_recipe(protocol, recipe_id, model) -> None:
     if recipe_id not in ("W1-MLP", "W1-GRU", "W1-TCN"):
         raise ValueError("unsupported P1 neural recipe")
+    _validate_loss_contract(protocol, load_protocol(), explicit=False)
     common = protocol["neural_common"]
     expected = {
         "dtype": "float32", "mixed_precision": False, "tf32": False,
@@ -595,6 +661,7 @@ def train_neural(
         _validate_explicit_recipe(protocol, recipe_id, model)
     else:
         _validate_recipe(protocol, recipe_id, model)
+    loss_kind = protocol["loss"].get("neural_kind", "weighted_mse")
     split_source = _split_source(protocol)
     split_sha = _sha_file(split_source)
     if explicit:
@@ -618,7 +685,7 @@ def train_neural(
     output_dir.mkdir(parents=True, exist_ok=True)
     ledger = output_dir / "ledger.jsonl"
     started, cpu_started = time.perf_counter(), time.process_time()
-    _log(ledger, "start", recipe_id=recipe_id)
+    _log(ledger, "start", recipe_id=recipe_id, loss_kind=loss_kind)
     try:
         common = protocol["neural_common"]
         sources = {Path(__file__).resolve(), Path(inspect.getfile(type(model))).resolve()}
@@ -658,6 +725,7 @@ def train_neural(
         orders = {str(epoch): epoch_order(fit_ids, epoch, protocol["protocol"]["seed"]) for epoch in range(1, common["epochs"] + 1)}
         _write_json(output_dir / "prefit.json", {
             "recipe_id": recipe_id, "protocol": protocol, "runtime": runtime,
+            "loss_kind": loss_kind,
             "protocol_path": str(protocol_source), "protocol_sha256": protocol_sha,
             "split_manifest_path": str(split_source), "split_manifest_sha256": split_sha,
             "code_sha256": source_shas, "coordinator_provenance": binding,
@@ -682,6 +750,7 @@ def train_neural(
                 batch_sequences=common["batch_sequences"], chunk_steps=common["chunk_steps"],
                 expected_steps=protocol["data"]["sequence_length"], warmup_steps=protocol["data"]["warmup_steps"],
                 gradient_norm_clip=common["gradient_norm_clip"], gradient_norm_type=common["gradient_norm_type"],
+                loss_kind=loss_kind,
             )
             entry = {"epoch": epoch, "training": train_info}
             _log(ledger, "epoch_complete", **entry)

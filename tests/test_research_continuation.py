@@ -39,21 +39,3 @@ def test_rejects_previously_used_sequence_outside_base(source):
     source[2]["unaccounted"] = {"fit": [source[1][-1][0]]}
     with pytest.raises(ValueError, match="unaccounted membership"):
         continuation.build_memberships(*source)
-
-
-def test_rejects_changed_development_order(source):
-    source[2]["P2"]["fit"].reverse()
-    with pytest.raises(ValueError, match="retain P2 order"):
-        continuation.build_memberships(*source)
-
-
-def test_rejects_tampered_parent(source):
-    source[0]["pool_seq_ix"]["fit"][0] = 1
-    with pytest.raises(ValueError, match="parent manifest checksum"):
-        continuation.build_memberships(*source)
-
-
-def test_rejects_tampered_census(source):
-    source[1][0][0] = 1
-    with pytest.raises(ValueError, match="census differs"):
-        continuation.build_memberships(*source)

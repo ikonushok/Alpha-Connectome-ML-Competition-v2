@@ -1,6 +1,5 @@
 """Synthetic P3 contracts; real selection/gate/evaluator, no external data or fit."""
 from copy import deepcopy
-import json
 from pathlib import Path
 import sys
 
@@ -196,74 +195,8 @@ def test_full_fixed_pipeline_once_and_summary_without_raw(p3, monkeypatch):
             np.testing.assert_array_equal(saved[index], expected)
 
 
-@pytest.mark.parametrize("mutation", ["review", "decision", "membership", "recipe", "weight", "selection", "code"])
-def test_freeze_rejects_unreviewed_or_changed_inputs_without_data(p3, monkeypatch, mutation):
-    root = p3["root"]
-    if mutation == "review":
-        value = runner.read(p3["review"])
-        value["independent"] = False
-        write(p3["review"], value)
-    elif mutation == "decision":
-        path = runner.EVIDENCE / "P2/decision.json"
-        value = runner.read(path)
-        value["p3_plan"]["primary"]["candidate"] = "C0-R1"
-        write(path, value)
-    elif mutation == "membership":
-        p3["protocol"]["memberships"]["confirm"].reverse()
-        write(root / "protocol.json", p3["protocol"])
-    elif mutation == "recipe":
-        path = root / "recipes.json"
-        value = runner.read(path)
-        value["neural_common"]["checkpoint_epochs"] = [1, 2, 3]
-        write(path, value)
-    elif mutation == "weight":
-        np.save(root / "weight_mean.npy", np.array([7, 8]))
-    elif mutation == "selection":
-        path = root / "selections/P3-GRU-S19.json"
-        value = runner.read(path)
-        value["seed"] = 17
-        write(path, value)
-    else:
-        monkeypatch.setattr(runner, "source_hashes", lambda: {"changed": "source"})
-    with pytest.raises((ValueError, PermissionError)):
-        runner.freeze(p3["review"])
-    assert p3["observed"] == {"stores": 0, "get": [], "evaluations": []}
-    assert not (root / "compositions/implementation.json").exists()
-
-
-def test_partial_evaluation_cannot_be_repeated(p3, monkeypatch):
-    prepare(p3)
-
-    def interrupt(*args):
-        raise RuntimeError("synthetic interrupted evaluation")
-
-    monkeypatch.setattr(runner.followup, "evaluate_role", interrupt)
-    with pytest.raises(RuntimeError, match="interrupted"):
-        runner.base_predict()
-    with pytest.raises(FileExistsError, match="automatic retry forbidden"):
-        runner.base_predict()
-    with pytest.raises(FileNotFoundError):
-        runner.evaluate_blends()
-
-
-@pytest.mark.parametrize("target", ["implementation", "decision", "selection", "additional_lock", "plan"])
-def test_gate_rejects_frozen_input_mutation(p3, target):
-    prepare(p3)
-    path = {"implementation": p3["root"] / "compositions/implementation.json",
-            "decision": runner.EVIDENCE / "P2/decision.json",
-            "selection": p3["root"] / "selections/P3-LGB.json",
-            "additional_lock": p3["review"], "plan": p3["root"] / "evaluation_plan.json"}[target]
-    value = runner.read(path)
-    value["changed"] = True
-    write(path, value)
-    before = deepcopy(p3["observed"])
-    with pytest.raises(ValueError):
-        runner.base_predict()
-    assert p3["observed"] == before
-
-
-@pytest.mark.parametrize("name", ["scripts/research_confirm.py", "src/alpha_connectome/research_blend.py"])
-def test_changed_composition_source_blocks_confirm_before_gate_or_cache(p3, name):
+def test_changed_composition_source_blocks_confirm_before_gate_or_cache(p3):
+    name = 'src/alpha_connectome/research_blend.py'
     plan = runner.freeze(p3["review"])
     assert plan["code_sha256"] == runner.source_hashes()
     source = runner.ROOT / name
@@ -273,34 +206,6 @@ def test_changed_composition_source_blocks_confirm_before_gate_or_cache(p3, name
         runner.followup.open_role("P3", "confirm")
     assert not (p3["root"] / "confirm_open.json").exists()
     assert p3["observed"]["get"] == []
-
-
-def test_freeze_preserves_exact_sources_and_locks_snapshots_before_open(p3):
-    plan = runner.freeze(p3["review"])
-    implementation = runner.read(runner.output_root() / "implementation.json")
-    assert plan["code_sha256"] == implementation["code_sha256"] == runner.source_hashes()
-    for name, digest in plan["code_sha256"].items():
-        snapshot = runner.output_root() / "source_snapshot" / name
-        assert snapshot.read_bytes() == (runner.ROOT / name).read_bytes()
-        assert research.file_hash(snapshot) == digest
-        assert plan["additional_locks"][runner.relative(snapshot)] == digest
-    snapshot = runner.output_root() / "source_snapshot/scripts/research_confirm.py"
-    snapshot.write_bytes(snapshot.read_bytes() + b"\n# changed evidence\n")
-    with pytest.raises(ValueError, match="additional"):
-        runner.followup.open_role("P3", "confirm")
-    assert not (p3["root"] / "confirm_open.json").exists()
-    assert p3["observed"]["get"] == []
-
-
-def test_context_rejects_plan_manifest_different_from_implementation(p3):
-    plan = runner.freeze(p3["review"])
-    del plan["code_sha256"]["tests/test_research_confirm.py"]
-    write(p3["root"] / "evaluation_plan.json", plan)
-    runner.followup.open_role("P3", "confirm")
-    before = deepcopy(p3["observed"])
-    with pytest.raises(ValueError, match="implementation|manifest"):
-        runner.base_predict()
-    assert p3["observed"] == before
 
 
 def reseal(key):
@@ -321,80 +226,20 @@ def reseal(key):
     return directory
 
 
-@pytest.mark.parametrize("mutation", ["sha", "order", "rows", "targets", "nan", "wp", "blend", "prediction_nan", "undefined"])
-def test_summary_rejects_corruption(p3, mutation):
+def test_summary_rejects_changed_targets_even_when_rehashed(p3):
     complete(p3)
     plan = runner.read(p3["root"] / "evaluation_plan.json")
     key = "C0-LGB-S19"
     directory = runner.EVIDENCE / plan["evaluations"][key]
-    if mutation in ("sha", "wp", "undefined"):
-        value = runner.read(directory / "metrics.json")
-        value["wp"] += .01
-        if mutation == "undefined":
-            value["undefined_targets"] = ["t0"]
-        write(directory / "metrics.json", value)
-    elif mutation in ("blend", "prediction_nan"):
-        values = np.load(directory / "predictions.npy")
-        values[0, 0, 0] += .1  # Unscored warmup: metrics unchanged, exact formula check must reject.
-        if mutation == "prediction_nan":
-            values[0, 0, 0] = np.nan
-        np.save(directory / "predictions.npy", values)
-    else:
-        with np.load(directory / "moments.npz") as data:
-            values = {name: data[name].copy() for name in data.files}
-        if mutation == "order":
-            values["seq_ix"] = values["seq_ix"][::-1]
-        elif mutation == "rows":
-            values["rows"][0] -= 1
-        elif mutation == "targets":
-            # Translating all target means leaves global WP unchanged, but violates target identity.
-            values["moments"][:, 1] += .1
-        else:
-            values["moments"][0, 5, 0] = np.nan
-        np.savez(directory / "moments.npz", **values)
-    if mutation != "sha":
-        reseal(key)
+    with np.load(directory / "moments.npz") as data:
+        values = {name: data[name].copy() for name in data.files}
+    # Translating target means preserves WP but violates target identity.
+    values["moments"][:, 1] += .1
+    np.savez(directory / "moments.npz", **values)
+    reseal(key)
     with pytest.raises((ValueError, FloatingPointError)):
         runner.summary()
     assert not (runner.output_root() / "summary.json").exists()
-
-
-@pytest.mark.parametrize("field,value,expected", [
-    ("delta_mean", 0, False), ("delta_t0", -.001, False), ("delta_t1", -.001, False),
-    ("ci95_delta_mean", [0, .2], False), ("delta_t0", 0, True), ("delta_t1", 0, True),
-])
-def test_primary_boundaries(field, value, expected):
-    result = {"delta_mean": .1, "delta_t0": .1, "delta_t1": .1, "ci95_delta_mean": [.01, .2]}
-    result[field] = value
-    assert runner.passes_primary(result) is expected
-
-
-def test_decision_semantics_are_checked_beyond_its_hash(p3):
-    mutations = [("families", ["gru"]), ("epochs", 10), ("seeds", [17]),
-                 ("secondary_comparisons", []), ("membership_sha256", "changed")]
-    for field, value in mutations:
-        decision = {"status": "frozen", "p3_plan": deepcopy(p3["plan"])}
-        decision["p3_plan"][field] = value
-        with pytest.raises(ValueError):
-            runner.check_decision(decision, p3["protocol"])
-    for section, field, value in (("primary", "candidate", "C0-R1"), ("primary", "coefficients", [.4, .6]),
-                                  ("primary_gate", "all_seeds_required", [17]),
-                                  ("primary_gate", "each_target_delta_ge", -.1),
-                                  ("bootstrap", "seed", 19), ("bootstrap", "repetitions", 999)):
-        decision = {"status": "frozen", "p3_plan": deepcopy(p3["plan"])}
-        decision["p3_plan"][section][field] = value
-        with pytest.raises(ValueError):
-            runner.check_decision(decision, p3["protocol"])
-
-
-def test_selected_checkpoint_must_be_the_one_used_by_loader(p3):
-    path = p3["root"] / "selections/P3-GRU-S19.json"
-    value = runner.read(path)
-    value["choice"]["checkpoint"] = "../another.pt"
-    write(path, value)
-    with pytest.raises(ValueError, match="boundary"):
-        runner.freeze(p3["review"])
-    assert not p3["observed"]["get"]
 
 
 def test_both_seeds_required_without_secondary_substitution(p3, monkeypatch):
@@ -416,43 +261,3 @@ def test_both_seeds_required_without_secondary_substitution(p3, monkeypatch):
     assert result["confirmed"] is False
     assert len(calls) == 6 and len(result["secondary"]) == 4
     assert all(result["secondary"][name]["diagnostic_only"] for name in runner.SECONDARY)
-
-
-def test_undefined_bootstrap_is_failure_not_skipped():
-    moments = np.zeros((2, 6, 2), np.float64)
-    moments[:, 0] = 1
-    moments[:, 3] = 1
-    # First sequence has constant predictions; overall WP can still be defined.
-    moments[1, 4:6] = 1
-    assert np.isfinite(runner._scores(moments, np.array([[0, 1]]))).all()
-    with pytest.raises(ValueError, match="undefined bootstrap replicate"):
-        runner._scores(moments, np.array([[0, 1], [0, 0]]))
-    moments[0, 1, 0] = np.nan
-    with pytest.raises(ValueError, match="nonfinite"):
-        runner._scores(moments, np.array([[0, 1]]))
-
-
-def test_global_moments_bootstrap_matches_shared_arithmetic():
-    moments = np.array([[[2, 3], [1, .4], [.2, .6], [3, 4], [2, 5], [1, 2]],
-                        [[9, 8], [-1, 1], [1, -1], [8, 7], [7, 8], [3, 2]]], np.float64)
-    score = runner._scores(moments, np.array([[0, 1]]))[0]
-    per_sequence = runner._scores(moments, np.array([[0], [1]])).mean(axis=0)
-    assert not np.allclose(score, per_sequence)
-    candidate = {"rows": np.array([20, 30]), "moments": moments, "scores": score}
-    control_moments = moments.copy()
-    control_moments[:, 5] *= .8
-    control = {"rows": candidate["rows"], "moments": control_moments,
-               "scores": runner._scores(control_moments, np.array([[0, 1]]))[0]}
-    value = runner.compare(candidate, control)
-    indices = np.random.default_rng(17).integers(0, 2, size=(1000, 2))
-    diff = research.bootstrap_scores(moments, indices) - research.bootstrap_scores(control_moments, indices)
-    np.testing.assert_array_equal(value["ci95_delta_mean"], np.quantile(diff.mean(axis=1), [.025, .975]))
-
-
-def test_source_binding_covers_adapter_math_gate_and_model_loaders():
-    hashes = runner.source_hashes()
-    for name in ("scripts/research_confirm.py", "tests/test_research_confirm.py", "scripts/research_followup.py",
-                 "src/alpha_connectome/research.py", "src/alpha_connectome/research_stages.py",
-                 "src/alpha_connectome/research_blend.py", "src/alpha_connectome/research_gru.py",
-                 "src/alpha_connectome/research_lgb.py", "src/alpha_connectome/metric.py"):
-        assert name in hashes

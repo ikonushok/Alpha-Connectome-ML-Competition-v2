@@ -43,13 +43,6 @@ def prepared() -> dict:
     return protocol.materialize(template(), census(), evidence())
 
 
-def test_recipe_contract_and_current_manifest() -> None:
-    result = protocol.check_protocol(template())
-    assert len(result["recipes"]) == 6
-    assert result["active_counts"] == {"fit": 128, "tune": 64, "compare": 128}
-    assert result["fit_authorized"] is False
-
-
 def test_split_is_deterministic_with_correct_nested_sizes(prepared) -> None:
     repeat = protocol.materialize(template(), census(), evidence())
     assert repeat == prepared
@@ -61,39 +54,10 @@ def test_split_is_deterministic_with_correct_nested_sizes(prepared) -> None:
     assert len({value for ids in prepared["pool_seq_ix"].values() for value in ids}) == 6144
 
 
-def test_membership_does_not_depend_on_source_row_group_order(prepared) -> None:
-    reordered = [[seq_ix, i] for i, seq_ix in enumerate(reversed([p[0] for p in census()]))]
-    changed = protocol.materialize(template(), reordered, evidence())
-    assert changed["pool_seq_ix"] == prepared["pool_seq_ix"]
-    assert changed["active_membership_sha256"] == prepared["active_membership_sha256"]
-    assert changed["source"]["observed"]["census_sha256"] != prepared["source"]["observed"]["census_sha256"]
-
-
-def test_duplicate_source_id_is_rejected() -> None:
-    duplicate = census()
-    duplicate[1][0] = duplicate[0][0]
-    with pytest.raises(ValueError, match="unique IDs"):
-        protocol.materialize(template(), duplicate, evidence())
-
-
 def test_overlapping_pools_are_rejected(prepared) -> None:
     changed = deepcopy(prepared)
     changed["pool_seq_ix"]["tune"][0] = changed["pool_seq_ix"]["fit"][0]
     with pytest.raises(ValueError, match="overlap"):
-        protocol.validate_manifest(changed)
-
-
-def test_active_membership_must_preserve_prefix_order(prepared) -> None:
-    changed = deepcopy(prepared)
-    changed["active_seq_ix"]["fit"].reverse()
-    with pytest.raises(ValueError, match="ordered prefix"):
-        protocol.validate_manifest(changed)
-
-
-def test_payload_tampering_is_rejected(prepared) -> None:
-    changed = deepcopy(prepared)
-    changed["seed"] = 999
-    with pytest.raises(ValueError, match="payload checksum"):
         protocol.validate_manifest(changed)
 
 

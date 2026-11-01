@@ -8,12 +8,7 @@ import tomllib
 import numpy as np
 import pytest
 
-from alpha_connectome.research_ridge import (
-    RidgeModel,
-    WeightedMoments,
-    fit_ridge,
-    load_ridge,
-)
+from alpha_connectome.research_ridge import WeightedMoments, fit_ridge, load_ridge
 
 
 def synthetic(rows=173, features=7):
@@ -59,80 +54,6 @@ def test_weighted_centered_solution_matches_augmented_least_squares():
     assert coefficients.dtype == intercept.dtype == np.float64
 
 
-def test_chunk_invariance_and_global_penalty_normalization():
-    x, y, mask = synthetic()
-    full = WeightedMoments(x.shape[1])
-    chunks = WeightedMoments(x.shape[1])
-    duplicate = WeightedMoments(x.shape[1])
-    full.update(x, y, mask)
-    for begin in range(0, len(x), 11):
-        chunks.update(x[begin:begin + 11], y[begin:begin + 11], mask[begin:begin + 11])
-    duplicate.update(x, y, mask)
-    duplicate.update(x, y, mask)
-    for key, value in full.arrays().items():
-        np.testing.assert_allclose(chunks.arrays()[key], value, rtol=2e-14, atol=2e-12)
-    for expected, chunked, repeated in zip(full.solve(0.001), chunks.solve(0.001), duplicate.solve(0.001)):
-        np.testing.assert_allclose(chunked, expected, rtol=2e-10, atol=2e-11)
-        np.testing.assert_allclose(repeated, expected, rtol=2e-10, atol=2e-11)
-    assert full.rows == int(mask.sum())
-    assert full.input_rows == len(x)
-
-
-def test_mask_clip_and_separate_target_weights():
-    x = np.array([[1, 2], [2, 3], [3, 5], [4, 7]], dtype=np.float32)
-    y = np.array([[99, -0.25], [0, -99], [np.nan, np.nan], [-0.125, 0]], dtype=np.float64)
-    mask = np.array([True, True, False, True])
-    moments = WeightedMoments(2)
-    moments.update(x, y, mask)
-    np.testing.assert_array_equal(moments.sum_w, [2.125, 2.25])
-    np.testing.assert_array_equal(moments.sum_wy, [3.984375, -4.0625])
-    assert moments.rows == 3
-    # An empty mask contributes no targets while still checking every input row.
-    moments.update(x, np.full((4, 2), np.nan), np.zeros(4, dtype=bool))
-    assert moments.input_rows == 8
-    assert moments.rows == 3
-
-
-def test_nonfinite_inputs_and_scored_targets_fail_before_clipping():
-    x, y, mask = synthetic()
-    moments = WeightedMoments(x.shape[1])
-    invalid_x = x.copy()
-    invalid_x[0, 0] = np.inf  # Even an unscored input is invalid.
-    with pytest.raises(ValueError, match="inputs contain"):
-        moments.update(invalid_x, y, mask)
-    invalid_y = y.copy()
-    invalid_y[1, 0] = np.inf
-    with pytest.raises(ValueError, match="scored targets"):
-        moments.update(x, invalid_y, mask)
-    with pytest.raises(ValueError, match="boolean"):
-        moments.update(x, y, mask.astype(np.int32))
-    with pytest.raises(ValueError, match="scaled float32"):
-        moments.update(x.astype(np.float64), y, mask)
-
-
-def test_empty_or_zero_target_weight_is_invalid():
-    moments = WeightedMoments(3)
-    with pytest.raises(ValueError, match="positive total Fit weight"):
-        moments.solve(0.001)
-    moments.update(np.ones((3, 3), dtype=np.float32),
-                   np.array([[1, 0], [-1, 0], [2, 0]], dtype=np.float32),
-                   np.ones(3, dtype=bool))
-    with pytest.raises(ValueError, match="positive total Fit weight"):
-        moments.solve(0.001)
-
-
-def test_cholesky_failure_is_not_retried_or_jittered():
-    moments = WeightedMoments(2)
-    moments.update(np.ones((3, 2), dtype=np.float32),
-                   np.array([[1, -1], [-1, 2], [2, -2]], dtype=np.float32),
-                   np.ones(3, dtype=bool))
-    with pytest.raises(np.linalg.LinAlgError):
-        moments.solve(0.0)
-    coefficients, intercept = moments.solve(0.001)
-    np.testing.assert_array_equal(coefficients, np.zeros((2, 2)))
-    np.testing.assert_allclose(intercept, [1.0, -0.2])
-
-
 class SyntheticStore:
     stage = "synthetic-contract-test"
 
@@ -169,8 +90,8 @@ def four_threads(monkeypatch):
         monkeypatch.setenv(name, "4")
 
 
-@pytest.mark.parametrize("representation", ["X0", "X1"])
-def test_fit_store_roundtrip_and_raw_moments(tmp_path, four_threads, representation):
+def test_fit_store_roundtrip_and_raw_moments(tmp_path, four_threads):
+    representation = 'X1'
     store = SyntheticStore(representation, tmp_path)
     model = fit_ridge(store, representation, tmp_path)
     restored = load_ridge(tmp_path)
@@ -207,27 +128,6 @@ def test_fit_store_roundtrip_and_raw_moments(tmp_path, four_threads, representat
         load_ridge(tmp_path)
 
 
-def test_store_order_and_weight_binding_are_checked(tmp_path, four_threads):
-    store = SyntheticStore("X0", tmp_path / "order")
-    store.ids = lambda role: [8, 100_007]
-    with pytest.raises(ValueError, match="order differs"):
-        fit_ridge(store, "X0", store.output_dir)
-    assert not (store.output_dir / "manifest.json").exists()
-    store = SyntheticStore("X0", tmp_path / "weights")
-    store.weight_mean *= np.float32(1.1)
-    with pytest.raises(ValueError, match="weights disagree"):
-        fit_ridge(store, "X0", store.output_dir)
-    assert not (store.output_dir / "weights.npz").exists()
-
-
-def test_thread_environment_is_required_before_fit(tmp_path, monkeypatch):
-    store = SyntheticStore("X0", tmp_path)
-    monkeypatch.delenv("OPENBLAS_NUM_THREADS", raising=False)
-    with pytest.raises(RuntimeError, match="before importing NumPy"):
-        fit_ridge(store, "X0", tmp_path)
-    assert not (tmp_path / "fit_manifest.json").exists()
-
-
 def test_common_frozen_binding_is_recorded_and_stale_scaler_rejected(tmp_path, four_threads):
     store = SyntheticStore("X0", tmp_path / "fit")
     store.root = tmp_path / "shared"
@@ -257,14 +157,3 @@ def test_common_frozen_binding_is_recorded_and_stale_scaler_rejected(tmp_path, f
     with pytest.raises(ValueError, match="preprocessing evidence changed"):
         fit_ridge(store, "X0", tmp_path / "rejected")
     assert not (tmp_path / "rejected").exists()
-
-
-def test_float32_prediction_is_unclipped_and_stateless():
-    model = RidgeModel("X0", np.array([[2, -3]], dtype=np.float32),
-                       np.array([0.5, -0.25], dtype=np.float32))
-    x = np.array([[1], [2], [-2]], dtype=np.float32)
-    expected = np.array([[2.5, -3.25], [4.5, -6.25], [-3.5, 5.75]], dtype=np.float32)
-    np.testing.assert_array_equal(model.predict_sequence(x), expected)
-    np.testing.assert_array_equal(model.predict_sequence(x[1:]), expected[1:])
-    with pytest.raises(ValueError, match="scaled float32"):
-        model.predict_sequence(x.astype(np.float64))

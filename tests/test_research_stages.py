@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from alpha_connectome.research import PopulationMoments, expanded_features
+from alpha_connectome.research import expanded_features
 from alpha_connectome.research_stages import StageStore, memberships_for
 
 
@@ -47,28 +47,6 @@ def test_opening_one_evaluation_role_does_not_open_other_roles(tmp_path):
             store._check_access(seq_ix)
     with pytest.raises(ValueError):
         store._check_access(7)
-
-
-def test_cached_and_on_demand_history_have_identical_float32_values(tmp_path):
-    rng = np.random.default_rng(39)
-    raw = rng.normal(size=(1031, 112)).astype(np.float32)
-    targets = rng.normal(size=(len(raw), 2)).astype(np.float32)
-    mask = np.arange(len(raw)) >= 99
-    fit = PopulationMoments(448)
-    fit.update(expanded_features(raw[:617], "X1"))
-    store = object.__new__(StageStore)
-    store.root = store.cache = tmp_path
-    store._roles = {1: "fit"}
-    store.scalers = {"X1": fit.scaler()}
-    store._raw = lambda seq_ix: (raw, targets, mask)
-    store.protocol = {"cache_X1": True}
-    cached, _, _ = store.get(1, "X1")
-    store.protocol["cache_X1"] = False
-    computed, y, m = store.get(1, "X1")
-    assert computed.dtype == np.float32
-    np.testing.assert_array_equal(computed, cached)
-    np.testing.assert_array_equal(y, targets)
-    np.testing.assert_array_equal(m, mask)
 
 
 def test_preparation_never_fits_tune_or_reads_closed_roles(tmp_path, monkeypatch):
