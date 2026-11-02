@@ -1,0 +1,10 @@
+{
+  "schema": "half_residual_static_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L0",
+  "scope": "static recipe/source/resource consistency",
+  "missing_evidence": [
+    "live admission",
+    "Meta/native/U512 runtime evidence"
+  ]
+}

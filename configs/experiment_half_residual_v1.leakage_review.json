@@ -1,0 +1,17 @@
+{
+  "schema": "half_residual_static_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "scope": "pre-run replay-only freeze",
+  "checked": [
+    "whole-sequence original 5+2 Meta folds",
+    "zero Base/Meta intersection with exact ordered U512",
+    "A00/A01 fold and final checkpoints reused by SHA",
+    "raw R-STD correction is scaled before final clipping",
+    "beta fixed at float32 0.5 for both targets",
+    "no fit, Screen, independent Confirm, seed19, A05F or submission permission"
+  ],
+  "missing_evidence": [
+    "A04 Meta replay",
+    "A04/A04-NOE exact U512 metrics"
+  ]
+}

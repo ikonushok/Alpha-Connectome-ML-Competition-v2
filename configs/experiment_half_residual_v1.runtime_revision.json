@@ -1,0 +1,26 @@
+{
+  "schema": "half_residual_runtime_revision_v1",
+  "status": "superseded_before_stage_completion",
+  "utc": "2026-11-02T22:17:13Z",
+  "scientific_contract_changed": false,
+  "fit_or_scoring_completed": false,
+  "failed_stage": "Meta replay before the first fold marker",
+  "observed": {
+    "seq_ix": 655245866,
+    "fold": 0,
+    "native_to_historical_oof_max_abs_error": 0.0001373291015625,
+    "cpu_torch_to_historical_oof_max_abs_error": 0.0001557469367980957,
+    "native_to_cpu_torch_max_abs_error": 0.000018417835235595703,
+    "historical_oof_elements_outside_native_tolerance": 9,
+    "elements": 40000
+  },
+  "root_cause": "historical GPU OOF was incorrectly used as the CPU native parity reference",
+  "approved_fix": "gate native inference against CPU Torch for the exact checkpoint and retain SHA-bound historical OOF only as a numerical audit",
+  "new_registry_directory": "artifacts/coordination/half_residual_a04_v1_r4",
+  "revision_3": {
+    "freeze_sha256": "6fbd28ce04e39fd07315416c159a2c1f276ed3116d70468bc1bbbc7bcce63f71",
+    "authorization_sha256": "21f618a32b71f46b9e63e25aaa90bb382cc5cdee20f108372cfac2c30ab095c0",
+    "leakage_review_sha256": "bc3856909f4fd74e4517201526f6783f9727bd0fc79ec8624668ca6c4ef744be",
+    "validation_review_sha256": "ba151cbc166a509639cc0fcd6198b2bc5b8413c8f063da249002ed5c839fe72b"
+  }
+}

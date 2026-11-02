@@ -1,0 +1,100 @@
+{
+  "schema": "parallel_workers_v1",
+  "execution_enabled": true,
+  "enforce_time_budgets": false,
+  "block_foreign_python": false,
+  "time_budget_role": "planning and cumulative reporting only; no scientific timeout",
+  "validation_status": "passed_static_8_tests_and_native_source_reproducer_sources_ready",
+  "validation_evidence": {
+    "utc": "2026-11-02T22:20:14Z",
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a04_fixfinal tests/test_research_half_residual.py",
+    "exit_code": 0,
+    "tests_passed": 8,
+    "elapsed_seconds": 46.33,
+    "data_opened": false,
+    "fit_or_scoring_run": false,
+    "reproducer": {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a04_repro_fixed tests/reproduce_half_residual_native_source.py",
+      "red": "1 failed in 18.78s: historical GPU OOF exceeded CPU native parity tolerance",
+      "green": "1 passed in 20.75s",
+      "classification": "FIX_PROVEN"
+    }
+  },
+  "authorization": {
+    "scope": ["A04", "A04-NOE", "Meta_replay", "native_verification", "exact_U512", "model_results_update"],
+    "scientific_freeze_required": true,
+    "fit_permission": false,
+    "screen_permission": false,
+    "independent_confirm_permission": false,
+    "submission_permission": false
+  },
+  "registry_directory": "artifacts/coordination/half_residual_a04_v1_r4",
+  "limits": {
+    "max_workers": 1,
+    "max_gpu_workers": 1,
+    "max_cpu_threads": 4,
+    "max_ram_bytes": 8589934592,
+    "max_vram_bytes": 12884901888,
+    "max_owned_disk_bytes": 9663676416,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368,
+    "health_poll_seconds": 5,
+    "lock_timeout_seconds": 10
+  },
+  "cumulative_budget": {
+    "expected_gpu_seconds": 0,
+    "expected_cpu_seconds": 172800,
+    "expected_wall_seconds": 172800,
+    "max_gpu_seconds": 0,
+    "max_cpu_seconds": 367200,
+    "max_wall_seconds": 345600,
+    "reserve_gpu_seconds": 0,
+    "reserve_cpu_seconds": 86400,
+    "protected_completion_cpu_seconds": 7200
+  },
+  "workers": {
+    "half": {
+      "thread_id": "01a19b92-58c8-75f1-8583-bc87cf7988d7",
+      "allowed_experiments": ["A04", "A04-NOE"],
+      "cpu_threads": 4,
+      "max_ram_bytes": 8589934592,
+      "max_vram_bytes": 0,
+      "max_disk_bytes": 8589934592,
+      "output_directory": "artifacts/runs/half_residual_a04_20261102",
+      "stages": {
+        "meta": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 86400,
+          "expected_wall_seconds": 86400,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 183600,
+          "max_wall_seconds": 172800,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 43200,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "u512": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 86400,
+          "expected_wall_seconds": 86400,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 183600,
+          "max_wall_seconds": 172800,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 43200,
+          "protected_completion_cpu_seconds": 3600
+        }
+      }
+    }
+  },
+  "contracts": {
+    "technical_lease_is_not_fit_permission": true,
+    "comparison_name": "U512",
+    "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+    "allowed_new_fits": [],
+    "fixed_beta": [0.5, 0.5],
+    "forbidden_recipes": ["A05F"]
+  }
+}

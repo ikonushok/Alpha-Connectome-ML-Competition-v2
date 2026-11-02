@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "FIX_PROVEN",
+  "reason": "The same focused reproducer changed from failing to passing and the broader A04 suite passed.",
+  "reproduction": "confirmed",
+  "full_suite": "passed",
+  "same_command": true,
+  "before": {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a04_repro tests/reproduce_half_residual_native_source.py",
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 20826,
+    "stdout": "1 failed in 18.78s; 9/40000 elements differed, max absolute difference 0.0001373291015625",
+    "stderr": ""
+  },
+  "after": {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a04_repro tests/reproduce_half_residual_native_source.py",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 28624,
+    "stdout": "1 passed in 25.80s",
+    "stderr": ""
+  }
+}

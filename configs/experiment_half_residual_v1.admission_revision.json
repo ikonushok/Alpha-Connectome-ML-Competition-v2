@@ -1,0 +1,29 @@
+{
+  "schema": "half_residual_admission_revision_v1",
+  "status": "superseded_before_lease_or_data",
+  "utc": "2026-11-02T10:46:38Z",
+  "reason": "revision 1 had an impossible owned-disk cap; revision 2 corrected the cap but its policy could not reuse the append-only registry already bound to revision 1",
+  "scientific_contract_changed": false,
+  "data_opened": false,
+  "fit_or_scoring_run": false,
+  "revision_1": {
+    "freeze_sha256": "9bd88862206d74965bf7e3565400033354ecb1eeab5a30640f278a1bd3849b0f",
+    "authorization_sha256": "a0c5e1605aca52d53905492977f78bb0352f3da8bfe83cb351cd27015f05e935",
+    "leakage_review_sha256": "bc3856909f4fd74e4517201526f6783f9727bd0fc79ec8624668ca6c4ef744be",
+    "validation_review_sha256": "ba151cbc166a509639cc0fcd6198b2bc5b8413c8f063da249002ed5c839fe72b"
+  },
+  "revision_2": {
+    "status": "superseded_before_lease_or_data",
+    "freeze_sha256": "8fc9ca0576e78690b873169fe7cd48411c2176cfeeb8eb840fdcbecf92b18c00",
+    "authorization_sha256": "cf47538815a78145e5cdee1ca7c5de0e7f87e345e92c3bd9a81cb7934c6fdee1",
+    "leakage_review_sha256": "bc3856909f4fd74e4517201526f6783f9727bd0fc79ec8624668ca6c4ef744be",
+    "validation_review_sha256": "ba151cbc166a509639cc0fcd6198b2bc5b8413c8f063da249002ed5c839fe72b"
+  },
+  "technical_change": {
+    "field": "limits.max_owned_disk_bytes",
+    "old": 8589934592,
+    "new": 9663676416,
+    "registry_directory_old": "artifacts/coordination/half_residual_a04_v1",
+    "registry_directory_new": "artifacts/coordination/half_residual_a04_v1_r2"
+  }
+}
