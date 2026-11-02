@@ -17,6 +17,15 @@ Meta/OOF, P3 Confirm768, полный wave2 Confirm768, C768-D и Compare256/128
 а не нулевой или отрицательный результат. U512 является reused development
 benchmark, не независимым holdout.
 
+A13 exploratory-срез не выявил надёжного победителя между двумя
+лидерами. На тех же 512 целых последовательностях A10L выше 5+2 LIN
+по среднему WP на `+0,001146`, но paired bootstrap 95% CI разницы
+`[-0,003867; +0,005652]` пересекает ноль. По targets дельты A10L−5+2 LIN
+равны `+0,004296` для t0 и `-0,002003` для t1. Расчёт: 1 000 парных
+bootstrap-повторов целых `seq_ix`, seed 17; ordered membership, scoring rows и
+target moments совпадают. Это development-сравнение с multiple-comparison risk,
+а не confirmation test.
+
 | Модель / рецепт | Этап · выборка | WP t0 | WP t1 | Средний WP | Прирост к контролю | Итог |
 |---|---|---:|---:|---:|---:|---|
 | [A10L: LightGBM только в R](../artifacts/runs/residual_lgb_a10l_20261102_r2/benchmark/attempt_001/result.json) | U512 | 0,414775 | 0,423144 | **0,418959** | **+0,005720** | Сопоставимый результат; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,001120; +0,011925] |

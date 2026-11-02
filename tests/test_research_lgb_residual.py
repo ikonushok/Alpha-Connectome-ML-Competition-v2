@@ -332,7 +332,12 @@ def test_unrelated_worker_policy_change_does_not_invalidate_residual_implementat
     policy = json.loads(subject.POLICY.read_text(encoding="utf-8"))
     policy_path.write_text(json.dumps(policy), encoding="utf-8")
     monkeypatch.setattr(subject, "POLICY", policy_path)
-    monkeypatch.setattr(subject, "_native_runtime_binding", lambda _lgb: {"fixture": True})
+    monkeypatch.setattr(subject, "_native_runtime_binding", lambda _lgb: {
+        "lightgbm_binary_path": r"C:\fixture\lib_lightgbm.dll",
+        "lightgbm_binary_sha256": "a" * 64,
+        "msvcp140_path": r"C:\fixture\msvcp140.dll",
+        "msvcp140_sha256": "b" * 64,
+    })
 
     before = subject.inspect_protocol()
     own_budget = copy.deepcopy(policy["workers"]["residual_lgb"])
