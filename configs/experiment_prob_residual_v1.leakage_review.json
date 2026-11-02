@@ -1,0 +1,36 @@
+{
+  "schema": "prob_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "scope": "pre-fit A05P/A05P-NOE scientific freeze",
+  "checks": {
+    "whole_sequence_base_meta_and_four_folds": true,
+    "base_meta_u512_overlap_zero": true,
+    "exact_ordered_u512_and_saved_control_bound": true,
+    "a00_scaler_global_specialists_gate_and_meta_predictions_reused_by_sha": true,
+    "gate_probabilities_use_only_raw_rows_0_98": true,
+    "gate_probabilities_are_frozen_softmax_float32_without_temperature_or_confidence_transform": true,
+    "saved_meta_route_equals_argmax_of_recomputed_frozen_probabilities": true,
+    "warmup_probability_and_specialist_columns_are_zero": true,
+    "no_e_changes_only_columns_118_119": true,
+    "r_std_initialization_optimizer_epochs_seed_and_targets_unchanged": true,
+    "screen_confirm_submission_closed": true
+  },
+  "reviewed_files": [
+    "configs/experiment_prob_residual_v1.toml",
+    "src/alpha_connectome/research_prob_residual.py",
+    "scripts/prepare_prob_residual.py",
+    "tests/test_research_prob_residual.py",
+    "configs/parallel_workers_a05p_v1.json",
+    "src/alpha_connectome/research_prob_resources.py",
+    "tests/test_research_prob_resources.py",
+    "configs/universal_compare_u512.json",
+    "docs/data_contract.md"
+  ],
+  "missing_evidence": [
+    "actual common-coordinator admission and host preflight",
+    "A05P OOF/final/native artifacts",
+    "exact U512 candidate predictions and metrics",
+    "sealed evidence manifest"
+  ],
+  "residual_risk": "Static and synthetic evidence cannot prove runtime data order, completed fits, native parity, or model quality."
+}

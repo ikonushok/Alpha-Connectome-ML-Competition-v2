@@ -1,0 +1,35 @@
+{
+  "schema": "prob_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1",
+  "scope": "pre-fit A05P recipe, implementation, exact binding and synthetic contracts",
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_prob_residual.py inspect",
+      "exit_code": 0,
+      "result": "recipe SHA 5d80cb2e79bd11ac43984dc93bfa70721a426c5bc632f3837c07358cdd1853ac; Base/Meta membership e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8; folds 30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c; U512 f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_prob_residual.py tests/test_research_prob_resources.py tests/test_research_residual.py tests/test_research_scale.py tests/test_research_scale_io.py tests/test_research_gru.py tests/test_research_parallel.py -q -p no:cacheprovider --basetemp .pytest_tmp_a05p_freeze_final",
+      "exit_code": 0,
+      "result": "71 passed in 12.37s"
+    }
+  ],
+  "checked": {
+    "probability4_replaces_only_one_hot4": true,
+    "tail_rows_do_not_affect_gate_probabilities": true,
+    "no_temperature_or_confidence_search": true,
+    "matched_no_e_exact_columns": true,
+    "standard_r_std_recipe": true,
+    "exact_u512_binding_and_zero_overlap": true,
+    "common_registry_transfer_is_fail_closed_before_predecessor_completion": true
+  },
+  "missing_evidence": [
+    "resource admission/preflight",
+    "real-data OOF and final training",
+    "native parity per checkpoint",
+    "U512 metrics and paired confidence intervals",
+    "publication and evidence seal"
+  ],
+  "residual_risk": "L1 covers the frozen protocol and synthetic contracts, not training completion, metric quality, or independent holdout evidence."
+}

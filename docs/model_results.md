@@ -60,6 +60,7 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | [A00R-B: final R-STD benchmark](../artifacts/runs/a00r_b_20261102/result.json) | U512 | 0,396476 | 0,414819 | **0,405648** | **−0,007592** | Сопоставимый development-результат; paired 95% CI Δ к контролю [−0,015120; −0,000214] |
 | [LightGBM + GRU19, 50/50](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,394415 | 0,416751 | **0,405583** | **−0,007656** | Сопоставимый результат |
 | [Ridge X1 + GRU17, 50/50](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,399631 | 0,409446 | **0,404538** | **−0,008701** | Сопоставимый результат |
+| [A05P: PROB](../artifacts/runs/prob_residual_a05p_20261102/benchmark/result.json) | U512 | 0,398497 | 0,409135 | **0,403816** | **-0,009423** | Сопоставимый результат; Meta-gate fail; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,015804; -0,001885] |
 | [A03: Нулевой старт R](../artifacts/runs/zero_residual_a03_20261102/benchmark/result.json) | U512 | 0,397660 | 0,408544 | **0,403102** | **-0,010138** | Сопоставимый результат; Meta-gate fail; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,017153; -0,002521] |
 | [A03-NOE: Нулевой старт R без E](../artifacts/runs/zero_residual_a03_20261102/benchmark/result.json) | U512 | 0,395457 | 0,404590 | **0,400023** | **-0,013216** | Сопоставимый результат; Meta-gate fail; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,019691; -0,006372] |
 | [P4: MSE-GRU + P2 LightGBM, 50/50](../artifacts/runs/universal_compare_u512_20261102/p4/result.json) | U512 | 0,394395 | 0,402216 | **0,398305** | **−0,014934** | Сопоставимый результат |
@@ -69,6 +70,7 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | [Ridge X1 + GRU19, 50/50](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,388780 | 0,403051 | **0,395916** | **−0,017324** | Сопоставимый результат |
 | [P4: separate-target GRU + P2 LightGBM, 50/50](../artifacts/runs/universal_compare_u512_20261102/p4/result.json) | U512 | 0,385439 | 0,405120 | **0,395279** | **−0,017960** | Сопоставимый результат |
 | [LightGBM](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,386929 | 0,402451 | **0,394690** | **−0,018549** | Сопоставимый результат |
+| [A05P-NOE: PROB без специалистов](../artifacts/runs/prob_residual_a05p_20261102/benchmark/result.json) | U512 | 0,388647 | 0,400556 | **0,394602** | **-0,018638** | Сопоставимый результат; Meta-gate pass; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,025967; -0,011024] |
 | [R4: flat encoder + GRU + P2 LightGBM, 50/50](../artifacts/runs/universal_compare_u512_20261102/r4/result.json) | U512 | 0,386412 | 0,402569 | **0,394490** | **−0,018749** | Сопоставимый результат |
 | [R4: grouped encoder + GRU + P2 LightGBM, 50/50](../artifacts/runs/universal_compare_u512_20261102/r4/result.json) | U512 | 0,387433 | 0,400631 | **0,394032** | **−0,019208** | Сопоставимый результат |
 | [P2 C1-R1: target-wise blend](../artifacts/runs/universal_compare_u512_history_20261102/p2/result.json) | U512 | 0,382825 | 0,395783 | **0,389304** | **−0,023936** | Сопоставимый результат |
@@ -135,8 +137,6 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | A02-NOE: контроль без специалистов | U512 · план | — | — | — | — | Запланирован |
 | A04: HALF, beta=0,5 | U512 · план | — | — | — | — | Запланирован |
 | A04-NOE: HALF без специалистов | U512 · план | — | — | — | — | Запланирован |
-| A05P: PROB | U512 · план | — | — | — | — | Запланирован |
-| A05P-NOE: PROB без специалистов | U512 · план | — | — | — | — | Запланирован |
 | A05F: FALLBACK | U512 · план | — | — | — | — | Запланирован |
 | A05F-NOE: FALLBACK без специалистов | U512 · план | — | — | — | — | Запланирован |
 | A06: SHARED-HEAD | U512 · план | — | — | — | — | В работе; требуется U512-clean fit |

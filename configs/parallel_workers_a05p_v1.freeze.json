@@ -1,0 +1,33 @@
+{
+  "schema": "prob_a05p_resource_freeze_v1",
+  "status": "frozen",
+  "created_utc": "2026-11-02T09:46:48.094754+00:00",
+  "policy_sha256": "c16c866dfa7e95229ef80622a1dc77e1938bff00ea468ab4d60a2e459337ad30",
+  "source_files_sha256": {
+    "configs/parallel_workers_a05p_v1.json": "df2155ae3b5468520ee00538481a62e1199011bf88f28539407de47768d40d9a",
+    "src/alpha_connectome/research_prob_resources.py": "6b10def31f7e80fd095f7990b1a6b78f0e357562c6e5175ceefbdd97b324c1f7",
+    "scripts/coordinate_prob_residual.py": "9a4a1157bef21cc5c08655013bf47fc963cb4dc50a97a390d857318de8469d73",
+    "src/alpha_connectome/research_parallel.py": "1a1a1bdfa0f3335bd6fc41bd8f3099e1f703d96fd3982ffc49127c903948e91b",
+    "tests/test_research_prob_resources.py": "e15831842d594bdbbeb682bc1508d28d47c70fd8d24d04efbd44b91045979e61",
+    "tests/test_research_parallel.py": "91b933628714f15d0789c9d4aa7b279f7ad8efdaa59008d91fe15bafea586682"
+  },
+  "scientific_freeze_sha256": "513cbdf11d7763a43b07c8266aa224beddcb4c1d087e8a0b32979e063731a500",
+  "scientific_authorization_sha256": "481d1ff814262a005131935e54a1f0f7f0ac07ac9a1b36cd755c19514af71bd1",
+  "predecessor_status_observed_not_admitted": {
+    "v1_open_leases": 1,
+    "v2_open_leases": 0,
+    "a02_active": false,
+    "a00r_open_leases": 0,
+    "required_completion": {
+      "a02_final": false,
+      "a02_u512": false,
+      "a02_publication": false,
+      "a00r_final": false,
+      "a00r_u512": false,
+      "a00r_publication": false,
+      "a00r_seal": false
+    }
+  },
+  "real_common_lane_transfer_performed": false,
+  "external_data_opened": false
+}

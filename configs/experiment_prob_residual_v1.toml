@@ -1,0 +1,104 @@
+[experiment]
+id = "prob_residual_a05p_v1"
+variants = ["A05P", "A05P-NOE"]
+seed = 17
+evidence = "artifacts/runs/prob_residual_a05p_20261102"
+user_command = "Выполни A05P PROB: frozen gate probabilities вместо one-hot, остальные входы и R-STD неизменны, плюс matched A05P-NOE. Не подбирай confidence/temperature."
+
+[reuse]
+base_meta_evidence = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta"
+meta_predictions = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions"
+base_scaler = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz"
+global_checkpoint = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt"
+specialist_checkpoints = [
+  "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E1.pt",
+  "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E2.pt",
+  "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E3.pt",
+  "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E4.pt",
+]
+gate_model = "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz"
+split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+native_gru_library = "artifacts/runs/shared_a06_a07_20261102/native/shared_gru.dll"
+native_gru_build = "artifacts/runs/shared_a06_a07_20261102/native/shared_gru.build.json"
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+refit_base_models = false
+regenerate_meta_predictions = false
+refit_gate = false
+
+[probabilities]
+source = "frozen Base-only scale gate softmax"
+rows = "raw prefix 0:99 only"
+dtype = "float32 after frozen float64 softmax"
+warmup = "columns112:116 exact zero on rows0:99"
+tail = "same four probabilities on every row99:20000"
+temperature = 1.0
+confidence_transform = "none"
+
+[residual]
+input_size = 120
+hidden_size = 32
+layers = 2
+heads = 2
+epochs = 3
+seed = 17
+dtype = "float32"
+initialization = "unchanged standard ResidualGRU"
+batch_sequences = 8
+chunk_steps = 256
+optimizer = "AdamW"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay_ndim_ge_2 = 0.0001
+gradient_clip = 1.0
+checkpoint = "fixed final epoch3"
+oof_fits = 16
+final_fits = 4
+final_seed = 17
+full = "raw112 + frozen probability4 + G2 + selected E2"
+no_e = "same z120 with columns118:120 exact float32 zero"
+target = "clip(y_k,-2,2)-clip(G_k,-2,2)"
+weight = "abs(clip(y_k,-2,2))/training-part mean"
+final_formula = "clip(float32(G_k+r_k),-2,2)"
+
+[meta]
+folds = 4
+fold_train_sequences = 1536
+fold_holdout_sequences = 512
+full_control = "exact saved A00 R-STD OOF"
+no_e_control = "exact frozen G0 on identical Meta rows"
+gate_mean_delta = 0.0005
+gate_target_delta_floor = -0.001
+negative_gate_skips_final_or_benchmark = false
+
+[comparison]
+name = "U512"
+config = "configs/universal_compare_u512.json"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+sequence_count = 512
+processed_rows = 10240000
+scored_rows = 10189312
+mask = "need_prediction"
+scorer = "float32 clip[-2,2], abs(clipped target), float64 pooled Global WP"
+control = "exact saved LightGBM + GRU17, 50/50"
+control_t0 = 0.4051609883
+control_t1 = 0.4213181150
+control_mean = 0.4132395517
+status = "development/reused; not independent confirmation"
+
+[resources]
+coordinator = "common admission coordinator successor after earlier GPU jobs"
+worker = "prob_a05p"
+one_fit_per_process = true
+release_cuda_between_fits = true
+
+[execution]
+data_access_permission = true
+run_permission = true
+comparison_permission = true
+screen_permission = false
+confirm_permission = false
+independent_confirm_permission = false
+submission_permission = false

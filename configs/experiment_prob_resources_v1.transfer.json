@@ -1,0 +1,26 @@
+{
+  "schema": "prob_a05p_common_lane_transfer_v1",
+  "status": "transferred",
+  "created_utc": "2026-11-02T11:00:21.476904+00:00",
+  "predecessor_status": {
+    "v1_open_leases": 0,
+    "v2_open_leases": 0,
+    "a02_active": false,
+    "a00r_open_leases": 0,
+    "required_completion": {
+      "a02_final": false,
+      "a02_u512": false,
+      "a02_publication": false,
+      "a00r_final": true,
+      "a00r_u512": true,
+      "a00r_publication": true,
+      "a00r_seal": true
+    }
+  },
+  "old_policy_sha256": "a36de0299a192d8e539e70c2b2bce952b895c3b88a867846396d3ff1afb13e45",
+  "new_policy_sha256": "c16c866dfa7e95229ef80622a1dc77e1938bff00ea468ab4d60a2e459337ad30",
+  "scientific_freeze_sha256": "513cbdf11d7763a43b07c8266aa224beddcb4c1d087e8a0b32979e063731a500",
+  "scientific_authorization_sha256": "481d1ff814262a005131935e54a1f0f7f0ac07ac9a1b36cd755c19514af71bd1",
+  "a02_order_override_sha256": "eba907a7bea3012d906e094d60f850b66a54f6d236e1cb7124d54b04dce087ef",
+  "a02_completion_waived_by_explicit_user_override": true
+}

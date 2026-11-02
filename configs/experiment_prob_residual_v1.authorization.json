@@ -1,0 +1,42 @@
+{
+  "schema": "prob_residual_authorization_v1",
+  "created_utc": "2026-11-02T09:46:47.515021+00:00",
+  "run_permission": true,
+  "data_access_permission": true,
+  "comparison_permission": true,
+  "fit_only_permission": false,
+  "screen_permission": false,
+  "confirm_permission": false,
+  "independent_confirm_permission": false,
+  "submission_permission": false,
+  "scope": "A05P+A05P-NOE: 16 OOF R-STD fits, 4 final fits, native parity, exact U512, publication and evidence close",
+  "user_command": "Выполни A05P PROB: frozen gate probabilities вместо one-hot, остальные входы и R-STD неизменны, плюс matched A05P-NOE. Не подбирай confidence/temperature.",
+  "user_saw_future_freeze_sha": false,
+  "scientific_freeze_sha256": "513cbdf11d7763a43b07c8266aa224beddcb4c1d087e8a0b32979e063731a500",
+  "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "comparison_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+  "control_files_sha256": {
+    "metrics.json": "ddc51fdf8ec4a326b5402045ab6678d2f60609a74b7994b20bfd5262954c9e35",
+    "moments.npz": "e7e2cd9d7da84a523b6a9f37b3c1a95eb858ca7a17bac78da48023534dee19ac",
+    "predictions.npy": "fe6af6e30a8c46cb679c0e690bd661f0f3c9d28b4f6ca2bf7b83e82909fd3152",
+    "provenance.json": "5fe6ef752f96f09b132477e4c1c20365e327e893cffe7576c5e5c5093795bd28"
+  },
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "resource_policy_path": "configs/parallel_workers_a05p_v1.json",
+  "resource_policy_sha256": "df2155ae3b5468520ee00538481a62e1199011bf88f28539407de47768d40d9a"
+}

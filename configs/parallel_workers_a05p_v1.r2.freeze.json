@@ -1,0 +1,48 @@
+{
+  "schema": "prob_a05p_resource_freeze_v1",
+  "status": "frozen",
+  "revision": 2,
+  "technical_amendment": {
+    "scientific_recipe_changed": false,
+    "real_common_lane_transfer_before_amendment": false,
+    "reason": "follow the current append-only A00R registry selected by its policy",
+    "superseded_freeze_sha256": "04379f52bd5933172fb019dbea159897474b605f2db6e04b049b93404c747a94"
+  },
+  "validation": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_research_prob_resources.py tests/test_research_parallel.py -q -p no:cacheprovider --basetemp .pytest_tmp_a05p_resource_r2_clean2 -k 'not retries_transient_process_detail_race'",
+    "tests_passed": 22,
+    "tests_deselected": 1,
+    "exit_code": 0,
+    "excluded_foreign_unfinished_test": "tests/test_research_parallel.py::test_system_snapshot_retries_transient_process_detail_race",
+    "scientific_model_quality_validated": false
+  },
+  "created_utc": "2026-11-02T10:21:58.508587+00:00",
+  "policy_sha256": "c16c866dfa7e95229ef80622a1dc77e1938bff00ea468ab4d60a2e459337ad30",
+  "source_files_sha256": {
+    "configs/parallel_workers_a05p_v1.json": "df2155ae3b5468520ee00538481a62e1199011bf88f28539407de47768d40d9a",
+    "src/alpha_connectome/research_prob_resources.py": "8ebf3b8791b7506a4c2cdf523d47c8c3b2277d0efdac7612fc38750cdb653bc9",
+    "scripts/coordinate_prob_residual.py": "9a4a1157bef21cc5c08655013bf47fc963cb4dc50a97a390d857318de8469d73",
+    "src/alpha_connectome/research_parallel.py": "1a1a1bdfa0f3335bd6fc41bd8f3099e1f703d96fd3982ffc49127c903948e91b",
+    "tests/test_research_prob_resources.py": "809a7879f8f7fc7b71aa9fa77b1ec07c0947a531aba7226a4421021efd753f74",
+    "tests/test_research_parallel.py": "3eb1ad9cf9a56185a4461e192ffd061a08f413a13576004d4a21d1f76b3e4597"
+  },
+  "scientific_freeze_sha256": "513cbdf11d7763a43b07c8266aa224beddcb4c1d087e8a0b32979e063731a500",
+  "scientific_authorization_sha256": "481d1ff814262a005131935e54a1f0f7f0ac07ac9a1b36cd755c19514af71bd1",
+  "predecessor_status_observed_not_admitted": {
+    "v1_open_leases": 0,
+    "v2_open_leases": 0,
+    "a02_active": false,
+    "a00r_open_leases": 1,
+    "required_completion": {
+      "a02_final": false,
+      "a02_u512": false,
+      "a02_publication": false,
+      "a00r_final": false,
+      "a00r_u512": false,
+      "a00r_publication": false,
+      "a00r_seal": false
+    }
+  },
+  "real_common_lane_transfer_performed": false,
+  "external_data_opened": false
+}

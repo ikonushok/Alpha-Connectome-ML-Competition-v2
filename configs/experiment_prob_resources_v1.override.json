@@ -1,0 +1,12 @@
+{
+  "schema": "prob_a05p_a02_order_override_v1",
+  "status": "authorized",
+  "created_local_date": "2026-11-02",
+  "user_reply": "да",
+  "question_answered": "Разрешаете явно обойти порядок и запустить A05P до завершения A02?",
+  "allow_a05p_before_a02_completion": true,
+  "preserve_a02_changes": true,
+  "prevent_concurrent_a02_gpu": true,
+  "scientific_recipe_changed": false,
+  "additional_seed_epochs_models_or_data": false
+}

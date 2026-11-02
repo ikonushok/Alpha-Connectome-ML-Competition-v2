@@ -1,0 +1,50 @@
+{
+  "schema": "prob_a05p_resource_freeze_v1",
+  "status": "frozen",
+  "revision": 3,
+  "technical_amendment": {
+    "scientific_recipe_changed": false,
+    "real_common_lane_transfer_before_amendment": false,
+    "reason": "explicit user override permits A05P before A02 completion with a held A02 admission interlock",
+    "superseded_freeze_sha256": "3b0fc134b99b4c5ddd1356db3f58120786849c9f75935809224fcdef3fc8d2c0"
+  },
+  "validation": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_research_prob_resources.py tests/test_research_parallel.py -q -p no:cacheprovider --basetemp .pytest_tmp_a05p_resource_r3_final -k 'not retries_transient_process_detail_race'",
+    "tests_passed": 23,
+    "tests_deselected": 1,
+    "exit_code": 0,
+    "excluded_foreign_unfinished_test": "tests/test_research_parallel.py::test_system_snapshot_retries_transient_process_detail_race",
+    "scientific_model_quality_validated": false
+  },
+  "created_utc": "2026-11-02T11:00:08.548916+00:00",
+  "policy_sha256": "c16c866dfa7e95229ef80622a1dc77e1938bff00ea468ab4d60a2e459337ad30",
+  "source_files_sha256": {
+    "configs/parallel_workers_a05p_v1.json": "df2155ae3b5468520ee00538481a62e1199011bf88f28539407de47768d40d9a",
+    "src/alpha_connectome/research_prob_resources.py": "eea34079b38b94c2fefe7e234a506a4d59f8943168a5843b5fe4080ae3c349a2",
+    "scripts/coordinate_prob_residual.py": "9a4a1157bef21cc5c08655013bf47fc963cb4dc50a97a390d857318de8469d73",
+    "src/alpha_connectome/research_parallel.py": "23f568d161afcba5feabdbc71a2a501291fbb1e64e874a0309d1eadcdcf0d8f0",
+    "tests/test_research_prob_resources.py": "01f42d3cfae5b4f0feb09be840a28137ea45268532f91963cccdb65504a8aabb",
+    "tests/test_research_parallel.py": "f99d940958074e3636c3c9bbae964a922e3adea3be9375a94fa172fb5efbc955",
+    "configs/experiment_prob_resources_v1.override.json": "eba907a7bea3012d906e094d60f850b66a54f6d236e1cb7124d54b04dce087ef"
+  },
+  "scientific_freeze_sha256": "513cbdf11d7763a43b07c8266aa224beddcb4c1d087e8a0b32979e063731a500",
+  "scientific_authorization_sha256": "481d1ff814262a005131935e54a1f0f7f0ac07ac9a1b36cd755c19514af71bd1",
+  "a02_order_override_sha256": "eba907a7bea3012d906e094d60f850b66a54f6d236e1cb7124d54b04dce087ef",
+  "predecessor_status_observed_not_admitted": {
+    "v1_open_leases": 0,
+    "v2_open_leases": 0,
+    "a02_active": false,
+    "a00r_open_leases": 0,
+    "required_completion": {
+      "a02_final": false,
+      "a02_u512": false,
+      "a02_publication": false,
+      "a00r_final": true,
+      "a00r_u512": true,
+      "a00r_publication": true,
+      "a00r_seal": true
+    }
+  },
+  "real_common_lane_transfer_performed": false,
+  "external_data_opened": false
+}
