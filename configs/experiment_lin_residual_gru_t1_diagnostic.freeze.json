@@ -1,0 +1,114 @@
+{
+  "schema": "lin_residual_gru_t1_diagnostic_freeze_v1",
+  "status": "frozen-candidate",
+  "run_permission": false,
+  "screen_permission": false,
+  "confirm_permission": false,
+  "scope": "LIN residual GRU exact Meta OOF diagnostic replay",
+  "purpose": "replay the unchanged Meta2048 OOF and diagnose t1 without selecting anything on Confirm",
+  "recipe_sha256": "618f5af9ee52fe77a24506de85cfcf93e6c7ed0264b995ebbd33032ea22a6755",
+  "diagnostic_protocol_sha256": "49ad190daa99604ac08f2bc4d98b83f5107c314f3ac22dabee0db61047da9cf2",
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_binding": {
+    "evaluation": "ordered Meta2048 OOF only",
+    "control": "exact corresponding frozen fold 5+2 LIN",
+    "mask": "need_prediction",
+    "scorer": "pooled Global Weighted Pearson with float32 clip[-2,2] and abs(clipped target) weights",
+    "confirm_read": false,
+    "selection_on_confirm": false
+  },
+  "diagnostics": {
+    "preserve": [
+      "both full OOF prediction arrays",
+      "eight fold checkpoints and training logs",
+      "sequence moments",
+      "pooled and per-fold metrics",
+      "fixed time buckets",
+      "predicted-route groups",
+      "t1 target-weight quartiles",
+      "effective correction and clipping statistics",
+      "SHA manifest and append-only ledger"
+    ],
+    "time_buckets": [[99, 1024], [1024, 4096], [4096, 20000]],
+    "decision_rule": "diagnostic only; no parameter, checkpoint, feature, seed or recipe selection on Confirm"
+  },
+  "budget_snapshot": {
+    "basis": "prior exact OOF attempt measured 2978.313 wall-seconds and 2309.625 CPU-seconds",
+    "planning_allocation": {
+      "gpu_proxy_hours": 3.0,
+      "cpu_hours": 5.0,
+      "wall_hours": 3.0,
+      "peak_ram_gib": 48.0,
+      "peak_vram_gib": 16.0,
+      "owned_disk_gib": 32.0
+    },
+    "protected_recovery_reserve": {
+      "gpu_proxy_hours": 1.0,
+      "cpu_seconds": 7200,
+      "full_expensive_fit_replay": true
+    },
+    "runtime_enforcement": false,
+    "reason": "direct user instruction removed execution ceilings; accounting and health telemetry remain mandatory"
+  },
+  "files_sha256": {
+    "configs/experiment_lin_residual_gru_v1.toml": "618f5af9ee52fe77a24506de85cfcf93e6c7ed0264b995ebbd33032ea22a6755",
+    "docs/working_plans/scale_specialists_followup_20261102.md": "49ad190daa99604ac08f2bc4d98b83f5107c314f3ac22dabee0db61047da9cf2",
+    "scripts/prepare_lin_residual_gru.py": "7124e005cb74ab8541c9bb64726de3b20594413c38d87e1d00e26268a08b0dd5",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_neural.py": "091d01578a8fa750fda872c7bfcdeb1459c8d2bd6042a0c5f1b049f6cc71018b",
+    "src/alpha_connectome/research_residual.py": "5da7b7f4038b01353e4e369ccf6b34164e59072d78421798e3330c77e0bbf642",
+    "src/alpha_connectome/research_scale_experiment.py": "f192354ccf8939327276a5a5e16beb56ffe8b0f448d9e66146c38926630f17a0",
+    "src/alpha_connectome/research_scale_io.py": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
+    "src/alpha_connectome/research_scale_resources.py": "980a7dcf89546be4e28827f4e2adbb0ca06840e5162364275223e445339c20e3"
+  },
+  "file_set_sha256": "13fc5c9113efce28db76f7df605d3164ffd8f3224ad2507389278d8c9c8dc2d7",
+  "reuse_files_sha256": {
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions/manifest.json": "32588d84aefe4eb450d7a940153a9992845b8504534027520da5596eaa2d2e71",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz": "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee",
+    "configs/research_wave2_split.json": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/protocol.json": "996cf5239f9e6cfa8597c95460e58f1e17b7410d722f441998a2fb93d48d6661",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold0/LIN.npz": "edeb6354024ce6606b7ab23558b19182a488ffa823f90362d360fc64b6d95dab",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold0/membership.json": "de59e0405f11c589b47734e1d287f4458083b61704063a997362f9e122fefdb9",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold1/LIN.npz": "c2fcf353117b2661a129ea837dc96e235cdd2afe291a6b3fac9fda79a1773bbb",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold1/membership.json": "6fc2a5b8b10f04148a3fc8869a93b55fb985bf53a1ad8c9a9de0e3da14ff4788",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold2/LIN.npz": "c023f469d817b3a8ed326e8830e03b244ff5b677f6bd09cf15c389f170f933b8",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold2/membership.json": "2c21b00ee4cbcad517f342d1e2504c8353ed79e5590cf399c9fec9b233742f07",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold3/LIN.npz": "0f00eb7d21207761d1ee83b494fc4052d55a540368012c436afe51db8b25b272",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold3/membership.json": "e8d334a434b4dbed0acf154f0721210b3d0f2867f1ab0d6566c03b2c2e19b92a",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/LIN.npz": "58d947f838b501669f1aaf8de5a956d86d2c01a1a507ec54169043ad605b164d",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/fit.json": "a4ce24c7311c239352785cd6c854b5f73e4bda9f35b03dca6bc35376b461f017"
+  },
+  "source_binding": {
+    "bytes": 29240219011,
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+    "dataset": "train.parquet",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "path_config": "configs/paths.local.toml",
+    "row_groups": 10607,
+    "rows": 212140000,
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b"
+  },
+  "recovery_binding": {
+    "run_id": "5d04cad3ea654ae2bbbb28984c55a776",
+    "prior_implementation_freeze_sha256": "3d095dc58af38fd2698d88b6d01a4d595a4391e218d400e304eab71a2d52d5b5",
+    "staging_ledger_file_sha256": "f9eec6d5fb9cd90af37029d5c6f7a165556b809364eddc46ec40695faaa3ea56",
+    "staging_ledger_last_event_sha256": "5820fb5947d177483b806a005a6cbca3df21f3daed57394b53d65515613ad982",
+    "accounting_file_sha256": "49e58cdf24403869cf2039be7eedc871d0decccb40f5cd9dc60de7292dde6278",
+    "accounting_last_event_sha256": "4829dfd0eb11029fd03810b6338ab7f60bde5255f557ef617fac1aacd8d2fe02",
+    "completed_work": "fold0 and fold1 complete; fold2 LINR0 complete",
+    "confirm_read": false
+  },
+  "review": {
+    "leakage_reproducibility": "PASS_WITH_RISKS",
+    "validation": "PASS_WITH_RISKS",
+    "reason": "same frozen Meta folds and exact fold LIN; actual replay result pending"
+  },
+  "payload_sha256": "b2e1082425bdd7a941ed414a664882cc910a6686f3fd5683d7181ae039ff3111"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "finetune_a02_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 synthetic contract only",
+  "command": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition-v2\\.venv\\Scripts\\python.exe -m pytest tests/test_research_finetune.py -q --basetemp .pytest_tmp_a02_freeze",
+  "result": ".............                                                            [100%]\n13 passed in 8.70s",
+  "real_fit": false,
+  "missing_evidence": [
+    "resource admission",
+    "external data read",
+    "fit",
+    "native checkpoint parity",
+    "U512 scoring"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Cross-boot monotonic heartbeat blocks GPU admission",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-02",
+  "mode": "prove-fix",
+  "original_report": "After Windows reboot, A03 repeatedly reported a 60-second GPU handoff cooldown and could not resume.",
+  "discovery_scope": [
+    "src/alpha_connectome/research_queue_resources.py",
+    "tests/test_research_queue_resources.py",
+    "artifacts/coordination/parallel_queue_v2/state.json"
+  ],
+  "candidates": [],
+  "expected": "A closed GPU lease from a previous boot does not extend the current boot's 60-second cooldown.",
+  "actual": "A previous-boot heartbeat near 422025 was subtracted from current uptime near 2076, producing a negative elapsed value that always satisfied elapsed < 60.",
+  "environment": "Windows, Python 3.12, pytest 8.4.2",
+  "reproduction": "Create and close a GPU lease at monotonic time 422025, then attempt admission from a new process at monotonic time 2076.",
+  "failure_signal": "QueueBusy: v1 GPU handoff cooldown after durable fit",
+  "root_cause": "The persisted monotonic heartbeat had no boot identity, and the cooldown treated a negative cross-boot elapsed value as recent.",
+  "fix_summary": "Apply the cooldown only when elapsed is nonnegative and less than 60 seconds.",
+  "why_causal": "Negative elapsed is the observable signature of the persisted timestamp belonging to a later monotonic epoch; excluding it removes only the impossible same-boot interval.",
+  "reproduction_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_queue_resources.py",
+      "line": 193,
+      "summary": "Gate 1 regression for a previous-boot heartbeat."
+    }
+  ],
+  "fix_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/src/alpha_connectome/research_queue_resources.py",
+      "line": 324,
+      "summary": "Gate 2 boot-aware cooldown condition."
+    }
+  ],
+  "checks": [
+    {"name": "Regression test", "status": "passed", "detail": "Exit 1 before and exit 0 after the fix."},
+    {"name": "Related suite", "status": "passed", "detail": "54 tests passed in 8.72s."},
+    {"name": "Real admission", "status": "passed", "detail": "A03 fold0/A03/head1 committed and the next A03-NOE fit was admitted."}
+  ],
+  "reproduce": [
+    ".venv/Scripts/python.exe -m pytest tests/test_research_queue_resources.py -q -k previous_boot_monotonic"
+  ],
+  "limitations": ["The test models the reboot by changing the injected monotonic clock."],
+  "residual_risks": ["An active lease spanning a reboot is reaped by process identity checks; this test covers the closed-lease cooldown path."],
+  "notes": ["No v1 policy or journal was modified; existing lease accounting was preserved."]
+}

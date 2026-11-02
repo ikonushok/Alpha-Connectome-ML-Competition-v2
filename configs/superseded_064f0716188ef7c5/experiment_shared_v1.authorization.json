@@ -1,0 +1,127 @@
+{
+  "schema": "shared_a06_a07_authorization_v1",
+  "run_permission": true,
+  "data_access_permission": true,
+  "comparison_permission": true,
+  "screen_permission": false,
+  "confirm_permission": false,
+  "independent_confirm_permission": false,
+  "seed19_permission": false,
+  "submission_permission": false,
+  "scope": "A01/A06/A07 OOF, unconditional final Meta fit, native parity and C768-D",
+  "user_command": "Подготовь допуск параллельных workers и создай две сессии: A06/A07 и residual LightGBM. Текущий запуск не прерывай, задай общие лимиты ресурсов. Все эксперименты доводи до конца, результаты добавляй в docs/model_results.md.",
+  "authority_basis": "user delegated numerical budget design and completion of these exact recipes",
+  "user_saw_future_freeze_sha": false,
+  "implementation_freeze_sha256": "064f0716188ef7c5f3b414adc09670233c4dd3fc48b2b53fd0368103b8a03146",
+  "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+  "comparison_membership_sha256": "921bb02ac431fb88f04a73e0516b30cead6cb5a7b340b96eeb3033ea4618a420",
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "budget_snapshot": {
+    "thread_id": "01a199db-8379-7763-b184-8b90f34a2d3a",
+    "allowed_experiments": [
+      "A01",
+      "A06",
+      "A07"
+    ],
+    "cpu_threads": 4,
+    "max_ram_bytes": 17179869184,
+    "max_vram_bytes": 12884901888,
+    "max_disk_bytes": 34359738368,
+    "output_directory": "artifacts/runs/shared_a06_a07_20261102",
+    "stages": {
+      "preparation": {
+        "expected_gpu_seconds": 0,
+        "expected_cpu_seconds": 28800,
+        "expected_wall_seconds": 43200,
+        "max_gpu_seconds": 0,
+        "max_cpu_seconds": 64800,
+        "max_wall_seconds": 86400,
+        "reserve_gpu_seconds": 0,
+        "reserve_cpu_seconds": 14400,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "A01": {
+        "expected_gpu_seconds": 7200,
+        "expected_cpu_seconds": 14400,
+        "expected_wall_seconds": 18000,
+        "max_gpu_seconds": 14400,
+        "max_cpu_seconds": 36000,
+        "max_wall_seconds": 36000,
+        "reserve_gpu_seconds": 3600,
+        "reserve_cpu_seconds": 7200,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "A06": {
+        "expected_gpu_seconds": 10800,
+        "expected_cpu_seconds": 21600,
+        "expected_wall_seconds": 28800,
+        "max_gpu_seconds": 21600,
+        "max_cpu_seconds": 50400,
+        "max_wall_seconds": 57600,
+        "reserve_gpu_seconds": 5400,
+        "reserve_cpu_seconds": 21600,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "A07": {
+        "expected_gpu_seconds": 14400,
+        "expected_cpu_seconds": 28800,
+        "expected_wall_seconds": 36000,
+        "max_gpu_seconds": 28800,
+        "max_cpu_seconds": 64800,
+        "max_wall_seconds": 72000,
+        "reserve_gpu_seconds": 7200,
+        "reserve_cpu_seconds": 21600,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "final": {
+        "expected_gpu_seconds": 10800,
+        "expected_cpu_seconds": 43200,
+        "expected_wall_seconds": 21600,
+        "max_gpu_seconds": 21600,
+        "max_cpu_seconds": 93600,
+        "max_wall_seconds": 43200,
+        "reserve_gpu_seconds": 5400,
+        "reserve_cpu_seconds": 32400,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "benchmark": {
+        "expected_gpu_seconds": 3600,
+        "expected_cpu_seconds": 86400,
+        "expected_wall_seconds": 86400,
+        "max_gpu_seconds": 7200,
+        "max_cpu_seconds": 180000,
+        "max_wall_seconds": 172800,
+        "reserve_gpu_seconds": 3600,
+        "reserve_cpu_seconds": 72000,
+        "protected_completion_cpu_seconds": 3600
+      }
+    }
+  },
+  "common_limits": {
+    "max_workers": 2,
+    "max_gpu_workers": 1,
+    "max_cpu_threads": 12,
+    "max_ram_bytes": 34359738368,
+    "max_vram_bytes": 12884901888,
+    "max_owned_disk_bytes": 103079215104,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368,
+    "health_poll_seconds": 5,
+    "lock_timeout_seconds": 10
+  }
+}

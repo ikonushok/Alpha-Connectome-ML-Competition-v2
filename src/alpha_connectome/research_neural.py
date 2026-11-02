@@ -33,7 +33,8 @@ and ascending unique checkpoint_epochs within 1..epochs.
 Each explicit recipes[recipe_id] requires:
     model_module: exact type(model).__module__
     model_class: exact type(model).__qualname__
-    representation: "X0"
+    representation: "X0" (legacy default), or explicit "X1"
+    input_size: 448 for X1, matching model.input_size and model.representation
     context_steps: exact nonnegative integer model.context_steps
     model_source_sha256: SHA256 of inspect.getfile(type(model))
     initial_state_sha256: state_sha256(model), initialized on CPU with this seed
@@ -209,12 +210,25 @@ def make_optimizer(model: nn.Module, config: Mapping | None = None) -> torch.opt
     )
 
 
+def _input_representation(model, representation):
+    if representation not in ("X0", "X1"):
+        raise ValueError("representation must be X0 or X1")
+    if getattr(model, "representation", "X0") != representation:
+        raise ValueError("model representation differs from the explicit input contract")
+    if representation == "X1" and (type(getattr(model, "input_size", None)) is not int or model.input_size != 448):
+        raise ValueError("X1 model must explicitly declare input_size=448")
+    return 112 if representation == "X0" else 448
+
+
 def _read_batch(store, ids, representation, expected_steps, warmup_steps):
+    if representation not in ("X0", "X1"):
+        raise ValueError("unknown input representation")
+    width = len(FEATURE_NAMES) * (4 if representation == "X1" else 1)
     values = []
     for seq_ix in ids:
         x, y, mask = (np.asarray(item) for item in store.get(seq_ix, representation))
-        if x.ndim != 2 or x.shape[1] != len(FEATURE_NAMES) or x.dtype != np.float32:
-            raise ValueError("store inputs must be scaled float32 [time,112]")
+        if x.ndim != 2 or x.shape[1] != width or x.dtype != np.float32:
+            raise ValueError(f"store {representation} inputs must be scaled float32 [time,{width}]")
         if y.shape != (len(x), 2) or y.dtype != np.float32:
             raise ValueError("store targets must be float32 [time,2]")
         if mask.shape != (len(x),) or mask.dtype != np.bool_:
@@ -237,7 +251,7 @@ def train_epoch(
     batch_sequences: int = 8, chunk_steps: int = 256,
     expected_steps: int | None = 20_000, warmup_steps: int = 99,
     gradient_norm_clip: float = 1.0, gradient_norm_type: float = 2.0,
-    loss_kind: str = "weighted_mse",
+    loss_kind: str = "weighted_mse", representation: str = "X0",
 ) -> dict:
     """One ordered epoch; batch slots always contain entire separate sequences.
 
@@ -246,6 +260,7 @@ def train_epoch(
     """
     if not isinstance(loss_kind, str) or loss_kind not in ("weighted_mse", "mse"):
         raise ValueError("loss_kind must be weighted_mse or mse")
+    _input_representation(model, representation)
     if not ordered_ids or len(set(ordered_ids)) != len(ordered_ids):
         raise ValueError("epoch membership must be nonempty and unique")
     if batch_sequences <= 0 or chunk_steps <= 0:
@@ -263,7 +278,7 @@ def train_epoch(
     started = time.perf_counter()
     for offset in range(0, len(ordered_ids), batch_sequences):
         batch_ids = ordered_ids[offset:offset + batch_sequences]
-        inputs, targets, masks = _read_batch(store, batch_ids, "X0", expected_steps, warmup_steps)
+        inputs, targets, masks = _read_batch(store, batch_ids, representation, expected_steps, warmup_steps)
         state = None if context_steps else model.initial_state(len(batch_ids), device)
         for start in range(0, inputs.shape[1], chunk_steps):
             stop = min(start + chunk_steps, inputs.shape[1])
@@ -424,7 +439,7 @@ def _snapshot(model: nn.Module) -> dict:
     return {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
 
 
-def _store_binding(store) -> dict:
+def _store_binding(store, representation="X0") -> dict:
     """Link the coordinator's pre-fit data/scaler hashes without rereading data."""
     if not hasattr(store, "root"):
         return dict(getattr(store, "provenance", {}))
@@ -433,8 +448,11 @@ def _store_binding(store) -> dict:
         raise ValueError("store evidence must be inside this repository")
     if (root / "compare_open.json").exists():
         raise PermissionError("neural Fit/Tune selection is closed after Compare opens")
+    if representation not in ("X0", "X1"):
+        raise ValueError("unknown scaler representation")
+    scaler_name = f"scaler_{representation}.npz"
     paths = {name: root / name for name in (
-        "protocol.json", "ready.json", "scaler_X0.npz", "weight_mean.npy",
+        "protocol.json", "ready.json", scaler_name, "weight_mean.npy",
     )}
     hashes = {name: _sha_file(path) for name, path in paths.items()}
     frozen = json.loads(paths["protocol.json"].read_text(encoding="utf-8"))
@@ -443,8 +461,18 @@ def _store_binding(store) -> dict:
         raise ValueError("coordinator has not frozen/authorized this stage")
     if ready["protocol_sha256"] != hashes["protocol.json"]:
         raise ValueError("prepared data do not match frozen protocol")
-    if ready["scaler_sha256"]["X0"] != hashes["scaler_X0.npz"]:
-        raise ValueError("X0 scaler changed after preparation")
+    if ready["scaler_sha256"][representation] != hashes[scaler_name]:
+        raise ValueError(f"{representation} scaler changed after preparation")
+    if representation == "X1":
+        if len(store.scalers[representation]) != 2:
+            raise ValueError("X1 scaler must contain mean and scale")
+        with np.load(paths[scaler_name], allow_pickle=False) as saved:
+            for name, actual in zip(("mean", "scale"), store.scalers[representation]):
+                expected, actual = saved[name], np.asarray(actual)
+                if (expected.dtype != np.float32 or expected.shape != (448,)
+                        or actual.dtype != np.float32 or not np.array_equal(actual, expected)
+                        or not np.isfinite(expected).all() or (name == "scale" and np.any(expected <= 0))):
+                    raise ValueError("X1 in-memory scaler differs from frozen float32 values")
     for role in ("fit", "tune"):
         if list(store.ids(role)) != frozen["memberships"][role]:
             raise ValueError("store membership differs from frozen protocol")
@@ -527,8 +555,10 @@ def _validate_explicit_recipe(protocol, recipe_id, model) -> None:
     context = recipe["context_steps"]
     if type(context) is not int or context < 0 or type(getattr(model, "context_steps", None)) is not int or model.context_steps != context:
         raise ValueError("recipe context_steps must exactly match the nonnegative model context")
-    if recipe["representation"] != "X0":
-        raise ValueError("the shared neural trainer requires representation X0")
+    representation = recipe["representation"]
+    _input_representation(model, representation)
+    if representation == "X1" and (type(recipe.get("input_size")) is not int or recipe["input_size"] != 448):
+        raise ValueError("explicit X1 recipe requires input_size=448")
     if not callable(getattr(model, "initial_state", None)) or not callable(getattr(model, "forward_chunk", None)):
         raise TypeError("model must implement initial_state and forward_chunk")
     parameters = list(model.parameters())
@@ -555,6 +585,8 @@ def _validate_explicit_recipe(protocol, recipe_id, model) -> None:
         _require_contract(protocol.get(section), reference[section], section)
     _validate_loss_contract(protocol, reference, explicit=True)
     _require_contract(protocol.get("features", {}).get("X0"), reference["features"]["X0"], "features.X0")
+    if representation == "X1":
+        _require_contract(protocol.get("features", {}).get("X1"), reference["features"]["X1"], "features.X1")
     data_contract = dict(reference["data"])
     data_contract["neural_epoch_order"] = data_contract["neural_epoch_order"].replace("\\n17\\n", f"\\n{seed}\\n")
     _require_contract(protocol.get("data"), data_contract, "data")
@@ -578,13 +610,14 @@ def _validate_explicit_recipe(protocol, recipe_id, model) -> None:
         raise ValueError("checkpoint_epochs must be explicit, nonempty, ascending unique epochs in range")
 
 
-def _validate_explicit_store(store, protocol, protocol_sha: str, split_path: Path, split_sha: str) -> dict:
+def _validate_explicit_store(store, protocol, protocol_sha: str, split_path: Path, split_sha: str,
+                             representation="X0") -> dict:
     if not hasattr(store, "root"):
         raise ValueError("explicit protocols require their own bound store root")
     root = Path(store.root).resolve()
     if not root.is_relative_to(EVIDENCE_ROOT.resolve()):
         raise ValueError("extension store root must be inside research evidence")
-    binding = _store_binding(store)
+    binding = _store_binding(store, representation)
     frozen = json.loads((root / "protocol.json").read_text(encoding="utf-8"))
     if frozen.get("source_recipe_sha256") != protocol_sha:
         raise ValueError("store is not bound to the explicit protocol SHA")
@@ -662,13 +695,18 @@ def train_neural(
     else:
         _validate_recipe(protocol, recipe_id, model)
     loss_kind = protocol["loss"].get("neural_kind", "weighted_mse")
+    representation = protocol["recipes"][recipe_id]["representation"] if explicit else "X0"
     split_source = _split_source(protocol)
     split_sha = _sha_file(split_source)
     if explicit:
-        _validate_explicit_store(store, protocol, protocol_sha, split_source, split_sha)
+        _validate_explicit_store(store, protocol, protocol_sha, split_source, split_sha, representation)
     if evaluate_callback is None:
         from .research import evaluate
-        evaluate_callback = evaluate
+        if representation == "X0":
+            evaluate_callback = evaluate
+        else:
+            evaluate_callback = lambda store, role, predictor, output: evaluate(
+                store, role, predictor, output, representation=representation)
     fit_ids, tune_ids = list(store.ids("fit")), list(store.ids("tune"))
     if not fit_ids or not tune_ids or set(fit_ids) & set(tune_ids):
         raise ValueError("Fit/Tune must be nonempty and disjoint")
@@ -696,7 +734,7 @@ def train_neural(
             if path.is_file():
                 sources.add(path)
         source_shas = {str(path.relative_to(ROOT)): _sha_file(path) for path in sorted(sources)}
-        binding = (_validate_explicit_store(store, protocol, protocol_sha, split_source, split_sha)
+        binding = (_validate_explicit_store(store, protocol, protocol_sha, split_source, split_sha, representation)
                    if explicit else _store_binding(store))
         if provenance is not None:
             binding["additional"] = dict(provenance)
@@ -725,7 +763,7 @@ def train_neural(
         orders = {str(epoch): epoch_order(fit_ids, epoch, protocol["protocol"]["seed"]) for epoch in range(1, common["epochs"] + 1)}
         _write_json(output_dir / "prefit.json", {
             "recipe_id": recipe_id, "protocol": protocol, "runtime": runtime,
-            "loss_kind": loss_kind,
+            "loss_kind": loss_kind, "representation": representation,
             "protocol_path": str(protocol_source), "protocol_sha256": protocol_sha,
             "split_manifest_path": str(split_source), "split_manifest_sha256": split_sha,
             "code_sha256": source_shas, "coordinator_provenance": binding,
@@ -750,7 +788,7 @@ def train_neural(
                 batch_sequences=common["batch_sequences"], chunk_steps=common["chunk_steps"],
                 expected_steps=protocol["data"]["sequence_length"], warmup_steps=protocol["data"]["warmup_steps"],
                 gradient_norm_clip=common["gradient_norm_clip"], gradient_norm_type=common["gradient_norm_type"],
-                loss_kind=loss_kind,
+                loss_kind=loss_kind, representation=representation,
             )
             entry = {"epoch": epoch, "training": train_info}
             _log(ledger, "epoch_complete", **entry)

@@ -1,0 +1,37 @@
+{
+  "schema": "lgb_residual_authorization_v1",
+  "created_utc": "2026-11-02T02:14:24.423308+00:00",
+  "implementation_freeze_sha256": "52495d21cfe90d304683cc2ebac953f5ad0eb2dd546673095eadd3841b2055ca",
+  "user_command": "Подготовь допуск параллельных workers и создай две сессии: A06/A07 и residual LightGBM. Текущий запуск не прерывай, задай общие лимиты ресурсов. Все эксперименты доводи до конца, результаты добавляй в docs/model_results.md.",
+  "delegated_budget_authority": true,
+  "review": {
+    "leakage_reproducibility": "PASS_WITH_RISKS",
+    "validation": "PASS_WITH_RISKS"
+  },
+  "split_accepted": true,
+  "recipe_accepted": true,
+  "budget_accepted": true,
+  "data_access_permission": true,
+  "run_permission": true,
+  "screen_permission": false,
+  "confirm_permission": true,
+  "independent_holdout_claim": false,
+  "submission_permission": false,
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+  "comparison_membership_sha256": "921bb02ac431fb88f04a73e0516b30cead6cb5a7b340b96eeb3033ea4618a420"
+}

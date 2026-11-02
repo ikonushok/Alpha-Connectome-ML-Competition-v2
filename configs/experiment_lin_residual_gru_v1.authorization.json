@@ -1,0 +1,34 @@
+{
+  "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+  "confirm_permission": false,
+  "data_access_permission": true,
+  "implementation_freeze_sha256": "fcb729974c304ad9b32e678c36ace09d042d3765ec971c1d1c4e315322b6689a",
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "recipe_accepted": true,
+  "resume": {
+    "mode": "final_meta_only",
+    "prior_experiment_code_sha256": "409c8712938f3f3faacc9cd96f185539fa092a9af08feedceea1a390c2324e35",
+    "prior_implementation_freeze_sha256": "ea0a05dd3ed25bc719e229a136f7c11716fd75852173da32696d6651c45c4467",
+    "prior_run_id": "9f4bac5e8ccd44a5ac1b430ab3ef6c9d"
+  },
+  "run_permission": true,
+  "schema": "lin_residual_gru_authorization_v1",
+  "scope": "LIN residual GRU Meta OOF and conditional final Meta fit",
+  "screen_permission": false,
+  "source_binding": {
+    "bytes": 29240219011,
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+    "dataset": "train.parquet",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "path_config": "configs/paths.local.toml",
+    "row_groups": 10607,
+    "rows": 212140000,
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b"
+  },
+  "split_accepted": true,
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "user_command": "go; explicit user approval on 2026-11-02"
+}

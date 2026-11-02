@@ -1,0 +1,98 @@
+{
+  "schema": "universal_comparison_u512_p4_freeze_v1",
+  "status": "frozen",
+  "run_permission": true,
+  "training_permission": false,
+  "user_command": "freeze U512; recalculate inference into docs/model_results.md",
+  "scope": "saved P2 controls and four saved P4 ablations with fixed 50/50 blends",
+  "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "u512_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+  "membership_overlap_counts": {
+    "P2": {
+      "fit": 0,
+      "tune": 0,
+      "compare": 0,
+      "meta_fit": 0,
+      "meta_tune": 0
+    },
+    "P4": {
+      "fit": 0,
+      "tune": 0,
+      "compare": 0,
+      "confirm": 512
+    }
+  },
+  "reserved_confirm_note": "P4 confirm contains U512 but remained closed and was not used for fit, Tune/Compare selection, or historical scoring",
+  "base_models": [
+    "P2-LGB",
+    "P2-GRU-S17",
+    "P4-A1-SEPARATE-S17",
+    "P4-A2-W256-S17",
+    "P4-A2-W1024-S17",
+    "P4-A3-MSE-S17"
+  ],
+  "blends": {
+    "P2-LGB+GRU17-50-50": [
+      "P2-LGB",
+      "P2-GRU-S17"
+    ],
+    "P4-A1-SEPARATE-S17+P2-LGB-50-50": [
+      "P4-A1-SEPARATE-S17",
+      "P2-LGB"
+    ],
+    "P4-A2-W256-S17+P2-LGB-50-50": [
+      "P4-A2-W256-S17",
+      "P2-LGB"
+    ],
+    "P4-A2-W1024-S17+P2-LGB-50-50": [
+      "P4-A2-W1024-S17",
+      "P2-LGB"
+    ],
+    "P4-A3-MSE-S17+P2-LGB-50-50": [
+      "P4-A3-MSE-S17",
+      "P2-LGB"
+    ]
+  },
+  "files_sha256": {
+    "artifacts/runs/research_20261101/P2/protocol.json": "4583d9f14d0563ce0064d4f7904463ce645415e975d224925a6fa1a1bc54ed62",
+    "artifacts/runs/research_20261101/P2/scaler_X0.npz": "2dd3643e333f2caab01921a2297821fce6ecf940e5595deb3804e2360dd24088",
+    "artifacts/runs/research_20261101/P2/scaler_X1.npz": "b8bb3b5a56d7300322a9a78592d0f4b2cccdbc845d67b43b5941691da1234da5",
+    "artifacts/runs/research_20261101/P2/seed17/P2-GRU-S17/attempt_01/compare/predictions.npy": "824926601e774cbce67678b82784aaf860ade8534dfa6e849b048bed3942a87a",
+    "artifacts/runs/research_20261101/P2/seed17/P2-GRU-S17/attempt_01/fit/epoch_03.pt": "3f4996da78f1f384184f9cc961dfe7eb420fe6f8cc9739f204366016c02c3db0",
+    "artifacts/runs/research_20261101/P2/seed17/P2-LGB/attempt_01/compare/predictions.npy": "53e8a40a93e85e5caf1ec9b4202fa1e594ff4d03c7c689eaf397af27a630b021",
+    "artifacts/runs/research_20261101/P2/seed17/P2-LGB/attempt_01/fit/lgb_model.json": "575fc43e502b421faa33b6e155336f50cb4b35702b43eb9cab3064ec79fd676a",
+    "artifacts/runs/research_20261101/P2/selections/P2-GRU-S17.json": "8b9b853e0eafa25c31d5e3bd248653b3ab9a16ffe5c0e92f61b793d2f6c2eb08",
+    "artifacts/runs/research_20261101/P2/selections/P2-LGB.json": "ceab6293691211eb76b1958c06091afa5b2111b9c499725ac26729dc4ad78df7",
+    "artifacts/runs/research_20261101/P4/compare/P4-A1-SEPARATE-S17/predictions.npy": "ff680f244c320e478a2edd16f2dce3f6b43738bc9ae42d2156243c4f3d11006b",
+    "artifacts/runs/research_20261101/P4/compare/P4-A2-W1024-S17/predictions.npy": "9e48d77082879770f10f2db327a87c1495ab31fffa56afaf1029ab7cd69c3d8c",
+    "artifacts/runs/research_20261101/P4/compare/P4-A2-W256-S17/predictions.npy": "b6ec040736799dd00a2fa9339216292fc3d8837bbe6fddaed87104be5a2d9723",
+    "artifacts/runs/research_20261101/P4/compare/P4-A3-MSE-S17/predictions.npy": "148d7f1835c518b5ef8a461ec1e819ac3a0ddcfb4f2866f59fa3cbf5e37f6136",
+    "artifacts/runs/research_20261101/P4/protocol.json": "7b15c098739e53f8fde221d8caab2e822dd4d7131e842613a948b1e284ce5cfe",
+    "artifacts/runs/research_20261101/P4/recipes/P4-A1-SEPARATE-S17/attempt_01/fit/epoch_03.pt": "472e28711e3a5b9f7497817dc86dfe0975383272cb02742d07f28af528785613",
+    "artifacts/runs/research_20261101/P4/recipes/P4-A2-W1024-S17/attempt_01/fit/epoch_10.pt": "8af16ff5894d5189856f42ee5f2331574de96ccc749854bf916be96e8aa7e003",
+    "artifacts/runs/research_20261101/P4/recipes/P4-A2-W256-S17/attempt_01/fit/epoch_10.pt": "783f95a345f73c0baa8257593771ff62d61768f1e2778818b65e807f3cbe238d",
+    "artifacts/runs/research_20261101/P4/recipes/P4-A3-MSE-S17/attempt_01/fit/epoch_06.pt": "3f746c46d61064450a6deb01b99ae3fc9a0611b5f5896465ea7f5dc9986f474b",
+    "artifacts/runs/research_20261101/P4/selections/P4-A1-SEPARATE-S17.json": "ddd4a8e4ca8e638c017f0b4891dc273a5f2f86c98a75229b22216cfa3e44f366",
+    "artifacts/runs/research_20261101/P4/selections/P4-A2-W1024-S17.json": "a9af9d13eb74250e8b0d4164d9ae49b93220894556fad6a69ece50fd174b8b25",
+    "artifacts/runs/research_20261101/P4/selections/P4-A2-W256-S17.json": "2939a7903d80094753bc8450a41fc3a4ce14924ee81378a91850737c3d28fe8f",
+    "artifacts/runs/research_20261101/P4/selections/P4-A3-MSE-S17.json": "a08d1c5755546e2a0d9fde3449e6ca15ef95c725ccc2397edc7f2af81502d82f",
+    "configs/universal_compare_u512.json": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "scripts/research_ablation.py": "bc96ecdb90e2da1e2aeffab613d719334fa13f86116b3fdf3bddeff7bcf393ab",
+    "scripts/research_u512.py": "c537d919bc5bea6cfe66b27dae2781e1ca5d3bf4cddfec04f26baecb826ddb05",
+    "scripts/research_u512_p4.py": "2cf97c393340e111e7406bd38958c8547741d8eb1132a630e2b9a59b441eebe4",
+    "src/alpha_connectome/research_gru.py": "d6907144d0ce3a025b13f3123a8777bb86cb9a28e22b04986f967f6ec47f0d7b",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_memory.py": "ecbfaa9c7251f27cfe73c8572b6511162e236a26bdb4aa56fe8c149f3cbfc89d",
+    "src/alpha_connectome/research_targets.py": "9dea0f8c394bef06bec507dd4770a067923e852e19760ea2ae5c5257ced4c5cb"
+  },
+  "validation_gate": {
+    "require_exact_saved_compare_parity_on_first_sequence": true,
+    "undefined_metric": "fail",
+    "incomplete_rows": "fail"
+  },
+  "resource_policy": {
+    "foreign_processes": "telemetry only; not a blocker",
+    "numeric_limits_installed": false
+  },
+  "payload_sha256": "2c030e070711a6c21004f65a9b47f626603d42a5ccc9fb6bfd17f5561701b24d"
+}

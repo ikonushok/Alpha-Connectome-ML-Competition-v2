@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-11-02T07:24:37.437789+00:00",
+  "execution_enabled": false,
+  "external_data_opened": false,
+  "files_sha256": {
+    "configs/experiment_finetune_resources_v1.json": "128debe73dddb4c8a479b809298e5be4a32a167bf4bbf3bb834f202923d487be",
+    "configs/parallel_queue_v2.json": "8cdeded430a99566956bbeced99af490b57672a22d4f647d99c9cd0e8fed8fff",
+    "configs/parallel_workers_v1.json": "94ccee8c6a34a965d455ec770ec08a29ec3b233479f0dc2a0d51ae665edf2011",
+    "scripts/supervise_finetune.py": "8ad95ba87be189e63f2f4a2b2581a4705d0c626267ebbd48bd7b43155347e05b",
+    "src/alpha_connectome/research_finetune.py": "7b915c81f7bb3dd8d83eabf003d6bac550a0a2f8432fa225d43234cf4113d9af",
+    "src/alpha_connectome/research_finetune_resources.py": "94e0e449286e6ad1b9f7df8993fc674ddce68e0c7af3e39c5e4060c1282f11f3",
+    "src/alpha_connectome/research_parallel.py": "1a1a1bdfa0f3335bd6fc41bd8f3099e1f703d96fd3982ffc49127c903948e91b",
+    "src/alpha_connectome/research_queue_resources.py": "bd5645b348ec1058ff9471180fcc78f6aef4a7c00c3807735f109832fa491b22",
+    "tests/test_research_finetune_resources.py": "fcf294cf5957568df74736a27be037faf6f80b126403d3295348ceec46203e42"
+  },
+  "fit_or_scoring_run": false,
+  "lock_order": [
+    "artifacts/coordination/parallel_workers_v1/admission.lock",
+    "artifacts/coordination/parallel_queue_v2/admission.lock",
+    "artifacts/coordination/finetune_a02/admission.lock"
+  ],
+  "payload_sha256": "3e3bf2ac27391791e5e97f4b81c4b56f031600d44d4a3ca063af8ed4109206cd",
+  "real_transfer_performed": false,
+  "schema": "finetune_a02_resources_freeze_v1",
+  "status": "validated",
+  "tests": {
+    "command": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition-v2\\.venv\\Scripts\\python.exe -m pytest tests/test_research_finetune_resources.py -q --basetemp .pytest_tmp_a02_resource_freeze",
+    "exit_code": 0,
+    "output": "..................                                                       [100%]\n18 passed in 1.40s",
+    "tests_passed": 18
+  }
+}

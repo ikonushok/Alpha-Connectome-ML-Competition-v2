@@ -270,7 +270,8 @@ class _Rows:
     feature_count: int
 
 
-def _materialize(store, role: str, ids: list[int], scratch: Path, width: int) -> _Rows:
+def _materialize(store, role: str, ids: list[int], scratch: Path, width: int,
+                 *, representation: str = REPRESENTATION) -> _Rows:
     """Read whole sequences in manifest order; store only scored training rows."""
     path = scratch / f"{role}.x.float32"
     targets = []
@@ -278,21 +279,21 @@ def _materialize(store, role: str, ids: list[int], scratch: Path, width: int) ->
     sequence_rows = []
     digest = hashlib.sha256()
     with path.open("xb") as stream:
-        for seq_ix, x, y, mask in store.iter_sequences(role, REPRESENTATION):
+        for seq_ix, x, y, mask in store.iter_sequences(role, representation):
             position = len(seen)
             if position >= len(ids) or seq_ix != ids[position]:
                 raise ValueError(f"{role} sequence order differs from memberships")
             seen.append(int(seq_ix))
             x, y, mask = np.asarray(x), np.asarray(y), np.asarray(mask)
             if x.dtype != np.float32 or x.ndim != 2 or x.shape[1] != width:
-                raise ValueError(f"{role} X1 must be float32 with {width} columns")
+                raise ValueError(f"{role} {representation} must be float32 with {width} columns")
             if y.dtype != np.float32 or y.shape != (len(x), 2):
                 raise ValueError("targets must be float32 [rows, 2]")
             if mask.dtype != np.bool_ or mask.shape != (len(x),):
                 raise ValueError("scoring mask must be bool [rows]")
             if not np.isfinite(x).all() or not np.isfinite(y[mask]).all():
                 raise ValueError("nonfinite features or scored targets")
-            # The shared reader already constructed causal X1 from ALL rows.
+            # The shared reader constructed the representation from ALL rows.
             selected_x = np.ascontiguousarray(x[mask], dtype=np.float32)
             selected_y = np.ascontiguousarray(np.clip(y[mask], -2, 2))
             stream.write(memoryview(selected_x))
@@ -370,13 +371,22 @@ class _Float32FileRows:
         return values.reshape(stop - start, self.width)
 
 
-def _dataset(lgb, rows: _Rows, weights: np.ndarray, params: dict, reference=None, *, execution=None):
+def _dataset(lgb, rows: _Rows, weights: np.ndarray, params: dict, reference=None,
+             *, execution=None, sequence_batch_rows=None):
     _native_runtime_binding(lgb)
     if execution is not None:
+        if sequence_batch_rows is not None:
+            raise ValueError("choose either frozen P3 execution or explicit Sequence blocks")
         _validate_p3_execution(execution)
         if type(params.get("num_threads")) is not int or params["num_threads"] != execution["num_threads"]:
             raise ValueError("P3 Dataset parameters differ from frozen num_threads")
+        sequence_batch_rows = execution["sequence_batch_rows"]
 
+    if sequence_batch_rows is not None:
+        if type(sequence_batch_rows) is not int or sequence_batch_rows <= 0:
+            raise ValueError("Sequence batch rows must be a positive integer")
+        if type(params.get("num_threads")) is not int or params["num_threads"] <= 0:
+            raise ValueError("Sequence loader requires an explicit positive thread count")
         # Local classes preserve the DLL import order; no import-time LightGBM load.
         class FileSequence(_Float32FileRows, lgb.Sequence):
             pass
@@ -388,7 +398,7 @@ def _dataset(lgb, rows: _Rows, weights: np.ndarray, params: dict, reference=None
                 return dict(self.params or {})
 
         with FileSequence(rows.path, len(rows.targets), rows.feature_count,
-                          execution["sequence_batch_rows"]) as sequence:
+                          sequence_batch_rows) as sequence:
             dataset = FullParamsDataset(
                 sequence, label=np.ascontiguousarray(rows.targets[:, 0]),
                 weight=np.ascontiguousarray(weights[:, 0]), reference=reference,
@@ -430,10 +440,10 @@ class LGBModel:
     stage: str = "P1"
 
     def predict_sequence(self, x) -> np.ndarray:
-        """Predict all rows of already expanded/scaled X1, including warmup."""
+        """Predict all scaled rows of this model's representation, including warmup."""
         x = np.asarray(x)
         if x.dtype != np.float32 or x.ndim != 2 or x.shape[1] != self.feature_count:
-            raise ValueError(f"expected float32 [rows, {self.feature_count}] X1")
+            raise ValueError(f"expected float32 [rows, {self.feature_count}] {self.representation}")
         if not np.isfinite(x).all():
             raise ValueError("nonfinite prediction features")
         if not len(x):
@@ -445,6 +455,64 @@ class LGBModel:
         if not np.isfinite(predictions).all():
             raise ValueError("nonfinite LightGBM predictions")
         return predictions
+
+
+def _fit_boosters(lgb, recipe_id, recipe, params, fit, tune, fit_weights, tune_weights,
+                  fit_dataset, tune_dataset, output):
+    """Common two-target optimizer/selection loop; caller owns stage gates."""
+    boosters, best_iterations, selections = [], [], []
+    for target in range(2):
+        fit_dataset.set_label(np.ascontiguousarray(fit.targets[:, target]))
+        fit_dataset.set_weight(np.ascontiguousarray(fit_weights[:, target]))
+        tune_dataset.set_label(np.ascontiguousarray(tune.targets[:, target]))
+        tune_dataset.set_weight(np.ascontiguousarray(tune_weights[:, target]))
+        history = {}
+        target_started = time.monotonic()
+        target_cpu_started = time.process_time()
+        print(f"{recipe_id} fitting t{target}", flush=True)
+        try:
+            booster = lgb.train(
+                params, fit_dataset, num_boost_round=recipe["num_boost_round"],
+                valid_sets=[tune_dataset], valid_names=["tune"], feval=_GlobalWP(),
+                callbacks=[
+                    lgb.record_evaluation(history), lgb.log_evaluation(period=25),
+                    lgb.early_stopping(
+                        recipe["early_stopping_rounds"], first_metric_only=True,
+                        verbose=False, min_delta=recipe["early_stopping_min_delta"],
+                    ),
+                ],
+            )
+        except Exception as error:
+            _write_json(output / f"lgb_t{target}_history.json", {
+                "target": f"t{target}", "status": "failed", "history": history,
+                "error": f"{type(error).__name__}: {error}",
+                "fit_wall_seconds": time.monotonic() - target_started,
+                "fit_process_cpu_seconds": time.process_time() - target_cpu_started,
+            })
+            raise
+        iteration = int(booster.best_iteration)
+        scores = history["tune"]["global_clipped_wp"]
+        if iteration != int(np.argmax(scores)) + 1:
+            raise RuntimeError("selected iteration is not the earliest maximum Tune WP")
+        model_path = output / f"lgb_t{target}.txt"
+        booster.save_model(str(model_path), num_iteration=iteration)
+        _write_json(output / f"lgb_t{target}_history.json", {
+            "target": f"t{target}", "status": "completed", "tune_global_clipped_wp": scores,
+            "rounds_evaluated": len(scores), "best_iteration": iteration,
+            "best_tune_wp": scores[iteration - 1],
+            "fit_wall_seconds": time.monotonic() - target_started,
+            "fit_process_cpu_seconds": time.process_time() - target_cpu_started,
+        })
+        boosters.append(booster)
+        best_iterations.append(iteration)
+        selections.append({
+            "target": f"t{target}", "best_iteration": iteration,
+            "best_tune_wp": scores[iteration - 1], "rounds_evaluated": len(scores),
+            "model_file": model_path.name, "model_sha256": _sha256(model_path),
+            "stored_tree_count": booster.num_trees(),
+        })
+        print(f"{recipe_id} t{target} selected iteration {iteration}, Tune WP={scores[iteration - 1]:.8f}", flush=True)
+    return boosters, best_iterations, selections
 
 
 def fit_lgb(store, output_dir, recipe_id: str = RECIPE_ID) -> LGBModel:
@@ -527,58 +595,10 @@ def fit_lgb(store, output_dir, recipe_id: str = RECIPE_ID) -> LGBModel:
         datasets.append(tune_dataset)
         tune.path.unlink()
         print(f"{recipe_id} bins ready: Fit={len(fit.targets)}, Tune={len(tune.targets)}, features={width}", flush=True)
-        boosters, best_iterations, selections = [], [], []
-        for target in range(2):
-            fit_dataset.set_label(np.ascontiguousarray(fit.targets[:, target]))
-            fit_dataset.set_weight(np.ascontiguousarray(fit_weights[:, target]))
-            tune_dataset.set_label(np.ascontiguousarray(tune.targets[:, target]))
-            tune_dataset.set_weight(np.ascontiguousarray(tune_weights[:, target]))
-            history = {}
-            target_started = time.monotonic()
-            target_cpu_started = time.process_time()
-            print(f"{recipe_id} fitting t{target}", flush=True)
-            try:
-                booster = lgb.train(
-                    params, fit_dataset, num_boost_round=recipe["num_boost_round"],
-                    valid_sets=[tune_dataset], valid_names=["tune"], feval=_GlobalWP(),
-                    callbacks=[
-                        lgb.record_evaluation(history), lgb.log_evaluation(period=25),
-                        lgb.early_stopping(
-                            recipe["early_stopping_rounds"], first_metric_only=True,
-                            verbose=False, min_delta=recipe["early_stopping_min_delta"],
-                        ),
-                    ],
-                )
-            except Exception as error:
-                _write_json(output / f"lgb_t{target}_history.json", {
-                    "target": f"t{target}", "status": "failed", "history": history,
-                    "error": f"{type(error).__name__}: {error}",
-                    "fit_wall_seconds": time.monotonic() - target_started,
-                    "fit_process_cpu_seconds": time.process_time() - target_cpu_started,
-                })
-                raise
-            iteration = int(booster.best_iteration)
-            scores = history["tune"]["global_clipped_wp"]
-            if iteration != int(np.argmax(scores)) + 1:
-                raise RuntimeError("selected iteration is not the earliest maximum Tune WP")
-            model_path = output / f"lgb_t{target}.txt"
-            booster.save_model(str(model_path), num_iteration=iteration)
-            _write_json(output / f"lgb_t{target}_history.json", {
-                "target": f"t{target}", "status": "completed", "tune_global_clipped_wp": scores,
-                "rounds_evaluated": len(scores), "best_iteration": iteration,
-                "best_tune_wp": scores[iteration - 1],
-                "fit_wall_seconds": time.monotonic() - target_started,
-                "fit_process_cpu_seconds": time.process_time() - target_cpu_started,
-            })
-            boosters.append(booster)
-            best_iterations.append(iteration)
-            selections.append({
-                "target": f"t{target}", "best_iteration": iteration,
-                "best_tune_wp": scores[iteration - 1], "rounds_evaluated": len(scores),
-                "model_file": model_path.name, "model_sha256": _sha256(model_path),
-                "stored_tree_count": booster.num_trees(),
-            })
-            print(f"{recipe_id} t{target} selected iteration {iteration}, Tune WP={scores[iteration - 1]:.8f}", flush=True)
+        boosters, best_iterations, selections = _fit_boosters(
+            lgb, recipe_id, recipe, params, fit, tune, fit_weights, tune_weights,
+            fit_dataset, tune_dataset, output,
+        )
         _write_json(output / "lgb_model.json", {
             "recipe_id": recipe_id, "stage": stage, "representation": REPRESENTATION,
             "stage_binding": stage_binding,
@@ -598,6 +618,28 @@ def fit_lgb(store, output_dir, recipe_id: str = RECIPE_ID) -> LGBModel:
         for name in ("fit.x.float32", "tune.x.float32"):
             (scratch / name).unlink(missing_ok=True)
         scratch.rmdir()
+
+
+def _load_boosters(lgb, output, manifest):
+    """Verify selected tree files and reconstruct boosters for a checked manifest."""
+    boosters, iterations = [], []
+    if len(manifest["targets"]) != 2:
+        raise ValueError("LGB requires two selected models")
+    for target, entry in enumerate(manifest["targets"]):
+        if entry["target"] != f"t{target}" or entry["model_file"] != f"lgb_t{target}.txt":
+            raise ValueError("unexpected target/model file order")
+        path = output / entry["model_file"]
+        if _sha256(path) != entry["model_sha256"]:
+            raise ValueError(f"model checksum mismatch: {path.name}")
+        booster = lgb.Booster(model_file=str(path))
+        iteration = int(entry["best_iteration"])
+        if iteration <= 0 or booster.num_trees() != iteration:
+            raise ValueError("model tree count differs from selected iteration")
+        if booster.num_feature() != manifest["feature_count"]:
+            raise ValueError("model feature count differs from manifest")
+        boosters.append(booster)
+        iterations.append(iteration)
+    return boosters, iterations
 
 
 def load_lgb(output_dir) -> LGBModel:
@@ -629,23 +671,7 @@ def load_lgb(output_dir) -> LGBModel:
             _validate_p3_execution(execution)
         except ValueError as error:
             raise ValueError("P3 model lacks its frozen execution/decision binding") from error
-    boosters, iterations = [], []
-    if len(manifest["targets"]) != 2:
-        raise ValueError("LGB requires two selected models")
-    for target, entry in enumerate(manifest["targets"]):
-        if entry["target"] != f"t{target}" or entry["model_file"] != f"lgb_t{target}.txt":
-            raise ValueError("unexpected target/model file order")
-        path = output / entry["model_file"]
-        if _sha256(path) != entry["model_sha256"]:
-            raise ValueError(f"model checksum mismatch: {path.name}")
-        booster = lgb.Booster(model_file=str(path))
-        iteration = int(entry["best_iteration"])
-        if iteration <= 0 or booster.num_trees() != iteration:
-            raise ValueError("model tree count differs from selected iteration")
-        if booster.num_feature() != manifest["feature_count"]:
-            raise ValueError("model feature count differs from manifest")
-        boosters.append(booster)
-        iterations.append(iteration)
+    boosters, iterations = _load_boosters(lgb, output, manifest)
     return LGBModel(tuple(boosters), tuple(iterations), manifest["feature_count"], manifest["num_threads"], recipe_id, stage)
 
 

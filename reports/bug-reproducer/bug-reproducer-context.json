@@ -1,0 +1,106 @@
+{
+  "title": "Historical U512 backfill fails before publishing P2",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-02",
+  "mode": "prove-fix",
+  "original_report": "The historical U512 runner failed first while reading the published control schema and cleaning open memmaps, then P2 parity failed because Q-PREFIX4 received X0 instead of X1.",
+  "discovery_scope": [
+    "scripts/research_u512_history.py",
+    "tests/test_research_u512_history.py",
+    "published universal U512 control schema and saved historical parity predictions"
+  ],
+  "candidates": [
+    {
+      "candidate": "Published control schema and memmap cleanup are handled incorrectly",
+      "location": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/scripts/research_u512_history.py:99",
+      "contract": "The runner must consume the existing result.json schema and atomically remove temporary outputs after failure.",
+      "trigger": "Run a one-sequence stage using the published control document, then force an exception while writers are open.",
+      "confidence": "high",
+      "outcome": "FIX_PROVEN"
+    },
+    {
+      "candidate": "Q-PREFIX4 is routed to X0 instead of X1",
+      "location": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/scripts/research_u512_history.py:71",
+      "contract": "research_regimes requires shared scaled float32 input with 448 X1 columns.",
+      "trigger": "Run P2 historical parity with Q-PREFIX4.",
+      "confidence": "high",
+      "outcome": "FIX_PROVEN"
+    }
+  ],
+  "expected": "Historical stages read the sole U512 control, release temporary memmaps on every exit path, and route Q-PREFIX4 to X1.",
+  "actual": "The runner raised KeyError for the control schema, masked failures with WinError 32, and later passed a 112-column X0 array to Q-PREFIX4.",
+  "environment": "Windows, Python 3.12 project .venv, NumPy float32 inference",
+  "reproduction": "Focused pytest cases exercise the real run error path and the P2 parity routing boundary with deterministic four-row fixtures.",
+  "failure_signal": "The tests fail with the missing control key/open memmap cleanup error or ValueError: Q-PREFIX4 requires X1.",
+  "root_cause": "The runner used an obsolete top-level control key, deleted temporary files before closing memmaps, and omitted Q-PREFIX4 from the explicit feature-representation map.",
+  "fix_summary": "Read models.control_lgb_gru17.metrics, close every writer before replace/removal, and use one representation map with Q-PREFIX4 bound to X1 in parity and U512 inference.",
+  "why_causal": "Each change directly corrects the failing boundary while preserving model weights, scalers, metric, membership, and prediction formulas.",
+  "reproduction_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_u512_history.py",
+      "line": 41,
+      "summary": "Control-schema and memmap lifecycle regression test."
+    },
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_u512_history.py",
+      "line": 101,
+      "summary": "Q-PREFIX4 X1 routing regression test."
+    }
+  ],
+  "fix_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/scripts/research_u512_history.py",
+      "line": 71,
+      "summary": "Explicit feature representation binding including Q-PREFIX4 to X1."
+    },
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/scripts/research_u512_history.py",
+      "line": 99,
+      "summary": "Deterministic writer flush and memmap close lifecycle."
+    },
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/scripts/research_u512_history.py",
+      "line": 420,
+      "summary": "Published sole-control schema lookup."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Q-PREFIX4 regression",
+      "status": "passed",
+      "detail": "Same focused test changed from 1 failed to 1 passed."
+    },
+    {
+      "name": "Historical runner tests",
+      "status": "passed",
+      "detail": "6 passed in 3.24s."
+    },
+    {
+      "name": "Full project suite",
+      "status": "passed",
+      "detail": "140 passed in 51.72s."
+    },
+    {
+      "name": "Live P1/P2 U512 backfill",
+      "status": "passed",
+      "detail": "P1 27 results and P2 16 results completed on 512 sequences; historical parity max_abs=0."
+    }
+  ],
+  "reproduce": [
+    ".\\.venv\\Scripts\\python.exe -m pytest tests/test_research_u512_history.py::test_q_prefix4_parity_uses_x1_features -q",
+    ".\\.venv\\Scripts\\python.exe -m pytest tests/test_research_u512_history.py -q",
+    ".\\.venv\\Scripts\\python.exe -m pytest -q"
+  ],
+  "limitations": [
+    "U512 is a reused development benchmark, not an independent holdout.",
+    "The focused fixtures validate routing and lifecycle; scientific results are supported separately by full saved predictions, moments, and SHA."
+  ],
+  "residual_risks": [
+    "Future model families must be added to the explicit representation map before historical backfill.",
+    "Official valid/platform inference was not run."
+  ],
+  "notes": [
+    "No model was fitted or selected during the fix.",
+    "No metric, scaler, split, checkpoint, or blend weight changed."
+  ]
+}

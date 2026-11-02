@@ -1,13 +1,43 @@
 # Общая модель, модели масштабов и обучаемые поправки
 
-Статус на **27.10.2026**: план обсуждения, **расчёты не разрешены и не
-запускались**. Документ не открывает Fit, Screen, Dev/Remaining, сборку ZIP,
-отправку решения или смену текущей модели. Перед исполнением нужны отдельная
-команда пользователя, численные бюджеты и закреплённый протокол.
+> **Исторический recipe-план; действующая база сравнения задаётся отдельно.**
+> Единственная evaluation membership — exact U512 из
+> `configs/universal_compare_u512.json`, membership SHA
+> `f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d`.
+> Единственный контроль — saved LightGBM + GRU17, 50/50
+> (`mean=0.4132395517`). Описанные ниже исходные Base/Meta не пересекаются с
+> U512, поэтому готовые модели можно rescoring без refit. Документ сам по себе
+> не разрешает новый fit; U512 inference/scoring разрешён отдельной командой.
+
+Статус на **02.11.2026**: пользователь вернул опыт в активный приоритет
+параллельно R4. Выполнена подготовка labels/split/folds и синтетических
+контрактов; model fit и Screen ещё не запускались. R4 не останавливается.
+До fit требуется закрепить полный recipe/implementation и пройти ресурсный
+preflight; Dev/Remaining, ZIP и отправка по-прежнему не открыты.
+
+Текущая авторизация: команда пользователя от 01.11.2026 «вернись в концепцию
+G + E1–E4 + R0/R1 … начни своё направление». Численный бюджет уже задан как
+черновой потолок в `configs/experiment_v1.toml`; до первого fit нужны его явное
+принятие, frozen protocol и ресурсный preflight без конкуренции с Runtime/R4.
+
+Подготовительный evidence:
+
+- определение q: минимальный ненулевой `abs(target)` среди `t0/t1` на строках
+  99–19999; q = 0.12543313205242157 / 0.24132972955703735 /
+  0.4685360789299011 / 0.6568676829338074;
+- полный train-census: 1305 / 1257 / 3488 / 4557 последовательностей;
+- Base/Meta/Screen: 6144/2048/256, membership SHA
+  `e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8`;
+- четыре Meta-fold по 512, SHA
+  `30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c`;
+- split исключает зарезервированный Confirm768 R4; он остаётся закрытым.
+- причинный scale-gate обучен на 384 Base (96 на q) и прошёл frozen-порог
+  BA≥0.40 на Meta fold0: BA 0.974266059, 12 ошибок из 512; Screen не читался.
 
 Основная роль будущего опыта — `experiment manager`. Перед заявлениями о результате
 нужны отдельные leakage/reproducibility и validation review. Текущий уровень —
-**L0: описан только план**.
+**L0 для статического протокола**; синтетические проверки реализации фиксируются
+в `implementation_freeze.json`. Они не доказывают качество или native parity R0/R1.
 
 ## 1. Идея простыми словами
 
@@ -167,13 +197,15 @@
 
 | Масштаб | Base6144 | Meta2048 | Screen256 |
 |---|---:|---:|---:|
-| q1 | около 768 | 256 | 29 |
-| q2 | около 738 | 246 | 40 |
-| q3 | около 2013 | 671 | 83 |
-| q4 | около 2625 | 875 | 104 |
+| q1 | 771 | 256 | 29 |
+| q2 | 719 | 246 | 40 |
+| q3 | 2008 | 671 | 83 |
+| q4 | 2646 | 875 | 104 |
 
-До запуска нужно закрепить точные списки `seq_ix`, порядок, seed выбора и SHA.
-`Base6144` и `Meta2048` не пересекаются. Разбиение выполняется целыми
+Точные списки `seq_ix`, порядок, seed выбора и SHA уже materialized в
+`artifacts/runs/global_scale_specialists_residual_20261101/split.json` и связаны
+из `configs/splits_v1.json`. Кандидат ещё не frozen и сам по себе не разрешает
+fit. `Base6144` и `Meta2048` не пересекаются. Разбиение выполняется целыми
 последовательностями. Все 20 000 строк каждой выбранной последовательности
 обрабатываются; состояние сбрасывается при смене `seq_ix`.
 
@@ -199,8 +231,8 @@ row group. Внешние данные запрещены.
 - используется одна общая нормировка, обученная только на Base6144;
 - начальные веса, optimizer, scheduler, loss и число эпох задаются одним рецептом;
 - основной seed — 17;
-- текущий черновой выбор длительности — E10; точный исходный training recipe и
-  его SHA должны быть проверены и закреплены до разрешения fit;
+- фиксированная длительность кандидата — 3 эпохи, final epoch3, согласно
+  `configs/experiment_v1.toml`; checkpoint не подбирается по Meta;
 - checkpoint не выбирается по Screen;
 - модели обрабатывают только текущие и предыдущие строки своей последовательности.
 
@@ -233,8 +265,11 @@ row group. Внешние данные запрещены.
 | `R0` | GRU, 2 слоя × 32 | raw112, 4 признака масштаба, четыре прогноза | `clip(target_t0, -2, 2) - t0_global` |
 | `R1` | GRU, 2 слоя × 32 | raw112, 4 признака масштаба, четыре прогноза | `clip(target_t1, -2, 2) - t1_global` |
 
-Поправки на старте инициализируются около нуля. Финальный результат всегда
-обрезается в `[-2, 2]`.
+Точная инициализация существующего `ResidualGRU`: GRU uniform ±1/√32,
+head Xavier uniform gain1, bias=0; отдельный CPU generator seed17 для каждого
+R. Нулевой начальный выход не гарантируется. Финальный результат всегда
+обрезается в `[-2, 2]`; target поправки — `clip(target)-clip(G)`, без
+дополнительного clipping самой поправки при обучении.
 
 Четыре признака масштаба кодируются просто: один равен 1, остальные равны 0.
 
@@ -306,7 +341,9 @@ Dev1060/Remaining804 не открываются без отдельного у�
 
 ### 3.10. Бюджет и полномочия
 
-Численные CPU/GPU/wall/RAM/disk бюджеты пока **не заданы**, поэтому запуск запрещён.
+Черновые потолки в `configs/experiment_v1.toml`: 43 200 GPU-с, 64 800 CPU-с,
+86 400 wall-с, 32 GiB RAM и 90 GiB disk; резерв — 9 000 GPU-с и 3 600 CPU-с на
+завершение. Они ещё не приняты как frozen budget, поэтому запуск запрещён.
 Перед разрешением опыта нужно:
 
 1. оценить стоимость пяти base-fit, определителя масштаба, восьми Meta-fold fit,
@@ -353,7 +390,82 @@ Dev1060/Remaining804 не открываются без отдельного у�
 - полный ledger всех попыток и расходов;
 - completion с результатом, ограничениями и следующим шагом.
 
-Предлагаемый каталог будущего evidence:
-`artifacts/runs/global_scale_specialists_residual_20261027/`.
+Текущий единый каталог evidence:
+`artifacts/runs/global_scale_specialists_residual_20261101/`.
 
-До прямой команды пользователя этот каталог, модели и расчёты не создаются.
+## Реализация freeze-кандидата
+
+Канонический полный recipe и численный бюджет — `configs/experiment_v1.toml`.
+Существующие labels/split/folds и gate evidence остаются неизменными.
+`scripts/prepare_scale_experiment.py inspect` проверяет только локальные
+memberships, SHA, class counts, gate provenance и поддерживаемый recipe; внешние
+Parquet и GPU не открывает.
+
+Внутренний engine `research_scale_experiment._execute_base_meta` связывает G/E, scaler,
+trainer, causal routing и residual-модуль. G/E обучаются по три эпохи на Base;
+затем один раз фиксируются их Meta predictions. R0/R1 и LIN0/LIN1 проходят
+четыре folds без переобучения G/E. Loss использует веса исходных clipped targets
+и средние веса только обучающих folds. LIN переиспользует текущий weighted ridge
+с λ=0.001; его восьмимерный scaler обучается только на training folds. Все
+метрики считаются единым Global WP в порядке Meta manifest, без усреднения folds.
+После положительных фиксированных gates возможен финальный fit на всей Meta;
+он не заменяет OOF-результат и не открывает Screen автоматически.
+
+G/E используют существующее C++-ядро с проверкой каждого checkpoint. R0/R1
+на этом этапе используют офлайн-forward той же обучаемой `torch.nn.GRU`;
+production C++ export и parity для 120→32→1 остаются отдельным gate после отбора.
+Общее C++-ядро и файлы R4 в рамках этой реализации не изменяются.
+
+Разрешён только implementation freeze и короткие синтетические проверки.
+`implementation_freeze.json` содержит snapshot recipe/budget, точные SHA и
+фактические команды; статус `frozen-candidate`, `run_permission=false`.
+По уточнённой команде пользователя разработка budget-supervisor остановлена.
+Численные значения `configs/experiment_v1.toml` не изменяются. Публичные
+`run_base_meta` и CLI `base-meta` явно запрещают запуск до отдельного решения по
+исполнению budget gate — даже если передать положительные флаги в authorization.
+Техническая готовность не означает принятие split/recipe/budget или run permission.
+
+Готовый `research_scale_io.BaseMetaReader` использует канонический
+`configs/paths.local.toml` через существующий `paths.load_data_paths`, только
+`train.parquet`, локальный source census и row-group reader. До доступа к пути
+нужны отдельные data/run permission и admission; проверяются SHA local config,
+явно разрешённый resolved train path, размер/footer, schema, census, целые
+20 000 строк, `seq_ix`, порядок и mask. Запрос вне разрешённых Base/Meta
+отклоняется до чтения row group. На этом этапе reader проверяется только на
+синтетическом Parquet внутри test scratch; реальный путь не открывается.
+
+`research_scale_resources` содержит только технический health-preflight:
+доступность GPU, свободных RAM/VRAM/disk и отсутствие чужих GPU/Python workers.
+Положительный health не доказывает достаточную ёмкость для fit. Потерянная
+телеметрия повторяется, освобождения ресурсов можно ждать в ограниченном
+техническом окне; чужие процессы не завершаются. CPU/GPU/budget-admission решений,
+новых расходных лимитов и автоматического повторного fit в этом модуле нет.
+
+Evidence transaction пишет только в `.inflight_scale_<run_id>` того же родителя.
+После успешного callback, `completion.json` и полной проверки SHA каталог
+публикуется одним rename в ранее отсутствующий destination. При ошибке частичные
+weights/predictions/metrics/failure удаляются только после проверки owner marker,
+точного пути и отсутствия symlink/junction. Сохраняется минимальный append-only
+`execution_accounting.jsonl` с измеренными CPU/wall расходами; GPU expense
+помечается `null/unmeasured`, без выдуманной оценки. Это техническая реализация
+жизненного цикла evidence; она не подменяет ещё не согласованный budget gate.
+
+Исторический gate protocol неизменяем. Freeze явно хранит drift SHA трёх source
+файлов: config, preparation script и research_scale.py. Loader проверяет
+сохранённую модель на синтетических префиксах против независимой прямой формулы
+из исторического protocol: mean/std → normalization → clip → softmax → argmax.
+Неизвестный protocol или несовпадение блокирует использование и требует нового
+gate evidence. Совместимость inference не является повторной проверкой gate fit.
+
+CLI (реальный fit закрыт):
+
+```powershell
+.venv/Scripts/python.exe -B scripts/prepare_scale_experiment.py inspect
+.venv/Scripts/python.exe -B scripts/prepare_scale_experiment.py health --health-wait-seconds 60
+.venv/Scripts/python.exe -B scripts/prepare_scale_experiment.py verify-evidence --evidence <local-success-directory>
+.venv/Scripts/python.exe -B scripts/prepare_scale_experiment.py base-meta
+```
+
+Последняя команда всегда завершается отказом до health/data/CUDA и создания
+run artifacts. Health CLI сейчас не запускался: recovery проверяется синтетически.
+Screen/Confirm/valid/submission остаются закрыты.

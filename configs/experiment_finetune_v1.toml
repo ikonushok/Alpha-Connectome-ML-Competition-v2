@@ -1,0 +1,117 @@
+[experiment]
+id = "finetune_a02_v1"
+variants = ["A02-FT", "A02-GPLUS-NOE"]
+seed = 17
+evidence = "artifacts/runs/finetune_a02_20261102"
+user_command = "Prepare and run A02 from the approved 5+2 queue as resources are released; preserve the fixed recipe and publish only exact U512."
+
+[reuse]
+base_meta_evidence = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta"
+global_checkpoint = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt"
+global_metadata = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.json"
+base_scaler = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz"
+gate_model = "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz"
+scale_labels = "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
+split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+native_gru_library = "artifacts/runs/research_20261101/W1-GRU/native/research_gru.dll"
+native_gru_build = "artifacts/runs/research_20261101/W1-GRU/native/research_gru.build.json"
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+refit_global_for_candidate = false
+reuse_optimizer_state = false
+
+[finetune]
+architecture = "GRU(input=112,hidden=64,layers=2,bias=true,batch_first=true,unidirectional)+Linear(64,2)"
+models = ["E1", "E2", "E3", "E4", "G+"]
+initialization = "exact G0 final model tensors"
+specialist_training = "Base sequences of the corresponding frozen q only"
+gplus_training = "all ordered original Base6144"
+epochs = 3
+seed = 17
+dtype = "float32"
+batch_sequences = 8
+chunk_steps = 256
+optimizer = "AdamW"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay_ndim_ge_2 = 0.0001
+weight_decay_bias = 0.0
+amsgrad = false
+foreach = false
+fused = false
+scheduler = "none"
+gradient_clip = 1.0
+checkpoint = "fixed final epoch3"
+epoch_order = "research_neural.epoch_order restarted at 1,2,3"
+fresh_optimizer = true
+
+[coverage]
+base_fits = 5
+residual_oof_fits = 16
+residual_final_fits = 4
+residual_variants = ["A02-FT", "A02-GPLUS-NOE"]
+lin_variants = ["A02-FT", "A02-GPLUS-NOE"]
+negative_meta_skips_final_or_u512 = false
+main_candidate_global = "immutable G0"
+gplus_role = "predeclared extra-training control only"
+publication_prediction = "R"
+publication_rows = ["A02: fine-tune специалистов + G+", "A02-NOE: контроль без специалистов"]
+
+[meta]
+folds = 4
+fold_train_sequences = 1536
+fold_holdout_sequences = 512
+gate_mean_delta = 0.0005
+gate_target_delta_floor = -0.001
+route = "frozen Base-only gate; prefix rows0..98; predicted route outside Base"
+state = "all four E warm on rows0..98; only selected E advances afterwards; reset per seq_ix"
+
+[comparison]
+name = "U512"
+config = "configs/universal_compare_u512.json"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+sequence_count = 512
+processed_rows = 10240000
+scored_rows = 10189312
+mask = "need_prediction"
+scorer = "src/alpha_connectome/metric.py; float32 clip[-2,2], abs(clipped target), pooled Global WP"
+control = "saved LightGBM + GRU17, 50/50"
+control_t0 = 0.4051609883
+control_t1 = 0.4213181150
+control_mean = 0.41323955166275517
+development_reused = true
+independent_holdout_claim = false
+
+[resources]
+handoff_admission = "configs/experiment_finetune_v1.admission.json"
+source_queue_policy = "configs/parallel_queue_v2.json"
+worker_id = "finetune_a02"
+cpu_threads = 4
+max_worker_ram_bytes = 6442450944
+max_worker_vram_bytes = 4294967296
+max_worker_disk_bytes = 12884901888
+max_workers = 3
+max_cpu_threads = 16
+max_actual_worker_ram_bytes = 42949672960
+max_device_used_vram_bytes = 12884901888
+max_owned_disk_bytes = 103079215104
+minimum_available_ram_bytes = 8589934592
+minimum_free_vram_bytes = 2147483648
+minimum_free_disk_bytes = 34359738368
+one_fit_per_process = true
+timeouts_enabled = false
+health_freshness_seconds = 15
+v1_admission_lock = "artifacts/coordination/parallel_workers_v1/admission.lock"
+v2_admission_lock = "artifacts/coordination/parallel_queue_v2/admission.lock"
+reservation_directory = "artifacts/coordination/finetune_a02"
+
+[execution]
+data_access_permission = true
+run_permission = true
+u512_permission = true
+screen_permission = false
+independent_confirm_permission = false
+submission_permission = false
+resource_admission_required = true

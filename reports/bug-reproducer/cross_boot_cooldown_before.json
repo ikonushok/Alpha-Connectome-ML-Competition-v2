@@ -1,0 +1,8 @@
+{
+  "command": [".venv/Scripts/python.exe", "-m", "pytest", "tests/test_research_queue_resources.py", "-q", "-k", "previous_boot_monotonic"],
+  "exit_code": 1,
+  "timed_out": false,
+  "duration_ms": 3639,
+  "stdout": "FAILED tests/test_research_queue_resources.py::test_gpu_handoff_ignores_previous_boot_monotonic_heartbeat - alpha_connectome.research_queue_resources.QueueBusy: v1 GPU handoff cooldown after durable fit; 1 failed, 8 deselected in 1.63s",
+  "stderr": ""
+}

@@ -1,0 +1,30 @@
+{
+  "status": "FIX_PROVEN",
+  "reason": "Both runtime failures were reproduced by focused tests, then the same test selection and the relevant shared/parallel suite passed after the approved fix.",
+  "same_command": "same two-test selection; only the isolated basetemp directory name changed",
+  "full_suite": "29 passed in 20.57s",
+  "before": {
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_bug_red tests/test_research_shared.py -k \"a01_gate_allows or synthetic_shared_parity_returns\"",
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 6000,
+    "stdout": "FF [100%]\nA01: AttributeError: module alpha_connectome.research_shared has no attribute recipe_meta_gate\nA06 parity: NameError: name 'hashlib' is not defined\n2 failed, 9 deselected in 4.03s",
+    "stderr": ""
+  },
+  "after": {
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_bug_green tests/test_research_shared.py -k \"a01_gate_allows or synthetic_shared_parity_returns\"",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 5900,
+    "stdout": ".. [100%]\n2 passed, 9 deselected in 3.84s",
+    "stderr": ""
+  },
+  "broader": {
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_shared_admission tests/test_research_shared.py tests/test_research_parallel.py",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 23400,
+    "stdout": "............................. [100%]\n29 passed in 20.57s",
+    "stderr": ""
+  }
+}

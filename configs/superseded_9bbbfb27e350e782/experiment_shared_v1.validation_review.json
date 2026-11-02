@@ -1,0 +1,16 @@
+{
+  "schema": "shared_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L0",
+  "scope": "static config/code/freeze consistency only",
+  "claims_supported": [
+    "exact recipe and numerical budget are specified",
+    "comparison binding and saved anchors are present",
+    "no train.parquet access occurred during inspection"
+  ],
+  "missing_evidence": [
+    "pytest output",
+    "parallel admission/lease telemetry",
+    "fit, parity, metric, cost and publication evidence"
+  ]
+}

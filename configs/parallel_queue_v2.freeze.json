@@ -1,0 +1,22 @@
+{
+  "schema": "parallel_queue_v2_freeze",
+  "status": "validated",
+  "created_utc": "2026-11-02T03:24:00Z",
+  "files_sha256": {
+    "configs/parallel_queue_v2.json": "8cdeded430a99566956bbeced99af490b57672a22d4f647d99c9cd0e8fed8fff",
+    "src/alpha_connectome/research_queue_resources.py": "80f89d8e6f9964d6415742313422b48fb72fcf41bb9576f5c6d47836aa599fc0",
+    "tests/test_research_queue_resources.py": "bec6a5c725c94340fd07aabccc1d9ccb5687d7db15eeebb935c585861e672f6f"
+  },
+  "validation_command": ".venv/Scripts/python.exe -m pytest tests/test_research_queue_resources.py tests/test_research_zero_residual.py -q",
+  "validation_exit_code": 0,
+  "tests_passed": 7,
+  "combined_tests_passed": 12,
+  "v1_journal_read_only": true,
+  "one_fit_per_process": true,
+  "cuda_context_released_between_fits": true,
+  "transient_process_exit_retry_bounded": true,
+  "health_probe_interval_seconds": 5,
+  "timeouts_enabled": false,
+  "evict_existing_workers": false,
+  "scientific_quality_validated": false
+}

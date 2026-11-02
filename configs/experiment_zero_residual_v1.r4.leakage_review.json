@@ -1,0 +1,21 @@
+{
+  "schema": "zero_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "scope": "append-only continuation after concurrent shared-source recovery",
+  "checks": {
+    "recipe_unchanged_from_r3": true,
+    "membership_folds_source_binding_reuse_comparison_unchanged": true,
+    "whole_sequence_four_fold": true,
+    "base_meta_c768_disjoint": true,
+    "a00_predictions_scaler_gate_reused_by_sha": true,
+    "no_e_changes_only_columns_118_120": true,
+    "zero_head_only_initialization_override": true,
+    "completed_head0_reused_by_checkpoint_sha": true,
+    "screen_independent_confirm_submission_closed": true
+  },
+  "missing_evidence": [
+    "remaining OOF and final fits",
+    "paired OOF predictions and moments for fold0 A03",
+    "complete C768-D"
+  ]
+}

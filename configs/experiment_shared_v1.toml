@@ -1,0 +1,110 @@
+[experiment]
+id = "shared_a06_a07_u512_v3"
+status = "specified_pending_u512_amendment_freeze"
+seed = 17
+recipes = ["A01", "A06", "A07"]
+training_user_command = "Подготовь допуск параллельных workers и создай две сессии: A06/A07 и residual LightGBM. Текущий запуск не прерывай, задай общие лимиты ресурсов. Все эксперименты доводи до конца, результаты добавляй в docs/model_results.md."
+comparison_user_command = "фиксируй U512; сообщай действующим процессам; пересчитывай инференс в docs/model_results.md"
+delegated_budget_authority = true
+policy = "configs/parallel_workers_v1.json"
+evidence = "artifacts/runs/shared_a06_a07_20261102"
+
+[reuse]
+split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+labels = "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
+global_checkpoint = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt"
+global_record = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.json"
+scaler = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz"
+meta_predictions = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions"
+gate = "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz"
+base_manifest = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/artifact_manifest.json"
+refit_base_models = false
+
+[membership]
+base_sequences = 6144
+meta_sequences = 2048
+fold_count = 4
+fold_sequences = 512
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+
+[training]
+dtype = "float32"
+epochs = 3
+seed = 17
+batch_sequences = 8
+chunk_steps = 256
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay = 0.0001
+amsgrad = false
+foreach = false
+fused = false
+gradient_clip = 1.0
+checkpoint = "fixed final epoch3"
+epoch_order = "research_neural.epoch_order"
+optimizer = "AdamW"
+scheduler = "none"
+amp = false
+tf32 = false
+deterministic_algorithms = true
+
+[A01]
+global = "frozen G0 GRU(112,64,2)+Linear(64,2)"
+specialist = "all-zero E channels; no fit"
+residual = "two independent GRU(120,32,2)+Linear(32,1)"
+new_oof_fits = 8
+final_fit_required = true
+
+[A06]
+global = "frozen G0 GRU(112,64,2)+Linear(64,2)"
+specialist = "four Linear(64,2), initialized from G0 head"
+specialist_fits = 4
+residual = "two independent GRU(120,32,2)+Linear(32,1)"
+new_oof_fits = 8
+final_fit_required = true
+
+[A07]
+global = "frozen G0 GRU(112,64,2)+Linear(64,2)"
+specialist = "four residual adapters 64->16->64 plus Linear(64,2)"
+initialization = "D Kaiming uniform fan_in/ReLU with fresh CPU Generator(seed17) per q; U,b_D,b_U zero; head copied from G0"
+specialist_fits = 4
+residual = "two independent GRU(120,32,2)+Linear(32,1)"
+new_oof_fits = 8
+final_fit_required = true
+
+[residual]
+inputs = "Base-scaled raw112 + predicted scale one-hot4 + clipped G2 + clipped selected E2"
+warmup = "scale4 and E2 zero rows0..98; all 20000 rows advance state"
+targets = "clipped original target minus clipped G"
+weights = "abs(clipped original target) / training-fold mean"
+linear_control = "weighted centered ridge lambda0.001 on q4+G2+E2"
+ridge_lambda = 0.001
+native = "single existing C++ GRU core extended to R32; all fold/final checkpoints parity-gated"
+
+[comparison]
+name = "U512"
+binding = "configs/universal_compare_u512.json"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+sequence_count = 512
+scored_rows = 10189312
+development_reused = true
+independent_holdout_claim = false
+control_result = "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17"
+control_recipe = "LightGBM + GRU17, 50/50"
+control_mean_published = 0.41323955166275517
+control_predictions_sha256 = "fe6af6e30a8c46cb679c0e690bd661f0f3c9d28b4f6ca2bf7b83e82909fd3152"
+control_metrics_sha256 = "ddc51fdf8ec4a326b5402045ab6678d2f60609a74b7994b20bfd5262954c9e35"
+control_provenance_sha256 = "5fe6ef752f96f09b132477e4c1c20365e327e893cffe7576c5e5c5093795bd28"
+
+[scope]
+screen_permission = false
+independent_confirm_permission = false
+seed19_permission = false
+submission_permission = false
+negative_meta_does_not_skip_final_or_benchmark = true
+training_membership_unchanged = true
+u512_scoring_permission = true
+

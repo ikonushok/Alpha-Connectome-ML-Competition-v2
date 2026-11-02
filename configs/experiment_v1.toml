@@ -1,26 +1,96 @@
 [experiment]
 id = "global_scale_specialists_residual_v1"
-status = "draft_requires_split_and_budget_freeze"
+status = "specified_pending_implementation_freeze_and_review"
 seed = 17
+authorization = "user returned G+E1-E4+R0/R1 to active priority on 2026-11-01"
+budget_policy = "numeric draft specified below; user acceptance and resource preflight still required"
+
+[data_contract]
+sequence_length = 20000
+warmup_steps = 99
+feature_order = "src/alpha_connectome/features.py:FEATURE_NAMES"
+mask = "need_prediction"
+sequence_state_reset = "each complete seq_ix; warmup and unscored rows advance state"
+source_reader = "separately admitted Base/Meta reader; no implicit external data access"
+
+[scaler]
+fit = "all rows of Base6144, shared by G/E1-E4/R0/R1; no Meta refit of raw112"
+moments = "population mean/std, ddof=0, float64 accumulation"
+storage_and_transform = "float32 (x-mean)/std; zero std after cast becomes 1; no clipping"
+base_loss_weight_mean = "Base scored-row mean abs(clipped original target), separately for t0/t1"
+
+[neural_training]
+dtype = "float32"
+seed = 17
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay = 0.0001
+amsgrad = false
+foreach = false
+fused = false
+initialization = "fresh CPU torch.Generator(seed17) per model; GRU tensors uniform +/- 1/sqrt(hidden), layer order weight_ih/weight_hh/bias_ih/bias_hh; head Xavier uniform gain1 then zero bias"
+architecture = "bias=true; batch_first=true; dropout=0; unidirectional; raw linear output"
+epoch_order = "research_neural.epoch_order: pilot_wave1_v1/epoch newline seed newline epoch newline seq_ix newline; ascending SHA256, numeric tie break"
+state = "TBPTT detach at 256-row chunk boundaries; reset per sequence batch; no padding"
+empty_mask = "advance state, skip optimizer and decay"
+runtime = "configure_runtime(cuda); deterministic algorithms; no AMP/TF32; no fallback"
+checkpoint_policy = "final epoch3 only; no Tune or Screen selection; save initial SHA, final weights, optimizer, order SHA and loss history"
 
 [split]
 manifest = "configs/splits_v1.json"
+materialized_manifest = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+materialized_membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+fold_manifest = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
 base_sequences = 6144
 meta_sequences = 2048
 screen_sequences = 256
+
+[scale_labels]
+definition = "smallest nonzero absolute raw target among t0/t1 at rows 99..19999"
+q_values = [0.12543313205242157, 0.24132972955703735, 0.4685360789299011, 0.6568676829338074]
+class_order = ["q1", "q2", "q3", "q4"]
+manifest = "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
+labels_sha256 = "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695"
+runtime_source = "raw112 rows 0..98 only; targets are training labels only"
 
 [base_models]
 family = "gru"
 count = 5
 layers = 2
 hidden_size = 64
-epochs = 10
+epochs = 3
+checkpoint = "fixed final epoch 3; selected from prior P3 development evidence before this experiment"
 outputs = ["t0", "t1"]
+representation = "shared Base6144-fit X0 scaler"
+loss = "weighted MSE from clipped targets, normalized by Base weight means"
+optimizer = "AdamW lr=.001 betas=.9/.999 eps=1e-8 weight_decay=.0001 on ndim>=2"
+scheduler = "none"
+batch_sequences = 8
+chunk_steps = 256
+gradient_clip = 1.0
+seed = 17
 
 [scale_classifier]
 classes = 4
 allowed_steps = "0..98"
 use_predicted_scale_outside_base = true
+training_membership = "384 Base sequences, 96 per true q, deterministic SHA rank"
+validation_membership = "Meta fold 0 only; no Screen"
+features = "raw112 prefix population mean + log1p(population std), 224 float64"
+normalization = "training-only mean/std floor 1e-6; z clip [-8,8]"
+model = "balanced 4-class linear softmax"
+l2 = 0.01
+learning_rate = 0.05
+updates = 1000
+gate = "Meta-fold0 balanced accuracy >= 0.40"
+evidence_protocol = "artifacts/runs/global_scale_specialists_residual_20261101/gate/protocol.json"
+evidence_protocol_sha256 = "84e643a9070bfdff435adbbc85ce126e8ecf29f43c0c3ba682d1c424ee65a4d4"
+evidence_result = "artifacts/runs/global_scale_specialists_residual_20261101/gate/result.json"
+evidence_result_sha256 = "a5ac126e3a4dd096dced041481f083c7201af1be42324a8ad17af5ec74a74fd7"
+evidence_review = "artifacts/runs/global_scale_specialists_residual_20261101/gate/review.json"
+evidence_review_sha256 = "d8ff8a27d7a667388184d8eca254d839d5febbca979e0929a837dea96be6c71e"
 
 [residual_models]
 family = "gru"
@@ -30,9 +100,59 @@ hidden_size = 32
 folds = 4
 inputs = "raw112 + scale_one_hot4 + global_t0_t1 + selected_specialist_t0_t1"
 targets = ["clipped_t0_minus_global_t0", "clipped_t1_minus_global_t1"]
+epochs = 3
+checkpoint = "fixed final epoch 3 in every fold and final Meta fit"
+optimizer = "same AdamW recipe as base models"
+loss = "per-head weighted MSE; weights abs(clipped original target), never abs(residual)"
+warmup = "scale one-hot and specialist predictions are zero on rows 0..98"
+final_formula = "clip(float32(clip(global_prediction)+correction),-2,2)"
+loss_normalization = "per-head mean over scored rows, divided by mean abs(clipped original target) fitted on the three training folds; final fit uses all Meta"
+input_scaling = "raw112 uses frozen Base scaler; one-hot and clipped G/E predictions are not refitted or scaled"
+evaluation = "offline torch training-model forward, fixed float32 weights; production native parity remains a later gate"
+final_fit = "R0/R1 and LIN0/LIN1 on all Meta only after all fixed OOF gates pass; never replace OOF score"
 
 [controls]
 linear_residual = true
 simple_average = true
 historical_submission_22_is_numeric_only = true
+
+[linear_control]
+recipe_source = "research_meta.ExplicitWeightedMoments + research_ridge.WeightedMoments.solve"
+inputs = "scale_one_hot4 + clipped G(2) + clipped selected E(2); same causal warmup as residual GRU"
+ridge_lambda = 0.001
+objective = "per target sum(abs(clipped original y) * residual_error^2)/sum(abs(clipped original y)) + .001*L2(coefficients)"
+scaler = "population mean/std on all rows of training folds only; float64 moments, float32 transform, zero std -> 1"
+intercept = "unpenalized; weighted centered normal equations, float64 Cholesky; no jitter or search"
+prediction = "float32 coefficients/intercept; clip(clip(G)+correction,-2,2)"
+simple_average = "float32 0.5 * (clip(G,-2,2) + clip(selected E,-2,2))"
+
+[gates]
+meta_primary = "R0/R1 OOF mean WP > G OOF mean WP"
+meta_per_target = "each target delta to G >= -0.001"
+screen_open = "R0/R1 OOF mean WP >= 50/50(G,E) and >= LIN0/LIN1"
+screen_primary = "delta mean to G >= 0.0005"
+screen_per_target = "each target delta to G >= -0.001"
+screen_repeats = 1
+
+[budget]
+expected_gpu_seconds = 18000
+max_gpu_seconds = 43200
+expected_cpu_seconds = 21600
+max_cpu_seconds = 64800
+max_wall_seconds = 86400
+max_ram_bytes = 34359738368
+max_disk_bytes = 96636764160
+minimum_free_disk_bytes = 32212254720
+protected_completion_cpu_seconds = 3600
+reserve_gpu_seconds = 9000
+reserve_policy = "at least 50% of expected GPU cost and at least one full expensive fit"
+concurrency = "do not consume R4 slots; at most one 5+2 GPU fit after R4 locks clear"
+
+[execution]
+direction_permission = true
+run_permission = false
+permission_source = "user command 2026-11-01"
+fit_blocked_until = "implementation freeze, leakage/reproducibility review, resource preflight"
+screen_blocked_until = "Meta gate passes and explicit immutable screen gate is written"
+confirm_valid_submission = false
 

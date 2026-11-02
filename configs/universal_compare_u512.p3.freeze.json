@@ -1,0 +1,70 @@
+{
+  "schema": "universal_comparison_u512_p3_freeze_v1",
+  "status": "frozen",
+  "run_permission": true,
+  "training_permission": false,
+  "user_command": "freeze U512; recalculate inference into docs/model_results.md",
+  "date": "2026-11-02",
+  "scope": "inference of four fixed P3 base models and four predeclared 50/50 blends on exact U512",
+  "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "u512_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+  "training_overlap_counts": {
+    "fit": 0,
+    "tune": 0,
+    "confirm": 0,
+    "meta_fit": 0,
+    "meta_tune": 0
+  },
+  "leakage_review": {
+    "status": "PASS",
+    "reason": "all P3 Fit/Tune/Meta/Confirm memberships have zero intersection with U512; Confirm is evaluation-only but also disjoint"
+  },
+  "validation_gate": {
+    "require_saved_control_prediction_byte_identity": true,
+    "control": "C0-LGB-S17",
+    "undefined_metric": "fail",
+    "incomplete_rows": "fail"
+  },
+  "sources_sha256": {
+    "scripts/research_u512.py": "c537d919bc5bea6cfe66b27dae2781e1ca5d3bf4cddfec04f26baecb826ddb05",
+    "scripts/research_followup.py": "f98d81d651fa367e6024abec2d1418300ac9d0e9336ef51c86401e0f27ab1964",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research_stages.py": "9c612055e01a52a668bb19a885cb8a2afff0a4a8a7215874ce7fc02f2338dd31",
+    "src/alpha_connectome/research_neural.py": "091d01578a8fa750fda872c7bfcdeb1459c8d2bd6042a0c5f1b049f6cc71018b",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_gru.py": "d6907144d0ce3a025b13f3123a8777bb86cb9a28e22b04986f967f6ec47f0d7b",
+    "src/alpha_connectome/research_ridge.py": "8a29d3f2214428905eb59ed076731e5188b46f5c9597372b1ed7e0b62816fb44",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f"
+  },
+  "artifacts_sha256": {
+    "artifacts/runs/research_20261101/P3/protocol.json": "0e82c4636c848b3abf8c71cd7cf6d62d8b969c947fc05a685321ad583e237f36",
+    "artifacts/runs/research_20261101/P3/ready.json": "f1bdbb2f5d47ac644938cd86d2c71903644317b83fc93b04434e84759c8301a7",
+    "artifacts/runs/research_20261101/P3/scaler_X0.npz": "f2027fbde10b39e2181badbb185cc79e0d9e612569c45f0a8efcda31d8ae4be6",
+    "artifacts/runs/research_20261101/P3/scaler_X1.npz": "844fa96d60a2516483c885fbf2917badaa19d0d7fda2378f140fe4c91abdcb1b",
+    "artifacts/runs/research_20261101/source_index.json": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3"
+  },
+  "selections_sha256": {
+    "P3-R1": "f997080dd6644beca7556726e6d6720be2674085f09f684fe7eba43ba5a59548",
+    "P3-LGB": "b9d7271ee8f860d3aefc2aff6ab8ff8bd2e5e7e13888c16b48a16d8f0b2e3a62",
+    "P3-GRU-S17": "e8badadffae4daaee6ce20d42dc19376e9ff750171598995f762852dd328c950",
+    "P3-GRU-S19": "866e142d40ed7e6ba76600f4ba5b35a4b67fa74cad4ce8d0f8d55e987000b41e"
+  },
+  "resource_preflight": {
+    "available_ram_gib": 47.49,
+    "free_disk_gib": 139.9,
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "gpu_memory_total_mib": 16303,
+    "gpu_memory_used_mib": 1118,
+    "gpu_memory_free_mib": 14772,
+    "gpu_utilization_percent": 1,
+    "foreign_processes": "telemetry only; not a blocker",
+    "numeric_limits_installed": false
+  },
+  "notes": [
+    "No fit, checkpoint selection or parameter change.",
+    "One source pass produces four bases and four fixed blends."
+  ],
+  "payload_sha256": "7881505428ef243ffa315b41fdcc283ddda5dc98d270bdce2d9511fb036113d2"
+}

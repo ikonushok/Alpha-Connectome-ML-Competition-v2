@@ -1,0 +1,151 @@
+{
+  "schema": "lgb_residual_freeze_v1",
+  "status": "frozen",
+  "experiment": "A10L+A10L-NOE",
+  "created_utc": "2026-11-02T04:10:37.876482+00:00",
+  "recipe_sha256": "e92d585565b782738d6318256ec9368b57b8f28ced80da7941472aa44df714c5",
+  "files_sha256": {
+    "configs/experiment_lgb_residual_v1.toml": "e92d585565b782738d6318256ec9368b57b8f28ced80da7941472aa44df714c5",
+    "src/alpha_connectome/research_lgb_residual.py": "7ce7a333cf543f8b4e7bc4c4931a1e2d25560a8cb7988893421a490f265d79c2",
+    "scripts/prepare_lgb_residual.py": "7cbd97bf2f7b7b89c9931510dc5681a21dfb610740a76561fc4f20efee1d467d",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_residual.py": "5da7b7f4038b01353e4e369ccf6b34164e59072d78421798e3330c77e0bbf642",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_scale_experiment.py": "f192354ccf8939327276a5a5e16beb56ffe8b0f448d9e66146c38926630f17a0",
+    "src/alpha_connectome/research_scale_compare.py": "ac57653c1eec203ab5dbcab919d1adcddc49c714bf5b8f891e04737c3b8aeaec",
+    "src/alpha_connectome/research_gru.py": "d6907144d0ce3a025b13f3123a8777bb86cb9a28e22b04986f967f6ec47f0d7b",
+    "src/alpha_connectome/research_parallel.py": "155722e951a2d8cbd49a6b67d7b70fab41f3ff97e420fc6ec58268869f9b6dbc",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "configs/parallel_workers_v1.json": "5bba22a609bfc89f09d20b7904635fc4618ad7bb807abd951e7f5ef8874f96a8"
+  },
+  "reuse_files_sha256": {
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions/manifest.json": "32588d84aefe4eb450d7a940153a9992845b8504534027520da5596eaa2d2e71",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz": "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt": "4484ec0855cb56ca57b71439b5cd19d1c2dd4804333823dd53a543be81067fec",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E1.pt": "7db57b2f0e8722cd4fff93b730e00fe27311d051cb45e9fe32472179c2f6d83b",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E2.pt": "2237b709a9d572b9648e4b92156fff356a061767f790fc73e8a696eda5e698a4",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E3.pt": "90bca92c1634227d031173db359eb36e48fece51ddf8c8694e3ac6d2f85cd327",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E4.pt": "a986d7ead6eea369c8c2f61eb61b7da2ab3e4237eb665e5560486bba56c55f69",
+    "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/artifact_manifest.json": "8f44ffa4914315e459f2dbcecaa1124a809189695a22c21464e4051b11e035ca",
+    "artifacts/runs/research_20261101/W1-GRU/native/research_gru.dll": "60cf2b2c3fdf7681bb7bded1f99717a0170d9c036908cafe92c115edc0c1d2bc",
+    "artifacts/runs/research_20261101/W1-GRU/native/research_gru.build.json": "2bc51ccf10f45f3ae604c8357aeb9eda06dc704c7dbbca26acea90a611db8255",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/LIN.npy": "7511f0f7cc6b8804d3a68a8d4038087fe7629df7cc81381baffcd5d1c7452558",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/R.npy": "3c5400ff6387b8996dab9d400481494e1b20db1bfc51e957434a482a0ee307e7",
+    "artifacts/runs/global_scale_specialists_residual_20261101/split.json": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+    "artifacts/runs/global_scale_specialists_residual_20261101/folds.json": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+    "configs/research_wave2_split.json": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/result.json": "0d3771f0bc9de24b5b319b8624369624232a89e76acaa39967a17f3de95d62da",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/protocol.json": "996cf5239f9e6cfa8597c95460e58f1e17b7410d722f441998a2fb93d48d6661",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/control/moments.npz": "1ad26c367d0a86ad9a1d05cc06cb131c1683dffa7bc24d9f5a25413ad79573bc",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/candidate/moments.npz": "bfa58355bbe319db5fa391ec4274e12d7be8fb80e293e7730eca04b075d1592e"
+  },
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_membership_sha256": "921bb02ac431fb88f04a73e0516b30cead6cb5a7b340b96eeb3033ea4618a420",
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "lightgbm_runtime": {
+    "version": "4.7.0",
+    "msvcp140_path": "C:\\Windows\\System32\\msvcp140.dll",
+    "msvcp140_sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+    "lightgbm_binary_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition-v2\\.venv\\Lib\\site-packages\\lightgbm\\bin\\lib_lightgbm.dll",
+    "lightgbm_binary_sha256": "7e366d2e49cd061aac3ab21676b2f99b0c7a758dc3e888d4b23812af1b7d301c"
+  },
+  "budget_snapshot": {
+    "thread_id": "01a199db-8de8-7e93-a13e-97c84b947ec6",
+    "allowed_experiments": [
+      "A10L",
+      "A10L-NOE"
+    ],
+    "cpu_threads": 8,
+    "max_ram_bytes": 17179869184,
+    "max_vram_bytes": 0,
+    "max_disk_bytes": 51539607552,
+    "output_directory": "artifacts/runs/residual_lgb_a10l_20261102",
+    "stages": {
+      "preparation": {
+        "expected_gpu_seconds": 0,
+        "expected_cpu_seconds": 28800,
+        "expected_wall_seconds": 43200,
+        "max_gpu_seconds": 0,
+        "max_cpu_seconds": 64800,
+        "max_wall_seconds": 86400,
+        "reserve_gpu_seconds": 0,
+        "reserve_cpu_seconds": 14400,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "A10L": {
+        "expected_gpu_seconds": 0,
+        "expected_cpu_seconds": 172800,
+        "expected_wall_seconds": 36000,
+        "max_gpu_seconds": 0,
+        "max_cpu_seconds": 360000,
+        "max_wall_seconds": 72000,
+        "reserve_gpu_seconds": 0,
+        "reserve_cpu_seconds": 86400,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "final": {
+        "expected_gpu_seconds": 0,
+        "expected_cpu_seconds": 57600,
+        "expected_wall_seconds": 28800,
+        "max_gpu_seconds": 0,
+        "max_cpu_seconds": 180000,
+        "max_wall_seconds": 57600,
+        "reserve_gpu_seconds": 0,
+        "reserve_cpu_seconds": 57600,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "benchmark": {
+        "expected_gpu_seconds": 0,
+        "expected_cpu_seconds": 86400,
+        "expected_wall_seconds": 86400,
+        "max_gpu_seconds": 0,
+        "max_cpu_seconds": 180000,
+        "max_wall_seconds": 172800,
+        "reserve_gpu_seconds": 0,
+        "reserve_cpu_seconds": 86400,
+        "protected_completion_cpu_seconds": 3600
+      }
+    }
+  },
+  "comparison_binding": {
+    "name": "C768-D",
+    "status": "development/reused",
+    "p3_wp": 0.4141570832731593,
+    "lin_wp": 0.4169641435136058,
+    "control_result_sha256": "0d3771f0bc9de24b5b319b8624369624232a89e76acaa39967a17f3de95d62da"
+  },
+  "supersedes_failed_attempt": {
+    "evidence_root": "artifacts/runs/residual_lgb_a10l_20261102",
+    "freeze_sha256": "52495d21cfe90d304683cc2ebac953f5ad0eb2dd546673095eadd3841b2055ca",
+    "authorization_sha256": "210be4cbb9410f243d0bdd0eef9dad779e5ff851cacc5b84ad2367296c584c75",
+    "reason": "technical runner failure before the first LightGBM fit"
+  },
+  "continuation_of": {
+    "evidence_root": "artifacts/runs/residual_lgb_a10l_20261102_r2",
+    "protocol_sha256": "2f3ce248bbaa62b4a4591ce0740c753cbde463b573ed9d5dbd9c92ada26a1ab1",
+    "previous_freeze_sha256": "71b1b17d9ef8066a3488ee9668d7d2f36ad2c33dbe58993219179fdce50f067f",
+    "previous_authorization_sha256": "dc901822a55be556760b70add89c793a523e95531af733ad7f74157363921694",
+    "ledger_events": 13,
+    "ledger_last_event_sha256": "839c1ad5189627d0524715f2d1e43710fcab9951daa4bc79d62596dc34fb1896"
+  },
+  "review_required_before_authorization": true,
+  "run_permission": false,
+  "screen_permission": false,
+  "independent_confirm_permission": false,
+  "submission_permission": false,
+  "payload_sha256": "83e63dc179c4f791adfb6c8c10a9d9d8d3cbf44b52d29daf6d151c37af0d2892"
+}

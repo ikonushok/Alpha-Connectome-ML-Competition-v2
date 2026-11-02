@@ -1,0 +1,22 @@
+{
+  "schema": "finetune_a02_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "checks": {
+    "original_5plus2_membership_and_folds_bound": true,
+    "split_p3_forbidden": true,
+    "base_meta_screen_u512_overlap": 0,
+    "g0_checkpoint_bound_by_sha": true,
+    "fresh_optimizer_required": true,
+    "candidate_global_remains_g0": true,
+    "gplus_is_control_only": true,
+    "whole_sequence_folds": true,
+    "predicted_route_contract_bound": true,
+    "u512_exact_order_and_control_bound": true
+  },
+  "missing_evidence": [
+    "real-data fits",
+    "OOF/final predictions and metrics",
+    "actual native parity",
+    "U512 result"
+  ]
+}

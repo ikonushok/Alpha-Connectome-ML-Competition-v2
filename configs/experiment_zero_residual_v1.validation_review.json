@@ -1,0 +1,12 @@
+{
+  "schema": "zero_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L0",
+  "scope": "static + synthetic pre-fit",
+  "command": ".venv/Scripts/python.exe -m pytest tests/test_research_queue_resources.py tests/test_research_zero_residual.py -q",
+  "missing_evidence": [
+    "real data fit",
+    "C768-D metrics",
+    "resource expense"
+  ]
+}

@@ -60,8 +60,7 @@ def output_root():
 
 def source_hashes():
     paths = {path for family in ("R1", "gru", "lgb") for path in followup.source_paths(family)}
-    paths.update((Path(__file__).resolve(), ROOT / "src/alpha_connectome/research_blend.py",
-                  ROOT / "tests/test_research_confirm.py"))
+    paths.update((Path(__file__).resolve(), ROOT / "src/alpha_connectome/research_blend.py"))
     return {path.relative_to(ROOT).as_posix(): file_hash(path) for path in sorted(paths)}
 
 

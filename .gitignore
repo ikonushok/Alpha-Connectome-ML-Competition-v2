@@ -1,8 +1,10 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.pytest_tmp*/
 .ruff_cache/
 .venv/
+.idea/
 
 # Local machine configuration and generated outputs.
 configs/paths.local.toml

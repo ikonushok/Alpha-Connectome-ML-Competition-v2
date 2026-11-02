@@ -1,0 +1,117 @@
+[experiment]
+id = "lin_residual_gru_v1"
+status = "frozen_candidate_pending_user_acceptance_and_run_permission"
+purpose = "test temporal nonlinear correction strictly on top of the fixed LIN calibration"
+seed = 17
+
+[reuse]
+base_meta_evidence = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta"
+base_predictions_manifest = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions/manifest.json"
+base_predictions_manifest_sha256 = "32588d84aefe4eb450d7a940153a9992845b8504534027520da5596eaa2d2e71"
+base_scaler = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz"
+base_scaler_sha256 = "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee"
+split_membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+refit_base_models = false
+regenerate_meta_predictions = false
+
+[linear_control]
+name = "5+2 LIN"
+inputs = "predicted_scale_one_hot4 + clipped_G_t0_t1 + clipped_selected_E_t0_t1"
+scaler = "population mean/std fitted only on the current fold training membership"
+ridge_lambda = 0.001
+fold0_path = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold0/LIN.npz"
+fold0_sha256 = "edeb6354024ce6606b7ab23558b19182a488ffa823f90362d360fc64b6d95dab"
+fold0_membership = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold0/membership.json"
+fold0_membership_sha256 = "de59e0405f11c589b47734e1d287f4458083b61704063a997362f9e122fefdb9"
+fold1_path = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold1/LIN.npz"
+fold1_sha256 = "c2fcf353117b2661a129ea837dc96e235cdd2afe291a6b3fac9fda79a1773bbb"
+fold1_membership = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold1/membership.json"
+fold1_membership_sha256 = "6fc2a5b8b10f04148a3fc8869a93b55fb985bf53a1ad8c9a9de0e3da14ff4788"
+fold2_path = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold2/LIN.npz"
+fold2_sha256 = "c023f469d817b3a8ed326e8830e03b244ff5b677f6bd09cf15c389f170f933b8"
+fold2_membership = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold2/membership.json"
+fold2_membership_sha256 = "2c21b00ee4cbcad517f342d1e2504c8353ed79e5590cf399c9fec9b233742f07"
+fold3_path = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold3/LIN.npz"
+fold3_sha256 = "0f00eb7d21207761d1ee83b494fc4052d55a540368012c436afe51db8b25b272"
+fold3_membership = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/fold3/membership.json"
+fold3_membership_sha256 = "e8d334a434b4dbed0acf154f0721210b3d0f2867f1ab0d6566c03b2c2e19b92a"
+final_path = "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/LIN.npz"
+final_sha256 = "58d947f838b501669f1aaf8de5a956d86d2c01a1a507ec54169043ad605b164d"
+final_fit_binding = "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/fit.json"
+final_fit_binding_sha256 = "a4ce24c7311c239352785cd6c854b5f73e4bda9f35b03dca6bc35376b461f017"
+final_training_membership_sha256 = "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee"
+
+[lin_residual_gru]
+input_size = 8
+inputs = "the exact fold-LIN standardized q4/G2/E2 values; raw112 forbidden"
+hidden_size = 8
+layers = 1
+outputs = "two independent scalar heads/models"
+parameter_count_per_head = 441
+epochs = 3
+seed = 17
+initialization = "GRU uniform +/-1/sqrt(8); output head weight=0 and bias=0"
+zero_output_head = true
+target = "clip(target_k,-2,2) - clip(LIN_k,-2,2)"
+weight = "abs(clip(target_k,-2,2)) normalized by training-fold mean"
+final_formula = "clip(clip(LIN_k,-2,2) + residual_k,-2,2)"
+
+[neural_training]
+dtype = "float32"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay = 0.0001
+amsgrad = false
+foreach = false
+fused = false
+scheduler = "none"
+batch_sequences = 8
+chunk_steps = 256
+gradient_clip = 1.0
+dropout = 0.0
+amp = false
+tf32 = false
+deterministic_algorithms = true
+checkpoint = "fixed final epoch3; no checkpoint selection"
+
+[meta_oof]
+membership = "the existing ordered Meta2048"
+folds = 4
+train_sequences_per_fold = 1536
+holdout_sequences_per_fold = 512
+fit_models = 8
+control = "the exact corresponding frozen fold LIN"
+scorer = "Global Weighted Pearson pooled over all held-out rows"
+mask = "need_prediction"
+gate_mean = "candidate WP > LIN WP"
+gate_per_target = "candidate minus LIN >= -0.001 for both targets"
+screen_used = false
+
+[comparable_evaluation]
+name = "research_wave2 Confirm768"
+split_path = "configs/research_wave2_split.json"
+split_sha256 = "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4"
+membership_sha256 = "921bb02ac431fb88f04a73e0516b30cead6cb5a7b340b96eeb3033ea4618a420"
+sequence_count = 768
+rows = 15283968
+mask = "need_prediction"
+scorer = "Global Weighted Pearson; float32 inputs; float64 pooled moments; clip[-2,2]; abs(clipped target) weights"
+control = "the exact final 5+2 LIN evaluated on the same ordered sequences, rows and mask"
+comparison_protocol = "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/protocol.json"
+comparison_protocol_sha256 = "996cf5239f9e6cfa8597c95460e58f1e17b7410d722f441998a2fb93d48d6661"
+status = "development comparison: Confirm768 has already been consumed"
+independent_holdout_claim = false
+paired_bootstrap_repetitions = 1000
+paired_bootstrap_seed = 17
+
+[execution]
+implementation_permission = true
+split_accepted = false
+recipe_accepted = false
+data_access_permission = false
+run_permission = false
+screen_permission = false
+confirm_permission = false
+fit_blocked_until = "config and source SHA freeze, leakage/reproducibility review, validation review, resource preflight, explicit acceptance and run permission"

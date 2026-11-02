@@ -1,0 +1,24 @@
+{
+  "schema": "lin_residual_comparable_confirm_authorization_v1",
+  "run_permission": true,
+  "data_access_permission": true,
+  "confirm_permission": true,
+  "screen_permission": false,
+  "freeze_sha256": "b016e84eb27f741e2c3bed261539e630ee2c6ea5cb60d14412d0a6f0280054cb",
+  "membership_sha256": "921bb02ac431fb88f04a73e0516b30cead6cb5a7b340b96eeb3033ea4618a420",
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "user_command": "го; explicit reused Confirm768 scoring permission on 2026-11-02",
+  "created_utc": "2026-11-02T02:25:47.550455+00:00"
+}

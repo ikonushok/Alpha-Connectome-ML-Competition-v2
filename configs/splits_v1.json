@@ -1,18 +1,29 @@
 {
   "schema": "global_scale_specialists_residual_split_v1",
-  "status": "not_frozen",
+  "status": "materialized_pending_user_freeze",
+  "frozen": false,
+  "run_permission": false,
   "source": "train.parquet",
   "seed": 17,
+  "algorithm": "per-class sha256_rank_v1",
+  "materialized_manifest": "artifacts/runs/global_scale_specialists_residual_20261101/split.json",
+  "materialized_manifest_sha256": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+  "materialized_payload_sha256": "e442d63e2f1bc5fdb060685c2c3dbc58da22c70b6481818e2adda53dbab48c39",
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "fold_manifest": "artifacts/runs/global_scale_specialists_residual_20261101/folds.json",
+  "fold_manifest_sha256": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+  "fold_payload_sha256": "519d3f3d209b9a589e649fcfdf971b3718650ffc7a283d53b8ac36695977377d",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
   "counts": {
     "base": 6144,
     "meta": 2048,
     "screen": 256
   },
-  "seq_ix": {
-    "base": [],
-    "meta": [],
-    "screen": []
+  "class_counts_q1_q4": {
+    "base": [771, 719, 2008, 2646],
+    "meta": [256, 246, 671, 875],
+    "screen": [29, 40, 83, 104]
   },
-  "note": "До fit заполнить точные непересекающиеся списки seq_ix и закрепить SHA manifest. Пустой manifest не разрешает обучение."
+  "note": "Exact ordered seq_ix lists are bound by the materialized manifest and SHA values above. This candidate is not frozen and does not permit fit until explicit user acceptance, recipe review and resource preflight."
 }
 

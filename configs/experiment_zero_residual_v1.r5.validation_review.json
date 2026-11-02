@@ -1,0 +1,17 @@
+{
+  "schema": "zero_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1",
+  "scope": "fit-only U512-pending continuation and artifact integrity",
+  "command": ".venv/Scripts/python.exe -m pytest tests/test_research_scale.py tests/test_research_scale_io.py tests/test_research_shared.py tests/test_research_queue_resources.py tests/test_research_zero_residual.py -q --basetemp .pytest_tmp_a03_continuation_r5",
+  "result": "54 passed in 6.03s",
+  "artifact_integrity": {
+    "completed_fold0_files_sha256_bound": true,
+    "scoring_permission": false
+  },
+  "missing_evidence": [
+    "remaining real-data fits",
+    "U512 metrics",
+    "closed resource expense"
+  ]
+}

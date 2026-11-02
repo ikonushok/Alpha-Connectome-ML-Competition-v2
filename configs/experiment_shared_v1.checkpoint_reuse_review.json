@@ -1,0 +1,159 @@
+{
+  "schema": "shared_checkpoint_reuse_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "scope": "current partial A01/A06 artifacts on original clean 5+2 split",
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "reuse_files_sha256": {
+    "artifacts/runs/global_scale_specialists_residual_20261101/split.json": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+    "artifacts/runs/global_scale_specialists_residual_20261101/folds.json": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+    "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt": "4484ec0855cb56ca57b71439b5cd19d1c2dd4804333823dd53a543be81067fec",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.json": "dc30d743535dc5d2329cdb2009dc374f941323d81ecc57a42a79065cbfbe0808",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz": "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee",
+    "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/artifact_manifest.json": "8f44ffa4914315e459f2dbcecaa1124a809189695a22c21464e4051b11e035ca"
+  },
+  "a01_parity_runtime": {
+    "torch_version": "2.11.0+cu128",
+    "training_device": "cuda:0"
+  },
+  "records": [
+    {
+      "model": "A01/fold0/R0",
+      "checkpoint_sha256": "e533d23cbcf1a99bc78533071f1b16df07eedf493d5bccd11f9231e9f865b6be",
+      "train_count": 1536,
+      "train_membership_sha256": "6c5657360cb55a0678e1516c1c37c63b011b247bf3c5b0cd37870a39a635f167",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A01/fold0/R1",
+      "checkpoint_sha256": "db34e33a6d2c7a01a7493274f4b55f820f86e3fa7840b16198e1967571682bac",
+      "train_count": 1536,
+      "train_membership_sha256": "6c5657360cb55a0678e1516c1c37c63b011b247bf3c5b0cd37870a39a635f167",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A01/fold1/R0",
+      "checkpoint_sha256": "ceea95d484f8c3e94d7af3d6307616a56604a66ab70c901a3ad80f79bf943a9b",
+      "train_count": 1536,
+      "train_membership_sha256": "d830bc0236904929e35c0fb253af58404e6debd6ea187277b5ca2a0c951349b5",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A01/fold1/R1",
+      "checkpoint_sha256": "6a10c00e28b6f5a5f58147bac8a61ac13529c1edd6a239a6c7394ee54b9a37a1",
+      "train_count": 1536,
+      "train_membership_sha256": "d830bc0236904929e35c0fb253af58404e6debd6ea187277b5ca2a0c951349b5",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A01/fold2/R0",
+      "checkpoint_sha256": "ef7a6a38629833699581fdd1c29e5b9e20de81e44622c2ff8297a2d1787fc21e",
+      "train_count": 1536,
+      "train_membership_sha256": "af1e9ed24eb8452ddffd794b577450bb5cf428fca1ecee3008296e95817ed2e7",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A01/fold2/R1",
+      "checkpoint_sha256": "a6c464d92e86e50763736197a387317db81f6525e4210933314e66d034136b0c",
+      "train_count": 1536,
+      "train_membership_sha256": "af1e9ed24eb8452ddffd794b577450bb5cf428fca1ecee3008296e95817ed2e7",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A01/fold3/R0",
+      "checkpoint_sha256": "13fbebd93d3bf577230cefca4d1241a90a0ca68bab8481c080598d09b70eae8f",
+      "train_count": 1536,
+      "train_membership_sha256": "4988b8103d43a6e72ffce861db79716b612be98a84b23aae99e770787740d777",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A01/fold3/R1",
+      "checkpoint_sha256": "e9deabbf2ab7148a31f57bba935c8ccedb9a40d457b48a66a6658ff8d1c28110",
+      "train_count": 1536,
+      "train_membership_sha256": "4988b8103d43a6e72ffce861db79716b612be98a84b23aae99e770787740d777",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/q1",
+      "checkpoint_sha256": "5a20f57b475b3d5b7f2a46ab73b258fdf1befffeb3b38cda11fd425c66956e9c",
+      "train_count": 771,
+      "train_membership_sha256": "150f6f14851ad55d3f13c0319333c07e4ce7e211058dbf143b6ec959a52a8ed9",
+      "u512_overlap": 0,
+      "reuse": "eligible_after_native_parity"
+    },
+    {
+      "model": "A06/q2",
+      "checkpoint_sha256": "9532d315e2970ef6cda1aacf9995ef8a00fd5943878c0c14a5e0b9daae0586d7",
+      "train_count": 719,
+      "train_membership_sha256": "a6a3a4848ca8dd5d7f6e0b5ee5138691ae801f658405553084a2bc3519326b3f",
+      "u512_overlap": 0,
+      "reuse": "eligible_after_native_parity"
+    },
+    {
+      "model": "A06/q3",
+      "checkpoint_sha256": "65a5b7c23a04dea21caa731264c66ea23fc7828597a35f20af20866b1532c3d5",
+      "train_count": 2008,
+      "train_membership_sha256": "bfd2a9333f779f98283e552f400e4ef5736f61641285f068d862e50ffe662ff0",
+      "u512_overlap": 0,
+      "reuse": "eligible_after_native_parity"
+    },
+    {
+      "model": "A06/q4",
+      "checkpoint_sha256": "b027c8e589b8f40c1b4f28d8ddfd043b5b91d66d786126119b4534287ab88d49",
+      "train_count": 2646,
+      "train_membership_sha256": "63f4650417f8107b2025fe51c0985b3f5acf4e869bcd74c6c11bfefd38a5e625",
+      "u512_overlap": 0,
+      "reuse": "eligible_after_native_parity"
+    }
+  ],
+  "eligible_reuse": [
+    "A01 four-fold R0/R1 checkpoints, native parity and OOF arrays",
+    "A06 q1-q4 specialist checkpoints after rerunning native parity"
+  ],
+  "refit_required": [
+    "A06 four-fold residual R0/R1",
+    "A07 q1-q4 specialists and four-fold residual R0/R1",
+    "A01/A06/A07 final Meta fits"
+  ],
+  "remaining_nonfit": [
+    "A01 recipe-specific Meta gate/result",
+    "A06 native parity and Meta predictions",
+    "U512 inference/scoring and publication"
+  ],
+  "forbidden_reuse": [
+    "superseded P3-rebased A01/A06/A07 artifacts"
+  ],
+  "data_opened": false
+}

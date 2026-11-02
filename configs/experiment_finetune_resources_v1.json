@@ -1,0 +1,72 @@
+{
+  "schema": "finetune_a02_resources_v1",
+  "execution_enabled": false,
+  "timeouts_enabled": false,
+  "evict_foreign_processes": false,
+  "one_fit_per_process": true,
+  "health_freshness_seconds": 15,
+  "lock_timeout_seconds": 10,
+  "coordinator_thread_id": "01a19959-9aa9-74e3-8ead-b1a3c4c77451",
+  "host_id": "local",
+  "scientific_freeze": "configs/experiment_finetune_v1.r7.freeze.json",
+  "scientific_authorization": "configs/experiment_finetune_v1.r7.authorization.json",
+  "transfer_artifact": "configs/experiment_finetune_resources_v1.transfer.json",
+  "source_lane": {
+    "worker_id": "zero_a03",
+    "policy": "configs/parallel_queue_v2.json",
+    "registry_directory": "artifacts/coordination/parallel_queue_v2",
+    "evidence_directory": "artifacts/runs/zero_residual_a03_20261102",
+    "manifest_schema": "zero_residual_a03_artifacts_v1",
+    "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "required_files": [
+      "stage_oof.json",
+      "stage_final.json",
+      "benchmark/result.json",
+      "publication.json",
+      "final/A03/head0/native_parity.json",
+      "final/A03/head1/native_parity.json",
+      "final/A03-NOE/head0/native_parity.json",
+      "final/A03-NOE/head1/native_parity.json"
+    ]
+  },
+  "v1": {
+    "policy": "configs/parallel_workers_v1.json",
+    "registry_directory": "artifacts/coordination/parallel_workers_v1",
+    "maximum_open_workers_before_a02": 2,
+    "maximum_open_cpu_threads_before_a02": 12
+  },
+  "own": {
+    "worker_id": "finetune_a02",
+    "registry_directory": "artifacts/coordination/finetune_a02",
+    "output_directory": "artifacts/runs/finetune_a02_20261102",
+    "cpu_threads": 4,
+    "max_ram_bytes": 6442450944,
+    "max_vram_bytes": 4294967296,
+    "max_disk_bytes": 12884901888,
+    "allowed_actions": [
+      "run-next-base",
+      "generate-meta",
+      "run-next-oof",
+      "run-next-final",
+      "run-u512",
+      "publish"
+    ]
+  },
+  "limits": {
+    "max_workers": 3,
+    "max_cpu_threads": 16,
+    "max_actual_worker_ram_bytes": 42949672960,
+    "max_device_used_vram_bytes": 12884901888,
+    "max_owned_disk_bytes": 103079215104,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368
+  },
+  "retained_roots": [
+    "artifacts/runs/shared_a06_a07_20261102",
+    "artifacts/runs/residual_lgb_a10l_20261102",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2",
+    "artifacts/runs/zero_residual_a03_20261102",
+    "artifacts/runs/finetune_a02_20261102"
+  ]
+}

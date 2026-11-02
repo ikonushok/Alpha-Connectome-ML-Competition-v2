@@ -1,0 +1,8 @@
+{
+  "command": [".venv/Scripts/python.exe", "-m", "pytest", "tests/test_research_queue_resources.py", "-q", "-k", "previous_boot_monotonic"],
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_ms": 2048,
+  "stdout": "1 passed, 8 deselected in 0.14s",
+  "stderr": ""
+}

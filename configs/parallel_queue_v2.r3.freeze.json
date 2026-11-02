@@ -1,0 +1,32 @@
+{
+  "schema": "parallel_queue_v2_freeze",
+  "status": "validated",
+  "created_utc": "2026-11-02T04:18:33Z",
+  "files_sha256": {
+    "configs/parallel_queue_v2.json": "8cdeded430a99566956bbeced99af490b57672a22d4f647d99c9cd0e8fed8fff",
+    "src/alpha_connectome/research_queue_resources.py": "bd5645b348ec1058ff9471180fcc78f6aef4a7c00c3807735f109832fa491b22",
+    "tests/test_research_queue_resources.py": "62eb77f90eae7109fdfd79a0a0260ef8af201498f9969b072ac566f02f0502ad"
+  },
+  "validation_command": ".venv/Scripts/python.exe -m pytest tests/test_research_scale.py tests/test_research_scale_io.py tests/test_research_shared.py tests/test_research_queue_resources.py tests/test_research_zero_residual.py -q --basetemp .pytest_tmp_a03_reboot_full",
+  "validation_exit_code": 0,
+  "tests_passed": 9,
+  "combined_tests_passed": 54,
+  "supersedes": {
+    "path": "configs/parallel_queue_v2.r2.freeze.json",
+    "sha256": "cbd750ad8dede358e57cf4a88e09818c9bfc8ca1f283f1a0929c9041e7c2752c"
+  },
+  "change": "cross-boot monotonic heartbeat cannot extend the GPU handoff cooldown",
+  "reproduction": "REPRODUCED",
+  "fix_verdict": "FIX_PROVEN",
+  "v1_journal_read_only": true,
+  "one_fit_per_process": true,
+  "cuda_context_released_between_fits": true,
+  "v1_gpu_handoff_cooldown_seconds": 60,
+  "v1_gpu_reentry_requirement_gib": 14,
+  "cross_boot_monotonic_safe": true,
+  "transient_process_exit_retry_bounded": true,
+  "health_probe_interval_seconds": 5,
+  "timeouts_enabled": false,
+  "evict_existing_workers": false,
+  "scientific_quality_validated": false
+}

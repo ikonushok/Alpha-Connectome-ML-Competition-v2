@@ -1,0 +1,34 @@
+{
+  "schema": "parallel_queue_v2",
+  "execution_enabled": true,
+  "timeouts_enabled": false,
+  "evict_existing_workers": false,
+  "one_lease_per_process": true,
+  "yield_after_durable_fit": true,
+  "v1_policy": "configs/parallel_workers_v1.json",
+  "registry_directory": "artifacts/coordination/parallel_queue_v2",
+  "worker": {
+    "id": "zero_a03",
+    "allowed_stages": ["preparation", "oof", "final", "benchmark"],
+    "gpu_stages": ["oof", "final"],
+    "cpu_threads": 4,
+    "max_ram_bytes": 6442450944,
+    "max_vram_bytes": 4294967296,
+    "max_disk_bytes": 12884901888,
+    "output_directory": "artifacts/runs/zero_residual_a03_20261102"
+  },
+  "limits": {
+    "max_workers": 3,
+    "max_cpu_threads": 16,
+    "max_actual_worker_ram_bytes": 42949672960,
+    "max_device_used_vram_bytes": 12884901888,
+    "max_owned_disk_bytes": 103079215104,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "v1_gpu_reentry_free_bytes": 15032385536,
+    "minimum_free_disk_bytes": 34359738368,
+    "lock_timeout_seconds": 10
+  },
+  "accounting": "v2 append-only CPU/wall/GPU-lease proxy; v1 journal read-only",
+  "scientific_scope": ["A03", "A03-NOE", "seed17", "3epochs", "C768-D"]
+}

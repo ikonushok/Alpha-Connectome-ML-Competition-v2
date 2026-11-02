@@ -1,0 +1,25 @@
+{
+  "schema": "shared_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "scope": "static freeze review before fit",
+  "checks": {
+    "whole_sequence_split_and_four_folds": true,
+    "base_meta_c768_disjoint": true,
+    "g0_scaler_gate_sha_reuse": true,
+    "specialists_fit_base_only": true,
+    "g0_never_jointly_trained": true,
+    "all_20000_rows_advance_g0": true,
+    "route_prefix_rows_0_98_only": true,
+    "meta_four_fold_residual": true,
+    "c768_development_reused": true,
+    "screen_confirm_seed19_submission_closed": true
+  },
+  "missing_evidence": [
+    "synthetic tests not yet run for this freeze",
+    "native shared/R32 parity not yet run",
+    "real Base/Meta fits and C768-D predictions not yet produced"
+  ],
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_membership_sha256": "921bb02ac431fb88f04a73e0516b30cead6cb5a7b340b96eeb3033ea4618a420"
+}
