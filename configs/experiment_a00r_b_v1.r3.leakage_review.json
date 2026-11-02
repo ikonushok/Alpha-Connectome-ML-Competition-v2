@@ -1,0 +1,20 @@
+{
+  "schema": "a00r_b_static_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "scope": "pre-run freeze review",
+  "freeze_sha256": "c8ec4525e8a97266a6686e712f30e22069b2074113678040ee61c66c2764450d",
+  "checks": {
+    "whole_sequence_base_meta": true,
+    "meta_four_folds_preserved": true,
+    "base_meta_u512_disjoint": true,
+    "a00_oof_reused_by_sha": true,
+    "a01_exact_u512_prerequisite_bound": true,
+    "only_two_final_rstd_heads": true,
+    "predicted_scale_and_causal_warmup_frozen": true,
+    "screen_confirm_seed19_a04_a05f_closed": true
+  },
+  "missing_evidence": [
+    "A00R-B final checkpoints/native parity",
+    "A00R-B exact U512 predictions"
+  ]
+}

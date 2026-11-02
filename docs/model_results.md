@@ -57,6 +57,7 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | [L08: LIN + residual-GRU8](../artifacts/runs/universal_compare_u512_20261102/result.json) | U512 | 0,411894 | 0,421864 | **0,416879** | **+0,003640** | Сопоставимый результат; paired 95% CI Δ к контролю [-0,001807; +0,009092] |
 | [LightGBM + GRU17, 50/50](../artifacts/runs/universal_compare_u512_20261102/result.json) | U512 | 0,405161 | 0,421318 | **0,413240** | **0,000000** | Единственный контроль |
 | [A10L-NOE: LightGBM-R без E](../artifacts/runs/residual_lgb_a10l_20261102_r2/benchmark/attempt_001/result.json) | U512 | 0,404298 | 0,412021 | **0,408160** | **-0,005080** | Сопоставимый результат; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,011865; +0,001529] |
+| [A00R-B: final R-STD benchmark](../artifacts/runs/a00r_b_20261102/result.json) | U512 | 0,396476 | 0,414819 | **0,405648** | **−0,007592** | Сопоставимый development-результат; paired 95% CI Δ к контролю [−0,015120; −0,000214] |
 | [LightGBM + GRU19, 50/50](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,394415 | 0,416751 | **0,405583** | **−0,007656** | Сопоставимый результат |
 | [Ridge X1 + GRU17, 50/50](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,399631 | 0,409446 | **0,404538** | **−0,008701** | Сопоставимый результат |
 | [A03: Нулевой старт R](../artifacts/runs/zero_residual_a03_20261102/benchmark/result.json) | U512 | 0,397660 | 0,408544 | **0,403102** | **-0,010138** | Сопоставимый результат; Meta-gate fail; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,017153; -0,002521] |
@@ -158,7 +159,6 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | A12L-NOE: G LightGBM без специалистов | U512 · план | — | — | — | — | Запланирован |
 | A12C: G CatBoost + E из A11C | U512 · план | — | — | — | — | Запланирован |
 | A12C-NOE: G CatBoost без специалистов | U512 · план | — | — | — | — | Запланирован |
-| A00R-B: final R-STD benchmark | U512 · план | — | — | — | — | Запланирован |
 | C1: A02 fine-tune + R* | U512 · план | — | — | — | — | Условно запланирован |
 | C2: лучший A06/A07 + R* | U512 · план | — | — | — | — | Условно запланирован |
 | C3: лучший A11L/A11C + R* | U512 · план | — | — | — | — | Условно запланирован |

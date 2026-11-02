@@ -1,0 +1,27 @@
+{
+  "schema": "a00r_b_static_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L0",
+  "scope": "static config/code/freeze consistency only",
+  "freeze_sha256": "5086d76f18f520a4a5d27b6f3af171cbc20ed78b4b965e9f2ce4f0f649fe42a5",
+  "tests": {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a00r_b_policy tests/test_research_a00r_b.py tests/test_research_parallel.py -k \"not retries_transient_process_detail_race\"",
+    "tests_passed": 22,
+    "exit_code": 0,
+    "a01_prerequisite_verified": true,
+    "excluded_concurrent_uncommitted_test": "test_system_snapshot_retries_transient_process_detail_race",
+    "data_opened": false,
+    "fit_or_scoring_run": false
+  },
+  "claims_supported": [
+    "A00 OOF is SHA-reused",
+    "A01 prerequisite is complete exact U512",
+    "resource policy starts only the A00R-B final/benchmark stages"
+  ],
+  "missing_evidence": [
+    "fit",
+    "native parity",
+    "exact U512 metric",
+    "publication"
+  ]
+}

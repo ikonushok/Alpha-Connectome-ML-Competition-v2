@@ -1,0 +1,87 @@
+[experiment]
+id = "a00r_b_final_rstd_u512_v1"
+status = "specified_pending_a01_prerequisite_freeze"
+seed = 17
+recipe = "A00R-B"
+user_command = "Выполни A00R-B: final R-STD benchmark без повтора готового A00 OOF. Используй A01 только после появления совместимого U512-clean evidence и SHA binding; если prerequisite ещё идёт, жди его и не дублируй. Получи exact U512 result либо честный blocker. Не запускай A04/A05F или другие рецепты."
+
+[reuse]
+a00_root = "artifacts/runs/global_scale_specialists_residual_20261101"
+a00_oof = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/result.json"
+a00_meta_predictions = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions"
+a00_scaler = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz"
+a00_split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+a00_folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+a00_manifest = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/artifact_manifest.json"
+a01_root = "artifacts/runs/shared_a06_a07_20261102"
+a01_result = "artifacts/runs/shared_a06_a07_20261102/A01/u512/result.json"
+a01_completion = "artifacts/runs/shared_a06_a07_20261102/A01/u512/completion.json"
+a01_final_completion = "artifacts/runs/shared_a06_a07_20261102/A01/final/completion.json"
+a01_orchestration = "scripts/complete_a01.py"
+refit_oof = false
+refit_base_models = false
+
+[membership]
+base_sequences = 6144
+meta_sequences = 2048
+fold_count = 4
+fold_sequences = 512
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+
+[recipe]
+family = "gru"
+heads = 2
+input_size = 120
+hidden_size = 32
+layers = 2
+epochs = 3
+seed = 17
+dtype = "float32"
+optimizer = "AdamW"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay = 0.0001
+amsgrad = false
+foreach = false
+fused = false
+batch_sequences = 8
+chunk_steps = 256
+gradient_clip = 1.0
+checkpoint = "fixed final epoch3"
+inputs = "Base-scaled raw112 + predicted scale one-hot4 + clipped G2 + clipped selected E2"
+targets = "clipped original target minus clipped G"
+weights = "abs(clipped original target) / all-Meta mean"
+warmup = "scale4 and E2 zero rows0..98; all 20000 rows advance state"
+final_formula = "clip(float32(clip(G)+R-STD),-2,2)"
+
+[comparison]
+name = "U512"
+binding = "configs/universal_compare_u512.json"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+sequence_count = 512
+processed_rows = 10240000
+scored_rows = 10189312
+development_reused = true
+independent_holdout_claim = false
+control_directory = "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17"
+control_recipe = "LightGBM + GRU17, 50/50"
+control_mean = 0.41323955166275517
+a01_control_variant = "A01"
+
+[resources]
+policy = "configs/experiment_a00r_b_resources_v1.json"
+evidence = "artifacts/runs/a00r_b_20261102"
+common_document_policy = "configs/parallel_workers_v1.json"
+
+[scope]
+final_rstd_permission = true
+u512_scoring_permission = true
+screen_permission = false
+independent_confirm_permission = false
+seed19_permission = false
+submission_permission = false
+a04_permission = false
+a05f_permission = false
+other_recipe_permission = false

@@ -1,0 +1,93 @@
+{
+  "schema": "parallel_workers_v1",
+  "execution_enabled": true,
+  "enforce_time_budgets": false,
+  "block_foreign_python": false,
+  "time_budget_role": "planning and cumulative reporting only; no scientific timeout",
+  "validation_status": "passed_synthetic_validation_and_a01_prerequisite",
+  "validation_evidence": {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a00r_b_policy tests/test_research_a00r_b.py tests/test_research_parallel.py -k \"not retries_transient_process_detail_race\"",
+    "tests_passed": 22,
+    "exit_code": 0,
+    "a01_prerequisite_verified": true,
+    "excluded_concurrent_uncommitted_test": "test_system_snapshot_retries_transient_process_detail_race",
+    "data_opened": false,
+    "fit_or_scoring_run": false
+  },
+  "authorization": {
+    "scope": ["A00R-B", "final_R-STD", "native_parity", "exact_U512", "model_results_update"],
+    "scientific_freeze_required": true,
+    "screen_permission": false,
+    "independent_confirm_permission": false,
+    "submission_permission": false
+  },
+  "registry_directory": "artifacts/coordination/a00r_b_v1_r2",
+  "limits": {
+    "max_workers": 1,
+    "max_gpu_workers": 1,
+    "max_cpu_threads": 4,
+    "max_ram_bytes": 8589934592,
+    "max_vram_bytes": 4294967296,
+    "max_owned_disk_bytes": 9663676416,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368,
+    "health_poll_seconds": 5,
+    "lock_timeout_seconds": 10
+  },
+  "cumulative_budget": {
+    "expected_gpu_seconds": 3600,
+    "expected_cpu_seconds": 100800,
+    "expected_wall_seconds": 100800,
+    "max_gpu_seconds": 7200,
+    "max_cpu_seconds": 219600,
+    "max_wall_seconds": 201600,
+    "reserve_gpu_seconds": 1800,
+    "reserve_cpu_seconds": 93600,
+    "protected_completion_cpu_seconds": 7200
+  },
+  "workers": {
+    "a00r_b": {
+      "thread_id": "01a19b92-4e55-7740-a9b6-6f911bfdd4bc",
+      "allowed_experiments": ["A00R-B"],
+      "cpu_threads": 4,
+      "max_ram_bytes": 8589934592,
+      "max_vram_bytes": 4294967296,
+      "max_disk_bytes": 8589934592,
+      "output_directory": "artifacts/runs/a00r_b_20261102",
+      "stages": {
+        "final": {
+          "expected_gpu_seconds": 3600,
+          "expected_cpu_seconds": 14400,
+          "expected_wall_seconds": 7200,
+          "max_gpu_seconds": 7200,
+          "max_cpu_seconds": 36000,
+          "max_wall_seconds": 14400,
+          "reserve_gpu_seconds": 1800,
+          "reserve_cpu_seconds": 7200,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "benchmark": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 86400,
+          "expected_wall_seconds": 93600,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 183600,
+          "max_wall_seconds": 187200,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 86400,
+          "protected_completion_cpu_seconds": 3600
+        }
+      }
+    }
+  },
+  "contracts": {
+    "technical_lease_is_not_fit_permission": true,
+    "comparison_name": "U512",
+    "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+    "no_oof_refit": true,
+    "allowed_new_fits": ["A00R-B/R0 final Meta", "A00R-B/R1 final Meta"],
+    "forbidden_recipes": ["A04", "A05F"]
+  }
+}
