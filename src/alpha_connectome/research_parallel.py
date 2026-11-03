@@ -312,12 +312,19 @@ def system_snapshot(directory):
             except OSError:
                 # Process enumeration and detail collection are not atomic.  A
                 # short-lived foreign process may exit between the two without
-                # invalidating telemetry for the live worker.  Re-enumerate so
-                # access failures for a process that is still alive remain a
-                # hard error and cannot silently reap an owned reservation.
-                if process['pid'] in {item['pid'] for item in _windows_processes()}:
-                    raise
-                continue
+                # invalidating telemetry for the live worker.  A terminating
+                # process can also remain listed briefly while OpenProcess is
+                # transiently unavailable, so retry details once.  Persistent
+                # failures for a still-listed process remain hard errors and
+                # cannot silently reap an owned reservation.
+                if process['pid'] not in {item['pid'] for item in _windows_processes()}:
+                    continue
+                try:
+                    process.update(_process_details(process['pid']))
+                except OSError:
+                    if process['pid'] in {item['pid'] for item in _windows_processes()}:
+                        raise
+                    continue
         visible.append(process)
     health['processes'] = visible
     health['host_visibility_confirmed'] = True

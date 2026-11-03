@@ -82,6 +82,42 @@ def test_foreign_python_is_telemetry_but_visibility_is_required(harness):
         pool.acquire('shared', 'A06')
 
 
+def test_system_snapshot_retries_transient_process_detail_race(tmp_path, monkeypatch):
+    from alpha_connectome import research_scale_resources as resources
+
+    processes = [
+        {'pid': 1001, 'parent_pid': 0, 'name': 'python.exe'},
+        {'pid': 3004, 'parent_pid': 1001, 'name': 'python.exe'},
+    ]
+    health = {'ram_available_bytes': 64 * GIB, 'disk_free_bytes': 200 * GIB}
+    calls = {1001: 0, 3004: 0}
+
+    def details(pid):
+        calls[pid] += 1
+        if pid == 3004 and calls[pid] == 1:
+            raise OSError('process telemetry unavailable: 3004')
+        return {'created': str(pid), 'rss_bytes': GIB, 'cpu_seconds': 0.0}
+
+    monkeypatch.setattr(parallel, '_HOST_VISIBILITY_CONFIRMED', True)
+    monkeypatch.setattr(resources, 'windows_health_snapshot', lambda directory: dict(health))
+    monkeypatch.setattr(resources, '_windows_processes', lambda: copy.deepcopy(processes))
+    monkeypatch.setattr(parallel, '_process_details', details)
+
+    snapshot = parallel.system_snapshot(tmp_path)
+
+    assert calls[3004] == 2
+    assert next(item for item in snapshot['processes'] if item['pid'] == 3004)['created'] == '3004'
+
+    def persistent_failure(pid):
+        if pid == 3004:
+            raise OSError('persistent process telemetry failure: 3004')
+        return {'created': str(pid), 'rss_bytes': GIB, 'cpu_seconds': 0.0}
+
+    monkeypatch.setattr(parallel, '_process_details', persistent_failure)
+    with pytest.raises(OSError, match='persistent process telemetry failure: 3004'):
+        parallel.system_snapshot(tmp_path)
+
+
 def test_disabled_policy_does_not_create_coordination_or_evidence(harness):
     config, policy, health, env, process, make_pool = harness
     policy['execution_enabled'] = False

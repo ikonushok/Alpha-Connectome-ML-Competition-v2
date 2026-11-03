@@ -24,6 +24,7 @@ def main() -> int:
     sub.add_parser("status")
     sub.add_parser("freeze")
     sub.add_parser("claim")
+    sub.add_parser("amend-binding")
     run = sub.add_parser("run")
     run.add_argument("action")
     child = sub.add_parser("child")
@@ -31,10 +32,14 @@ def main() -> int:
     child.add_argument("gate")
     child.add_argument("parent_pid", type=int)
     child.add_argument("parent_created")
+    child.add_argument("lease_id")
+    child.add_argument("identity")
+    child.add_argument("cancel")
     args = parser.parse_args()
     if args.command == "child":
         return child_main(args.action, Path(args.gate), args.parent_pid,
-                          args.parent_created)
+                          args.parent_created, args.lease_id, Path(args.identity),
+                          Path(args.cancel))
     if args.command == "freeze":
         print(freeze_resources())
         return 0
@@ -44,6 +49,9 @@ def main() -> int:
         return 0
     if args.command == "claim":
         print(supervisor.claim_lane())
+        return 0
+    if args.command == "amend-binding":
+        print(supervisor.amend_binding())
         return 0
     return supervisor.launch(args.action)
 

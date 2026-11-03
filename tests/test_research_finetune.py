@@ -25,16 +25,16 @@ def test_inspect_binds_original_split_g0_and_exact_u512_without_data():
 
 def test_plan_is_predeclared_and_negative_meta_cannot_prune():
     plan = ft.training_plan()
-    assert [item["role"] for item in plan["base"]] == ["E1", "E2", "E3", "E4", "G+"]
-    assert len(plan["oof"]) == 16
-    assert len(plan["final"]) == 4
-    assert plan["fit_count"] == 25
+    assert [item["role"] for item in plan["base"]] == ["E1", "E2", "E3", "E4"]
+    assert len(plan["oof"]) == 8
+    assert len(plan["final"]) == 2
+    assert plan["fit_count"] == 14
     assert plan["negative_meta_does_not_prune"] is True
-    assert plan["u512"] == ["A02-FT", "A02-GPLUS-NOE"]
-    assert {item["variant"] for item in plan["oof"]} == {"A02-FT", "A02-GPLUS-NOE"}
+    assert plan["u512"] == ["A02-FT"]
+    assert {item["variant"] for item in plan["oof"]} == {"A02-FT"}
     assert {(item["fold"], item["variant"], item["head"]) for item in plan["oof"]} == {
         (fold, variant, head) for fold in range(4)
-        for variant in ("A02-FT", "A02-GPLUS-NOE") for head in (0, 1)}
+        for variant in ("A02-FT",) for head in (0, 1)}
 
 
 def test_finetune_starts_from_exact_g0_with_fresh_optimizer():
@@ -134,6 +134,7 @@ def test_live_admission_consumes_atomic_reservation_and_health(monkeypatch, tmp_
         "lease_id": lease_id, "pid": os.getpid(), "created": created,
         "boot_id": boot_id, "sequence": 1, "observed_epoch": time.time(),
         "host_visibility_confirmed": True,
+        "resource_limits_mode": "admission_headroom_live_telemetry",
         "observed_utc": datetime.now(timezone.utc).isoformat(),
         "aggregate": {"workers": 3, "cpu_threads": 16,
                       "worker_ram_bytes": cfg["max_actual_worker_ram_bytes"],
@@ -156,8 +157,7 @@ def test_live_admission_consumes_atomic_reservation_and_health(monkeypatch, tmp_
     current = json.loads(health.read_text(encoding="utf-8"))
     current["aggregate"]["cpu_threads"] = 17
     health.write_text(json.dumps(current), encoding="utf-8")
-    with pytest.raises(RuntimeError, match="ceiling"):
-        admission.check()
+    admission.check()
 
 
 def test_supervisor_resource_freeze_binding_is_accepted_by_consumer(monkeypatch, tmp_path):
@@ -191,6 +191,7 @@ def test_supervisor_resource_freeze_binding_is_accepted_by_consumer(monkeypatch,
         "lease_id": lease_id, "pid": os.getpid(), "created": created,
         "boot_id": boot_id, "sequence": 1, "observed_epoch": time.time(),
         "host_visibility_confirmed": True,
+        "resource_limits_mode": "admission_headroom_live_telemetry",
         "aggregate": {"workers": 3, "cpu_threads": 16,
                       "worker_ram_bytes": cfg["max_actual_worker_ram_bytes"],
                       "device_used_vram_bytes": cfg["max_device_used_vram_bytes"],
@@ -207,6 +208,7 @@ def test_supervisor_resource_freeze_binding_is_accepted_by_consumer(monkeypatch,
         "coordinator_code_review": "approved", "lease_id": lease_id,
         "pid": os.getpid(), "created": created, "boot_id": boot_id,
         "minimum_health_sequence": 1,
+        "resource_limits_mode": "admission_headroom_live_telemetry",
         "aggregate_ceiling": {"workers": cfg["max_workers"],
             "cpu_threads": cfg["max_cpu_threads"],
             "worker_ram_bytes": cfg["max_actual_worker_ram_bytes"],

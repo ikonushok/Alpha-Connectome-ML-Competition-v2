@@ -1,0 +1,37 @@
+{
+  "schema": "finetune_a02_lane_transfer_v1",
+  "status": "transferred",
+  "coordinator_thread_id": "01a19959-9aa9-74e3-8ead-b1a3c4c77451",
+  "host_id": "local",
+  "source_worker_id": "zero_a03",
+  "destination_worker_id": "finetune_a02",
+  "a03_manifest_sha256": "57e82768e36949a5122328114c2f7e3b4799ee3a494e438510478866de1ccf87",
+  "a03_publication_sha256": "c4912b252daf9641c22a87adf0eed9bbfc1fc8238c3310a636482167b7846aa5",
+  "a03_files_sha256": "bd92caadced407051e4ca8cd4f37844587aa53d6eabaf48f75e78d7b6ca35b62",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "resource_freeze_sha256": "9f75853021db5ad1ad4f598b626ab4def2f8b97a63eb9eace8fcd3c49603e224",
+  "scientific_freeze_sha256": "8d82a4fcbdc1f114052d7c1d0c24004edcd5b925bb34b09759411ef343fb62eb",
+  "scientific_authorization_sha256": "1803fbbd237927b6cdbc09e1048b38136a971e13faeea1143c6e3beb77e09af9",
+  "coordinator_code_review": "approved",
+  "review_verdict": "PASS_WITH_RISKS",
+  "review_evidence": "A02-FT-only r26/resource-r24 binds the R32-capable native_gru_v2 library and build by exact SHA. The preserved first OOF checkpoint passed the replacement DLL at 20000 steps with max output error 1.1920928955078125e-06; no refit is permitted.",
+  "stop_at_handoff_ack": {
+    "owner_thread_id": "01a19a2c-44f7-7af2-b020-4eba1e34a3b8",
+    "message_sha256": "7dd9cffc1ad3733e790e266dbd4a6ffef93b0e6a7050c1b2091eaada06abd04d"
+  },
+  "ack_receipt": "artifacts/coordination/finetune_a02/source_owner_ack.json",
+  "authority": "user explicitly approved the exact compatible R32 native-library config fix and continuation",
+  "scope": "Reuse the preserved fold0/A02-FT/head0 checkpoint without refit, commit its parity with native_gru_v2, then continue the unchanged A02-FT-only OOF/final/U512 pipeline.",
+  "risks": [
+    "U512 is a reused development benchmark",
+    "The remaining seven OOF and two final fits have not yet completed",
+    "Every future checkpoint must independently pass the same fixed native parity gate"
+  ],
+  "supersedes_policy_sha256": "41b33b811e9bd73f744ddbed31723740934eeca74ddbd7b0a45315ba133bd77b",
+  "supersedes_transfer_sha256": "332d276c67c71378cf161356df31f522c4318890ddf5a5fddc5a66d94273f5d8",
+  "amendment_reason": "user-approved compatible R32 native-library binding after the first OOF checkpoint exposed the stale ABI",
+  "numerical_implementation_changed": false,
+  "scientific_recipe_changed": false,
+  "candidate_coverage_changed": false,
+  "native_implementation_binding_changed": true
+}

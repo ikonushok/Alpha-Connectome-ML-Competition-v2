@@ -143,6 +143,73 @@ def test_adamw_groups_and_one_step_match_independent_formula():
             assert optimizer.state[parameter]["step"].item() == 1
 
 
+def test_stable_gradient_clip_handles_finite_float32_norm_overflow():
+    parameters = [nn.Parameter(torch.zeros(4)), nn.Parameter(torch.zeros(4))]
+    for index, parameter in enumerate(parameters):
+        parameter.grad = torch.full_like(parameter, (-1.0 if index else 1.0) * 1e23)
+    assert torch.isinf(torch.linalg.vector_norm(
+        torch.stack([torch.linalg.vector_norm(parameter.grad) for parameter in parameters])
+    ))
+
+    norm = neural.clip_grad_norm_stable_(parameters, 1.0, norm_type=2.0)
+
+    assert norm == pytest.approx(8 ** 0.5 * 1e23, rel=1e-7)
+    clipped = torch.cat([parameter.grad.double() for parameter in parameters])
+    assert torch.linalg.vector_norm(clipped).item() == pytest.approx(1.0, rel=1e-6)
+
+
+def test_stable_gradient_clip_remains_fail_closed_for_nonfinite_gradient():
+    parameter = nn.Parameter(torch.zeros(2))
+    parameter.grad = torch.tensor([1.0, float("inf")])
+    with pytest.raises(RuntimeError, match="non-finite"):
+        neural.clip_grad_norm_stable_([parameter], 1.0, norm_type=2.0)
+
+
+def test_scaled_gradient_clip_matches_original_unscaled_clipping():
+    unscaled = nn.Parameter(torch.zeros(4))
+    scaled = nn.Parameter(torch.zeros(4))
+    unscaled.grad = torch.tensor([3.0, -4.0, 12.0, -5.0])
+    backward_scale = 2.0 ** -16
+    scaled.grad = unscaled.grad * backward_scale
+
+    expected_norm = neural.clip_grad_norm_stable_([unscaled], 2.0)
+    actual_norm = neural.clip_grad_norm_stable_(
+        [scaled], 2.0, gradient_scale=backward_scale,
+    )
+
+    assert actual_norm == pytest.approx(expected_norm)
+    torch.testing.assert_close(scaled.grad, unscaled.grad)
+
+
+def test_train_epoch_retries_nonfinite_backward_with_power_of_two_scale(monkeypatch):
+    store = SyntheticStore({7: sequence(4, warmup=0)})
+    model = build_model()
+    optimizer = neural.make_optimizer(model)
+    original_clip = neural.clip_grad_norm_stable_
+    calls = []
+
+    def fail_first_clip(parameters, max_norm, *, norm_type=2.0, gradient_scale=1.0):
+        calls.append(gradient_scale)
+        if gradient_scale == 1.0:
+            raise RuntimeError("L2 gradient norm is non-finite")
+        return original_clip(
+            parameters, max_norm, norm_type=norm_type, gradient_scale=gradient_scale,
+        )
+
+    monkeypatch.setattr(neural, "clip_grad_norm_stable_", fail_first_clip)
+    result = neural.train_epoch(
+        store, model, optimizer, [7], device="cpu", batch_sequences=1,
+        chunk_steps=4, expected_steps=4, warmup_steps=0,
+    )
+
+    assert calls == [1.0, 2.0 ** -16]
+    assert result["optimizer_steps"] == 1
+    assert result["backward_nonfinite_attempts"] == 1
+    assert result["backward_recovered_steps"] == 1
+    assert result["minimum_backward_scale"] == 2.0 ** -16
+    assert result["backward_scale_counts"][str(2.0 ** -16)] == 1
+
+
 def test_store_provenance_rejects_scaler_drift_and_open_compare():
     with tempfile.TemporaryDirectory(prefix=".neural-test-", dir=neural.ROOT) as scratch:
         root = Path(scratch).resolve()

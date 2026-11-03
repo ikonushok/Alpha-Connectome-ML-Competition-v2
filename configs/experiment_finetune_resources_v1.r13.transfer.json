@@ -1,0 +1,33 @@
+{
+  "schema": "finetune_a02_lane_transfer_v1",
+  "status": "transferred",
+  "coordinator_thread_id": "01a19959-9aa9-74e3-8ead-b1a3c4c77451",
+  "host_id": "local",
+  "source_worker_id": "zero_a03",
+  "destination_worker_id": "finetune_a02",
+  "a03_manifest_sha256": "57e82768e36949a5122328114c2f7e3b4799ee3a494e438510478866de1ccf87",
+  "a03_publication_sha256": "c4912b252daf9641c22a87adf0eed9bbfc1fc8238c3310a636482167b7846aa5",
+  "a03_files_sha256": "bd92caadced407051e4ca8cd4f37844587aa53d6eabaf48f75e78d7b6ca35b62",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "resource_freeze_sha256": "fc24c35d226514baaca38d47eb982677a7b545a4851358b1aab0d29834f250e0",
+  "scientific_freeze_sha256": "526df0bbcced148c125d963f40a86f8fe7f84109579451b02f24613c364ee046",
+  "scientific_authorization_sha256": "e514e578f35d1d39a7f2eba2b6918f7651be2043249e96fae977eeb7b291da17",
+  "coordinator_code_review": "approved",
+  "review_verdict": "PASS_WITH_RISKS",
+  "review_evidence": "A02-FT-only r27/resource-r25 changes only the publisher binding to the existing canonical eight-column model-results table; completed U512 evidence is unchanged.",
+  "stop_at_handoff_ack": {
+    "owner_thread_id": "01a19a2c-44f7-7af2-b020-4eba1e34a3b8",
+    "message_sha256": "7dd9cffc1ad3733e790e266dbd4a6ffef93b0e6a7050c1b2091eaada06abd04d"
+  },
+  "ack_receipt": "artifacts/coordination/finetune_a02/source_owner_ack.json",
+  "authority": "user explicitly approved the exact eight-column publisher fix",
+  "scope": "Publish the already completed exact U512 A02-FT-only result without rerunning fit, predictions or scoring.",
+  "risks": ["U512 is a reused development benchmark", "publication must preserve exactly one canonical results table"],
+  "supersedes_policy_sha256": "93943ee07c1b4e673c8ac3d4517a7ef5f2c9a5880003f97e055b2ec6ea02d6f5",
+  "supersedes_transfer_sha256": "0e47cc529a381062ab6f87ffc39bd731bd3493b2aca8f3cec3e6fda5778a9465",
+  "amendment_reason": "user-approved publisher-only correction for the canonical eight-column results table",
+  "numerical_implementation_changed": false,
+  "scientific_recipe_changed": false,
+  "candidate_coverage_changed": false,
+  "publisher_binding_changed": true
+}

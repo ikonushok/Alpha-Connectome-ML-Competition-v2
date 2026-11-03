@@ -52,6 +52,7 @@ from datetime import datetime, timezone
 import hashlib
 import inspect
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -73,6 +74,9 @@ EVIDENCE_ROOT = ROOT / "artifacts" / "runs" / "research_20261101"
 MSE_NEURAL_DESCRIPTION = (
     "sum_k sum_valid_rows((raw_output_k - clipped_target_k)^2) / "
     "(2 * valid_rows_in_batch)"
+)
+BACKWARD_RETRY_SCALES = tuple(
+    2.0 ** -exponent for exponent in (0, 16, 32, 48, 64, 80, 96)
 )
 
 
@@ -274,6 +278,9 @@ def train_epoch(
         raise ValueError("model.context_steps must be a nonnegative integer")
     model.train()
     rows = scored_rows = updates = empty_chunks = 0
+    backward_nonfinite_attempts = backward_recovered_steps = 0
+    minimum_backward_scale = 1.0
+    backward_scale_counts = {str(scale): 0 for scale in BACKWARD_RETRY_SCALES}
     loss_sum = max_gradient_norm = 0.0
     started = time.perf_counter()
     for offset in range(0, len(ordered_ids), batch_sequences):
@@ -308,23 +315,91 @@ def train_epoch(
             if loss is None:
                 empty_chunks += 1
                 continue
-            loss.backward()
-            norm = nn.utils.clip_grad_norm_(
-                model.parameters(), gradient_norm_clip, norm_type=gradient_norm_type,
-                error_if_nonfinite=True, foreach=False,
-            )
-            max_gradient_norm = max(max_gradient_norm, float(norm.item()))
+            loss_value = float(loss.detach().item())
+            norm = None
+            selected_scale = None
+            for attempt, backward_scale in enumerate(BACKWARD_RETRY_SCALES):
+                optimizer.zero_grad(set_to_none=True)
+                scaled_loss = loss if backward_scale == 1.0 else loss * backward_scale
+                scaled_loss.backward(retain_graph=attempt < len(BACKWARD_RETRY_SCALES) - 1)
+                try:
+                    norm = clip_grad_norm_stable_(
+                        model.parameters(), gradient_norm_clip,
+                        norm_type=gradient_norm_type, gradient_scale=backward_scale,
+                    )
+                except RuntimeError as error:
+                    if str(error) != "L2 gradient norm is non-finite":
+                        raise
+                    backward_nonfinite_attempts += 1
+                    continue
+                selected_scale = backward_scale
+                break
+            if selected_scale is None or norm is None:
+                raise RuntimeError("L2 gradient norm remains non-finite after backward retries")
+            backward_scale_counts[str(selected_scale)] += 1
+            minimum_backward_scale = min(minimum_backward_scale, selected_scale)
+            if selected_scale < 1.0:
+                backward_recovered_steps += 1
+            max_gradient_norm = max(max_gradient_norm, norm)
             optimizer.step()
             updates += 1
-            loss_sum += float(loss.detach().item()) * count
+            loss_sum += loss_value * count
+            del loss, scaled_loss, prediction, next_state
     return {
         "sequences": len(ordered_ids), "rows": rows, "scored_rows": scored_rows,
         "optimizer_steps": updates, "empty_chunks": empty_chunks,
         "loss_kind": loss_kind,
         loss_kind: loss_sum / scored_rows if scored_rows else None,
         "maximum_preclip_gradient_norm": max_gradient_norm,
+        "backward_nonfinite_attempts": backward_nonfinite_attempts,
+        "backward_recovered_steps": backward_recovered_steps,
+        "minimum_backward_scale": minimum_backward_scale,
+        "backward_scale_counts": backward_scale_counts,
         "wall_seconds": time.perf_counter() - started,
     }
+
+
+@torch.no_grad()
+def clip_grad_norm_stable_(
+    parameters, max_norm: float, *, norm_type: float = 2.0,
+    gradient_scale: float = 1.0,
+) -> float:
+    """Clip finite gradients using a float64 L2 reduction.
+
+    The frozen neural recipes use an L2 norm. Reducing squared float32
+    gradients in float32 can overflow even when every gradient is finite, so
+    the norm alone is promoted; gradients and the optimizer remain float32.
+    """
+    maximum = float(max_norm)
+    order = float(norm_type)
+    applied_scale = float(gradient_scale)
+    if not math.isfinite(maximum) or maximum < 0:
+        raise ValueError("max_norm must be finite and nonnegative")
+    if order != 2.0:
+        raise ValueError("stable gradient clipping supports only the frozen L2 norm")
+    if not math.isfinite(applied_scale) or not 0.0 < applied_scale <= 1.0:
+        raise ValueError("gradient_scale must be finite and in (0, 1]")
+    gradients = [parameter.grad for parameter in parameters if parameter.grad is not None]
+    component_norms = []
+    for gradient in gradients:
+        values = gradient.coalesce().values() if gradient.is_sparse else gradient
+        component_norms.append(float(torch.linalg.vector_norm(
+            values.detach(), ord=2, dtype=torch.float64,
+        ).item()))
+    scaled_norm = math.hypot(*component_norms)
+    if not math.isfinite(scaled_norm):
+        raise RuntimeError("L2 gradient norm is non-finite")
+    if scaled_norm == 0.0 and any(torch.count_nonzero(
+            gradient.coalesce().values() if gradient.is_sparse else gradient
+    ).item() for gradient in gradients):
+        raise RuntimeError("L2 gradient norm underflowed after backward scaling")
+    total_norm = scaled_norm / applied_scale
+    if not math.isfinite(total_norm):
+        raise RuntimeError("L2 gradient norm is non-finite")
+    scale = min(maximum / (total_norm + 1e-6), 1.0) / applied_scale
+    for gradient in gradients:
+        gradient.mul_(scale)
+    return total_norm
 
 
 def _host_memory() -> dict:

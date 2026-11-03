@@ -5,19 +5,25 @@ import json
 from pathlib import Path
 import threading
 import os
+import subprocess
+import time
 
 import pytest
 
 from alpha_connectome.research import canonical_hash, file_hash
 from alpha_connectome.research_finetune_resources import (
     AdmissionDenied,
+    ChildJob,
     FREEZE as RESOURCE_FREEZE,
     FinetuneSupervisor,
+    POLICY as RESOURCE_POLICY,
+    ROOT,
     ResourceViolation,
     _digest,
     validate_health_record,
     verify_full_own_journal,
 )
+from alpha_connectome.research_parallel import _descendants, _process_details, system_snapshot
 
 
 GIB = 1024**3
@@ -63,10 +69,13 @@ def fixture_root(tmp_path: Path, *, execution=True, v1_leases=None, v2_leases=No
     policy = {
         "schema": "finetune_a02_resources_v1", "execution_enabled": execution,
         "timeouts_enabled": False, "evict_foreign_processes": False,
+        "resource_limits_mode": "admission_headroom_live_telemetry",
         "one_fit_per_process": True, "health_freshness_seconds": 15,
         "lock_timeout_seconds": 2,
         "coordinator_thread_id": "01a19959-9aa9-74e3-8ead-b1a3c4c77451",
         "host_id": "local", "transfer_artifact": "configs/transfer.json",
+        "scientific_freeze": "configs/scientific-freeze.json",
+        "scientific_authorization": "configs/scientific-authorization.json",
         "source_lane": {"worker_id": "zero_a03", "policy": "configs/parallel_queue_v2.json",
             "registry_directory": "artifacts/coordination/parallel_queue_v2",
             "evidence_directory": "artifacts/runs/zero_residual_a03_20261102",
@@ -98,6 +107,8 @@ def fixture_root(tmp_path: Path, *, execution=True, v1_leases=None, v2_leases=No
             "artifacts/runs/finetune_a02_20261102"]}
     policy_path = root / "configs/resources.json"
     write(policy_path, policy)
+    write(root / policy["scientific_freeze"], {})
+    write(root / policy["scientific_authorization"], {})
     (root / "configs" / RESOURCE_FREEZE.name).write_text("{}")
     return root, policy_path, policy
 
@@ -135,6 +146,10 @@ def complete_a03(root: Path, policy: dict):
         "comparison_membership_sha256": U512,
         "resource_freeze_sha256": file_hash(resource_freeze),
         "coordinator_code_review": "approved",
+        "amendment_reason": "test append-only binding revision",
+        "numerical_implementation_changed": False,
+        "scientific_recipe_changed": True,
+        "candidate_coverage_changed": True,
         "stop_at_handoff_ack": {"owner_thread_id": "a03-owner", "message_sha256": "a" * 64}}
     write(root / policy["transfer_artifact"], transfer)
 
@@ -143,6 +158,16 @@ def supervisor(root, policy_path, health=None, **kwargs):
     return FinetuneSupervisor(policy_path, root=root,
                               snapshot=(lambda: health or snapshot()),
                               validate_freeze=False, **kwargs)
+
+
+def handshaking_popen(root: Path, child):
+    def start(command, **_kwargs):
+        lease_id, identity_relative = command[-3], command[-2]
+        write(root / identity_relative, {
+            "schema": "finetune_a02_child_identity_v1", "lease_id": lease_id,
+            "pid": child.pid, "created": "child"})
+        return child
+    return start
 
 
 def test_old_a03_gap_without_close_or_transfer_is_denied(tmp_path):
@@ -199,6 +224,35 @@ def test_fresh_snapshot_is_taken_after_all_locks(tmp_path):
     holder["s"].claim_lane()
 
 
+def test_binding_amendment_is_append_only_and_requires_closed_child(tmp_path):
+    root, policy_path, policy = fixture_root(tmp_path)
+    complete_a03(root, policy)
+    old_supervisor = supervisor(root, policy_path)
+    old_lane = old_supervisor.claim_lane()
+    old_policy_sha = file_hash(policy_path)
+    old_transfer_sha = old_lane["transfer_sha256"]
+
+    new_policy = dict(policy)
+    new_policy["transfer_artifact"] = "configs/transfer-r2.json"
+    write(policy_path, new_policy)
+    old_transfer = json.loads((root / policy["transfer_artifact"]).read_text())
+    new_transfer = {**old_transfer,
+        "supersedes_policy_sha256": old_policy_sha,
+        "supersedes_transfer_sha256": old_transfer_sha}
+    write(root / new_policy["transfer_artifact"], new_transfer)
+
+    amended = supervisor(root, policy_path).amend_binding()
+    assert amended["transfer_sha256"] == file_hash(root / new_policy["transfer_artifact"])
+    status = supervisor(root, policy_path).status()
+    assert status["lane"]["transfer_sha256"] == amended["transfer_sha256"]
+    assert status["active"] is None
+    assert status["journal"]["sequence"] == 2
+    state = json.loads((root / new_policy["own"]["registry_directory"]
+                        / "state.json").read_text())
+    assert state["events"][-1]["reason"] == "test append-only binding revision"
+    assert state["events"][-1]["scientific_recipe_changed"] is True
+
+
 def test_concurrent_supervisors_have_one_winner_and_barrier_precedes_admission(tmp_path):
     root, policy_path, policy = fixture_root(tmp_path)
     complete_a03(root, policy)
@@ -213,10 +267,13 @@ def test_concurrent_supervisors_have_one_winner_and_barrier_precedes_admission(t
                 self.returncode = 0
                 return 0
             return None
+        def wait(self): self.done = True; self.returncode = 0; return 0
         def terminate(self): self.done = True; self.returncode = 73
     child = Child()
     class Job:
-        def usage(self): return {"peak_ram_bytes": 1, "active_processes": 1}
+        def usage(self):
+            return {"peak_ram_bytes": 1,
+                    "active_processes": 0 if child.done else 1}
         def terminate(self, *_a): child.terminate()
         def close(self): pass
     processes = [{"pid": os.getpid(), "created": "parent", "parent_pid": 1,
@@ -225,7 +282,7 @@ def test_concurrent_supervisors_have_one_winner_and_barrier_precedes_admission(t
                   "rss_bytes": 1}]
     def make_child(*_a, **_k):
         assert not admission_path.exists()
-        return child
+        return handshaking_popen(root, child)(*_a, **_k)
     def make_job(*_a):
         assert not admission_path.exists()
         return Job()
@@ -248,7 +305,7 @@ def test_concurrent_supervisors_have_one_winner_and_barrier_precedes_admission(t
     assert first.status()["active"] is None
 
 
-def test_v1_two_workers_fit_envelope_and_third_is_denied_without_eviction(tmp_path):
+def test_v1_headroom_is_prestart_gate_but_live_telemetry(tmp_path):
     two = {str(i): {"pid": i, "created": str(i), "closed": False,
                     "cpu_threads": threads}
            for i, threads in ((1, 4), (2, 8))}
@@ -259,8 +316,11 @@ def test_v1_two_workers_fit_envelope_and_third_is_denied_without_eviction(tmp_pa
     assert aggregate["cpu_threads"] == 12
     three = [*two.values(), {"pid": 3, "created": "3", "closed": False,
                              "cpu_threads": 1}]
-    with pytest.raises(AdmissionDenied):
+    with pytest.raises(AdmissionDenied, match="pre-start"):
         s._validate_health(snapshot(), three, reserve=True)
+    observed = s._validate_health(snapshot(), three, reserve=False)
+    assert observed["workers"] == 3 and observed["cpu_threads"] == 13
+    assert "v1_open_workers" in observed["resource_warnings"]
     assert all(not entry["closed"] for entry in two.values())
 
 
@@ -268,11 +328,15 @@ def test_v1_two_workers_fit_envelope_and_third_is_denied_without_eviction(tmp_pa
     {"ram_available_bytes": 7 * GIB}, {"gpu_free_bytes": 1 * GIB},
     {"disk_free_bytes": 31 * GIB}, {"gpu_free_bytes": 3 * GIB},
 ])
-def test_resource_floors_and_reservation_are_fail_closed(tmp_path, change):
+def test_resource_floors_are_recorded_without_blocking(tmp_path, change):
     root, policy_path, _ = fixture_root(tmp_path)
     s = supervisor(root, policy_path)
-    with pytest.raises((AdmissionDenied, ResourceViolation)):
+    with pytest.raises(AdmissionDenied, match="pre-start"):
         s._validate_health(snapshot(**change), [], reserve=True)
+    observed = s._validate_health(snapshot(**change), [], reserve=False)
+    assert observed["available_ram_bytes"] == change.get("ram_available_bytes", 30 * GIB)
+    assert observed["free_vram_bytes"] == change.get("gpu_free_bytes", 10 * GIB)
+    assert observed["free_disk_bytes"] == change.get("disk_free_bytes", 100 * GIB)
 
 
 def test_retained_roots_include_lgb_r2_and_count_disk(tmp_path, monkeypatch):
@@ -281,8 +345,9 @@ def test_retained_roots_include_lgb_r2_and_count_disk(tmp_path, monkeypatch):
     s = supervisor(root, policy_path)
     monkeypatch.setattr("alpha_connectome.research_finetune_resources._disk_bytes",
                         lambda path: 20 * GIB)
-    with pytest.raises(ResourceViolation, match="ceiling"):
-        s._validate_health(snapshot(), [], reserve=False)
+    observed = s._validate_health(snapshot(), [], reserve=False)
+    assert observed["owned_disk_bytes"] == len(policy["retained_roots"]) * 20 * GIB
+    assert "owned_disk" in observed["resource_warnings"]
 
 
 def test_tampered_v1_mirror_and_own_hash_chain_are_rejected(tmp_path):
@@ -339,7 +404,7 @@ def test_resource_failure_terminates_only_own_job(tmp_path):
     assert own.terminated == 1 and foreign.terminated == 0
 
 
-def test_job_assignment_failure_terminates_only_barrier_child(tmp_path):
+def test_job_assignment_failure_cancels_barrier_without_pid_signal(tmp_path):
     root, policy_path, policy = fixture_root(tmp_path)
     complete_a03(root, policy)
     class Child:
@@ -355,11 +420,15 @@ def test_job_assignment_failure_terminates_only_barrier_child(tmp_path):
                   "rss_bytes": 1}]
     def fail_job(_pid, _ram):
         raise OSError("job assignment failed")
-    s = supervisor(root, policy_path, snapshot(processes), popen=lambda *_a, **_k: child,
+    s = supervisor(root, policy_path, snapshot(processes),
+                   popen=handshaking_popen(root, child),
                    job_factory=fail_job)
     with pytest.raises(OSError, match="assignment"):
         s.launch("run-next-base")
-    assert child.terminated is True
+    cancel_paths = list((root / "artifacts/coordination/finetune_a02").glob("cancel.*.json"))
+    assert len(cancel_paths) == 1
+    assert json.loads(cancel_paths[0].read_text())["schema"] == "finetune_a02_cancel_v1"
+    assert child.terminated is False
     assert s.status()["active"] is None
     assert s.status()["lane"]["status"] == "held"
 
@@ -384,7 +453,8 @@ def test_failure_after_job_assignment_clears_active_and_keeps_lane(tmp_path, mon
                   "rss_bytes": 1},
                  {"pid": 998, "created": "child", "parent_pid": os.getpid(),
                   "rss_bytes": 1}]
-    s = supervisor(root, policy_path, snapshot(processes), popen=lambda *_a, **_k: child,
+    s = supervisor(root, policy_path, snapshot(processes),
+                   popen=handshaking_popen(root, child),
                    job_factory=lambda *_a: job)
     monkeypatch.setattr(FinetuneSupervisor, "_admission_document",
                         lambda *_a, **_k: {"schema": "test"})
@@ -421,7 +491,7 @@ def test_reservation_commit_failure_preserves_original_error(tmp_path, monkeypat
                  {"pid": child.pid, "created": "child", "parent_pid": os.getpid(),
                   "rss_bytes": 1}]
     s = supervisor(root, policy_path, snapshot(processes),
-                   popen=lambda *_a, **_k: child, job_factory=lambda *_a: Job())
+                   popen=handshaking_popen(root, child), job_factory=lambda *_a: Job())
     import alpha_connectome.research_finetune_resources as resources
     original = resources._atomic_json
     def fail_reservation(path, value):
@@ -442,4 +512,155 @@ def test_journal_verification_accepts_lane_claim_and_lane_persists(tmp_path):
     audited = verify_full_own_journal(s.journal_path)
     assert audited["records"] == 1
     assert s.status()["lane"]["lane_id"] == lane["lane_id"]
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows venv redirector contract")
+def test_windows_real_barrier_child_uses_actual_interpreter_identity(tmp_path):
+    """Real venv redirector -> child_main -> Job -> admission consumer, no data/fit."""
+    from alpha_connectome import research_finetune as ft
+
+    parent = _process_details(os.getpid())
+    gate = tmp_path / "real-child-gate.json"
+    identity_path = tmp_path / "real-child-identity.json"
+    cancel_path = tmp_path / "real-child-cancel.json"
+    admission = tmp_path / "real-child-admission.json"
+    reservation = tmp_path / "real-child-reservation.json"
+    health = tmp_path / "real-child-health.json"
+    resource_freeze = tmp_path / "real-resource-freeze.json"
+    resource_freeze.write_text("{}", encoding="utf-8")
+    expected_health = "artifacts/coordination/finetune_a02/health.json"
+    lease_id, boot_id = "real-windows-child", "real-windows-boot"
+    wrapper = r'''
+import os
+from pathlib import Path
+from alpha_connectome import research_finetune as ft
+
+ft.ADMISSION = Path(os.environ["A02_TEST_ADMISSION"])
+_original_local = ft._local
+_health = Path(os.environ["A02_TEST_HEALTH"])
+ft._local = lambda value: (_health if str(value).replace("\\", "/") ==
+                            "artifacts/coordination/finetune_a02/health.json"
+                            else _original_local(value))
+def _verified_noop():
+    admission = ft.verify_admission()
+    print("A02_CONSUMER_OK", flush=True)
+    return {"verified": admission.authorized, "data_opened": False, "fit": False}
+ft.run_next_base = _verified_noop
+from alpha_connectome import research_finetune_resources as resources
+resources.FREEZE = Path(os.environ["A02_TEST_RESOURCE_FREEZE"])
+child_main = resources.child_main
+raise SystemExit(child_main("run-next-base", Path(os.environ["A02_TEST_GATE"]),
+                            int(os.environ["A02_TEST_PARENT_PID"]),
+                            os.environ["A02_TEST_PARENT_CREATED"],
+                            os.environ["A02_TEST_LEASE_ID"],
+                            Path(os.environ["A02_TEST_IDENTITY"]),
+                            Path(os.environ["A02_TEST_CANCEL"])))
+'''
+    environment = dict(os.environ)
+    environment["PYTHONPATH"] = str(ROOT / "src")
+    environment.update({
+        "A02_TEST_ADMISSION": str(admission),
+        "A02_TEST_HEALTH": str(health),
+        "A02_TEST_RESOURCE_FREEZE": str(resource_freeze),
+        "A02_TEST_GATE": gate.relative_to(ROOT).as_posix(),
+        "A02_TEST_IDENTITY": identity_path.relative_to(ROOT).as_posix(),
+        "A02_TEST_CANCEL": cancel_path.relative_to(ROOT).as_posix(),
+        "A02_TEST_LEASE_ID": lease_id,
+        "A02_TEST_PARENT_PID": str(os.getpid()),
+        "A02_TEST_PARENT_CREATED": parent["created"],
+    })
+    process = subprocess.Popen(
+        [str(ROOT / ".venv/Scripts/python.exe"), "-c", wrapper], cwd=ROOT,
+        env=environment, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        creationflags=(getattr(subprocess, "CREATE_BREAKAWAY_FROM_JOB", 0)
+                       | getattr(subprocess, "CREATE_NO_WINDOW", 0)))
+    job = None
+    actual = None
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            snap = system_snapshot(ROOT)
+            descendants = _descendants(snap["processes"], process.pid) - {process.pid}
+            actual = next((item for item in snap["processes"]
+                           if item["pid"] in descendants
+                           and item.get("name", "").lower() in ("python.exe", "pythonw.exe")
+                           and item.get("created")), None)
+            if actual is not None and identity_path.is_file():
+                break
+            if process.poll() is not None:
+                break
+            time.sleep(.05)
+        assert actual is not None, "real venv interpreter child was not observed"
+        supervisor = FinetuneSupervisor(RESOURCE_POLICY, validate_freeze=False)
+        resolved = supervisor._handshake_identity(
+            process.pid, lease_id, identity_path, snap["processes"])
+        assert resolved["pid"] == actual["pid"], (
+            f"venv redirector PID {process.pid} was selected instead of actual "
+            f"interpreter PID {actual['pid']}")
+        job = ChildJob(resolved["pid"], 6 * GIB)
+        reservation_value = {
+            "schema": "finetune_a02_atomic_reservation_v1", "status": "held",
+            "lease_id": lease_id, "worker_id": "finetune_a02",
+            "pid": resolved["pid"], "created": resolved["created"],
+            "boot_id": boot_id, "source_lane_queue_completed": True,
+            "common_locks_held_during_transfer": [
+                "artifacts/coordination/parallel_workers_v1/admission.lock",
+                "artifacts/coordination/parallel_queue_v2/admission.lock",
+                "artifacts/coordination/finetune_a02/admission.lock"],
+        }
+        write(reservation, reservation_value)
+        cfg = ft._config()["resources"]
+        write(health, {
+            "schema": "finetune_a02_health_v1", "status": "running",
+            "lease_id": lease_id, "pid": resolved["pid"],
+            "created": resolved["created"], "boot_id": boot_id,
+            "sequence": 1, "observed_epoch": time.time(),
+            "host_visibility_confirmed": True,
+            "aggregate": {"workers": 2, "cpu_threads": 8,
+                          "worker_ram_bytes": 1,
+                          "device_used_vram_bytes": 1, "owned_disk_bytes": 1},
+            "floors": {"available_ram_bytes": 20 * GIB,
+                       "free_vram_bytes": 8 * GIB, "free_disk_bytes": 64 * GIB},
+        })
+        document = {
+            "schema": "finetune_a02_resource_handoff_v1", "status": "admitted",
+            "worker_id": "finetune_a02",
+            "coordinator_thread_id": "01a19959-9aa9-74e3-8ead-b1a3c4c77451",
+            "host_id": "local", "atomic_owner_transfer": True,
+            "coordinator_code_review": "approved", "lease_id": lease_id,
+            "pid": resolved["pid"], "created": resolved["created"],
+            "boot_id": boot_id, "minimum_health_sequence": 1,
+            "aggregate_ceiling": {"workers": cfg["max_workers"],
+                "cpu_threads": cfg["max_cpu_threads"],
+                "worker_ram_bytes": cfg["max_actual_worker_ram_bytes"],
+                "device_used_vram_bytes": cfg["max_device_used_vram_bytes"],
+                "owned_disk_bytes": cfg["max_owned_disk_bytes"]},
+            "queue_policy_sha256": file_hash(ft._local(cfg["source_queue_policy"])),
+            "resource_policy_sha256": file_hash(RESOURCE_POLICY),
+            "resource_freeze_sha256": file_hash(resource_freeze),
+            "scientific_freeze_sha256": file_hash(ft.FREEZE),
+            "authorization_sha256": file_hash(ft.AUTHORIZATION),
+            "reservation": {"path": reservation.relative_to(ROOT).as_posix(),
+                            "sha256": file_hash(reservation)},
+            "health_path": expected_health,
+        }
+        write(admission, document)
+        write(gate, {"schema": "finetune_a02_launch_gate_v1",
+                     "lease_id": lease_id, "admission_sha256": file_hash(admission)})
+        stdout, stderr = process.communicate(timeout=15)
+        assert process.returncode == 0 and "A02_CONSUMER_OK" in stdout, (
+            f"launcher={process.pid}, actual={actual['pid']}, resolved={resolved['pid']}; "
+            f"stdout={stdout!r}; stderr={stderr!r}")
+    finally:
+        if process.poll() is None:
+            if job is not None:
+                job.terminate()
+            else:
+                write(cancel_path, {"schema": "finetune_a02_cancel_v1",
+                                    "lease_id": lease_id})
+        if job is not None:
+            job.close()
+        if actual is not None:
+            subprocess.run(["taskkill", "/PID", str(actual["pid"]), "/T", "/F"],
+                           capture_output=True, text=True, check=False)
 

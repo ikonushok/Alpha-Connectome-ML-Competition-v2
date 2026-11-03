@@ -226,7 +226,7 @@ def train_residual_epoch(store, model, optimizer, ordered_ids, *, device,
     store.get returns (R5 float32 inputs, ORIGINAL targets, boolean mask).
     G is embedded in R5 columns 116:118. No validation rows enter this function.
     """
-    from .research_neural import detach_state
+    from .research_neural import clip_grad_norm_stable_, detach_state
 
     if not ordered_ids or len(set(ordered_ids)) != len(ordered_ids):
         raise ValueError("training membership must be nonempty and unique")
@@ -265,8 +265,7 @@ def train_residual_epoch(store, model, optimizer, ordered_ids, *, device,
                 empty += 1
                 continue
             loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), 1.0, norm_type=2.0,
-                                     error_if_nonfinite=True, foreach=False)
+            clip_grad_norm_stable_(model.parameters(), 1.0, norm_type=2.0)
             optimizer.step()
             updates += 1
             loss_sum += float(loss.detach()) * count
@@ -370,7 +369,7 @@ def train_linear_residual_epoch(
     expected_steps=20_000,
 ):
     """TBPTT for an eight-input GRU that learns only the residual to LIN."""
-    from .research_neural import detach_state
+    from .research_neural import clip_grad_norm_stable_, detach_state
 
     if not ordered_ids or len(set(ordered_ids)) != len(ordered_ids):
         raise ValueError("training membership must be nonempty and unique")
@@ -425,9 +424,7 @@ def train_linear_residual_epoch(
                 empty += 1
                 continue
             loss.backward()
-            nn.utils.clip_grad_norm_(
-                model.parameters(), 1.0, norm_type=2.0, error_if_nonfinite=True, foreach=False
-            )
+            clip_grad_norm_stable_(model.parameters(), 1.0, norm_type=2.0)
             optimizer.step()
             updates += 1
             loss_sum += float(loss.detach()) * count

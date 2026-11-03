@@ -1,0 +1,35 @@
+{
+  "schema": "finetune_a02_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "checks": {
+    "original_5plus2_membership_and_folds_bound": true,
+    "split_p3_forbidden": true,
+    "base_meta_screen_u512_overlap": 0,
+    "g0_checkpoint_bound_by_sha": true,
+    "fresh_optimizer_required": true,
+    "candidate_global_remains_g0": true,
+    "gplus_is_rejected_and_not_consumed": true,
+    "whole_sequence_folds": true,
+    "predicted_route_contract_bound": true,
+    "u512_exact_order_and_control_bound": true,
+    "stable_clip_changes_only_l2_reduction_dtype": true,
+    "backward_retry_uses_fixed_power_of_two_scales": true,
+    "backward_retry_restores_unscaled_gradient_and_norm": true,
+    "backward_retry_exhaustion_and_underflow_fail_closed": true,
+    "gradient_clip_max_norm_loss_lr_seed_epochs_unchanged": true,
+    "e1_e2_e3_e4_preserved_by_sha_without_refit": true,
+    "gplus_parity_rejection_bound_and_excluded": true,
+    "only_a02_ft_variant_remains_active": true,
+    "replacement_native_library_has_r32_abi_and_is_bound_by_sha": true,
+    "first_oof_checkpoint_and_fit_are_preserved_without_refit": true,
+    "prestart_resource_headroom_remains_hard": true,
+    "live_aggregate_resource_values_are_telemetry_not_kill_switch": true,
+    "ownership_freshness_a03_absence_and_own_job_ram_remain_hard": true
+  },
+  "missing_evidence": [
+    "A02-FT Meta predictions",
+    "remaining OOF/final fits and metrics",
+    "remaining native parity",
+    "U512 result"
+  ]
+}

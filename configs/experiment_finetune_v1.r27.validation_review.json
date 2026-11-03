@@ -1,0 +1,17 @@
+{
+  "schema": "finetune_a02_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 targeted synthetic numerical and A02 binding contracts",
+  "command": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition-v2\\.venv\\Scripts\\python.exe -m pytest tests/test_research_neural.py::test_stable_gradient_clip_handles_finite_float32_norm_overflow tests/test_research_neural.py::test_stable_gradient_clip_remains_fail_closed_for_nonfinite_gradient tests/test_research_neural.py::test_scaled_gradient_clip_matches_original_unscaled_clipping tests/test_research_neural.py::test_train_epoch_retries_nonfinite_backward_with_power_of_two_scale tests/test_research_neural.py::test_full_sequence_batching_warmup_last32_reset_and_detach tests/test_research_finetune.py::test_inspect_binds_original_split_g0_and_exact_u512_without_data tests/test_research_finetune.py::test_plan_is_predeclared_and_negative_meta_cannot_prune tests/test_research_finetune.py::test_finetune_starts_from_exact_g0_with_fresh_optimizer tests/test_research_finetune.py::test_synthetic_finetune_uses_existing_trainer_and_updates_fresh_optimizer tests/test_research_finetune.py::test_epoch_order_restarts_at_one_two_three_and_is_deterministic tests/test_research_finetune.py::test_specialist_memberships_are_ordered_base_partitions tests/test_research_finetune.py::test_completed_fit_marker_detects_failure_injection tests/test_research_finetune.py::test_checkpoint_record_is_self_describing_contract -q --basetemp .pytest_tmp_a02_freeze",
+  "result": ".............                                                            [100%]\n13 passed in 6.44s",
+  "prior_numerical_validation": "E4 real fit recovered one backward step at 2^-16 and passed native parity",
+  "native_r32_validation": "the saved first OOF checkpoint passes the replacement DLL at 20000 steps with output max abs error 1.1920928955078125e-06",
+  "real_fit_under_this_revision": false,
+  "preserved_real_fit": "E1, E2, E3 and E4 are retained by exact SHA; no refit",
+  "missing_evidence": [
+    "resource admission for r27/resource-r25/transfer-r13",
+    "A02-FT Meta generation",
+    "remaining fits/native parity",
+    "U512 scoring"
+  ]
+}

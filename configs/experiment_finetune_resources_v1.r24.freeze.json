@@ -1,0 +1,60 @@
+{
+  "append_only_revision": {
+    "previous_resource_freeze_sha256": "8281d8738539a4264d5db1f83c971f15ba61bd59162dc96a03716b2a577bcb34",
+    "previous_transfer_sha256": "332d276c67c71378cf161356df31f522c4318890ddf5a5fddc5a66d94273f5d8",
+    "reason": "bind A02-FT-only r26 to the validated R32 native library; resource limits and execution policy are unchanged"
+  },
+  "bindings": {
+    "scientific_authorization": "configs/experiment_finetune_v1.r26.authorization.json",
+    "scientific_authorization_sha256": "1803fbbd237927b6cdbc09e1048b38136a971e13faeea1143c6e3beb77e09af9",
+    "scientific_freeze": "configs/experiment_finetune_v1.r26.freeze.json",
+    "scientific_freeze_sha256": "8d82a4fcbdc1f114052d7c1d0c24004edcd5b925bb34b09759411ef343fb62eb",
+    "transfer_artifact": "configs/experiment_finetune_resources_v1.r12.transfer.json"
+  },
+  "created_utc": "2026-11-03T05:48:46.349286+00:00",
+  "execution_enabled": true,
+  "external_data_opened": false,
+  "files_sha256": {
+    "configs/experiment_finetune_resources_v1.json": "93943ee07c1b4e673c8ac3d4517a7ef5f2c9a5880003f97e055b2ec6ea02d6f5",
+    "configs/parallel_queue_v2.json": "8cdeded430a99566956bbeced99af490b57672a22d4f647d99c9cd0e8fed8fff",
+    "configs/parallel_workers_v1.json": "47b75b2ea7c6d93264e379d8267f6fb5eb0739b3b29b3fe57840a43f3bac4289",
+    "scripts/supervise_finetune.py": "2acb980f6f5992eb49438ce826bcf4a549834df951398f6c3a7d034d894e299f",
+    "src/alpha_connectome/research_finetune.py": "e01b951145d89d1782da52e509736571ab2269019f85785aa685bcee68242bc0",
+    "src/alpha_connectome/research_finetune_resources.py": "5812db1c728d841f6629e13d58a152380824d95ff740ec36466136ef7dba067c",
+    "src/alpha_connectome/research_parallel.py": "23f568d161afcba5feabdbc71a2a501291fbb1e64e874a0309d1eadcdcf0d8f0",
+    "src/alpha_connectome/research_queue_resources.py": "bd5645b348ec1058ff9471180fcc78f6aef4a7c00c3807735f109832fa491b22",
+    "tests/test_research_finetune_resources.py": "88ffe810f56233d39cd170d7e2ad325f9f45c1c412e9759a6fc8afda39506053"
+  },
+  "fit_or_scoring_run": false,
+  "lock_order": [
+    "artifacts/coordination/parallel_workers_v1/admission.lock",
+    "artifacts/coordination/parallel_queue_v2/admission.lock",
+    "artifacts/coordination/finetune_a02/admission.lock"
+  ],
+  "payload_sha256": "521aa8ce400faddb23869e58fa69c95bc65066ee38eb30158c7c8b1cd26b634d",
+  "real_transfer_performed": false,
+  "resource_policy": {
+    "authority": "direct user instruction: resources are sufficient and must not block continued work",
+    "during_fit": "host-wide aggregate values are telemetry/warnings and do not terminate an admitted A02 child",
+    "foreign_process_eviction": false,
+    "hard_guards": [
+      "complete host telemetry",
+      "health freshness and identity",
+      "lane and lock ownership",
+      "A03 closure and absence",
+      "one active A02 child",
+      "handle-bound A02 Job RAM"
+    ],
+    "mode": "admission_headroom_live_telemetry",
+    "prestart": "fresh capacity and envelope headroom remain hard admission gates"
+  },
+  "schema": "finetune_a02_resources_freeze_v1",
+  "status": "validated",
+  "tests": {
+    "command": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition-v2\\.venv\\Scripts\\python.exe -m pytest tests/test_research_finetune.py::test_live_admission_consumes_atomic_reservation_and_health tests/test_research_finetune.py::test_supervisor_resource_freeze_binding_is_accepted_by_consumer tests/test_research_finetune_resources.py::test_v1_headroom_is_prestart_gate_but_live_telemetry tests/test_research_finetune_resources.py::test_resource_floors_are_recorded_without_blocking tests/test_research_finetune_resources.py::test_retained_roots_include_lgb_r2_and_count_disk tests/test_research_finetune_resources.py::test_concurrent_supervisors_have_one_winner_and_barrier_precedes_admission tests/test_research_finetune_resources.py::test_binding_amendment_is_append_only_and_requires_closed_child -q --basetemp .pytest_tmp_a02_resource_freeze",
+    "exit_code": 0,
+    "full_resource_suite_rerun": false,
+    "output": "..........                                                               [100%]\n10 passed in 4.37s",
+    "tests_passed": 10
+  }
+}

@@ -1,9 +1,9 @@
 [experiment]
-id = "finetune_a02_v1"
-variants = ["A02-FT", "A02-GPLUS-NOE"]
+id = "finetune_a02_ft_only_v1"
+variants = ["A02-FT"]
 seed = 17
 evidence = "artifacts/runs/finetune_a02_20261102"
-user_command = "Prepare and run A02 from the approved 5+2 queue as resources are released; preserve the fixed recipe and publish only exact U512."
+user_command = "Continue as append-only A02-FT-only after the proven G+ native-parity rejection; preserve G0 and E1-E4 and publish only exact U512."
 
 [reuse]
 base_meta_evidence = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta"
@@ -14,8 +14,8 @@ gate_model = "artifacts/runs/global_scale_specialists_residual_20261101/gate/mod
 scale_labels = "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
 split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
 folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
-native_gru_library = "artifacts/runs/research_20261101/W1-GRU/native/research_gru.dll"
-native_gru_build = "artifacts/runs/research_20261101/W1-GRU/native/research_gru.build.json"
+native_gru_library = "artifacts/runs/native_gru_v2_20261103/native_gru_v2.dll"
+native_gru_build = "artifacts/runs/native_gru_v2_20261103/native_gru_v2.build.json"
 membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
 folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
 refit_global_for_candidate = false
@@ -23,10 +23,10 @@ reuse_optimizer_state = false
 
 [finetune]
 architecture = "GRU(input=112,hidden=64,layers=2,bias=true,batch_first=true,unidirectional)+Linear(64,2)"
-models = ["E1", "E2", "E3", "E4", "G+"]
+models = ["E1", "E2", "E3", "E4"]
 initialization = "exact G0 final model tensors"
 specialist_training = "Base sequences of the corresponding frozen q only"
-gplus_training = "all ordered original Base6144"
+gplus_training = "completed but rejected by fixed native parity; never consumed"
 epochs = 3
 seed = 17
 dtype = "float32"
@@ -48,16 +48,26 @@ epoch_order = "research_neural.epoch_order restarted at 1,2,3"
 fresh_optimizer = true
 
 [coverage]
-base_fits = 5
-residual_oof_fits = 16
-residual_final_fits = 4
-residual_variants = ["A02-FT", "A02-GPLUS-NOE"]
-lin_variants = ["A02-FT", "A02-GPLUS-NOE"]
+base_fits = 4
+residual_oof_fits = 8
+residual_final_fits = 2
+residual_variants = ["A02-FT"]
+lin_variants = ["A02-FT"]
 negative_meta_skips_final_or_u512 = false
 main_candidate_global = "immutable G0"
-gplus_role = "predeclared extra-training control only"
+gplus_role = "parity-rejected historical artifact; excluded from every downstream stage"
 publication_prediction = "R"
-publication_rows = ["A02: fine-tune специалистов + G+", "A02-NOE: контроль без специалистов"]
+publication_rows = ["A02-FT-only: G0 + fine-tune специалистов + R"]
+
+[amendment]
+kind = "append_only_ft_only_after_gplus_parity_rejection"
+user_approved = true
+preserve_base_roles = ["E1", "E2", "E3", "E4"]
+rejected_role = "G+"
+rejected_checkpoint_sha256 = "54f753383c7c18bb3fb2471071e25f4ba06d6357bf99194f58da0f9cd2a97c54"
+rejected_fit_sha256 = "696bac74b85bd019568946ed9100dee6643a475332251e1b4d69c49029d355d6"
+rejection_evidence = "artifacts/runs/finetune_a02_20261102/base/Gplus/parity_rejection.json"
+scope = "Only A02-FT with immutable G0 and E1-E4 proceeds to Meta/OOF/final/U512; G+ and A02-GPLUS-NOE are not consumed or published."
 
 [meta]
 folds = 4

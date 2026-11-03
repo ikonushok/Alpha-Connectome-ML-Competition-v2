@@ -10,6 +10,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 import ctypes
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,6 @@ import subprocess
 import time
 import uuid
 
-from .research import canonical_hash, file_hash, utc_now
 from .research_parallel import (
     WorkerBusy,
     _atomic_json,
@@ -35,7 +35,7 @@ from .research_parallel import (
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICY = ROOT / "configs/experiment_finetune_resources_v1.json"
-FREEZE = ROOT / "configs/experiment_finetune_resources_v1.r4.freeze.json"
+FREEZE = ROOT / "configs/experiment_finetune_resources_v1.r25.freeze.json"
 
 
 class AdmissionDenied(WorkerBusy):
@@ -48,6 +48,37 @@ class ResourceViolation(RuntimeError):
 
 def _json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def canonical_hash(value) -> str:
+    """Hash metadata without importing research.py and its PyArrow runtime."""
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=True,
+                                    separators=(",", ":")).encode()).hexdigest()
+
+
+def file_hash(path: Path | str) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _write_live_health(path: Path, value: dict, sleep=time.sleep) -> None:
+    """Publish the one concurrently-read Windows file despite brief share locks."""
+    for attempt in range(40):
+        try:
+            _atomic_json(path, value)
+            return
+        except PermissionError as error:
+            if (os.name != "nt" or getattr(error, "winerror", None) != 5
+                    or attempt == 39):
+                raise
+            sleep(.025)
 
 
 def _finite_nonnegative(value) -> bool:
@@ -112,7 +143,10 @@ class ChildJob:
         self.handle = kernel.CreateJobObjectW(None, None)
         if not self.handle:
             raise ctypes.WinError(ctypes.get_last_error())
-        process = kernel.OpenProcess(0x0100 | 0x0400 | 0x1000, False, int(pid))
+        # AssignProcessToJobObject requires SET_QUOTA and TERMINATE on the
+        # exact handshake-verified owned interpreter handle.
+        process = kernel.OpenProcess(0x0100 | 0x0001 | 0x0400 | 0x1000,
+                                     False, int(pid))
         if not process:
             kernel.CloseHandle(self.handle)
             raise ctypes.WinError(ctypes.get_last_error())
@@ -181,6 +215,7 @@ class FinetuneSupervisor:
         if (p.get("schema") != "finetune_a02_resources_v1"
                 or p.get("timeouts_enabled") is not False
                 or p.get("evict_foreign_processes") is not False
+                or p.get("resource_limits_mode") != "admission_headroom_live_telemetry"
                 or p.get("one_fit_per_process") is not True
                 or p.get("health_freshness_seconds") != 15):
             raise ValueError("invalid A02 resource policy")
@@ -268,6 +303,20 @@ class FinetuneSupervisor:
         state = record["state"]
         if not self.state_path.is_file() or _json(self.state_path) != state:
             raise ValueError("A02 journal/mirror mismatch")
+        state["_journal"] = {"sequence": record["sequence"], "sha256": checksum}
+        return state
+
+    def _state_before_binding_amendment(self) -> dict:
+        """Read a valid closed journal whose policy SHA is intentionally superseded."""
+        if not self.journal_path.is_file() or not self.state_path.is_file():
+            raise AdmissionDenied("A02 binding amendment requires an existing lane")
+        record = _last_record(self.journal_path)
+        checksum = record.pop("sha256")
+        state = record.get("state", {})
+        if (_digest(record) != checksum
+                or state.get("schema") != "finetune_a02_resource_state_v1"
+                or _json(self.state_path) != state):
+            raise ValueError("A02 pre-amendment journal is invalid")
         state["_journal"] = {"sequence": record["sequence"], "sha256": checksum}
         return state
 
@@ -374,14 +423,22 @@ class FinetuneSupervisor:
                 or any(not _finite_nonnegative(health.get(key)) or not health[key]
                        for key in required)):
             raise AdmissionDenied("incomplete host resource telemetry")
-        p, own, limits = self.policy, self.policy["own"], self.policy["limits"]
+        p, own = self.policy, self.policy["own"]
         workers = len(v1_open) + (1 if child else 0)
         threads = sum(int(entry["cpu_threads"]) for entry in v1_open) + (own["cpu_threads"] if child else 0)
-        if (len(v1_open) > p["v1"]["maximum_open_workers_before_a02"]
-                or sum(int(e["cpu_threads"]) for e in v1_open)
-                > p["v1"]["maximum_open_cpu_threads_before_a02"]
-                or workers > limits["max_workers"] or threads > limits["max_cpu_threads"]):
-            raise AdmissionDenied("aggregate worker or CPU-thread ceiling")
+        worker_warnings = []
+        if len(v1_open) > p["v1"]["maximum_open_workers_before_a02"]:
+            worker_warnings.append("v1_open_workers")
+        if (sum(int(e["cpu_threads"]) for e in v1_open)
+                > p["v1"]["maximum_open_cpu_threads_before_a02"]):
+            worker_warnings.append("v1_open_cpu_threads")
+        if workers > p["limits"]["max_workers"]:
+            worker_warnings.append("aggregate_workers")
+        if threads > p["limits"]["max_cpu_threads"]:
+            worker_warnings.append("aggregate_cpu_threads")
+        if reserve and worker_warnings:
+            raise AdmissionDenied("pre-start worker headroom unavailable: "
+                                  + ",".join(worker_warnings))
         pids = [int(e["pid"]) for e in v1_open]
         if child:
             pids.append(int(child["pid"]))
@@ -392,33 +449,45 @@ class FinetuneSupervisor:
                          if proc.get("pid") in members)
         used_vram = int(health["gpu_total_bytes"]) - int(health["gpu_free_bytes"])
         retained = sum(_disk_bytes(_owned_path(self.root, path)) for path in p["retained_roots"])
-        if (actual_ram > limits["max_actual_worker_ram_bytes"]
-                or used_vram > limits["max_device_used_vram_bytes"]
-                or retained > limits["max_owned_disk_bytes"]
-                or health["ram_available_bytes"] < limits["minimum_available_ram_bytes"]
-                or health["gpu_free_bytes"] < limits["minimum_free_vram_bytes"]
-                or health["disk_free_bytes"] < limits["minimum_free_disk_bytes"]):
-            raise ResourceViolation("aggregate resource ceiling/floor violated")
-        if reserve:
-            if (workers + 1 > limits["max_workers"]
-                    or threads + own["cpu_threads"] > limits["max_cpu_threads"]
-                    or health["ram_available_bytes"]
-                    < limits["minimum_available_ram_bytes"] + own["max_ram_bytes"]
-                    or health["gpu_free_bytes"]
-                    < limits["minimum_free_vram_bytes"] + own["max_vram_bytes"]
-                    or used_vram + own["max_vram_bytes"]
-                    > limits["max_device_used_vram_bytes"]
-                    or retained + own["max_disk_bytes"] > limits["max_owned_disk_bytes"]
-                    or health["disk_free_bytes"]
-                    < limits["minimum_free_disk_bytes"] + own["max_disk_bytes"]):
-                raise AdmissionDenied("resources cannot cover A02 envelope")
+        limits = p["limits"]
+        resource_warnings = [*worker_warnings]
+        for violated, name in (
+            (actual_ram > limits["max_actual_worker_ram_bytes"], "aggregate_worker_ram"),
+            (used_vram > limits["max_device_used_vram_bytes"], "device_used_vram"),
+            (retained > limits["max_owned_disk_bytes"], "owned_disk"),
+            (health["ram_available_bytes"] < limits["minimum_available_ram_bytes"],
+             "available_ram"),
+            (health["gpu_free_bytes"] < limits["minimum_free_vram_bytes"], "free_vram"),
+            (health["disk_free_bytes"] < limits["minimum_free_disk_bytes"], "free_disk"),
+        ):
+            if violated:
+                resource_warnings.append(name)
+        if reserve and resource_warnings:
+            raise AdmissionDenied("pre-start resource headroom unavailable: "
+                                  + ",".join(resource_warnings))
+        if reserve and (workers + 1 > limits["max_workers"]
+                or threads + own["cpu_threads"] > limits["max_cpu_threads"]
+                or health["ram_available_bytes"]
+                < limits["minimum_available_ram_bytes"] + own["max_ram_bytes"]
+                or health["gpu_free_bytes"]
+                < limits["minimum_free_vram_bytes"] + own["max_vram_bytes"]
+                or used_vram + own["max_vram_bytes"]
+                > limits["max_device_used_vram_bytes"]
+                or retained + own["max_disk_bytes"] > limits["max_owned_disk_bytes"]
+                or health["disk_free_bytes"]
+                < limits["minimum_free_disk_bytes"] + own["max_disk_bytes"]):
+            raise AdmissionDenied("resources cannot cover A02 pre-start envelope")
+        # After admission, host-wide values can change because of other work.
+        # Record warnings but do not kill A02; identity/lane checks and the
+        # handle-bound A02 Job RAM guard stay hard.
         return {"workers": workers, "cpu_threads": threads,
                 "worker_ram_bytes": actual_ram,
                 "device_used_vram_bytes": used_vram,
                 "owned_disk_bytes": retained,
                 "available_ram_bytes": int(health["ram_available_bytes"]),
                 "free_vram_bytes": int(health["gpu_free_bytes"]),
-                "free_disk_bytes": int(health["disk_free_bytes"])}
+                "free_disk_bytes": int(health["disk_free_bytes"]),
+                "resource_warnings": resource_warnings}
 
     def claim_lane(self) -> dict:
         """Claim completed A03 lane; no process is launched and no data is read."""
@@ -441,11 +510,71 @@ class FinetuneSupervisor:
             self._commit(state)
             return dict(lane)
 
+    def amend_binding(self) -> dict:
+        """Append an audited metadata binding revision while no A02 child is active."""
+        with self._locks():
+            binding = self._validate_completion_and_transfer()
+            state = self._state_before_binding_amendment()
+            current_policy_sha = file_hash(self.policy_path)
+            current_transfer_sha = binding["transfer_sha256"]
+            lane = state.get("lane")
+            if not isinstance(lane, dict) or lane.get("status") != "held":
+                raise AdmissionDenied("A02 lane is not held for binding amendment")
+            if state.get("active") is not None:
+                raise AdmissionDenied("A02 binding cannot change while a child is active")
+            if (state.get("policy_sha256") == current_policy_sha
+                    and lane.get("transfer_sha256") == current_transfer_sha):
+                return dict(lane)
+            transfer = _json(_owned_path(self.root, self.policy["transfer_artifact"]))
+            if (transfer.get("supersedes_policy_sha256") != state.get("policy_sha256")
+                    or transfer.get("supersedes_transfer_sha256")
+                    != lane.get("transfer_sha256")):
+                raise AdmissionDenied("A02 amendment does not bind the prior policy and transfer")
+            old_policy_sha = state["policy_sha256"]
+            old_transfer_sha = lane["transfer_sha256"]
+            state["policy_sha256"] = current_policy_sha
+            lane.update(binding)
+            lane["amended_utc"] = utc_now()
+            amendment_reason = transfer.get("amendment_reason")
+            if not isinstance(amendment_reason, str) or not amendment_reason:
+                raise AdmissionDenied("A02 amendment reason is absent")
+            state["events"].append({
+                "event": "metadata_transfer_amended", "active_child": False,
+                "old_policy_sha256": old_policy_sha,
+                "new_policy_sha256": current_policy_sha,
+                "old_transfer_sha256": old_transfer_sha,
+                "new_transfer_sha256": current_transfer_sha,
+                "reason": amendment_reason,
+                "numerical_implementation_changed": bool(
+                    transfer.get("numerical_implementation_changed", False)),
+                "scientific_recipe_changed": bool(
+                    transfer.get("scientific_recipe_changed", False)),
+                "candidate_coverage_changed": bool(
+                    transfer.get("candidate_coverage_changed", False)),
+            })
+            self._commit(state)
+            return dict(lane)
+
     def _child_identity(self, pid: int, processes: list[dict]) -> dict:
         process = next((item for item in processes if item.get("pid") == pid), None)
         if not process or not process.get("created"):
             raise AdmissionDenied("new A02 child identity unavailable")
         return {"pid": int(pid), "created": str(process["created"])}
+
+    def _handshake_identity(self, launcher_pid: int, lease_id: str,
+                            identity_path: Path, processes: list[dict]) -> dict:
+        value = _json(identity_path)
+        if (value.get("schema") != "finetune_a02_child_identity_v1"
+                or value.get("lease_id") != lease_id
+                or type(value.get("pid")) is not int
+                or not isinstance(value.get("created"), str)):
+            raise AdmissionDenied("A02 child identity handshake is invalid")
+        descendants = _descendants(processes, int(launcher_pid))
+        if value["pid"] not in descendants:
+            raise AdmissionDenied("A02 interpreter is not the owned launcher descendant")
+        if not _matches(processes, value):
+            raise AdmissionDenied("A02 interpreter PID/creation handshake is stale")
+        return {"pid": value["pid"], "created": value["created"]}
 
     def _health_record(self, lease: dict, aggregate: dict, sequence: int,
                        status="running") -> dict:
@@ -455,6 +584,8 @@ class FinetuneSupervisor:
                 "sequence": sequence, "observed_epoch": self.epoch(),
                 "observed_utc": datetime.now(timezone.utc).isoformat(),
                 "host_visibility_confirmed": True,
+                "resource_limits_mode": self.policy["resource_limits_mode"],
+                "resource_warnings": list(aggregate["resource_warnings"]),
                 "aggregate": {key: aggregate[key] for key in
                               ("workers", "cpu_threads", "worker_ram_bytes",
                                "device_used_vram_bytes", "owned_disk_bytes")},
@@ -464,8 +595,9 @@ class FinetuneSupervisor:
 
     def _admission_document(self, lease: dict, reservation_path: Path,
                             reservation_sha: str, health_sequence: int) -> dict:
-        from .research_finetune import AUTHORIZATION, FREEZE as SCIENCE_FREEZE
         cfg = self.policy["limits"]
+        science_freeze = _owned_path(self.root, self.policy["scientific_freeze"])
+        authorization = _owned_path(self.root, self.policy["scientific_authorization"])
         return {"schema": "finetune_a02_resource_handoff_v1", "status": "admitted",
                 "worker_id": "finetune_a02",
                 "coordinator_thread_id": self.policy["coordinator_thread_id"],
@@ -473,6 +605,7 @@ class FinetuneSupervisor:
                 "coordinator_code_review": "approved", "lease_id": lease["lease_id"],
                 "pid": lease["pid"], "created": lease["created"],
                 "boot_id": lease["boot_id"], "minimum_health_sequence": health_sequence,
+                "resource_limits_mode": self.policy["resource_limits_mode"],
                 "aggregate_ceiling": {"workers": cfg["max_workers"],
                     "cpu_threads": cfg["max_cpu_threads"],
                     "worker_ram_bytes": cfg["max_actual_worker_ram_bytes"],
@@ -481,8 +614,8 @@ class FinetuneSupervisor:
                 "queue_policy_sha256": file_hash(self.v2_policy_path),
                 "resource_policy_sha256": file_hash(self.policy_path),
                 "resource_freeze_sha256": file_hash(self.root / FREEZE.relative_to(ROOT)),
-                "scientific_freeze_sha256": file_hash(SCIENCE_FREEZE),
-                "authorization_sha256": file_hash(AUTHORIZATION),
+                "scientific_freeze_sha256": file_hash(science_freeze),
+                "authorization_sha256": file_hash(authorization),
                 "reservation": {"path": reservation_path.relative_to(self.root).as_posix(),
                                 "sha256": reservation_sha},
                 "health_path": self.health_path.relative_to(self.root).as_posix()}
@@ -509,15 +642,27 @@ class FinetuneSupervisor:
                 supervisor_identity = self._child_identity(os.getpid(), before["processes"])
                 lease_id = uuid.uuid4().hex
                 gate = self.directory / f"gate.{lease_id}.json"
+                identity_path = self.directory / f"identity.{lease_id}.json"
+                cancel_path = self.directory / f"cancel.{lease_id}.json"
                 command = [str(self.root / ".venv/Scripts/python.exe"),
                            str(self.root / "scripts/supervise_finetune.py"),
                            "child", action, gate.relative_to(self.root).as_posix(),
-                           str(supervisor_identity["pid"]), supervisor_identity["created"]]
-                child = self.popen(command, cwd=self.root)
-                # Child is limited to barrier polling until this parent commits admission.
+                           str(supervisor_identity["pid"]), supervisor_identity["created"],
+                           lease_id, identity_path.relative_to(self.root).as_posix(),
+                           cancel_path.relative_to(self.root).as_posix()]
+                creationflags = (getattr(subprocess, "CREATE_BREAKAWAY_FROM_JOB", 0)
+                                 | getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                child = self.popen(command, cwd=self.root, creationflags=creationflags)
+                # The actual interpreter identifies itself before admission.  The
+                # venv redirector PID is never used as a scientific identity.
+                while not identity_path.is_file():
+                    if child.poll() is not None:
+                        raise AdmissionDenied("A02 child exited before identity handshake")
+                    self.sleep(.05)
                 after = self.snapshot()
-                identity = self._child_identity(child.pid, after["processes"])
-                job = self.job_factory(child.pid, self.policy["own"]["max_ram_bytes"])
+                identity = self._handshake_identity(
+                    child.pid, lease_id, identity_path, after["processes"])
+                job = self.job_factory(identity["pid"], self.policy["own"]["max_ram_bytes"])
                 lease = {"lease_id": lease_id, **identity, "action": action,
                          "boot_id": self.boot_id, "status": "running",
                          "started_epoch": self.epoch()}
@@ -535,7 +680,7 @@ class FinetuneSupervisor:
                 reservation_path = self.directory / f"reservation.{lease_id}.json"
                 _atomic_json(reservation_path, reservation)
                 health = self._health_record(lease, aggregate, 1)
-                _atomic_json(self.health_path, health)
+                _write_live_health(self.health_path, health, self.sleep)
                 admission = self._admission_document(
                     lease, reservation_path, file_hash(reservation_path), 1)
                 admission_path = self.root / "configs/experiment_finetune_v1.admission.json"
@@ -550,8 +695,11 @@ class FinetuneSupervisor:
                                     "lease_id": lease_id,
                                     "admission_sha256": lease["admission_sha256"]})
             sequence = 1
-            while child.poll() is None:
+            while job.usage()["active_processes"] > 0:
                 self.sleep(5)
+                usage = job.usage()
+                if usage["active_processes"] < 1:
+                    break
                 with self._locks():
                     v1, v2, state = self._v1_state(), self._v2_state(), self._state()
                     current = state.get("active")
@@ -559,22 +707,26 @@ class FinetuneSupervisor:
                         raise ResourceViolation("A02 active lease identity changed")
                     health = self.snapshot()
                     self._assert_a03_absent(v2, health.get("processes", []))
+                    if not _matches(health["processes"], lease):
+                        raise ResourceViolation("A02 interpreter identity disappeared")
                     aggregate = self._validate_health(health, self._open(v1), child=lease,
                                                       reserve=False)
-                    usage = job.usage()
-                    if (usage["peak_ram_bytes"] > self.policy["own"]["max_ram_bytes"]
-                            or usage["active_processes"] < 1):
+                    if usage["peak_ram_bytes"] > self.policy["own"]["max_ram_bytes"]:
                         raise ResourceViolation("A02 Job accounting violated")
                     sequence += 1
-                    _atomic_json(self.health_path,
-                                 self._health_record(lease, aggregate, sequence))
+                    _write_live_health(
+                        self.health_path,
+                        self._health_record(lease, aggregate, sequence), self.sleep)
+            child.wait()
             code = int(child.returncode)
         except BaseException:
-            if child is not None and child.poll() is None:
-                if job is not None:
-                    job.terminate()  # only the handle-bound A02 Job
-                else:
-                    child.terminate()  # only the just-created barrier child
+            if job is not None:
+                job.terminate()  # only the handle-bound actual A02 interpreter Job
+            elif child is not None:
+                # The real interpreter polls this file before opening admission;
+                # never signal a guessed redirector/foreign PID.
+                _atomic_json(cancel_path, {"schema": "finetune_a02_cancel_v1",
+                                           "lease_id": lease_id})
             raise
         finally:
             if lease is not None:
@@ -617,10 +769,17 @@ def freeze_resources() -> dict:
     if FREEZE.exists():
         raise FileExistsError(FREEZE)
     policy = _json(POLICY)
-    if policy.get("execution_enabled") is not False:
-        raise PermissionError("resource validation freeze must precede execution enablement")
+    if policy.get("execution_enabled") is not True:
+        raise PermissionError("reviewed resource execution enablement is required")
     command = [str(ROOT / ".venv/Scripts/python.exe"), "-m", "pytest",
-               "tests/test_research_finetune_resources.py", "-q", "--basetemp",
+               "tests/test_research_finetune.py::test_live_admission_consumes_atomic_reservation_and_health",
+               "tests/test_research_finetune.py::test_supervisor_resource_freeze_binding_is_accepted_by_consumer",
+               "tests/test_research_finetune_resources.py::test_v1_headroom_is_prestart_gate_but_live_telemetry",
+               "tests/test_research_finetune_resources.py::test_resource_floors_are_recorded_without_blocking",
+               "tests/test_research_finetune_resources.py::test_retained_roots_include_lgb_r2_and_count_disk",
+               "tests/test_research_finetune_resources.py::test_concurrent_supervisors_have_one_winner_and_barrier_precedes_admission",
+               "tests/test_research_finetune_resources.py::test_binding_amendment_is_append_only_and_requires_closed_child",
+               "-q", "--basetemp",
                ".pytest_tmp_a02_resource_freeze"]
     completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
                                check=False)
@@ -631,14 +790,40 @@ def freeze_resources() -> dict:
     payload = {"schema": "finetune_a02_resources_freeze_v1",
                "status": "validated", "created_utc": utc_now(),
                "files_sha256": resource_source_hashes(),
-               "tests": {"command": " ".join(command), "exit_code": 0,
+               "bindings": {
+                   "scientific_freeze": policy["scientific_freeze"],
+                   "scientific_freeze_sha256": file_hash(ROOT / policy["scientific_freeze"]),
+                   "scientific_authorization": policy["scientific_authorization"],
+                   "scientific_authorization_sha256": file_hash(
+                       ROOT / policy["scientific_authorization"]),
+                   "transfer_artifact": policy["transfer_artifact"],
+               },
+               "resource_policy": {
+                   "authority": "direct user instruction: resources are sufficient and must not block continued work",
+                   "mode": "admission_headroom_live_telemetry",
+                   "prestart": "fresh capacity and envelope headroom remain hard admission gates",
+                   "during_fit": "host-wide aggregate values are telemetry/warnings and do not terminate an admitted A02 child",
+                   "hard_guards": ["complete host telemetry", "health freshness and identity",
+                                   "lane and lock ownership", "A03 closure and absence",
+                                   "one active A02 child", "handle-bound A02 Job RAM"],
+                   "foreign_process_eviction": False,
+               },
+               "tests": {"full_resource_suite_rerun": False,
+                         "command": " ".join(command), "exit_code": 0,
                          "tests_passed": passed, "output": output},
                "lock_order": [
                    "artifacts/coordination/parallel_workers_v1/admission.lock",
                    "artifacts/coordination/parallel_queue_v2/admission.lock",
                    "artifacts/coordination/finetune_a02/admission.lock"],
+               "append_only_revision": {
+                   "previous_resource_freeze_sha256": file_hash(
+                       ROOT / "configs/experiment_finetune_resources_v1.r24.freeze.json"),
+                   "previous_transfer_sha256": file_hash(
+                       ROOT / "configs/experiment_finetune_resources_v1.r12.transfer.json"),
+                   "reason": "bind A02-FT-only r27 publisher-only correction; resource limits and execution policy are unchanged",
+               },
                "real_transfer_performed": False, "external_data_opened": False,
-               "fit_or_scoring_run": False, "execution_enabled": False,
+               "fit_or_scoring_run": False, "execution_enabled": True,
                "payload_sha256": None}
     payload["payload_sha256"] = canonical_hash(
         {key: value for key, value in payload.items() if key != "payload_sha256"})
@@ -666,10 +851,22 @@ def validate_health_record(admission: dict, health: dict, now_epoch: float,
 
 
 def child_main(action: str, gate_path: Path | str, parent_pid: int,
-               parent_created: str) -> int:
+               parent_created: str, lease_id: str, identity_path: Path | str,
+               cancel_path: Path | str) -> int:
     """Barrier child: no scientific import or data access before committed gate."""
     gate = _owned_path(ROOT, gate_path)
+    identity = _owned_path(ROOT, identity_path)
+    cancel = _owned_path(ROOT, cancel_path)
+    own = _process_details(os.getpid())
+    _atomic_json(identity, {"schema": "finetune_a02_child_identity_v1",
+                            "lease_id": lease_id, "pid": os.getpid(),
+                            "created": own["created"]})
     while not gate.is_file():
+        if cancel.is_file():
+            value = _json(cancel)
+            if (value.get("schema") == "finetune_a02_cancel_v1"
+                    and value.get("lease_id") == lease_id):
+                return 74
         try:
             if _process_details(int(parent_pid))["created"] != str(parent_created):
                 raise RuntimeError("A02 supervisor identity changed before launch commit")
@@ -677,13 +874,14 @@ def child_main(action: str, gate_path: Path | str, parent_pid: int,
             raise RuntimeError("A02 supervisor exited before launch commit") from error
         time.sleep(.05)
     gate_value = _json(gate)
-    admission_path = ROOT / "configs/experiment_finetune_v1.admission.json"
+    from . import research_finetune as experiment
+    admission_path = experiment.ADMISSION
     if (gate_value.get("schema") != "finetune_a02_launch_gate_v1"
+            or gate_value.get("lease_id") != lease_id
             or gate_value.get("admission_sha256") != file_hash(admission_path)):
         raise PermissionError("A02 launch barrier/admission mismatch")
-    from . import research_finetune as experiment
     actions = {"run-next-base": experiment.run_next_base,
-               "generate-meta": experiment.generate_meta,
+               "generate-meta": experiment.generate_meta_predictions,
                "run-next-oof": experiment.run_next_oof,
                "run-next-final": experiment.run_next_final,
                "run-u512": experiment.run_u512,

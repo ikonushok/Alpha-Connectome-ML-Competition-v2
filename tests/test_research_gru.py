@@ -89,3 +89,27 @@ def test_factory_gates_and_records_checkpoint_before_inference(native_model, tmp
                         lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("parity failed")))
     with pytest.raises(AssertionError, match="parity failed"):
         make_predictor(native_model)
+
+
+def test_generic_factory_reuses_identical_evidence(native_model, tmp_path, monkeypatch):
+    import alpha_connectome.research_gru as module
+
+    if not module.GENERIC_LIBRARY.is_file():
+        pytest.fail("Build native GRU v2 before testing generic evidence reuse")
+    monkeypatch.setattr(module, "GENERIC_PARITY_EVIDENCE_DIR", tmp_path / "generic_parity")
+    first = module.make_generic_predictor(
+        native_model, library=module.GENERIC_LIBRARY, parity_steps=257,
+    )
+    try:
+        evidence_path = first.provenance["parity_evidence"]
+        evidence_sha256 = first.provenance["parity_evidence_sha256"]
+    finally:
+        first.close()
+    second = module.make_generic_predictor(
+        native_model, library=module.GENERIC_LIBRARY, parity_steps=257,
+    )
+    try:
+        assert second.provenance["parity_evidence"] == evidence_path
+        assert second.provenance["parity_evidence_sha256"] == evidence_sha256
+    finally:
+        second.close()

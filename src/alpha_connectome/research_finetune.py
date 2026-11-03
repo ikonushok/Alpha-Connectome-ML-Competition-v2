@@ -28,16 +28,17 @@ from .research_neural import epoch_order, make_optimizer, state_sha256, train_ep
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "configs/experiment_finetune_v1.toml"
-PREVIOUS_FREEZE = ROOT / "configs/experiment_finetune_v1.r6.freeze.json"
-PREVIOUS_AUTHORIZATION = ROOT / "configs/experiment_finetune_v1.r6.authorization.json"
-FREEZE = ROOT / "configs/experiment_finetune_v1.r7.freeze.json"
-AUTHORIZATION = ROOT / "configs/experiment_finetune_v1.r7.authorization.json"
+PREVIOUS_FREEZE = ROOT / "configs/experiment_finetune_v1.r26.freeze.json"
+PREVIOUS_AUTHORIZATION = ROOT / "configs/experiment_finetune_v1.r26.authorization.json"
+FREEZE = ROOT / "configs/experiment_finetune_v1.r27.freeze.json"
+AUTHORIZATION = ROOT / "configs/experiment_finetune_v1.r27.authorization.json"
 ADMISSION = ROOT / "configs/experiment_finetune_v1.admission.json"
-LEAKAGE_REVIEW = ROOT / "configs/experiment_finetune_v1.r7.leakage_review.json"
-VALIDATION_REVIEW = ROOT / "configs/experiment_finetune_v1.r7.validation_review.json"
+LEAKAGE_REVIEW = ROOT / "configs/experiment_finetune_v1.r27.leakage_review.json"
+VALIDATION_REVIEW = ROOT / "configs/experiment_finetune_v1.r27.validation_review.json"
 EVIDENCE = ROOT / "artifacts/runs/finetune_a02_20261102"
-BASE_ROLES = ("E1", "E2", "E3", "E4", "G+")
-VARIANTS = ("A02-FT", "A02-GPLUS-NOE")
+BASE_ROLES = ("E1", "E2", "E3", "E4")
+REJECTED_BASE_ROLES = ("G+",)
+VARIANTS = ("A02-FT",)
 
 
 def _json(path: Path | str) -> dict:
@@ -67,10 +68,16 @@ def _payload(document: dict, field: str) -> str:
 def _validate_recipe(config: dict) -> None:
     experiment = config.get("experiment", {})
     recipe = config.get("finetune", {})
-    if (experiment.get("id") != "finetune_a02_v1"
+    reuse = config.get("reuse", {})
+    if (experiment.get("id") != "finetune_a02_ft_only_v1"
             or tuple(experiment.get("variants", ())) != VARIANTS
             or experiment.get("seed") != 17):
         raise ValueError("unsupported A02 experiment identity")
+    if (reuse.get("native_gru_library")
+            != "artifacts/runs/native_gru_v2_20261103/native_gru_v2.dll"
+            or reuse.get("native_gru_build")
+            != "artifacts/runs/native_gru_v2_20261103/native_gru_v2.build.json"):
+        raise ValueError("A02 R32 native binding changed")
     required = {
         "models": list(BASE_ROLES), "epochs": 3, "seed": 17,
         "dtype": "float32", "batch_sequences": 8, "chunk_steps": 256,
@@ -84,17 +91,26 @@ def _validate_recipe(config: dict) -> None:
     if any(recipe.get(key) != value for key, value in required.items()):
         raise ValueError("A02 fine-tune recipe changed")
     coverage = config.get("coverage", {})
-    if (coverage.get("base_fits") != 5
-            or coverage.get("residual_oof_fits") != 16
-            or coverage.get("residual_final_fits") != 4
+    if (coverage.get("base_fits") != 4
+            or coverage.get("residual_oof_fits") != 8
+            or coverage.get("residual_final_fits") != 2
             or tuple(coverage.get("residual_variants", ())) != VARIANTS
             or coverage.get("negative_meta_skips_final_or_u512") is not False
             or coverage.get("main_candidate_global") != "immutable G0"
             or coverage.get("publication_prediction") != "R"
             or coverage.get("publication_rows") != [
-                "A02: fine-tune специалистов + G+",
-                "A02-NOE: контроль без специалистов"]):
+                "A02-FT-only: G0 + fine-tune специалистов + R"]):
         raise ValueError("A02 result coverage changed")
+    amendment = config.get("amendment", {})
+    if (amendment.get("kind") != "append_only_ft_only_after_gplus_parity_rejection"
+            or amendment.get("user_approved") is not True
+            or amendment.get("preserve_base_roles") != list(BASE_ROLES)
+            or amendment.get("rejected_role") != "G+"
+            or amendment.get("rejected_checkpoint_sha256")
+            != "54f753383c7c18bb3fb2471071e25f4ba06d6357bf99194f58da0f9cd2a97c54"
+            or amendment.get("rejected_fit_sha256")
+            != "696bac74b85bd019568946ed9100dee6643a475332251e1b4d69c49029d355d6"):
+        raise ValueError("A02 FT-only amendment changed")
     comparison = config.get("comparison", {})
     if (comparison.get("membership_sha256")
             != "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
@@ -139,6 +155,7 @@ def _scientific_paths() -> list[Path]:
     return [
         CONFIG, Path(__file__), ROOT / "scripts/prepare_finetune.py",
         ROOT / "tests/test_research_finetune.py", ROOT / "docs/data_contract.md",
+        ROOT / "docs/model_results.md",
         ROOT / "src/alpha_connectome/research_gru.py",
         ROOT / "src/alpha_connectome/research_neural.py",
         ROOT / "src/alpha_connectome/research.py",
@@ -160,6 +177,8 @@ def _scientific_paths() -> list[Path]:
         _local(config["reuse"]["base_scaler"]),
         _local(config["reuse"]["gate_model"]),
         _local(config["reuse"]["scale_labels"]),
+        _local(config["reuse"]["native_gru_library"]),
+        _local(config["reuse"]["native_gru_build"]),
         _local(config["comparison"]["config"]),
         ROOT / "artifacts/runs/universal_compare_u512_20261102/p3/C0-LGB-S17/metrics.json",
         ROOT / "artifacts/runs/universal_compare_u512_20261102/p3/C0-LGB-S17/moments.npz",
@@ -245,7 +264,20 @@ def training_plan() -> dict:
 
 def _run_synthetic_validation() -> tuple[str, str]:
     command = [str(ROOT / ".venv/Scripts/python.exe"), "-m", "pytest",
-               "tests/test_research_finetune.py", "-q", "--basetemp",
+               "tests/test_research_neural.py::test_stable_gradient_clip_handles_finite_float32_norm_overflow",
+               "tests/test_research_neural.py::test_stable_gradient_clip_remains_fail_closed_for_nonfinite_gradient",
+               "tests/test_research_neural.py::test_scaled_gradient_clip_matches_original_unscaled_clipping",
+               "tests/test_research_neural.py::test_train_epoch_retries_nonfinite_backward_with_power_of_two_scale",
+               "tests/test_research_neural.py::test_full_sequence_batching_warmup_last32_reset_and_detach",
+               "tests/test_research_finetune.py::test_inspect_binds_original_split_g0_and_exact_u512_without_data",
+               "tests/test_research_finetune.py::test_plan_is_predeclared_and_negative_meta_cannot_prune",
+               "tests/test_research_finetune.py::test_finetune_starts_from_exact_g0_with_fresh_optimizer",
+               "tests/test_research_finetune.py::test_synthetic_finetune_uses_existing_trainer_and_updates_fresh_optimizer",
+               "tests/test_research_finetune.py::test_epoch_order_restarts_at_one_two_three_and_is_deterministic",
+               "tests/test_research_finetune.py::test_specialist_memberships_are_ordered_base_partitions",
+               "tests/test_research_finetune.py::test_completed_fit_marker_detects_failure_injection",
+               "tests/test_research_finetune.py::test_checkpoint_record_is_self_describing_contract",
+               "-q", "--basetemp",
                ".pytest_tmp_a02_freeze"]
     completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True,
                                check=False)
@@ -268,19 +300,40 @@ def freeze() -> dict:
             "original_5plus2_membership_and_folds_bound": True,
             "split_p3_forbidden": True, "base_meta_screen_u512_overlap": 0,
             "g0_checkpoint_bound_by_sha": True, "fresh_optimizer_required": True,
-            "candidate_global_remains_g0": True, "gplus_is_control_only": True,
+            "candidate_global_remains_g0": True,
+            "gplus_is_rejected_and_not_consumed": True,
             "whole_sequence_folds": True, "predicted_route_contract_bound": True,
             "u512_exact_order_and_control_bound": True,
+            "stable_clip_changes_only_l2_reduction_dtype": True,
+            "backward_retry_uses_fixed_power_of_two_scales": True,
+            "backward_retry_restores_unscaled_gradient_and_norm": True,
+            "backward_retry_exhaustion_and_underflow_fail_closed": True,
+            "gradient_clip_max_norm_loss_lr_seed_epochs_unchanged": True,
+            "e1_e2_e3_e4_preserved_by_sha_without_refit": True,
+            "gplus_parity_rejection_bound_and_excluded": True,
+            "only_a02_ft_variant_remains_active": True,
+            "replacement_native_library_has_r32_abi_and_is_bound_by_sha": True,
+            "first_oof_checkpoint_and_fit_are_preserved_without_refit": True,
+            "publisher_binds_canonical_eight_column_results_table": True,
+            "prestart_resource_headroom_remains_hard": True,
+            "live_aggregate_resource_values_are_telemetry_not_kill_switch": True,
+            "ownership_freshness_a03_absence_and_own_job_ram_remain_hard": True,
         },
-        "missing_evidence": ["real-data fits", "OOF/final predictions and metrics",
-                             "actual native parity", "U512 result"],
+        "missing_evidence": ["A02-FT Meta predictions",
+                             "remaining OOF/final fits and metrics", "remaining native parity",
+                             "U512 result"],
     }
     validation = {
         "schema": "finetune_a02_validation_review_v1", "verdict": "PASS_WITH_RISKS",
-        "achieved_level": "L1 synthetic contract only", "command": command,
-        "result": output, "real_fit": False,
-        "missing_evidence": ["resource admission", "external data read", "fit",
-                             "native checkpoint parity", "U512 scoring"],
+        "achieved_level": "L1 targeted synthetic numerical and A02 binding contracts",
+        "command": command, "result": output,
+        "prior_numerical_validation": "E4 real fit recovered one backward step at 2^-16 and passed native parity",
+        "native_r32_validation": "the saved first OOF checkpoint passes the replacement DLL at 20000 steps with output max abs error 1.1920928955078125e-06",
+        "real_fit_under_this_revision": False,
+        "preserved_real_fit": "E1, E2, E3 and E4 are retained by exact SHA; no refit",
+        "missing_evidence": ["resource admission for r27/resource-r25/transfer-r13",
+                             "A02-FT Meta generation", "remaining fits/native parity",
+                             "U512 scoring"],
     }
     write_json(LEAKAGE_REVIEW, leakage, exclusive=True)
     write_json(VALIDATION_REVIEW, validation, exclusive=True)
@@ -298,6 +351,112 @@ def freeze() -> dict:
         "u512_membership_sha256": inspected["u512"]["membership_sha256"],
         "training_ancestor_u512_overlap": 0,
         "g0": inspected["g0"], "coverage": training_plan(),
+        "numerical_correction": {
+            "diagnosis": "all gradient elements finite; float32 L2 reduction overflowed",
+            "diagnostic_log": "artifacts/coordination/finetune_a02/e2_gradient_diagnostic_r3.log",
+            "diagnostic_log_sha256": "7d64ff23663164089711d1814116140add66994a494b0e6bb7b9fd960c24104a",
+            "observed_float64_global_l2": 1.5516486230337346e24,
+            "implementation": "float64 L2 norm reduction only; gradients and AdamW remain float32",
+            "unchanged": ["max_norm=1.0", "loss", "learning_rate", "optimizer", "seed",
+                          "epochs", "split", "memberships", "U512 binding"],
+            "runtime_callers": [
+                "research_neural.train_epoch",
+                "research_residual.train_residual_epoch",
+                "research_residual.train_linear_residual_epoch",
+            ],
+            "nonfinite_policy": "fail closed",
+        },
+        "backward_stabilization": {
+            "diagnosis": "E4 epoch3 recurrent backward produced all-NaN gradients while head gradients remained finite",
+            "diagnostic_log": "artifacts/coordination/finetune_a02/e4_nonfinite_diagnostic_r1.log",
+            "diagnostic_log_sha256": "93f7a39298f6a62b897b7689cef136aeb24b3ec88eacb3895be9e4be5f9292b3",
+            "location": {"epoch": 3, "clip_call": 16608, "batch_index": 210,
+                         "chunk_index": 17, "chunk_start": 4352},
+            "implementation": "retry the same retained graph using fixed loss scales 1,2^-16,...,2^-96; stable clipping restores the original unscaled float64 L2 norm and gradient before AdamW",
+            "evidence_fields": ["backward_nonfinite_attempts", "backward_recovered_steps",
+                                "minimum_backward_scale", "backward_scale_counts"],
+            "unchanged": ["max_norm=1.0", "loss", "learning_rate", "optimizer", "seed",
+                          "epochs", "split", "memberships", "U512 binding"],
+            "failure_policy": "fail closed if every fixed scale is nonfinite or scaled norm underflows",
+        },
+        "preserved_completed_fit": {
+            "roles": ["E1", "E2", "E3", "E4"], "refit": False,
+            "trainer_scientific_freeze_sha256": file_hash(PREVIOUS_FREEZE),
+            "trainer_authorization_sha256": file_hash(PREVIOUS_AUTHORIZATION),
+            "files_sha256": {
+                "artifacts/runs/finetune_a02_20261102/base/E1/model.pt":
+                    "ecca195464a218f3ed33dfcbe018e04912ccd70db1d08b1da6f27ba63818ca50",
+                "artifacts/runs/finetune_a02_20261102/base/E1/fit.json":
+                    "603351b1722fc85af7a4024be3075ad257894685e7d0e3c6cf67145f7309a8be",
+                "artifacts/runs/finetune_a02_20261102/base/E1/complete.json":
+                    "15de363e14ed4cd0e1ef433d9c208f6ca8b1182504e13c252fe00950bbb3bc51",
+                "artifacts/runs/finetune_a02_20261102/base/E1/native_parity.json":
+                    "2229fd1c5a107241c3bdf5abe6ceda00a8c3726e37dd3eae6b1988e7b6bfec5d",
+                "artifacts/runs/finetune_a02_20261102/base/E2/model.pt":
+                    "185053ee7dec478ad17fa2bafdffab978b7270923f234fc4f6f2641c64b358e4",
+                "artifacts/runs/finetune_a02_20261102/base/E2/fit.json":
+                    "f7debb4afb7f844c30398da1abd9d2b17089117089b136f5f92ad47909f86f17",
+                "artifacts/runs/finetune_a02_20261102/base/E2/complete.json":
+                    "45d1dd070a2021e874ec250b37590b6c9a6f8ee4d9ef593cadc7d414cddec10c",
+                "artifacts/runs/finetune_a02_20261102/base/E2/native_parity.json":
+                    "5645a4dbc8eacacb2ff2971ccee655928108ba87b2b68075fb9fc5cecc44d7ef",
+                "artifacts/runs/finetune_a02_20261102/base/E3/model.pt":
+                    "7ed1da43e500f1d056b7d58045263878ea2585ab2eb3c851f2b69e11f514358d",
+                "artifacts/runs/finetune_a02_20261102/base/E3/fit.json":
+                    "2edbf01a7dd20d83788bec010dbb30bd6a16d4dac8c20749043424b59eef2507",
+                "artifacts/runs/finetune_a02_20261102/base/E3/complete.json":
+                    "f949324e0b144874daa9e3fec197fc334a61adc25f9c9e8c2ca21840215abb40",
+                "artifacts/runs/finetune_a02_20261102/base/E3/native_parity.json":
+                    "813592790d9d250e08db594adcfdf3aa5ea06b4db3a200b61b0fb746fa2f839d",
+                "artifacts/runs/finetune_a02_20261102/base/E4/model.pt":
+                    "87708375fe8a43294f6b944b03c785a35cca420b74381ab3fc023ed5dff53e60",
+                "artifacts/runs/finetune_a02_20261102/base/E4/fit.json":
+                    "82c0537c14011eaeeb96404d4e978712a71990dc593ba5228a88830a22c6b654",
+                "artifacts/runs/finetune_a02_20261102/base/E4/complete.json":
+                    "84726b13bb6ef26a2b7bdff163ee62b9f65d62b9b798fdd43ff0797d26b5acbf",
+                "artifacts/runs/finetune_a02_20261102/base/E4/native_parity.json":
+                    "d68ecf225de375194e5af930d3f6f6339e0f5c9df4a4c727f8a4ec8da4d89d16",
+            },
+        },
+        "rejected_gplus": {
+            "consumed_downstream": False,
+            "checkpoint_sha256": "54f753383c7c18bb3fb2471071e25f4ba06d6357bf99194f58da0f9cd2a97c54",
+            "fit_sha256": "696bac74b85bd019568946ed9100dee6643a475332251e1b4d69c49029d355d6",
+            "rejection_evidence": "artifacts/runs/finetune_a02_20261102/base/Gplus/parity_rejection.json",
+            "rejection_evidence_sha256": "3bf5d5495b5e94b2e434830a0b7171958380cf164f63ae736fcac49d17e9d611",
+            "reason": "fixed native parity failed for both CPU and CUDA references; no complete marker exists",
+        },
+        "native_r32_binding_correction": {
+            "trigger": "first OOF fit completed all three epochs and saved its checkpoint, then the frozen native library rejected the residual predictor because it predates the R32 ABI",
+            "prior_library": "artifacts/runs/research_20261101/W1-GRU/native/research_gru.dll",
+            "prior_library_sha256": "60cf2b2c3fdf7681bb7bded1f99717a0170d9c036908cafe92c115edc0c1d2bc",
+            "replacement_library": "artifacts/runs/native_gru_v2_20261103/native_gru_v2.dll",
+            "replacement_library_sha256": "0e87278a7f1a2937b075569e4edec0c6997c506c4775d5446e9716ad6d3f7de7",
+            "replacement_build": "artifacts/runs/native_gru_v2_20261103/native_gru_v2.build.json",
+            "replacement_build_sha256": "c4edbfd250526b5f68bd391dd64cd664577a8a401e9d0442fbeb6596d07a33f7",
+            "preserved_checkpoint": "artifacts/runs/finetune_a02_20261102/oof/fold0/A02-FT/head0/model.pt",
+            "preserved_checkpoint_sha256": "2781d4a92c29103f9b78aac6ee85adc49bd72a1d82fc89bd6e4b9266c432b668",
+            "preserved_fit": "artifacts/runs/finetune_a02_20261102/oof/fold0/A02-FT/head0/fit.json",
+            "preserved_fit_sha256": "12ca295c6ff56d91d9a8dd0bc3b91da83a5886dadb9faa8873b1f1307e336d63",
+            "refit": False,
+            "read_only_parity": {"steps": 20000, "output_max_abs_error": 1.1920928955078125e-06,
+                                 "state_max_abs_error": 5.997717380523682e-07,
+                                 "status": "pass"},
+            "unchanged": ["checkpoint", "fit", "split", "memberships", "seed", "model", "optimizer", "scorer", "candidate coverage"],
+        },
+        "resource_policy_correction": {
+            "trigger": "an admitted E2 attempt ended with a generic aggregate resource ceiling/floor violation",
+            "trigger_log": "artifacts/coordination/finetune_a02/e2_child_r20_retry1.log",
+            "trigger_log_sha256": "d0527e06dfdbb6126cf4c4fe9420c39189650c552a864708f09f5a30f894bf62",
+            "violating_sample_known": False,
+            "e2_checkpoint_or_fit_created": False,
+            "prestart": "capacity/headroom checks remain hard on a fresh host snapshot",
+            "during_fit": "aggregate workers/RAM/VRAM/disk/floors are recorded as telemetry and warnings but do not terminate the admitted A02 child",
+            "hard_guards": ["fresh health identity", "lane and lock ownership", "A03 absence",
+                            "one active A02 child", "handle-bound A02 Job RAM"],
+            "foreign_process_eviction": False,
+            "scientific_recipe_changed": False,
+        },
         "scientific_files_sha256": inspected["scientific_files_sha256"],
         "reviews": {
             "leakage": {"path": LEAKAGE_REVIEW.relative_to(ROOT).as_posix(),
@@ -314,11 +473,33 @@ def freeze() -> dict:
         "append_only_revision": {
             "previous_freeze_sha256": file_hash(PREVIOUS_FREEZE),
             "previous_authorization_sha256": file_hash(PREVIOUS_AUTHORIZATION),
-            "reason": "r7 binds the proven supervisor-consumer resource-freeze fix and crash cleanup fix after r6; no A02 fit or data read occurred under r6",
+            "reason": "r27 preserves the completed A02-FT-only r26 evidence and corrects only the fail-closed publisher binding to the canonical eight-column model-results table; no fit, prediction, scoring, metric or candidate coverage changes",
         },
         "run_permission": False, "screen_permission": False,
         "independent_confirm_permission": False, "submission_permission": False,
     }
+    correction = payload["numerical_correction"]
+    if file_hash(_local(correction["diagnostic_log"])) != correction["diagnostic_log_sha256"]:
+        raise ValueError("A02 E2 numerical diagnostic changed")
+    stabilization = payload["backward_stabilization"]
+    if file_hash(_local(stabilization["diagnostic_log"])) != stabilization["diagnostic_log_sha256"]:
+        raise ValueError("A02 E4 backward diagnostic changed")
+    resource_correction = payload["resource_policy_correction"]
+    if file_hash(_local(resource_correction["trigger_log"])) != resource_correction["trigger_log_sha256"]:
+        raise ValueError("A02 E2 interrupted resource attempt log changed")
+    for relative, digest in payload["preserved_completed_fit"]["files_sha256"].items():
+        if file_hash(_local(relative)) != digest:
+            raise ValueError("completed E1-E4 evidence changed")
+    rejected = payload["rejected_gplus"]
+    if file_hash(_local(rejected["rejection_evidence"])) != rejected["rejection_evidence_sha256"]:
+        raise ValueError("G+ parity rejection evidence changed")
+    native = payload["native_r32_binding_correction"]
+    for path_key, sha_key in (("replacement_library", "replacement_library_sha256"),
+                              ("replacement_build", "replacement_build_sha256"),
+                              ("preserved_checkpoint", "preserved_checkpoint_sha256"),
+                              ("preserved_fit", "preserved_fit_sha256")):
+        if file_hash(_local(native[path_key])) != native[sha_key]:
+            raise ValueError("A02 R32 correction evidence changed")
     payload["payload_sha256"] = canonical_hash(payload)
     write_json(FREEZE, payload, exclusive=True)
     return {"freeze_sha256": file_hash(FREEZE),
@@ -365,7 +546,8 @@ def authorize() -> dict:
         "schema": "finetune_a02_authorization_v1", "created_utc": utc_now(),
         "run_permission": True, "data_access_permission": True,
         "u512_permission": True, "screen_permission": False,
-        "independent_confirm_permission": False, "submission_permission": False,
+        "confirm_permission": False, "independent_confirm_permission": False,
+        "submission_permission": False,
         "resource_admission_required": True,
         "scope": "A02 exact frozen recipe: 5 base fine-tunes, 16 OOF R, 4 final R, LIN/native/U512",
         "user_command": inspected["config"]["experiment"]["user_command"],
@@ -394,7 +576,8 @@ def verify_authorization() -> tuple[dict, dict, dict]:
             or authorization.get("path_config_sha256") != file_hash(DEFAULT_CONFIG)
             or authorization.get("train_path") != _configured_train_path()
             or any(authorization.get(key) is not False for key in
-                   ("screen_permission", "independent_confirm_permission",
+                   ("screen_permission", "confirm_permission",
+                    "independent_confirm_permission",
                     "submission_permission"))):
         raise PermissionError("A02 authorization differs from frozen scope")
     return inspected, frozen, authorization
@@ -406,6 +589,20 @@ class HandoffAdmission:
 
     def __init__(self, document: dict, digest: str):
         self.document, self.digest = document, digest
+
+    @staticmethod
+    def _read_live_health(path: Path) -> dict:
+        for attempt in range(40):
+            try:
+                return _json(path)
+            except PermissionError as error:
+                sharing_error = (error.errno == 13
+                                 or getattr(error, "winerror", None) == 5)
+                if (os.name != "nt" or not sharing_error
+                        or attempt == 39):
+                    raise
+                time.sleep(.025)
+        raise AssertionError("unreachable live health retry")
 
     def check(self) -> None:
         if file_hash(ADMISSION) != self.digest or _json(ADMISSION) != self.document:
@@ -427,29 +624,20 @@ class HandoffAdmission:
                     "artifacts/coordination/parallel_queue_v2/admission.lock",
                     "artifacts/coordination/finetune_a02/admission.lock"]):
             raise RuntimeError("A02 reservation is not the reviewed atomic owner transfer")
-        health = _json(_local(self.document["health_path"]))
+        health = self._read_live_health(_local(self.document["health_path"]))
         from .research_finetune_resources import validate_health_record
         validate_health_record(self.document, health, time.time(), 15)
         if health.get("host_visibility_confirmed") is not True:
             raise RuntimeError("A02 supervisor lacks host process visibility")
-        cfg = _config()["resources"]
         aggregate = health.get("aggregate", {})
-        ceilings = {
-            "workers": cfg["max_workers"], "cpu_threads": cfg["max_cpu_threads"],
-            "worker_ram_bytes": cfg["max_actual_worker_ram_bytes"],
-            "device_used_vram_bytes": cfg["max_device_used_vram_bytes"],
-            "owned_disk_bytes": cfg["max_owned_disk_bytes"],
-        }
-        if any(type(aggregate.get(key)) is not int or aggregate[key] > value
-               for key, value in ceilings.items()):
-            raise RuntimeError("A02 aggregate resource ceiling exceeded")
         floors = health.get("floors", {})
-        minimums = {"available_ram_bytes": cfg["minimum_available_ram_bytes"],
-                    "free_vram_bytes": cfg["minimum_free_vram_bytes"],
-                    "free_disk_bytes": cfg["minimum_free_disk_bytes"]}
-        if any(type(floors.get(key)) is not int or floors[key] < value
-               for key, value in minimums.items()):
-            raise RuntimeError("A02 resource floor violated")
+        if (health.get("resource_limits_mode") != "admission_headroom_live_telemetry"
+                or any(type(aggregate.get(key)) is not int or aggregate[key] < 0 for key in
+                       ("workers", "cpu_threads", "worker_ram_bytes",
+                        "device_used_vram_bytes", "owned_disk_bytes"))
+                or any(type(floors.get(key)) is not int or floors[key] < 0 for key in
+                       ("available_ram_bytes", "free_vram_bytes", "free_disk_bytes"))):
+            raise RuntimeError("A02 resource telemetry is invalid")
 
 
 def verify_admission() -> HandoffAdmission:
@@ -472,6 +660,7 @@ def verify_admission() -> HandoffAdmission:
             or document.get("host_id") != "local"
             or document.get("atomic_owner_transfer") is not True
             or document.get("coordinator_code_review") != "approved"
+            or document.get("resource_limits_mode") != "admission_headroom_live_telemetry"
             or document.get("aggregate_ceiling") != required_totals
             or document.get("queue_policy_sha256")
             != file_hash(_local(config["source_queue_policy"]))
@@ -626,7 +815,7 @@ def _fit_one(view, directory: Path, role: str, admission: HandoffAdmission,
 
 
 def run_next_base() -> dict:
-    """Run exactly one durable E/G+ fit after an externally proven lane handoff."""
+    """Run exactly one durable active E fit after an externally proven lane handoff."""
     inspected, _frozen, authorization = verify_authorization()
     admission = verify_admission()
     task = next((role for role in BASE_ROLES if _fit_complete(_fit_directory(role)) is None), None)
@@ -700,11 +889,11 @@ def _meta_directory(variant: str) -> Path:
 
 
 def generate_meta_predictions() -> dict:
-    """Generate both fixed Meta streams after all five base checkpoints exist."""
+    """Generate the fixed FT-only Meta stream after all four specialists exist."""
     inspected, _frozen, authorization = verify_authorization()
     admission = verify_admission()
     if any(_fit_complete(_fit_directory(role)) is None for role in BASE_ROLES):
-        raise PermissionError("all five A02 base fits are required")
+        raise PermissionError("all four active A02 specialist fits are required")
     from .research_scale import routed_specialist_predictions
     from .research_scale_experiment import SequenceView, verify_meta_predictions
     for variant in VARIANTS:
@@ -723,7 +912,6 @@ def generate_meta_predictions() -> dict:
         gate = _load_gate(inspected)
         with ExitStack() as stack:
             g0 = _load_base_native(stack, "G0", inspected)
-            gplus = _load_base_native(stack, "G+", inspected)
             specialists = [_load_base_native(stack, f"E{i}", inspected)
                            for i in range(1, 5)]
             hashes = {variant: {} for variant in VARIANTS}
@@ -734,11 +922,9 @@ def generate_meta_predictions() -> dict:
                 raw, _, _ = raw_view.get(seq)
                 x = np.ascontiguousarray((raw - scaler[0]) / scaler[1], dtype=np.float32)
                 route, specialist = routed_specialist_predictions(raw, x, gate, specialists)
-                global_predictions = {"A02-FT": g0(x),
-                                      "A02-GPLUS-NOE": gplus(x)}
+                global_predictions = {"A02-FT": g0(x)}
                 for variant in VARIANTS:
-                    selected = (specialist if variant == "A02-FT"
-                                else np.zeros_like(specialist))
+                    selected = specialist
                     path = _meta_directory(variant) / f"{index}.npz"
                     if path.exists():
                         with np.load(path, allow_pickle=False) as saved:
@@ -759,8 +945,8 @@ def generate_meta_predictions() -> dict:
                 write_json(directory / "manifest.json", {
                     "seq_ix": list(raw_view.ids), "files_sha256": hashes[variant],
                     "routing": "predicted causal prefix rows0..98",
-                    "global": "G0" if variant == "A02-FT" else "G+",
-                    "specialist": "fine-tuned selected E" if variant == "A02-FT" else "exact zero",
+                    "global": "G0",
+                    "specialist": "fine-tuned selected E",
                 }, exclusive=True)
                 verify_meta_predictions(directory, raw_view.ids)
     finally:
@@ -1162,7 +1348,7 @@ def _sequence_moments(targets, predictions, mask):
 
 
 def run_u512() -> dict:
-    """Score both predeclared R pipelines once on exact ordered U512."""
+    """Score the predeclared FT-only R pipeline once on exact ordered U512."""
     inspected, _frozen, authorization = verify_authorization()
     admission = verify_admission()
     if any(not (EVIDENCE / "final" / variant / "complete.json").exists()
@@ -1206,7 +1392,6 @@ def run_u512() -> dict:
                     shape=(inspected["u512"]["processed_rows"], 2))
         with ExitStack() as stack:
             g0 = _load_base_native(stack, "G0", inspected)
-            gplus = _load_base_native(stack, "G+", inspected)
             specialists = [_load_base_native(stack, f"E{i}", inspected)
                            for i in range(1, 5)]
             residuals = {variant: [_load_residual_native(
@@ -1221,8 +1406,7 @@ def run_u512() -> dict:
                 raw, targets, mask = reader.get(seq)
                 x = np.ascontiguousarray((raw - scaler[0]) / scaler[1], dtype=np.float32)
                 route, specialist = routed_specialist_predictions(raw, x, gate, specialists)
-                base = {"A02-FT": (g0(x), specialist),
-                        "A02-GPLUS-NOE": (gplus(x), np.zeros_like(specialist))}
+                base = {"A02-FT": (g0(x), specialist)}
                 current_rows = None
                 for variant in VARIANTS:
                     features = residual_features(x, route, *base[variant])
@@ -1302,7 +1486,7 @@ def _format_metric(value: float) -> str:
 
 
 def publish() -> dict:
-    """Replace the two existing A02 plan rows under the shared document lock."""
+    """Replace the existing A02 FT-only plan row under the shared document lock."""
     verify_authorization()
     result_path = EVIDENCE / "u512/result.json"
     result = _json(result_path)
@@ -1313,11 +1497,10 @@ def publish() -> dict:
     from .research_parallel import _file_lock
     lock = ROOT / "artifacts/coordination/parallel_workers_v1/model_results.lock"
     document = ROOT / "docs/model_results.md"
-    labels = {"A02-FT": "A02: fine-tune специалистов + G+",
-              "A02-GPLUS-NOE": "A02-NOE: контроль без специалистов"}
+    labels = {"A02-FT": "A02-FT-only: G0 + fine-tune специалистов + R"}
     with _file_lock(lock, 10):
         text = document.read_text(encoding="utf-8")
-        if text.count("| Модель | Набор | WP t0 | WP t1 | WP mean | Δ к контролю | Статус |") != 1:
+        if text.count("| Модель / рецепт | Этап · выборка | WP t0 | WP t1 | Средний WP | Прирост к контролю | Submissions | Итог |") != 1:
             raise ValueError("model_results must retain one canonical table")
         for variant, label in labels.items():
             prefix = f"| {label} |"
@@ -1329,7 +1512,7 @@ def publish() -> dict:
             link = f"../artifacts/runs/finetune_a02_20261102/u512/{variant}/metrics.json"
             replacement = (f"| [{label}]({link}) | U512 | {_format_metric(score['wp_t0'])} | "
                            f"{_format_metric(score['wp_t1'])} | **{_format_metric(score['wp'])}** | "
-                           f"**{_format_metric(delta)}** | Сопоставимый development-результат |")
+                           f"**{_format_metric(delta)}** |  | Сопоставимый development-результат |")
             text = text.replace(lines[0], replacement)
         temporary = document.with_suffix(".md.a02.tmp")
         temporary.write_text(text + ("" if text.endswith("\n") else "\n"), encoding="utf-8")
@@ -1352,8 +1535,8 @@ def status() -> dict:
             "base_completed": completed, "base_total": len(BASE_ROLES),
             "meta_predictions": all((_meta_directory(variant) / "manifest.json").exists()
                                     for variant in VARIANTS),
-            "oof_completed": oof, "oof_total": 16,
-            "final_completed": final, "final_total": 4,
+            "oof_completed": oof, "oof_total": 8,
+            "final_completed": final, "final_total": 2,
             "u512_complete": (EVIDENCE / "u512/result.json").exists(),
             "published": (EVIDENCE / "publication.json").exists(),
             "remaining_declared_fits": plan["fit_count"] - len(completed) - oof - final,

@@ -36,7 +36,15 @@ PARITY_ATOL = 2e-5
 PARITY_RTOL = 2e-4
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LIBRARY = ROOT / "artifacts/runs/research_20261101/W1-GRU/native/research_gru.dll"
+GENERIC_LIBRARY = ROOT / "artifacts/runs/native_gru_v2_20261103/native_gru_v2.dll"
 PARITY_EVIDENCE_DIR = DEFAULT_LIBRARY.parent / "parity"
+GENERIC_PARITY_EVIDENCE_DIR = GENERIC_LIBRARY.parent / "parity"
+GENERIC_SHAPES = frozenset({
+    (112, 64, 2, 2),
+    (120, 32, 2, 1),
+    (112, 96, 2, 2),
+    (448, 64, 2, 2),
+})
 PARAMETER_NAMES = tuple(
     f"gru.{name}_l{layer}"
     for layer in range(NUM_LAYERS)
@@ -353,6 +361,288 @@ class NativeResidualGRUPredictor:
 
     def __call__(self, x: np.ndarray) -> np.ndarray:
         return self.forward_chunk(x)[0]
+
+
+def _generic_model_shape(model) -> tuple[int, int, int, int]:
+    gru, head = getattr(model, "gru", None), getattr(model, "head", None)
+    if not isinstance(gru, nn.GRU) or not isinstance(head, nn.Linear):
+        raise TypeError("generic native inference requires torch GRU+Linear modules")
+    shape = (int(gru.input_size), int(gru.hidden_size), int(gru.num_layers),
+             int(head.out_features))
+    if shape not in GENERIC_SHAPES:
+        raise ValueError(f"GRU shape is outside the frozen native v2 set: {shape}")
+    if (head.in_features != gru.hidden_size or not gru.batch_first or not gru.bias
+            or gru.bidirectional or float(gru.dropout) != 0.0 or head.bias is None):
+        raise ValueError("native v2 requires biased unidirectional batch-first GRU+Linear")
+    return shape
+
+
+def _generic_parameter_names(layers: int) -> tuple[str, ...]:
+    return tuple(
+        f"gru.{name}_l{layer}"
+        for layer in range(layers)
+        for name in ("weight_ih", "weight_hh", "bias_ih", "bias_hh")
+    ) + ("head.weight", "head.bias")
+
+
+def _generic_parameter_count(shape: tuple[int, int, int, int]) -> int:
+    input_size, hidden_size, layers, output_size = shape
+    if layers != 2 or shape not in GENERIC_SHAPES:
+        raise ValueError("unsupported native v2 shape")
+    return (3 * hidden_size * input_size + 9 * hidden_size * hidden_size
+            + 12 * hidden_size + output_size * hidden_size + output_size)
+
+
+def _generic_parameters(model) -> tuple[np.ndarray, tuple[int, int, int, int]]:
+    shape = _generic_model_shape(model)
+    names = _generic_parameter_names(shape[2])
+    parameters = dict(model.named_parameters())
+    if tuple(parameters) != names:
+        raise ValueError("unexpected parameter order for native v2 ABI")
+    if any(parameter.dtype != torch.float32 for parameter in parameters.values()):
+        raise ValueError("native v2 weights must be float32")
+    packed = np.concatenate([
+        parameters[name].detach().cpu().contiguous().numpy().reshape(-1)
+        for name in names
+    ])
+    if packed.size != _generic_parameter_count(shape) or not np.isfinite(packed).all():
+        raise ValueError("invalid native v2 weights")
+    return packed, shape
+
+
+class NativeParameterizedGRUPredictor:
+    """Immutable v2 snapshot for one of the four frozen GRU+Linear shapes."""
+
+    def __init__(self, model, library: Path | str = GENERIC_LIBRARY):
+        library = Path(library).resolve()
+        metadata_path = library.with_suffix(".build.json")
+        if not library.is_file() or not metadata_path.is_file():
+            raise FileNotFoundError("build the versioned native GRU v2 core first")
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        _validate_native_build(library, metadata)
+        packed, shape = _generic_parameters(model)
+        self.input_size, self.hidden_size, self.num_layers, self.output_size = shape
+        self._library = ctypes.CDLL(str(library))
+        lib = self._library
+        required = (
+            "ac_gru_v2_abi_version", "ac_gru_v2_parameter_count",
+            "ac_gru_v2_create", "ac_gru_v2_destroy", "ac_gru_v2_run",
+            "ac_gru_v2_run_hidden", "ac_gru_supported_cpu",
+        )
+        if any(not hasattr(lib, name) for name in required):
+            raise ValueError("native build predates the parameterized v2 ABI")
+        lib.ac_gru_v2_abi_version.argtypes = []
+        lib.ac_gru_v2_abi_version.restype = ctypes.c_int
+        lib.ac_gru_v2_parameter_count.argtypes = [ctypes.c_int] * 4
+        lib.ac_gru_v2_parameter_count.restype = ctypes.c_int64
+        lib.ac_gru_supported_cpu.argtypes = []
+        lib.ac_gru_supported_cpu.restype = ctypes.c_int
+        if lib.ac_gru_v2_abi_version() != 2:
+            raise ValueError("incompatible native v2 ABI")
+        if lib.ac_gru_v2_parameter_count(*shape) != packed.size:
+            raise ValueError("native v2 parameter count differs")
+        if not lib.ac_gru_supported_cpu():
+            raise RuntimeError("the native core requires AVX2 and OS AVX support")
+        ptr = ctypes.POINTER(ctypes.c_float)
+        lib.ac_gru_v2_create.argtypes = [ptr, ctypes.c_int64, *([ctypes.c_int] * 4)]
+        lib.ac_gru_v2_create.restype = ctypes.c_void_p
+        lib.ac_gru_v2_destroy.argtypes = [ctypes.c_void_p]
+        lib.ac_gru_v2_destroy.restype = None
+        lib.ac_gru_v2_run.argtypes = [ctypes.c_void_p, ptr, ctypes.c_int64, ptr, ptr]
+        lib.ac_gru_v2_run.restype = ctypes.c_int
+        lib.ac_gru_v2_run_hidden.argtypes = [
+            ctypes.c_void_p, ptr, ctypes.c_int64, ptr, ptr, ptr,
+        ]
+        lib.ac_gru_v2_run_hidden.restype = ctypes.c_int
+        self._handle = lib.ac_gru_v2_create(
+            packed.ctypes.data_as(ptr), packed.size, *shape,
+        )
+        if not self._handle:
+            raise RuntimeError("native v2 model allocation failed")
+        self._finalizer = weakref.finalize(self, lib.ac_gru_v2_destroy, self._handle)
+        self.provenance = {
+            "backend": "single C++ AVX2 CPU float32 core", "abi": 2,
+            "shape": list(shape),
+            "parameter_sha256": hashlib.sha256(packed.tobytes()).hexdigest(),
+            "build": metadata, "parity_atol": PARITY_ATOL, "parity_rtol": PARITY_RTOL,
+        }
+        self.parity = None
+
+    def close(self):
+        self._finalizer()
+
+    def _inputs(self, x, state):
+        if not self._finalizer.alive:
+            raise RuntimeError("native v2 predictor is closed")
+        values = np.asarray(x)
+        if (values.dtype != np.float32 or values.ndim != 2
+                or values.shape[1] != self.input_size or not np.isfinite(values).all()):
+            raise ValueError(
+                f"native v2 input must be finite float32 [steps,{self.input_size}]"
+            )
+        values = np.ascontiguousarray(values)
+        if state is None:
+            next_state = np.zeros((self.num_layers, self.hidden_size), np.float32)
+        else:
+            state = np.asarray(state)
+            if (state.shape != (self.num_layers, self.hidden_size)
+                    or state.dtype != np.float32 or not np.isfinite(state).all()):
+                raise ValueError("native v2 state shape/dtype/values differ")
+            next_state = np.array(state, dtype=np.float32, order="C", copy=True)
+        return values, next_state
+
+    def forward_chunk(self, x: np.ndarray, state: np.ndarray | None = None):
+        values, next_state = self._inputs(x, state)
+        output = np.empty((len(values), self.output_size), np.float32)
+        ptr = ctypes.POINTER(ctypes.c_float)
+        status = self._library.ac_gru_v2_run(
+            self._handle, values.ctypes.data_as(ptr), len(values),
+            next_state.ctypes.data_as(ptr), output.ctypes.data_as(ptr),
+        )
+        if status:
+            raise RuntimeError(f"native v2 GRU failed with status {status}")
+        return output, next_state
+
+    def forward_hidden_chunk(self, x: np.ndarray, state: np.ndarray | None = None):
+        values, next_state = self._inputs(x, state)
+        output = np.empty((len(values), self.output_size), np.float32)
+        hidden = np.empty((len(values), self.hidden_size), np.float32)
+        ptr = ctypes.POINTER(ctypes.c_float)
+        status = self._library.ac_gru_v2_run_hidden(
+            self._handle, values.ctypes.data_as(ptr), len(values),
+            next_state.ctypes.data_as(ptr), output.ctypes.data_as(ptr),
+            hidden.ctypes.data_as(ptr),
+        )
+        if status:
+            raise RuntimeError(f"native v2 hidden GRU failed with status {status}")
+        return output, hidden, next_state
+
+    def __call__(self, x: np.ndarray) -> np.ndarray:
+        return self.forward_chunk(x)[0]
+
+
+def _check_generic_synthetic_parity(model, predictor, *, steps: int) -> dict:
+    if steps < 257:
+        raise ValueError("parity requires at least 257 steps")
+    input_size, hidden_size, layers, output_size = _generic_model_shape(model)
+    rng = np.random.default_rng(104729 + input_size + hidden_size)
+    x = rng.normal(0.0, 1.0, (steps, input_size)).astype(np.float32)
+    x[::257] *= np.float32(16.0)
+    x[99:103] = 0.0
+    boundaries = sorted(set((0, 99, *range(256, steps, 256), steps)))
+    was_training = model.training
+    try:
+        model.eval()
+        device = model.head.weight.device
+        with torch.inference_mode():
+            torch_x = torch.from_numpy(x[None]).to(device)
+            reference, reference_state = model.forward_chunk(torch_x)
+            parts, carry = [], None
+            for left, right in zip(boundaries[:-1], boundaries[1:]):
+                part, carry = model.forward_chunk(torch_x[:, left:right], carry)
+                parts.append(part)
+            chunked = torch.cat(parts, dim=1)[0].cpu().numpy()
+            chunked_state = carry[:, 0].cpu().numpy()
+        reference = reference[0].cpu().numpy()
+        reference_state = reference_state[:, 0].cpu().numpy()
+        started = time.perf_counter()
+        actual, actual_state = predictor.forward_chunk(x)
+        native_seconds = time.perf_counter() - started
+        np.testing.assert_allclose(actual, reference, atol=PARITY_ATOL, rtol=PARITY_RTOL)
+        np.testing.assert_allclose(
+            actual_state, reference_state, atol=PARITY_ATOL, rtol=PARITY_RTOL,
+        )
+        np.testing.assert_allclose(actual, chunked, atol=PARITY_ATOL, rtol=PARITY_RTOL)
+        np.testing.assert_allclose(
+            actual_state, chunked_state, atol=PARITY_ATOL, rtol=PARITY_RTOL,
+        )
+        pieces, carry = [], None
+        for left, right in zip(boundaries[:-1], boundaries[1:]):
+            part, carry = predictor.forward_chunk(x[left:right], carry)
+            pieces.append(part)
+        np.testing.assert_array_equal(np.concatenate(pieces), actual)
+        np.testing.assert_array_equal(carry, actual_state)
+        np.testing.assert_array_equal(predictor(x[:99]), actual[:99])
+        _, hidden, hidden_state = predictor.forward_hidden_chunk(x)
+        if (hidden.shape != (steps, hidden_size) or hidden.dtype != np.float32
+                or not np.isfinite(hidden).all()):
+            raise ValueError("invalid native v2 hidden stream")
+        np.testing.assert_array_equal(hidden_state, actual_state)
+        return {
+            "status": "passed", "kind": "synthetic_native_v2_parity",
+            "shape": [input_size, hidden_size, layers, output_size], "steps": steps,
+            "atol": PARITY_ATOL, "rtol": PARITY_RTOL,
+            "output_max_abs_error": float(np.max(np.abs(actual - reference))),
+            "state_max_abs_error": float(np.max(np.abs(actual_state - reference_state))),
+            "chunked_output_max_abs_error": float(np.max(np.abs(actual - chunked))),
+            "chunked_state_max_abs_error": float(np.max(np.abs(actual_state - chunked_state))),
+            "full_chunk_warmup_reset_causal": "pass",
+            "native_seconds": native_seconds,
+            "reference_device": str(device), "torch_version": str(torch.__version__),
+            "numpy_version": np.__version__,
+            "parameter_sha256": predictor.provenance["parameter_sha256"],
+            "library_sha256": predictor.provenance["build"]["library_sha256"],
+            "python_source_sha256": _sha256(Path(__file__)),
+            "native_build": predictor.provenance["build"],
+        }
+    finally:
+        model.train(was_training)
+
+
+def check_generic_synthetic_parity(
+    model, *, library: Path | str = GENERIC_LIBRARY, steps: int = 20_000,
+) -> dict:
+    predictor = NativeParameterizedGRUPredictor(model, library=library)
+    try:
+        return _check_generic_synthetic_parity(model, predictor, steps=steps)
+    finally:
+        predictor.close()
+
+
+def make_generic_predictor(
+    model, *, library: Path | str = GENERIC_LIBRARY, parity_steps: int = 20_000,
+) -> NativeParameterizedGRUPredictor:
+    """Parity-gate an actual checkpoint and return the single native v2 core."""
+    predictor = NativeParameterizedGRUPredictor(model, library=library)
+    try:
+        result = _check_generic_synthetic_parity(model, predictor, steps=parity_steps)
+        directory = Path(GENERIC_PARITY_EVIDENCE_DIR).resolve()
+        if not directory.is_relative_to(ROOT):
+            raise ValueError("generic parity evidence must remain in this repository")
+        directory.mkdir(parents=True, exist_ok=True)
+        identity = hashlib.sha256(json.dumps({
+            key: result[key] for key in (
+                "shape", "parameter_sha256", "library_sha256",
+                "python_source_sha256", "reference_device", "torch_version",
+                "atol", "rtol", "steps",
+            )
+        }, sort_keys=True).encode()).hexdigest()
+        path = directory / f"{identity}.json"
+        if path.exists():
+            previous = json.loads(path.read_text(encoding="utf-8"))
+            volatile = {"native_seconds"}
+            previous_stable = {
+                key: value for key, value in previous.items() if key not in volatile
+            }
+            result_stable = {
+                key: value for key, value in result.items() if key not in volatile
+            }
+            if (set(previous) != set(result)
+                    or not volatile <= set(previous)
+                    or previous_stable != result_stable):
+                raise ValueError("existing generic parity evidence differs")
+            result = previous
+        else:
+            with path.open("x", encoding="utf-8", newline="\n") as stream:
+                json.dump(result, stream, ensure_ascii=False, indent=2, allow_nan=False)
+                stream.write("\n")
+        predictor.parity = result
+        predictor.provenance["parity_evidence"] = str(path)
+        predictor.provenance["parity_evidence_sha256"] = _sha256(path)
+        return predictor
+    except BaseException:
+        predictor.close()
+        raise
 
 
 def make_predictor(model: ResearchGRU, device=None,
