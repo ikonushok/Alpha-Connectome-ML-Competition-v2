@@ -1,0 +1,63 @@
+{
+  "schema": "a14_blend_submission_v1",
+  "status": "frozen_for_build",
+  "candidate": "A14-ENS: BLEND-RAW",
+  "source_order": [
+    "A10C",
+    "A10L",
+    "LIN"
+  ],
+  "weights_float32": [
+    [0.0, 0.699999988079071, 0.30000001192092896],
+    [0.10000000149011612, 0.6000000238418579, 0.30000001192092896]
+  ],
+  "optimization": {
+    "shared_base_gru_pass": true,
+    "omit_zero_weight_a10c_t0": true,
+    "skip_residual_heads_when_prediction_not_requested": true,
+    "a10l_backend": "compiled_forest_v1",
+    "python_numerical_inference": false,
+    "native_calls_per_row": 1
+  },
+  "bindings": {
+    "leaders": {
+      "path": "artifacts/runs/residual_ensemble_a14r11_20261104/meta_selection/leaders.json",
+      "sha256": "8c9e214131a18fe8a617c9d79b0753ae92b2ffb52a9b3531703221ac2e8f169d"
+    },
+    "u512_predictions": {
+      "path": "artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/predictions.npy",
+      "sha256": "bc13969b71c2ed423b9f8e7d4a5e7de9e6985dd0a7a84220899da297f4853e8d"
+    },
+    "a10c_t1": {
+      "path": "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t1.cbm",
+      "sha256": "c6f5edf6483e8ffd6f92ed3b7837c71b90e1e862ae840dce283bb51a636ba93f"
+    },
+    "a10l_t0": {
+      "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t0.txt",
+      "sha256": "33b299bdd70db4b5eac6ef616a2178433b69513bff0b9f8a35bccae9f519784d"
+    },
+    "a10l_t1": {
+      "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t1.txt",
+      "sha256": "dddf020f366d4ac0b686f827d917d80ee7571e1ff8a7f8755ecf1feb450d6c38"
+    },
+    "lin": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/LIN.npz",
+      "sha256": "58d947f838b501669f1aaf8de5a956d86d2c01a1a507ec54169043ad605b164d"
+    }
+  },
+  "legacy_builder": {
+    "root": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition",
+    "runtime_image": "alpha-ct20-h96x2-validation:20261027",
+    "compiler_image": "metro-audit-tools:20260930",
+    "read_only": true
+  },
+  "official_limits": {
+    "python": "3.11",
+    "vcpus": 1,
+    "ram_bytes": 16000000000,
+    "time_limit_seconds": 3600,
+    "zip_bytes": 20000000
+  },
+  "training_or_fit_performed": false,
+  "external_submission": false
+}
