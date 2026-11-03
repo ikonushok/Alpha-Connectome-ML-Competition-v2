@@ -61,6 +61,8 @@ seed19, новое обучение или independent confirmation. A13 зав�
 
 | Модель / рецепт | Этап · выборка | WP t0 | WP t1 | Средний WP | Прирост к контролю | Submissions | Итог |
 |---|---|---:|---:|---:|---:|---|---|
+| [A14-ENS: BLEND-RAW](../artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/metrics.json) | U512 | 0,416254 | 0,427713 | **0,421983** | **+0.008744** |  | Сопоставимый development-результат; coefficients `{"weights":[[0.0,0.699999988079071,0.30000001192092896],[0.10000000149011612,0.6000000238418579,0.30000001192092896]]}` |
+| [A14-CAL: CAL-L](../artifacts/runs/residual_ensemble_a14r11_20261104/u512/CAL-L/metrics.json) | U512 | 0,414979 | 0,424408 | **0,419693** | **+0.006454** |  | Сопоставимый development-результат; coefficients `{"alpha":[0.949999988079071,0.8999999761581421]}` |
 | [A10C: CatBoost только в R](../artifacts/runs/residual_catboost_a10c_20261102/benchmark/attempt_001/result.json) | U512 | 0,414409 | 0,424103 | **0,419256** | **+0,006017** | **0,64203** · 16 мин 52 с · 620 MB · ID `2LGWYF9K` | Сопоставимый результат; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,000200; +0,012219] |
 | [A10L: LightGBM только в R](../artifacts/runs/residual_lgb_a10l_20261102_r2/benchmark/attempt_001/result.json) | U512 | 0,414775 | 0,423144 | **0,418959** | **+0,005720** |  | Сопоставимый результат; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,001120; +0,011925] |
 | [5+2 LIN](../artifacts/runs/universal_compare_u512_20261102/result.json) | U512 | 0,410479 | 0,425147 | **0,417813** | **+0,004573** |  | Сопоставимый результат; paired 95% CI Δ к контролю [-0,001113; +0,010341] |
