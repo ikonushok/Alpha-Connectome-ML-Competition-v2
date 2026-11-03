@@ -138,8 +138,8 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | A02-NOE: контроль без специалистов | U512 · план | — | — | — | — | Запланирован |
 | [A04: HALF, beta=0,5](../artifacts/runs/half_residual_a04_20261102/u512/result.json) | U512 | 0,403444 | 0,419737 | **0,411591** | **−0,001649** | Сопоставимый development-результат; beta=0,5 fixed |
 | [A04-NOE: HALF без специалистов](../artifacts/runs/half_residual_a04_20261102/u512/result.json) | U512 | 0,397386 | 0,413212 | **0,405299** | **−0,007941** | Сопоставимый development-результат; beta=0,5 fixed |
-| A05F: FALLBACK | U512 · план | — | — | — | — | Запланирован |
-| A05F-NOE: FALLBACK без специалистов | U512 · план | — | — | — | — | Запланирован |
+| [A05F: FALLBACK](../artifacts/runs/fallback_a05f_20261103_r8/u512/result.json) | U512 | 0,395954 | 0,413433 | **0,404693** | **−0,008546** | Сопоставимый development-результат; a=clip((max(p)−0,70)/0,20,0,1) fixed |
+| [A05F-NOE: FALLBACK без специалистов](../artifacts/runs/fallback_a05f_20261103_r8/u512/result.json) | U512 | 0,388762 | 0,406174 | **0,397468** | **−0,015772** | Сопоставимый development-результат; a=clip((max(p)−0,70)/0,20,0,1) fixed |
 | A06: SHARED-HEAD | U512 · план | — | — | — | — | В работе; требуется U512-clean fit |
 | A06-NOE: SHARED-HEAD без специалистов | U512 · план | — | — | — | — | В работе; парный контроль |
 | A07: SHARED-ADAPTER | U512 · план | — | — | — | — | В работе; требуется U512-clean fit |

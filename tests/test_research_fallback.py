@@ -126,7 +126,11 @@ def test_meta_gate_is_prespecified_and_does_not_open_screen_or_skip_u512():
     assert failed["status"] == "fail" and failed["u512_permission"] is True
 
 
-def test_model_results_has_both_planned_rows():
+def test_model_results_links_completed_rows_to_current_evidence():
     text = (fallback.ROOT / "docs/model_results.md").read_text(encoding="utf-8")
-    assert "| A05F: FALLBACK | U512 · план |" in text
-    assert "| A05F-NOE: FALLBACK без специалистов | U512 · план |" in text
+    relative_result = (
+        fallback.EVIDENCE.relative_to(fallback.ROOT) / "u512/result.json"
+    ).as_posix()
+    link = f"(../{relative_result})"
+    assert f"| [A05F: FALLBACK]{link} | U512 |" in text
+    assert f"| [A05F-NOE: FALLBACK без специалистов]{link} | U512 |" in text

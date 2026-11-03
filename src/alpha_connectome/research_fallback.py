@@ -892,6 +892,7 @@ def _format(value: float) -> str:
 def _publish(result: dict) -> None:
     from .research_parallel import WorkerPool
     path = ROOT / "docs/model_results.md"
+    relative_result = (EVIDENCE.relative_to(ROOT) / "u512/result.json").as_posix()
     labels = {"A05F": "FALLBACK", "A05F-NOE": "FALLBACK без специалистов"}
     replacements = {}
     for variant in VARIANTS:
@@ -899,8 +900,8 @@ def _publish(result: dict) -> None:
         planned = (f"| {variant}: {labels[variant]} | U512 · план | — | — | — | — | "
                    "Запланирован |")
         replacement = (
-            f"| [{variant}: {labels[variant]}](../artifacts/runs/fallback_a05f_20261102/"
-            f"u512/result.json) | U512 | {_format(metric['wp_t0'])} | {_format(metric['wp_t1'])} | "
+            f"| [{variant}: {labels[variant]}](../{relative_result}) | U512 | "
+            f"{_format(metric['wp_t0'])} | {_format(metric['wp_t1'])} | "
             f"**{_format(metric['wp'])}** | **{_format(delta)}** | "
             "Сопоставимый development-результат; a=clip((max(p)−0,70)/0,20,0,1) fixed |")
         replacements[planned] = replacement
