@@ -1,0 +1,19 @@
+{
+  "schema": "fallback_a05f_static_leakage_review_v2",
+  "verdict": "PASS_WITH_RISKS",
+  "scope": "pre-run replay-only freeze",
+  "checked": [
+    "whole-sequence original 5+2 Meta folds",
+    "zero Base/Meta intersection with exact ordered U512",
+    "A00R-B/A01 fold and final checkpoints reused by SHA",
+    "gate confidence uses causal raw rows 0..98 only",
+    "one fixed alpha is applied to raw R-STD for both targets before clipping",
+    "Meta compares fallback to matched native alpha=1 on identical rows; CPU/CUDA drift is diagnostic after SHA-bound synthetic parity",
+    "thresholds 0.70/0.90 fixed without tuning or calibration",
+    "no fit, Screen, independent Confirm, seed19 or submission permission"
+  ],
+  "missing_evidence": [
+    "A05F Meta replay",
+    "A05F/A05F-NOE exact U512 metrics"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "fallback_a05f_authorization_v2",
+  "run_permission": true,
+  "data_access_permission": true,
+  "meta_replay_permission": true,
+  "comparison_permission": true,
+  "fit_permission": false,
+  "threshold_tuning_permission": false,
+  "screen_permission": false,
+  "independent_confirm_permission": false,
+  "seed19_permission": false,
+  "submission_permission": false,
+  "scope": "A05F/A05F-NOE replay, native verification and exact U512 only; no fit",
+  "user_command": "Выполни A05F FALLBACK: a=clip((max(p)-0.70)/0.20,0,1), same a for both targets, plus matched A05F-NOE. Do not tune thresholds. Reuse only SHA-verified A00R-B/A01 artifacts; if prerequisites not ready, wait and don’t duplicate. Run allowed Meta/native/U512 only. Use existing shared resource/admission coordinator, respect parallel A02/r8, complete evidence/docs/commit/push. Clean only our own temporary junk.",
+  "user_saw_future_freeze_sha": false,
+  "scientific_freeze_sha256": "4f7798d0a0006e4ac047dfa3e3cc404c3bac34adfb00f10df3ddb269f8958e2d",
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "prerequisites_set_sha256": "13ec50f151bac49e87d0037d1174b10e7022ec8bff1f329a83db50b27b1161c5",
+  "budget_snapshot": {
+    "thread_id": "01a19b92-6198-7e50-a29d-7beae480cb80",
+    "allowed_experiments": [
+      "A05F",
+      "A05F-NOE"
+    ],
+    "cpu_threads": 4,
+    "max_ram_bytes": 8589934592,
+    "max_vram_bytes": 0,
+    "max_disk_bytes": 8589934592,
+    "output_directory": "artifacts/runs/fallback_a05f_20261103_r8",
+    "stages": {
+      "meta": {
+        "expected_gpu_seconds": 0,
+        "expected_cpu_seconds": 86400,
+        "expected_wall_seconds": 86400,
+        "max_gpu_seconds": 0,
+        "max_cpu_seconds": 183600,
+        "max_wall_seconds": 172800,
+        "reserve_gpu_seconds": 0,
+        "reserve_cpu_seconds": 43200,
+        "protected_completion_cpu_seconds": 3600
+      },
+      "u512": {
+        "expected_gpu_seconds": 0,
+        "expected_cpu_seconds": 86400,
+        "expected_wall_seconds": 86400,
+        "max_gpu_seconds": 0,
+        "max_cpu_seconds": 183600,
+        "max_wall_seconds": 172800,
+        "reserve_gpu_seconds": 0,
+        "reserve_cpu_seconds": 43200,
+        "protected_completion_cpu_seconds": 3600
+      }
+    }
+  },
+  "common_limits": {
+    "max_workers": 1,
+    "max_gpu_workers": 1,
+    "max_cpu_threads": 4,
+    "max_ram_bytes": 8589934592,
+    "max_vram_bytes": 12884901888,
+    "max_owned_disk_bytes": 9663676416,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368,
+    "health_poll_seconds": 5,
+    "lock_timeout_seconds": 10
+  }
+}

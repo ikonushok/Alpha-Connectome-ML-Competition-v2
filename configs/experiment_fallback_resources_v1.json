@@ -1,0 +1,88 @@
+{
+  "schema": "parallel_workers_v1",
+  "execution_enabled": true,
+  "enforce_time_budgets": false,
+  "block_foreign_python": false,
+  "time_budget_role": "planning and cumulative reporting only; no scientific timeout",
+  "validation_status": "passed_static_prerequisites_still_required",
+  "authorization": {
+    "scope": ["A05F", "A05F-NOE", "Meta_replay", "native_verification", "exact_U512", "model_results_update"],
+    "scientific_freeze_required": true,
+    "fit_permission": false,
+    "screen_permission": false,
+    "independent_confirm_permission": false,
+    "submission_permission": false
+  },
+  "registry_directory": "artifacts/coordination/fallback_a05f_v1_r8",
+  "limits": {
+    "max_workers": 1,
+    "max_gpu_workers": 1,
+    "max_cpu_threads": 4,
+    "max_ram_bytes": 8589934592,
+    "max_vram_bytes": 12884901888,
+    "max_owned_disk_bytes": 9663676416,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368,
+    "health_poll_seconds": 5,
+    "lock_timeout_seconds": 10
+  },
+  "cumulative_budget": {
+    "expected_gpu_seconds": 0,
+    "expected_cpu_seconds": 172800,
+    "expected_wall_seconds": 172800,
+    "max_gpu_seconds": 0,
+    "max_cpu_seconds": 367200,
+    "max_wall_seconds": 345600,
+    "reserve_gpu_seconds": 0,
+    "reserve_cpu_seconds": 86400,
+    "protected_completion_cpu_seconds": 7200
+  },
+  "workers": {
+    "fallback": {
+      "thread_id": "01a19b92-6198-7e50-a29d-7beae480cb80",
+      "allowed_experiments": ["A05F", "A05F-NOE"],
+      "cpu_threads": 4,
+      "max_ram_bytes": 8589934592,
+      "max_vram_bytes": 0,
+      "max_disk_bytes": 8589934592,
+      "output_directory": "artifacts/runs/fallback_a05f_20261103_r8",
+      "stages": {
+        "meta": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 86400,
+          "expected_wall_seconds": 86400,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 183600,
+          "max_wall_seconds": 172800,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 43200,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "u512": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 86400,
+          "expected_wall_seconds": 86400,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 183600,
+          "max_wall_seconds": 172800,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 43200,
+          "protected_completion_cpu_seconds": 3600
+        }
+      }
+    }
+  },
+  "contracts": {
+    "technical_lease_is_not_fit_permission": true,
+    "comparison_name": "U512",
+    "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+    "allowed_new_fits": [],
+    "fixed_thresholds": [0.70, 0.90],
+    "same_alpha_both_targets": true,
+    "meta_control": "matched native alpha=1 replay on identical Meta rows",
+    "backend_drift_role": "diagnostic_only_after_sha_bound_synthetic_parity",
+    "negative_meta_does_not_skip_u512": true
+  }
+}

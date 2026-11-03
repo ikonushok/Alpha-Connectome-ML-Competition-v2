@@ -1,0 +1,73 @@
+[experiment]
+id = "fallback_a05f_u512_v1"
+status = "specified_pending_prerequisite_freeze"
+variants = ["A05F", "A05F-NOE"]
+user_command = "Выполни A05F FALLBACK: a=clip((max(p)-0.70)/0.20,0,1), same a for both targets, plus matched A05F-NOE. Do not tune thresholds. Reuse only SHA-verified A00R-B/A01 artifacts; if prerequisites not ready, wait and don’t duplicate. Run allowed Meta/native/U512 only. Use existing shared resource/admission coordinator, respect parallel A02/r8, complete evidence/docs/commit/push. Clean only our own temporary junk."
+
+[recipe]
+lower_confidence = 0.70
+upper_confidence = 0.90
+denominator = 0.20
+same_alpha_both_targets = true
+dtype = "float32"
+formula = "clip(float32(clipped_G + float32(clip((max(p)-0.70)/0.20,0,1)) * raw_R_STD), -2, 2)"
+oof_fits = 0
+final_fits = 0
+threshold_search = false
+probability_calibration = false
+meta_control = "matched native alpha=1 replay on identical Meta rows"
+backend_drift_role = "diagnostic_only_after_sha_bound_synthetic_parity"
+
+[reuse]
+a00_root = "artifacts/runs/global_scale_specialists_residual_20261101"
+a00_oof = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/result.json"
+a00_meta_predictions = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions"
+a00r_b_root = "artifacts/runs/a00r_b_20261102"
+a00r_b_final = "artifacts/runs/a00r_b_20261102/final/pair_complete.json"
+a00r_b_result = "artifacts/runs/a00r_b_20261102/result.json"
+a00r_b_manifest = "artifacts/runs/a00r_b_20261102/artifact_manifest.json"
+a01_root = "artifacts/runs/shared_a06_a07_20261102/A01"
+a01_oof = "artifacts/runs/shared_a06_a07_20261102/A01/oof/result.json"
+a01_final = "artifacts/runs/shared_a06_a07_20261102/A01/final/completion.json"
+a01_u512 = "artifacts/runs/shared_a06_a07_20261102/A01/u512/result.json"
+a01_u512_completion = "artifacts/runs/shared_a06_a07_20261102/A01/u512/completion.json"
+native_library = "artifacts/runs/shared_a06_a07_20261102/native/shared_gru.dll"
+refit_sources = false
+
+[membership]
+base_sequences = 6144
+meta_sequences = 2048
+fold_count = 4
+fold_sequences = 512
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+
+[comparison]
+name = "U512"
+binding = "configs/universal_compare_u512.json"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+sequence_count = 512
+processed_rows = 10240000
+scored_rows = 10189312
+development_reused = true
+independent_holdout_claim = false
+control_directory = "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17"
+control_recipe = "LightGBM + GRU17, 50/50"
+
+[resources]
+policy = "configs/experiment_fallback_resources_v1.json"
+coordinator = "src/alpha_connectome/research_parallel.py:WorkerPool"
+shared_document_lock = "artifacts/coordination/parallel_workers_v1/model_results.lock"
+evidence = "artifacts/runs/fallback_a05f_20261103_r8"
+
+[scope]
+meta_replay_permission = true
+native_verification_permission = true
+u512_scoring_permission = true
+fit_permission = false
+screen_permission = false
+independent_confirm_permission = false
+seed19_permission = false
+submission_permission = false
+threshold_tuning_permission = false
+other_recipe_permission = false
