@@ -1,0 +1,12 @@
+{
+  "wp_t0": 0.36358989088284727,
+  "wp_t1": 0.37774367126874,
+  "wp": 0.37066678107579365,
+  "rows": 10189312,
+  "undefined_targets": [],
+  "sequence_count": 512,
+  "processed_rows": 10240000,
+  "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "predictions_sha256": "0a34c63ea662a4f4ff7b0c60a339a8b355c052fc5c57680bd59cb115e8a5a8e9",
+  "moments_sha256": "e752a27252ae1b1911087a3a9814068fe5d8fc8ae713aa8a7916b5533d43e2d9"
+}

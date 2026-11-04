@@ -61,18 +61,41 @@ seed19, новое обучение или independent confirmation. A13 зав�
 двумя evidence gaps: нет per-sequence Meta moments A03 и полной стоимости
 исходного L08 OOF. Эти пробелы не меняют рейтинг U512.
 
+Снимок стадий: **2026-11-04, Asia/Sakhalin**. A11L завершён на exact U512:
+512 последовательностей, 10 240 000 processed rows и 10 189 312 scored rows.
+Основной A11L получил WP **0,406031** (Δ к A14-ENS **−0,015952**),
+A11L-NOE — **0,395067** (Δ **−0,026916**). Matched linear diagnostic
+A11L-LIN получил **0,421492** (Δ **−0,000491**; paired 95% CI
+[−0,006212; 0,005103]), поэтому усложнение A11L не превзошло контроль,
+а почти весь конкурентный результат этой ветви даёт линейная диагностика.
+Результат development/reused, не независимый holdout.
+
+Устаревшие плановые строки A06/A07 удалены: их U512-метрики уже стоят
+в таблице. Общий no-E контроль A06/A07 — A01 (WP **0,398312**),
+для matched LIN — A01-LIN (**0,404677**); повторные публикации A01 убраны.
+A09S и A09S-NOE завершены: WP **0,405878** и **0,395067**.
+A02-NOE снят после отказа G+ по native parity и больше не числится в очереди.
+Строки A11L-NOE/A11C-NOE оставлены для штатной публикации парных
+результатов: они используют готовый A09S-NOE, отдельного обучения не ждут.
+
 | Модель / рецепт | Этап · выборка | WP t0 | WP t1 | Средний WP | Δ к A14-ENS | Submissions | Итог |
 |---|---|---:|---:|---:|---:|---|---|
 | [A14-ENS: BLEND-RAW](../artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/metrics.json) | U512 | 0,416254 | 0,427713 | **0,421983** | **0,000000** | **0,64377** · 23 мин 1 с · 625 MB · ID `OGTM06C1` | Новый U512-контроль; development/reused; coefficients `{"weights":[[0.0,0.699999988079071,0.30000001192092896],[0.10000000149011612,0.6000000238418579,0.30000001192092896]]}` |
+| [A11L-LIN: matched LIN](../artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/benchmark/variants/A11L-LIN/metrics.json) | U512 | 0,412247 | 0,430737 | **0,421492** | **−0,000491** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
 | [A14-CAL: CAL-L](../artifacts/runs/residual_ensemble_a14r11_20261104/u512/CAL-L/metrics.json) | U512 | 0,414979 | 0,424408 | **0,419693** | **−0,002290** |  | Сопоставимый development-результат; coefficients `{"alpha":[0.949999988079071,0.8999999761581421]}` |
 | [A10C: CatBoost только в R](../artifacts/runs/residual_catboost_a10c_20261102/benchmark/attempt_001/result.json) | U512 | 0,414409 | 0,424103 | **0,419256** | **−0,002727** | **0,64203** · 16 мин 52 с · 620 MB · ID `2LGWYF9K` | Сопоставимый результат; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,000200; +0,012219] |
 | [A10L: LightGBM только в R](../artifacts/runs/residual_lgb_a10l_20261102_r2/benchmark/attempt_001/result.json) | U512 | 0,414775 | 0,423144 | **0,418959** | **−0,003024** |  | Сопоставимый результат; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,001120; +0,011925] |
 | [5+2 LIN](../artifacts/runs/universal_compare_u512_20261102/result.json) | U512 | 0,410479 | 0,425147 | **0,417813** | **−0,004170** |  | Сопоставимый результат; paired 95% CI Δ к прежнему LightGBM+GRU17 [-0,001113; +0,010341] |
 | [L08: LIN + residual-GRU8](../artifacts/runs/universal_compare_u512_20261102/result.json) | U512 | 0,411894 | 0,421864 | **0,416879** | **−0,005104** |  | Сопоставимый результат; paired 95% CI Δ к прежнему LightGBM+GRU17 [-0,001807; +0,009092] |
+| [A09-LIN: matched LIN](../artifacts/runs/x1_a09_a09s_20261103/A09/benchmark/variants/A09-LIN/metrics.json) | U512 | 0,405709 | 0,425056 | **0,415382** | **−0,006601** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
+| [A09S-LIN: matched LIN](../artifacts/runs/x1_a09_a09s_20261103/A09S/benchmark/variants/A09S-LIN/metrics.json) | U512 | 0,403438 | 0,424015 | **0,413727** | **−0,008256** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
 | [LightGBM + GRU17, 50/50](../artifacts/runs/universal_compare_u512_20261102/result.json) | U512 | 0,405161 | 0,421318 | **0,413240** | **−0,008743** |  | Прежний U512-контроль; legacy baseline |
 | [A04: HALF, beta=0,5](../artifacts/runs/half_residual_a04_20261102/u512/result.json) | U512 | 0,403444 | 0,419737 | **0,411591** | **−0,010392** |  | Сопоставимый development-результат; beta=0,5 fixed |
 | [A10L-NOE: LightGBM-R без E](../artifacts/runs/residual_lgb_a10l_20261102_r2/benchmark/attempt_001/result.json) | U512 | 0,404298 | 0,412021 | **0,408160** | **−0,013823** |  | Сопоставимый результат; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,011865; +0,001529] |
+| [A08-V2-LIN: matched LIN](../artifacts/runs/h96_a08_v2_20261103/benchmark/variants/A08-LIN/metrics.json) | U512 | 0,400335 | 0,414733 | **0,407534** | **−0,014449** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
 | [A10C-NOE: CatBoost-R без E](../artifacts/runs/residual_catboost_a10c_20261102/benchmark/attempt_001/result.json) | U512 | 0,403379 | 0,411504 | **0,407441** | **−0,014542** |  | Сопоставимый результат; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,011639; +0,000013] |
+| [A11L: GX1-S4 + E LightGBM](../artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/benchmark/variants/A11L/metrics.json) | U512 | 0,395841 | 0,416221 | **0,406031** | **−0,015952** |  | Сопоставимый development-результат; Δ к A14-ENS по отображаемому mean; paired 95% CI Δ к A14-ENS [−0,024674; −0,007917] |
+| [A09S: A09 с S4-mask](../artifacts/runs/x1_a09_a09s_20261103/A09S/benchmark/variants/A09S/metrics.json) | U512 | 0,397242 | 0,414514 | **0,405878** | **−0,016105** |  | Сопоставимый development-результат; Δ к A14-ENS по отображаемому mean; paired CI к A14-ENS не рассчитывался |
 | [A00R-B: final R-STD benchmark](../artifacts/runs/a00r_b_20261102/result.json) | U512 | 0,396476 | 0,414819 | **0,405648** | **−0,016335** |  | Сопоставимый development-результат; paired 95% CI Δ к прежнему LightGBM+GRU17 [−0,015120; −0,000214] |
 | [LightGBM + GRU19, 50/50](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,394415 | 0,416751 | **0,405583** | **−0,016400** |  | Сопоставимый результат |
 | [A04-NOE: HALF без специалистов](../artifacts/runs/half_residual_a04_20261102/u512/result.json) | U512 | 0,397386 | 0,413212 | **0,405299** | **−0,016684** |  | Сопоставимый development-результат; beta=0,5 fixed |
@@ -80,16 +103,17 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | [A06-LIN: Общее ядро + четыре головы + matched LIN](../artifacts/runs/shared_a06_a07_20261102/result.json) | U512 | 0,397670 | 0,412081 | **0,404876** | **−0,017107** |  | Завершён; development/reused; Meta-gate fail; CI95 Δ к прежнему LightGBM+GRU17 [−0,014656; −0,001892] |
 | [A05F: FALLBACK](../artifacts/runs/fallback_a05f_20261103_r8/u512/result.json) | U512 | 0,395954 | 0,413433 | **0,404693** | **−0,017290** |  | Сопоставимый development-результат; a=clip((max(p)−0,70)/0,20,0,1) fixed |
 | [A01-LIN: G0 + matched LIN без специалистов](../artifacts/runs/shared_a06_a07_20261102/A01/u512/result.json) | U512 | 0,397927 | 0,411427 | **0,404677** | **−0,017306** |  | Сопоставимый development-результат; Meta-gate pass; paired 95% CI Δ к прежнему LightGBM+GRU17 [−0,014867; −0,002156] |
-| [A01-LIN: G0 + matched LIN без E](../artifacts/runs/shared_a06_a07_20261102/result.json) | U512 | 0,397927 | 0,411427 | **0,404677** | **−0,017306** |  | Завершён; development/reused; Meta-gate pass; CI95 Δ к прежнему LightGBM+GRU17 [−0,014867; −0,002156] |
 | [Ridge X1 + GRU17, 50/50](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,399631 | 0,409446 | **0,404538** | **−0,017445** |  | Сопоставимый результат |
 | [A05P: PROB](../artifacts/runs/prob_residual_a05p_20261102/benchmark/result.json) | U512 | 0,398497 | 0,409135 | **0,403816** | **−0,018167** |  | Сопоставимый результат; Meta-gate fail; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,015804; -0,001885] |
+| [A09-NOE-LIN: matched LIN без специалистов](../artifacts/runs/x1_a09_a09s_20261103/A09/benchmark/variants/A09-NOE-LIN/metrics.json) | U512 | 0,392986 | 0,413838 | **0,403412** | **−0,018571** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
 | [A03: Нулевой старт R](../artifacts/runs/zero_residual_a03_20261102/benchmark/result.json) | U512 | 0,397660 | 0,408544 | **0,403102** | **−0,018881** |  | Сопоставимый результат; Meta-gate fail; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,017153; -0,002521] |
 | [A02-FT-only: G0 + fine-tune специалистов + R](../artifacts/runs/finetune_a02_20261102/u512/A02-FT/metrics.json) | U512 | 0,397834 | 0,407376 | **0,402605** | **−0,019378** |  | Сопоставимый development-результат |
+| [A09S-NOE-LIN: matched LIN без специалистов](../artifacts/runs/x1_a09_a09s_20261103/A09S/benchmark/variants/A09S-NOE-LIN/metrics.json) | U512 | 0,391617 | 0,412397 | **0,402007** | **−0,019976** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
+| [A11L-NOE-LIN: matched LIN без специалистов](../artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/benchmark/variants/A11L-NOE-LIN/metrics.json) | U512 | 0,391617 | 0,412397 | **0,402007** | **−0,019976** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
 | [A06: Общее ядро + четыре головы](../artifacts/runs/shared_a06_a07_20261102/result.json) | U512 | 0,396476 | 0,406735 | **0,401605** | **−0,020378** |  | Завершён; development/reused; Meta-gate fail; CI95 Δ к прежнему LightGBM+GRU17 [−0,017570; −0,005034] |
 | [A03-NOE: Нулевой старт R без E](../artifacts/runs/zero_residual_a03_20261102/benchmark/result.json) | U512 | 0,395457 | 0,404590 | **0,400023** | **−0,021960** |  | Сопоставимый результат; Meta-gate fail; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,019691; -0,006372] |
 | [A08-V2: G/E GRU(112,96,2)](../artifacts/runs/h96_a08_v2_20261103/benchmark/variants/A08/metrics.json) | U512 | 0,387230 | 0,409718 | **0,398474** | **−0,023509** |  | Сопоставимый development-результат; paired 95% CI Δ к прежнему LightGBM+GRU17 [-0,021107; -0,008089] |
 | [A01: G0 без специалистов + R-STD](../artifacts/runs/shared_a06_a07_20261102/A01/u512/result.json) | U512 | 0,389416 | 0,407208 | **0,398312** | **−0,023671** |  | Сопоставимый development-результат; Meta-gate pass; paired 95% CI Δ к прежнему LightGBM+GRU17 [−0,021889; −0,007375] |
-| [A01: G0 + R без E](../artifacts/runs/shared_a06_a07_20261102/result.json) | U512 | 0,389416 | 0,407208 | **0,398312** | **−0,023671** |  | Завершён; development/reused; Meta-gate pass; CI95 Δ к прежнему LightGBM+GRU17 [−0,021889; −0,007375] |
 | [P4: MSE-GRU + P2 LightGBM, 50/50](../artifacts/runs/universal_compare_u512_20261102/p4/result.json) | U512 | 0,394395 | 0,402216 | **0,398305** | **−0,023678** |  | Сопоставимый результат |
 | [GRU17](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,388220 | 0,408008 | **0,398114** | **−0,023869** |  | Сопоставимый результат |
 | [A05F-NOE: FALLBACK без специалистов](../artifacts/runs/fallback_a05f_20261103_r8/u512/result.json) | U512 | 0,388762 | 0,406174 | **0,397468** | **−0,024515** |  | Сопоставимый development-результат; a=clip((max(p)−0,70)/0,20,0,1) fixed |
@@ -99,6 +123,8 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | [Ridge X1 + GRU19, 50/50](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,388780 | 0,403051 | **0,395916** | **−0,026067** |  | Сопоставимый результат |
 | [P4: separate-target GRU + P2 LightGBM, 50/50](../artifacts/runs/universal_compare_u512_20261102/p4/result.json) | U512 | 0,385439 | 0,405120 | **0,395279** | **−0,026704** |  | Сопоставимый результат |
 | [A09-NOE: GX1 без специалистов](../artifacts/runs/x1_a09_a09s_20261103/A09/benchmark/variants/A09-NOE/metrics.json) | U512 | 0,387069 | 0,403378 | **0,395224** | **−0,026759** |  | Сопоставимый development-результат; paired 95% CI Δ к прежнему LightGBM+GRU17 [−0,024302; −0,012250] |
+| [A09S-NOE: GX1-S4 без специалистов](../artifacts/runs/x1_a09_a09s_20261103/A09S/benchmark/variants/A09S-NOE/metrics.json) | U512 | 0,387292 | 0,402841 | **0,395067** | **−0,026916** |  | Сопоставимый development-результат; Δ к A14-ENS по отображаемому mean; paired CI к A14-ENS не рассчитывался |
+| [A11L-NOE: GX1-S4 + R-STD, без E (A11L)](../artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/benchmark/variants/A11L-NOE/metrics.json) | U512 | 0,387292 | 0,402841 | **0,395067** | **−0,026916** |  | Сопоставимый development-результат; Δ к A14-ENS по отображаемому mean; paired 95% CI Δ к A14-ENS [−0,035007; −0,019008] |
 | [A07: Общее ядро + адаптеры](../artifacts/runs/shared_a06_a07_20261102/result.json) | U512 | 0,387842 | 0,402091 | **0,394967** | **−0,027016** |  | Завершён; development/reused; Meta-gate fail; CI95 Δ к прежнему LightGBM+GRU17 [−0,025161; −0,010991] |
 | [LightGBM](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,386929 | 0,402451 | **0,394690** | **−0,027293** |  | Сопоставимый результат |
 | [A05P-NOE: PROB без специалистов](../artifacts/runs/prob_residual_a05p_20261102/benchmark/result.json) | U512 | 0,388647 | 0,400556 | **0,394602** | **−0,027381** |  | Сопоставимый результат; Meta-gate pass; paired 95% CI Δ к LightGBM+GRU17 50/50 [-0,025967; -0,011024] |
@@ -120,6 +146,7 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | [P4: attention W256 + P2 LightGBM, 50/50](../artifacts/runs/universal_compare_u512_20261102/p4/result.json) | U512 | 0,369620 | 0,383466 | **0,376543** | **−0,045440** |  | Сопоставимый результат |
 | [Ridge X1](../artifacts/runs/universal_compare_u512_20261102/p3/result.json) | U512 | 0,371631 | 0,376090 | **0,373861** | **−0,048122** |  | Сопоставимый результат |
 | [P4: separate-target GRU](../artifacts/runs/universal_compare_u512_20261102/p4/result.json) | U512 | 0,352950 | 0,389597 | **0,371274** | **−0,050709** |  | Сопоставимый результат |
+| [A08-V2-NOE-LIN: matched LIN без специалистов](../artifacts/runs/h96_a08_v2_20261103/benchmark/variants/A08-NOE-LIN/metrics.json) | U512 | 0,363590 | 0,377744 | **0,370667** | **−0,051316** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
 | [R4: grouped encoder + GRU](../artifacts/runs/universal_compare_u512_20261102/r4/result.json) | U512 | 0,361440 | 0,376102 | **0,368771** | **−0,053212** |  | Сопоставимый результат |
 | [R4: flat encoder + GRU](../artifacts/runs/universal_compare_u512_20261102/r4/result.json) | U512 | 0,356856 | 0,379309 | **0,368083** | **−0,053900** |  | Сопоставимый результат |
 | [P4: MSE-GRU](../artifacts/runs/universal_compare_u512_20261102/p4/result.json) | U512 | 0,361761 | 0,370360 | **0,366060** | **−0,055923** |  | Сопоставимый результат |
@@ -164,31 +191,22 @@ seed19, новое обучение или independent confirmation. A13 зав�
 | [P1: grouped MLP](../artifacts/runs/universal_compare_u512_history_20261102/p1/result.json) | U512 | 0,291992 | 0,314133 | **0,303062** | **−0,118921** |  | Сопоставимый результат |
 | [P1: diagonal SSM](../artifacts/runs/universal_compare_u512_history_20261102/p1/result.json) | U512 | 0,297795 | 0,305814 | **0,301804** | **−0,120179** |  | Сопоставимый результат |
 | [P1: attention W256](../artifacts/runs/universal_compare_u512_history_20261102/p1/result.json) | U512 | 0,257920 | 0,276488 | **0,267204** | **−0,154779** |  | Сопоставимый результат |
-| A02-NOE: контроль без специалистов | U512 · план | — | — | — | — |  | Снят: G+ не прошёл фиксированный native parity gate |
-| A06: SHARED-HEAD | U512 · план | — | — | — | — |  | В работе; требуется U512-clean fit |
-| A06-NOE: SHARED-HEAD без специалистов | U512 · план | — | — | — | — |  | В работе; парный контроль |
-| A07: SHARED-ADAPTER | U512 · план | — | — | — | — |  | В работе; требуется U512-clean fit |
-| A07-NOE: SHARED-ADAPTER без специалистов | U512 · план | — | — | — | — |  | В работе; парный контроль |
-| A09S: A09 с S4-mask | U512 · план | — | — | — | — |  | В работе: подготовка X1-S4; после A09 |
-| A09S-NOE: GX1-S4 без специалистов | U512 · план | — | — | — | — |  | В работе: подготовка; парный контроль A09S |
-| A11L: GX1-S4 + E LightGBM | U512 · план | — | — | — | — |  | В работе: подготовка A11L/A12L; fit после A09S |
-| A11L-NOE: GX1-S4 + R-STD, без E (A11L) | U512 · план | — | — | — | — |  | В работе: подготовка; парный контроль A11L |
-| A11C: GX1-S4 + E CatBoost | U512 · план | — | — | — | — |  | В работе: подготовка A11C/A12C; fit после A09S |
-| A11C-NOE: GX1-S4 + R-STD, без E (A11C) | U512 · план | — | — | — | — |  | В работе: подготовка; парный контроль A11C |
-| A12L: G LightGBM + E из A11L | U512 · план | — | — | — | — |  | В работе: подготовка; fit после A09S и A11L |
-| A12L-NOE: G LightGBM без специалистов | U512 · план | — | — | — | — |  | В работе: подготовка; свой no-E контроль A12L |
-| A12C: G CatBoost + E из A11C | U512 · план | — | — | — | — |  | В работе: подготовка; fit после A09S и A11C |
-| A12C-NOE: G CatBoost без специалистов | U512 · план | — | — | — | — |  | В работе: подготовка; свой no-E контроль A12C |
-| C1: A02 fine-tune + R* | U512 · план | — | — | — | — |  | Условно запланирован |
-| C2: лучший A06/A07 + R* | U512 · план | — | — | — | — |  | Условно запланирован |
-| C3: лучший A11L/A11C + R* | U512 · план | — | — | — | — |  | Условно запланирован |
-| C4: G/E GRU(448,96,2), X1/full + R-STD | U512 · план | — | — | — | — |  | Условно запланирован |
-| MIX: лучший residual отдельно для t0/t1 | U512 · план | — | — | — | — |  | Условно запланирован |
-| T1: лучшая комбинация C + Q* | U512 · план | — | — | — | — |  | Условно запланирован |
-| B17score: финалист 1, seed17 | U512 · план | — | — | — | — |  | Финальная стадия |
-| B17score: финалист 2, seed17 | U512 · план | — | — | — | — |  | Финальная стадия |
-| B19score: финалист 1, seed19 | U512 · план | — | — | — | — |  | Финальная стадия |
-| B19score: финалист 2, seed19 | U512 · план | — | — | — | — |  | Финальная стадия |
+| A11C: GX1-S4 + E CatBoost | U512 · план | — | — | — | — |  | Выполняется Base: PID 33996, старт 2026-11-04 22:02 Asia/Sakhalin; 8 CPU-потоков |
+| A11C-NOE: GX1-S4 + R-STD, без E (A11C) | U512 · план | — | — | — | — |  | Отдельно не выполняется: общий контроль A09S-NOE готов (WP 0,395067); ожидает ветвь A11C |
+| A12L: G LightGBM + E из A11L | U512 · план | — | — | — | — |  | Не запущен: процесса и артефактов A12L нет; очередь после U512 A11L |
+| A12L-NOE: G LightGBM без специалистов | U512 · план | — | — | — | — |  | Не запущен: собственный парный контроль A12L, модели ещё не обучены |
+| A12C: G CatBoost + E из A11C | U512 · план | — | — | — | — |  | Не запущен: очередь того же драйвера после A11C; артефактов A12C нет |
+| A12C-NOE: G CatBoost без специалистов | U512 · план | — | — | — | — |  | Не запущен: собственный парный контроль A12C, модели ещё не обучены |
+| C1: A02 fine-tune + R* | U512 · план | — | — | — | — |  | Не запущен; условная комбинация, отдельного результата U512 нет |
+| C2: лучший A06/A07 + R* | U512 · план | — | — | — | — |  | Не запущен; закрыт исходным Meta-gate A06/A07 (A13) |
+| C3: лучший A11L/A11C + R* | U512 · план | — | — | — | — |  | Не запущен; ожидает результаты A11L/A11C |
+| C4: G/E GRU(448,96,2), X1/full + R-STD | U512 · план | — | — | — | — |  | Не запущен; условная комбинация, отдельного результата U512 нет |
+| MIX: лучший residual отдельно для t0/t1 | U512 · план | — | — | — | — |  | Не запущен; исходный MIX пропущен по gate A13; ансамбль A14-ENS уже опубликован отдельно |
+| T1: лучшая комбинация C + Q* | U512 · план | — | — | — | — |  | Не запущен; закрыт исходным gate: нет допустимого Q* (A13) |
+| B17score: финалист 1, seed17 | U512 · план | — | — | — | — |  | Не запущен; финалист и отдельный запуск этой стадии ещё не зафиксированы |
+| B17score: финалист 2, seed17 | U512 · план | — | — | — | — |  | Не запущен; финалист и отдельный запуск этой стадии ещё не зафиксированы |
+| B19score: финалист 1, seed19 | U512 · план | — | — | — | — |  | Не запущен; финалист и отдельный запуск этой стадии ещё не зафиксированы |
+| B19score: финалист 2, seed19 | U512 · план | — | — | — | — |  | Не запущен; финалист и отдельный запуск этой стадии ещё не зафиксированы |
 
 5+2, L08 и прежний LightGBM+GRU17 baseline получены из сохранённых full-wave2
 predictions посредством exact U512 selection. Остальные заполненные строки
