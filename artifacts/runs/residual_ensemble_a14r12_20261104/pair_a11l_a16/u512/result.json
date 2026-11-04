@@ -1,0 +1,57 @@
+{
+  "schema": "a16_pair_blend_u512_v1",
+  "status": "complete",
+  "development_reused": true,
+  "independent_holdout_claim": false,
+  "weights": [
+    0.5400000214576721,
+    0.47999998927116394
+  ],
+  "metrics": {
+    "wp_t0": 0.42192935003564674,
+    "wp_t1": 0.4379693664127852,
+    "wp": 0.429949358224216,
+    "rows": 10189312,
+    "undefined_targets": [],
+    "sequence_count": 512,
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "predictions_sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+    "moments_sha256": "4a43c4068d42576c2206f61217e6ddbdacb0097891e1d3e0e6eae2e7a7cca1ce"
+  },
+  "control": {
+    "name": "A14-ENS: BLEND-RAW",
+    "wp_t0": 0.4162536735675669,
+    "wp_t1": 0.42771287112470613,
+    "wp": 0.42198327234613653
+  },
+  "delta_to_control": {
+    "wp_t0": 0.005675676468079871,
+    "wp_t1": 0.010256495288079093,
+    "wp": 0.007966085878079454
+  },
+  "paired": {
+    "paired_sequences": 512,
+    "repetitions": 1000,
+    "seed": 17,
+    "ci95_delta_t0": [
+      0.0017030676179586868,
+      0.009277214884245414
+    ],
+    "ci95_delta_t1": [
+      0.006959173187948499,
+      0.013560406325743993
+    ],
+    "ci95_delta_mean": [
+      0.004946320380904254,
+      0.010848411279203348
+    ],
+    "interpretation": "exploratory; multiple comparisons, not a confirmation test"
+  },
+  "leader_sha256": "3f8de5ce831a3094b0f45ab5ce754e158b13b39bf819f9b5ab30037797947590",
+  "resources": {
+    "cpu_seconds": 31.3125,
+    "wall_seconds": 33.625,
+    "peak_ram_bytes": 2131005440
+  },
+  "wall_seconds": 31.828999999997905
+}

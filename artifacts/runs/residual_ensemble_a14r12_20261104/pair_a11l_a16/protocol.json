@@ -1,0 +1,20 @@
+{
+  "schema": "a16_pair_blend_evidence_v1",
+  "status": "running",
+  "freeze_sha256": "3e8591a6a39fbae6f1665a4c8de123d0a4fc20d2a7f22bcc96ce1d91e2389699",
+  "authorization_sha256": "da5c084d580b5cffb3ca457c0a98a7a0f83709dcd915b8ed075f4c2fb5abad6b",
+  "recipe_sha256": "c343a8389379953b6354ebf3dd49f0a938ee62739c2523fa790f28e57550aa0f",
+  "meta_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_binding": {
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control": "A14-ENS: BLEND-RAW",
+    "wp_t0": 0.4162536735675669,
+    "wp_t1": 0.42771287112470613,
+    "wp": 0.42198327234613653,
+    "mask": "need_prediction",
+    "scorer": "src/alpha_connectome/metric.py",
+    "development_reused": true
+  },
+  "created_utc": "2026-11-04T12:09:13.361457+00:00"
+}

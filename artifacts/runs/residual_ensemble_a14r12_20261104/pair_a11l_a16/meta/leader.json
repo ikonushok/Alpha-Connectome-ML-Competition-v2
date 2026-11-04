@@ -1,0 +1,13 @@
+{
+  "schema": "a16_pair_blend_leader_v1",
+  "status": "frozen",
+  "weights": [
+    0.5400000214576721,
+    0.47999998927116394
+  ],
+  "selection_sha256": "5a09490c96553beb100d8ee9541bcbf549731db43f895b45533ffbdd1472d1bb",
+  "meta_metrics_sha256": "33bf8e32f470b742e9a187d3df90476c46f9dd5c9a88ed851effb8b3d2e304f4",
+  "meta_predictions_sha256": "7a3d52530586ac1aa02a6aa09db9c86bb757e1aacb62ed5a82372d87de59d934",
+  "frozen_before_u512": true,
+  "created_utc": "2026-11-04T12:17:32.333956+00:00"
+}

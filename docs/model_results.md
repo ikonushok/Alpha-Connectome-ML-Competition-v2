@@ -80,6 +80,7 @@ A02-NOE снят после отказа G+ по native parity и больше �
 
 | Модель / рецепт | Этап · выборка | WP t0 | WP t1 | Средний WP | Δ к A14-ENS | Submissions | Итог |
 |---|---|---:|---:|---:|---:|---|---|
+| [A16-ENS: A14 + A11L-LIN](../artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json) | U512 | 0,421929 | 0,437969 | **0,429949** | **0,007966** |  | Сопоставимый development/reused pair-blend; Meta-frozen weights `{"A11L-LIN":[0.5400000214576721,0.47999998927116394]}` |
 | [A14-ENS: BLEND-RAW](../artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/metrics.json) | U512 | 0,416254 | 0,427713 | **0,421983** | **0,000000** | **0,64377** · 23 мин 1 с · 625 MB · ID `OGTM06C1` | Новый U512-контроль; development/reused; coefficients `{"weights":[[0.0,0.699999988079071,0.30000001192092896],[0.10000000149011612,0.6000000238418579,0.30000001192092896]]}` |
 | [A11L-LIN: matched LIN](../artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/benchmark/variants/A11L-LIN/metrics.json) | U512 | 0,412247 | 0,430737 | **0,421492** | **−0,000491** |  | Завершён; matched LIN; development/reused; Δ к A14-ENS по отображаемому mean |
 | [A14-CAL: CAL-L](../artifacts/runs/residual_ensemble_a14r11_20261104/u512/CAL-L/metrics.json) | U512 | 0,414979 | 0,424408 | **0,419693** | **−0,002290** |  | Сопоставимый development-результат; coefficients `{"alpha":[0.949999988079071,0.8999999761581421]}` |
