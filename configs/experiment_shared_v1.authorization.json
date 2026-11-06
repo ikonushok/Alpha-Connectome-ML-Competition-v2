@@ -1,5 +1,5 @@
 {
-  "schema": "shared_a06_a07_u512_authorization_v3",
+  "schema": "shared_a06_a07_u512_authorization_v4",
   "run_permission": true,
   "data_access_permission": true,
   "comparison_permission": true,
@@ -11,9 +11,9 @@
   "scope": "original 5+2 reuse; A01/A06/A07 OOF, final Meta fit, native parity and U512 scoring",
   "training_user_command": "Подготовь допуск параллельных workers и создай две сессии: A06/A07 и residual LightGBM. Текущий запуск не прерывай, задай общие лимиты ресурсов. Все эксперименты доводи до конца, результаты добавляй в docs/model_results.md.",
   "comparison_user_command": "фиксируй U512; сообщай действующим процессам; пересчитывай инференс в docs/model_results.md",
-  "authority_basis": "original fit command plus later direct U512 scoring command",
-  "user_saw_future_freeze_sha": false,
-  "implementation_freeze_sha256": "f56f573bea43b43d1326d6a2844de41abc50eaf2d617262527b8e2dc2e32f2f6",
+  "authority_basis": "original fit and U512 commands plus explicit resume approval after the exact replacement freeze SHA was reported",
+  "user_saw_future_freeze_sha": true,
+  "implementation_freeze_sha256": "3d1c33107389d178d0d2616523a70573625a58052c0b071a60e968692abc2d34",
   "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
   "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
   "source_binding": {

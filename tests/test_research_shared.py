@@ -1,3 +1,6 @@
+from contextlib import nullcontext
+import json
+
 import numpy as np
 import pytest
 import torch
@@ -287,4 +290,101 @@ def test_checkpoint_without_json_repairs_binding_without_refit(tmp_path, monkeyp
     )
     assert calls["epochs"] == 6
     assert (tmp_path / "R0.json").is_file()
+
+
+def test_publish_results_keeps_planned_rows_after_scored_rows(tmp_path, monkeypatch):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    header = (
+        "| Модель / рецепт | Этап · выборка | WP t0 | WP t1 | Средний WP "
+        "| Прирост к контролю | Итог |"
+    )
+    separator = "|---|---:|---:|---:|---:|---:|---|"
+    scored = "| Existing | U512 | 0,500000 | 0,500000 | **0,500000** | **0,100000** | done |"
+    planned = "| Planned | U512 · план | — | — | — | — | Запланирован |"
+    path = docs / "model_results.md"
+    path.write_text("\n".join((header, separator, scored, planned, "")), encoding="utf-8")
+    monkeypatch.setattr(shared_module, "ROOT", tmp_path)
+
+    variants = ("A01", "A01-LIN", "A06", "A06-LIN", "A07", "A07-LIN")
+    result = {
+        "metrics": {
+            variant: {"wp_t0": 0.4, "wp_t1": 0.4, "wp": 0.4}
+            for variant in variants
+        },
+        "deltas": {variant: {"to_control": {"wp": -0.01}} for variant in variants},
+        "paired_bootstrap": {
+            variant: {"to_control": {"ci95_delta_mean": [-0.02, 0.0]}}
+            for variant in variants
+        },
+        "meta": {recipe: {"gate": {"status": "fail"}} for recipe in ("A01", "A06", "A07")},
+    }
+
+    class Pool:
+        def document_lock(self, _name):
+            return nullcontext()
+
+    class Lease:
+        pool = Pool()
+
+    shared_module._publish_results(result, Lease())
+
+    published = path.read_text(encoding="utf-8").splitlines()
+    assert planned in published
+    assert sum("shared_a06_a07_20261102/result.json" in line for line in published) == 6
+    assert published.index(planned) > max(
+        index for index, line in enumerate(published)
+        if "shared_a06_a07_20261102/result.json" in line
+    )
+
+
+def test_benchmark_recovery_uses_saved_result_without_rescoring(tmp_path, monkeypatch):
+    membership = "exact-u512-membership"
+    saved = {
+        "status": "complete",
+        "cohort": "U512",
+        "membership_sha256": membership,
+        "freeze_sha256": "old-freeze-sha",
+        "authorization_sha256": "old-authorization-sha",
+        "sentinel": "durable-result",
+    }
+    result_path = tmp_path / "result.json"
+    result_path.write_text(json.dumps(saved), encoding="utf-8")
+    freeze_path, authorization_path = tmp_path / "freeze.json", tmp_path / "authorization.json"
+    authorization_path.write_text("{}", encoding="utf-8")
+    freeze_path.write_text(json.dumps({
+        "benchmark_result_reuse": {
+            "status": "approved_durable_result_recovery",
+            "rescore_forbidden": True,
+            "result_sha256": shared_module.file_hash(result_path),
+            "source_freeze_sha256": saved["freeze_sha256"],
+            "source_authorization_sha256": saved["authorization_sha256"],
+            "comparison_membership_sha256": membership,
+        }
+    }), encoding="utf-8")
+    (tmp_path / "stage_final.json").write_text(
+        json.dumps({"status": "complete", "files_sha256": {}}), encoding="utf-8"
+    )
+    monkeypatch.setattr(shared_module, "EVIDENCE", tmp_path)
+    monkeypatch.setattr(shared_module, "FREEZE", freeze_path)
+    monkeypatch.setattr(shared_module, "AUTHORIZATION", authorization_path)
+    monkeypatch.setattr(shared_module, "_append_stage_event", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        shared_module, "_score_u512",
+        lambda *_args, **_kwargs: pytest.fail("durable U512 result must not be rescored"),
+    )
+
+    class RecoveryReached(Exception):
+        pass
+
+    def publish(result, _lease):
+        assert result == saved
+        raise RecoveryReached
+
+    monkeypatch.setattr(shared_module, "_publish_results", publish)
+
+    with pytest.raises(RecoveryReached):
+        shared_module._stage_benchmark(
+            {}, {"comparison_membership_sha256": membership}, object()
+        )
 

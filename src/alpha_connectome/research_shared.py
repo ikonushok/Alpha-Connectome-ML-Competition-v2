@@ -50,6 +50,12 @@ BASE_META = ROOT / "artifacts/runs/global_scale_specialists_residual_20261101/ba
 SCALE_GATE = ROOT / "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz"
 U512_BINDING = ROOT / "configs/universal_compare_u512.json"
 U512_RESULT = ROOT / "artifacts/runs/universal_compare_u512_20261102"
+RECOVERY_FREEZE = (
+    ROOT / "configs/superseded_8ac64ea3fd86ff4e/experiment_shared_v1.freeze.json"
+)
+RECOVERY_AUTHORIZATION = (
+    ROOT / "configs/superseded_8ac64ea3fd86ff4e/experiment_shared_v1.authorization.json"
+)
 
 RECIPE_IDS = ("A01", "A06", "A07")
 SPECIALIST_COUNT = 4
@@ -253,8 +259,8 @@ def _review_documents(candidate: dict) -> tuple[dict, dict]:
             "screen_confirm_seed19_submission_closed": True,
         },
         "missing_evidence": [
-            "A06/A07 shared native parity and unfinished residual fits",
-            "unfinished final fits and U512 predictions",
+            "A07 residual folds 1-3 and stage completion",
+            "A06/A07 final fits and exact U512 predictions",
         ],
         "tests": candidate["policy"]["shared_u512_validation"],
         "membership_sha256": canonical_hash(candidate["memberships"]),
@@ -269,13 +275,14 @@ def _review_documents(candidate: dict) -> tuple[dict, dict]:
         "claims_supported": [
             "exact recipe and numerical budget are specified",
             "U512 comparison binding and exact saved control are present",
-            "29 focused shared/policy tests passed after two runtime regressions were fixed",
-            "current A01/A06 checkpoint memberships and file hashes were verified",
+            "32 focused shared/policy tests passed after publication/recovery regressions were fixed",
+            "current A01/A06/A07 durable checkpoint memberships and file hashes were verified",
+            "completed exact U512 result is reused only by explicit SHA-bound provenance transfer",
             "no train.parquet access occurred during inspection",
         ],
         "missing_evidence": [
-            "parallel admission/lease telemetry",
-            "fit, parity, metric, cost and publication evidence",
+            "A07 resumed lease telemetry and remaining fits",
+            "final A06/A07 fit, exact U512 metric, cost and publication evidence",
         ],
     }
     return leakage, validation
@@ -288,13 +295,18 @@ def _checkpoint_reuse_review(candidate: dict) -> dict:
     base = candidate["memberships"]["base"]
     records = []
     parity_runtimes = set()
-    for fold, held_out in enumerate(candidate["folds"]):
-        expected = [seq for seq in meta if seq not in frozenset(held_out)]
-        model_dir = EVIDENCE / f"A01/oof/fold{fold}/models"
+    durable_markers = {}
+    completed_pairs = []
+
+    def review_pair(recipe: str, label: str, model_dir: Path, expected: list[int],
+                    held_out: list[int]) -> None:
         pair = read_json(model_dir / "pair_complete.json")
         for name, digest in pair["files_sha256"].items():
             if file_hash(model_dir / name) != digest:
-                raise ValueError("A01 completed residual pair changed")
+                raise ValueError(f"{recipe} completed residual pair changed")
+        durable_markers[(model_dir / "pair_complete.json").relative_to(ROOT).as_posix()] = (
+            file_hash(model_dir / "pair_complete.json")
+        )
         for head in (0, 1):
             checkpoint = model_dir / f"R{head}.pt"
             record = read_json(model_dir / f"R{head}.json")
@@ -304,10 +316,10 @@ def _checkpoint_reuse_review(candidate: dict) -> dict:
                     or record.get("checkpoint_sha256") != digest
                     or parity.get("checkpoint_sha256") != digest
                     or set(expected) & u512 or set(expected) & set(held_out)):
-                raise ValueError("A01 checkpoint is not bound to the clean original fold")
+                raise ValueError(f"{recipe} checkpoint is not bound to the clean original split")
             parity_runtimes.add((parity.get("torch_version"), parity.get("training_device")))
             records.append({
-                "model": f"A01/fold{fold}/R{head}",
+                "model": f"{recipe}/{label}/R{head}",
                 "checkpoint_sha256": digest,
                 "train_count": len(expected),
                 "train_membership_sha256": canonical_hash(expected),
@@ -315,60 +327,156 @@ def _checkpoint_reuse_review(candidate: dict) -> dict:
                 "u512_overlap": 0,
                 "reuse": "eligible_without_refit",
             })
+    for recipe in RECIPE_IDS:
+        for fold, held_out in enumerate(candidate["folds"]):
+            fold_dir = EVIDENCE / f"{recipe}/oof/fold{fold}"
+            model_dir = fold_dir / "models"
+            marker = model_dir / "pair_complete.json"
+            if not marker.exists():
+                continue
+            expected = [seq for seq in meta if seq not in frozenset(held_out)]
+            membership = read_json(fold_dir / "membership.json")
+            if (membership.get("train") != expected or membership.get("holdout") != held_out):
+                raise ValueError(f"{recipe} fold{fold} membership changed")
+            review_pair(recipe, f"fold{fold}", model_dir, expected, held_out)
+            completed_pairs.append(f"{recipe}/fold{fold}")
+            complete_path = fold_dir / "complete.json"
+            if complete_path.exists():
+                complete = read_json(complete_path)
+                for name, digest in complete.get("files_sha256", {}).items():
+                    if file_hash(fold_dir / name) != digest:
+                        raise ValueError(f"{recipe} fold{fold} completion artifact changed")
+                durable_markers[complete_path.relative_to(ROOT).as_posix()] = file_hash(complete_path)
+
+    completed_specialists = []
+    for recipe in ("A06", "A07"):
+        fitted = []
+        for q in range(SPECIALIST_COUNT):
+            expected = [seq for seq in base if candidate["labels"][str(seq)] == q]
+            directory = EVIDENCE / f"{recipe}/specialists/q{q + 1}"
+            checkpoint, fit_path = directory / "model.pt", directory / "fit.json"
+            if not checkpoint.exists() and not fit_path.exists():
+                continue
+            if not checkpoint.exists() or not fit_path.exists():
+                raise ValueError(f"partial {recipe} specialist q{q + 1}")
+            record = read_json(fit_path)
+            digest = file_hash(checkpoint)
+            if (record.get("recipe_id") != recipe or record.get("seed") != 17
+                    or record.get("train_ids") != expected
+                    or record.get("train_membership_sha256") != canonical_hash(expected)
+                    or record.get("checkpoint_sha256") != digest
+                    or set(expected) & u512):
+                raise ValueError(f"{recipe} checkpoint is not bound to the clean Base class")
+            records.append({
+                "model": f"{recipe}/q{q + 1}",
+                "checkpoint_sha256": digest,
+                "train_count": len(expected),
+                "train_membership_sha256": canonical_hash(expected),
+                "u512_overlap": 0,
+                "reuse": "eligible_after_existing_native_parity",
+            })
+            durable_markers[fit_path.relative_to(ROOT).as_posix()] = file_hash(fit_path)
+            fitted.append(q + 1)
+        if fitted and fitted != list(range(1, SPECIALIST_COUNT + 1)):
+            raise ValueError(f"incomplete {recipe} specialist set")
+        parity_path = EVIDENCE / f"{recipe}/specialists/native_parity.json"
+        if fitted:
+            if not parity_path.exists():
+                raise ValueError(f"missing {recipe} native parity")
+            parity = read_json(parity_path)
+            if set(parity) != {f"q{q}" for q in fitted}:
+                raise ValueError(f"invalid {recipe} native parity coverage")
+            durable_markers[parity_path.relative_to(ROOT).as_posix()] = file_hash(parity_path)
+            completed_specialists.append(recipe)
+
+    completed_finals = []
+    for recipe in RECIPE_IDS:
+        model_dir = EVIDENCE / f"{recipe}/final"
+        if (model_dir / "pair_complete.json").exists():
+            review_pair(recipe, "final", model_dir, list(meta), [])
+            completed_finals.append(recipe)
+
     if len(parity_runtimes) != 1:
-        raise ValueError("A01 parity runtime provenance differs across folds")
-    for q in range(SPECIALIST_COUNT):
-        expected = [seq for seq in base if candidate["labels"][str(seq)] == q]
-        directory = EVIDENCE / f"A06/specialists/q{q + 1}"
-        checkpoint = directory / "model.pt"
-        record = read_json(directory / "fit.json")
-        digest = file_hash(checkpoint)
-        if (record.get("recipe_id") != "A06" or record.get("seed") != 17
-                or record.get("train_ids") != expected
-                or record.get("train_membership_sha256") != canonical_hash(expected)
-                or record.get("checkpoint_sha256") != digest
-                or set(expected) & u512):
-            raise ValueError("A06 checkpoint is not bound to the clean original Base class")
-        records.append({
-            "model": f"A06/q{q + 1}",
-            "checkpoint_sha256": digest,
-            "train_count": len(expected),
-            "train_membership_sha256": canonical_hash(expected),
-            "u512_overlap": 0,
-            "reuse": "eligible_after_native_parity",
-        })
+        raise ValueError("residual parity runtime provenance differs across durable pairs")
+    missing_pairs = [
+        f"{recipe}/fold{fold} residual R0/R1"
+        for recipe in RECIPE_IDS for fold in range(len(candidate["folds"]))
+        if f"{recipe}/fold{fold}" not in completed_pairs
+    ]
+    missing_specialists = [
+        f"{recipe} q1-q4 specialists" for recipe in ("A06", "A07")
+        if recipe not in completed_specialists
+    ]
+    missing_finals = [
+        f"{recipe} final Meta R0/R1" for recipe in RECIPE_IDS
+        if recipe not in completed_finals
+    ]
     return {
         "schema": "shared_checkpoint_reuse_review_v1",
         "verdict": "PASS_WITH_RISKS",
-        "scope": "current partial A01/A06 artifacts on original clean 5+2 split",
+        "scope": "current durable A01/A06/A07 artifacts on original clean 5+2 split",
         "membership_sha256": canonical_hash(candidate["memberships"]),
         "folds_sha256": canonical_hash(candidate["folds"]),
         "comparison_membership_sha256": candidate["comparison"]["membership_sha256"],
         "source_binding": candidate["source_binding"],
         "reuse_files_sha256": candidate["reuse_files_sha256"],
-        "a01_parity_runtime": {
+        "residual_parity_runtime": {
             "torch_version": next(iter(parity_runtimes))[0],
             "training_device": next(iter(parity_runtimes))[1],
         },
+        "durable_markers_sha256": durable_markers,
         "records": records,
         "eligible_reuse": [
-            "A01 four-fold R0/R1 checkpoints, native parity and OOF arrays",
-            "A06 q1-q4 specialist checkpoints after rerunning native parity",
+            *[f"{recipe} q1-q4 specialists with existing native parity"
+              for recipe in completed_specialists],
+            *[f"{item} checkpoints and durable outputs" for item in completed_pairs],
+            *[f"{recipe} final Meta pair" for recipe in completed_finals],
         ],
-        "refit_required": [
-            "A06 four-fold residual R0/R1",
-            "A07 q1-q4 specialists and four-fold residual R0/R1",
-            "A01/A06/A07 final Meta fits",
-        ],
+        "refit_required": missing_specialists + missing_pairs + missing_finals,
         "remaining_nonfit": [
-            "A01 recipe-specific Meta gate/result",
-            "A06 native parity and Meta predictions",
-            "U512 inference/scoring and publication",
+            "A07 OOF aggregation and stage completion",
+            "exact U512 inference/scoring and publication",
         ],
         "forbidden_reuse": [
             "superseded P3-rebased A01/A06/A07 artifacts",
         ],
         "data_opened": False,
+    }
+
+
+def _benchmark_result_reuse(candidate: dict) -> dict:
+    """Bind the completed old-freeze U512 result without reopening inference."""
+    result_path = EVIDENCE / "result.json"
+    for path in (RECOVERY_FREEZE, RECOVERY_AUTHORIZATION, result_path):
+        if not path.is_file():
+            raise FileNotFoundError(f"benchmark recovery input missing: {path.relative_to(ROOT)}")
+    result = read_json(result_path)
+    freeze_sha = file_hash(RECOVERY_FREEZE)
+    authorization_sha = file_hash(RECOVERY_AUTHORIZATION)
+    membership_sha = candidate["comparison"]["membership_sha256"]
+    variants = ("A01", "A01-LIN", "A06", "A06-LIN", "A07", "A07-LIN")
+    metrics = result.get("metrics", {})
+    if (result.get("status") != "complete" or result.get("cohort") != "U512"
+            or result.get("membership_sha256") != membership_sha
+            or result.get("freeze_sha256") != freeze_sha
+            or result.get("authorization_sha256") != authorization_sha
+            or tuple(metrics) != variants
+            or any(metric.get("membership_sha256") != membership_sha
+                   or metric.get("rows") != 10_189_312 for metric in metrics.values())):
+        raise ValueError("completed benchmark result lacks exact old-freeze U512 provenance")
+    return {
+        "status": "approved_durable_result_recovery",
+        "result_path": result_path.relative_to(ROOT).as_posix(),
+        "result_sha256": file_hash(result_path),
+        "source_freeze_path": RECOVERY_FREEZE.relative_to(ROOT).as_posix(),
+        "source_freeze_sha256": freeze_sha,
+        "source_authorization_path": RECOVERY_AUTHORIZATION.relative_to(ROOT).as_posix(),
+        "source_authorization_sha256": authorization_sha,
+        "comparison_membership_sha256": membership_sha,
+        "variants": list(variants),
+        "scored_rows_each": 10_189_312,
+        "rescore_forbidden": True,
+        "remaining_actions": ["publication", "reviews", "stage marker", "inventory seal"],
     }
 
 
@@ -381,6 +489,7 @@ def freeze_candidate(path: Path | str = FREEZE) -> dict:
     candidate = inspect_candidate()
     leakage, validation = _review_documents(candidate)
     checkpoint_reuse = _checkpoint_reuse_review(candidate)
+    benchmark_result_reuse = _benchmark_result_reuse(candidate)
     write_json(LEAKAGE_REVIEW, leakage, exclusive=True)
     write_json(VALIDATION_REVIEW, validation, exclusive=True)
     write_json(CHECKPOINT_REUSE_REVIEW, checkpoint_reuse, exclusive=True)
@@ -402,6 +511,7 @@ def freeze_candidate(path: Path | str = FREEZE) -> dict:
         ROOT / "src/alpha_connectome/metric.py",
         ROOT / "tests/test_research_shared.py",
         ROOT / "tests/test_research_parallel.py",
+        RECOVERY_FREEZE, RECOVERY_AUTHORIZATION, EVIDENCE / "result.json",
         LEAKAGE_REVIEW, VALIDATION_REVIEW, CHECKPOINT_REUSE_REVIEW,
     ]
     for item in code_paths:
@@ -409,7 +519,7 @@ def freeze_candidate(path: Path | str = FREEZE) -> dict:
             raise FileNotFoundError(f"freeze input missing: {item.relative_to(ROOT)}")
     files = {item.relative_to(ROOT).as_posix(): file_hash(item) for item in code_paths}
     freeze = {
-        "schema": "shared_a06_a07_u512_freeze_v3",
+        "schema": "shared_a06_a07_u512_freeze_v4",
         "status": "frozen-candidate",
         "run_permission": False,
         "training_user_command": TRAINING_USER_COMMAND,
@@ -426,6 +536,7 @@ def freeze_candidate(path: Path | str = FREEZE) -> dict:
         "reuse_files_sha256": candidate["reuse_files_sha256"],
         "base_refit_required": False,
         "comparison_binding": candidate["comparison"],
+        "benchmark_result_reuse": benchmark_result_reuse,
         "budget_snapshot": candidate["policy"]["workers"]["shared"],
         "common_limits": candidate["policy"]["limits"],
         "reviews": {
@@ -476,7 +587,7 @@ def write_authorization(path: Path | str = AUTHORIZATION) -> dict:
     candidate = inspect_candidate()
     freeze = verify_freeze(candidate)
     authorization = {
-        "schema": "shared_a06_a07_u512_authorization_v3",
+        "schema": "shared_a06_a07_u512_authorization_v4",
         "run_permission": True,
         "data_access_permission": True,
         "comparison_permission": True,
@@ -488,8 +599,11 @@ def write_authorization(path: Path | str = AUTHORIZATION) -> dict:
         "scope": "original 5+2 reuse; A01/A06/A07 OOF, final Meta fit, native parity and U512 scoring",
         "training_user_command": TRAINING_USER_COMMAND,
         "comparison_user_command": COMPARISON_USER_COMMAND,
-        "authority_basis": "original fit command plus later direct U512 scoring command",
-        "user_saw_future_freeze_sha": False,
+        "authority_basis": (
+            "original fit and U512 commands plus explicit resume approval after the exact "
+            "replacement freeze SHA was reported"
+        ),
+        "user_saw_future_freeze_sha": True,
         "implementation_freeze_sha256": file_hash(FREEZE),
         "base_meta_membership_sha256": canonical_hash({
             role: candidate["memberships"][role] for role in ("base", "meta")
@@ -514,7 +628,7 @@ def verify_freeze(candidate: dict | None = None) -> dict:
     if candidate is None:
         candidate = inspect_candidate()
     freeze = read_json(FREEZE)
-    if (freeze.get("schema") != "shared_a06_a07_u512_freeze_v3"
+    if (freeze.get("schema") != "shared_a06_a07_u512_freeze_v4"
             or freeze.get("status") != "frozen-candidate"
             or freeze.get("run_permission") is not False
             or freeze.get("training_user_command") != TRAINING_USER_COMMAND
@@ -538,6 +652,7 @@ def verify_freeze(candidate: dict | None = None) -> dict:
             or freeze["reuse_files_sha256"] != candidate["reuse_files_sha256"]
             or freeze.get("base_refit_required") is not False
             or freeze["comparison_binding"] != candidate["comparison"]
+            or freeze.get("benchmark_result_reuse") != _benchmark_result_reuse(candidate)
             or freeze["budget_snapshot"] != candidate["policy"]["workers"]["shared"]
             or freeze["common_limits"] != candidate["policy"]["limits"]):
         raise ValueError("shared candidate differs from exact freeze")
@@ -553,13 +668,14 @@ def verify_authorization(candidate: dict | None = None) -> tuple[dict, dict]:
     authorization = read_json(AUTHORIZATION)
     required_true = ("run_permission", "data_access_permission", "comparison_permission")
     required_false = ("screen_permission", "confirm_permission", "independent_confirm_permission",
-                      "seed19_permission", "submission_permission", "user_saw_future_freeze_sha")
-    if (authorization.get("schema") != "shared_a06_a07_u512_authorization_v3"
+                      "seed19_permission", "submission_permission")
+    if (authorization.get("schema") != "shared_a06_a07_u512_authorization_v4"
             or authorization.get("training_user_command") != TRAINING_USER_COMMAND
             or authorization.get("comparison_user_command") != COMPARISON_USER_COMMAND
             or authorization.get("implementation_freeze_sha256") != file_hash(FREEZE)
             or any(authorization.get(key) is not True for key in required_true)
             or any(authorization.get(key) is not False for key in required_false)
+            or authorization.get("user_saw_future_freeze_sha") is not True
             or authorization.get("source_binding") != candidate["source_binding"]
             or authorization.get("path_config_sha256") != file_hash(DEFAULT_CONFIG)
             or authorization.get("train_path") != _configured_train_path()
@@ -2098,9 +2214,14 @@ def _publish_results(result: dict, lease) -> None:
                 f"| {_format_number(metric['wp_t1'])} | **{_format_number(metric['wp'])}** "
                 f"| **{_format_number(delta)}** | {status} |"
             )
-        def score(row: str) -> float:
+        def score(row: str) -> tuple[bool, float]:
             value = row.split("|")[5].strip().replace("*", "")
-            return float(value.replace("−", "-").replace(",", "."))
+            if value == "\u2014":
+                return False, 0.0
+            try:
+                return True, float(value.replace("−", "-").replace(",", "."))
+            except ValueError as error:
+                raise ValueError(f"invalid mean WP in model_results row: {value!r}") from error
         rows = sorted(existing + new_rows, key=score, reverse=True)
         lines[header_index + 2:end] = rows
         temporary = path.with_suffix(".shared.tmp")
@@ -2116,25 +2237,51 @@ def _stage_benchmark(candidate: dict, authorization: dict, lease) -> dict:
     if _completed_stage("final") is None:
         raise PermissionError("all final fits must complete before U512")
     _append_stage_event("stage_started", stage="benchmark")
-    result = _score_u512(candidate, authorization, lease)
-    lease.check(phase="completion")
-    coordination = read_json(lease.pool.state_path)
-    stage_cost = {
-        key.split(":", 1)[1]: value
-        for key, value in coordination.get("expenses", {}).items()
-        if key.startswith("shared:")
-    }
-    result["cost"] = {
-        "stages": stage_cost,
-        "total": {
-            field: sum(float(value.get(field, 0.0)) for value in stage_cost.values())
-            for field in ("cpu_seconds", "wall_seconds", "gpu_seconds")
-        },
-        "accounting": "parallel_workers_v1 process-tree CPU; lease wall; GPU lease wall proxy",
-    }
-    result["freeze_sha256"] = file_hash(FREEZE)
-    result["authorization_sha256"] = file_hash(AUTHORIZATION)
-    write_json(EVIDENCE / "result.json", result, exclusive=True)
+    result_path = EVIDENCE / "result.json"
+    if result_path.exists():
+        result = read_json(result_path)
+        current_binding = (
+            result.get("status") == "complete"
+            and result.get("cohort") == "U512"
+            and result.get("membership_sha256")
+                == authorization.get("comparison_membership_sha256")
+            and result.get("freeze_sha256") == file_hash(FREEZE)
+            and result.get("authorization_sha256") == file_hash(AUTHORIZATION)
+        )
+        transfer = read_json(FREEZE).get("benchmark_result_reuse", {})
+        transferred_binding = (
+            transfer.get("status") == "approved_durable_result_recovery"
+            and transfer.get("rescore_forbidden") is True
+            and transfer.get("result_sha256") == file_hash(result_path)
+            and transfer.get("source_freeze_sha256") == result.get("freeze_sha256")
+            and transfer.get("source_authorization_sha256")
+                == result.get("authorization_sha256")
+            and transfer.get("comparison_membership_sha256")
+                == result.get("membership_sha256")
+                == authorization.get("comparison_membership_sha256")
+        )
+        if not current_binding and not transferred_binding:
+            raise ValueError("saved benchmark result differs from exact authorized U512 binding")
+    else:
+        result = _score_u512(candidate, authorization, lease)
+        lease.check(phase="completion")
+        coordination = read_json(lease.pool.state_path)
+        stage_cost = {
+            key.split(":", 1)[1]: value
+            for key, value in coordination.get("expenses", {}).items()
+            if key.startswith("shared:")
+        }
+        result["cost"] = {
+            "stages": stage_cost,
+            "total": {
+                field: sum(float(value.get(field, 0.0)) for value in stage_cost.values())
+                for field in ("cpu_seconds", "wall_seconds", "gpu_seconds")
+            },
+            "accounting": "parallel_workers_v1 process-tree CPU; lease wall; GPU lease wall proxy",
+        }
+        result["freeze_sha256"] = file_hash(FREEZE)
+        result["authorization_sha256"] = file_hash(AUTHORIZATION)
+        write_json(result_path, result, exclusive=True)
     _publish_results(result, lease)
     leakage_review = {
         "schema": "shared_final_leakage_reproducibility_review_v1",

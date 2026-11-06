@@ -1,7 +1,7 @@
 {
   "schema": "shared_checkpoint_reuse_review_v1",
   "verdict": "PASS_WITH_RISKS",
-  "scope": "current partial A01/A06 artifacts on original clean 5+2 split",
+  "scope": "current durable A01/A06/A07 artifacts on original clean 5+2 split",
   "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
   "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
   "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
@@ -28,9 +28,48 @@
     "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
     "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/artifact_manifest.json": "8f44ffa4914315e459f2dbcecaa1124a809189695a22c21464e4051b11e035ca"
   },
-  "a01_parity_runtime": {
+  "residual_parity_runtime": {
     "torch_version": "2.11.0+cu128",
     "training_device": "cuda:0"
+  },
+  "durable_markers_sha256": {
+    "artifacts/runs/shared_a06_a07_20261102/A01/oof/fold0/models/pair_complete.json": "3432d8587ff32bc52e9b2c27e1b2919f92d8537482e280ac4b283865c35f4a72",
+    "artifacts/runs/shared_a06_a07_20261102/A01/oof/fold0/complete.json": "74cc571124d54862200cc26e1a2230b702677fdb75c129e3b61cbbb17baa6aed",
+    "artifacts/runs/shared_a06_a07_20261102/A01/oof/fold1/models/pair_complete.json": "60f9783347762a1bb0f0881934ac1b9058548ada3f14fb1987da32d7452a3cd9",
+    "artifacts/runs/shared_a06_a07_20261102/A01/oof/fold1/complete.json": "fc4eea0acc3d0f11adf4f51bae7451bd4dae7023591bd8cf8239c61ff29daf73",
+    "artifacts/runs/shared_a06_a07_20261102/A01/oof/fold2/models/pair_complete.json": "3ee2617362835690259d7ea8850cd75c6288e677ae9c39fcdf39e9948210668e",
+    "artifacts/runs/shared_a06_a07_20261102/A01/oof/fold2/complete.json": "a7b3959f143c228914a98eebc6d05b5fab4f36f047ace56424e90bad6a67cb43",
+    "artifacts/runs/shared_a06_a07_20261102/A01/oof/fold3/models/pair_complete.json": "44b63ba538ee7fe895b03607464007ee1e663c9388d0ab66b4a413b72170fe5f",
+    "artifacts/runs/shared_a06_a07_20261102/A01/oof/fold3/complete.json": "3f2c9c551bedaafd280c9d09331192e40edb6566d286a1bb5f994fdd352da223",
+    "artifacts/runs/shared_a06_a07_20261102/A06/oof/fold0/models/pair_complete.json": "1200ef096b599d2d691b5bb8f424fb7a03e18d5c19ebc5ba192c549e02581f89",
+    "artifacts/runs/shared_a06_a07_20261102/A06/oof/fold0/complete.json": "8d77357d888d31fd3b696219ce9768493862ba7fba80e3a4eb15685e99d11111",
+    "artifacts/runs/shared_a06_a07_20261102/A06/oof/fold1/models/pair_complete.json": "692ad34540c55b9c0f0a9aeb90bd9124d76d45e9471e396576c26523634329c3",
+    "artifacts/runs/shared_a06_a07_20261102/A06/oof/fold1/complete.json": "3229d885bfc42db5e851bb8b0f5f974a5687c38f9a5f291313fde41edb6e1e31",
+    "artifacts/runs/shared_a06_a07_20261102/A06/oof/fold2/models/pair_complete.json": "fc27170d72b8622d88ecdb75401b4fe3362cabdb7812f6ba2c5ce3e77d2e418e",
+    "artifacts/runs/shared_a06_a07_20261102/A06/oof/fold2/complete.json": "88538b71543003376bcd31d488ea83f4969b2662780039ec7ed835fc8243bb21",
+    "artifacts/runs/shared_a06_a07_20261102/A06/oof/fold3/models/pair_complete.json": "dd9f18167274dfaf2f598927506d8d2143df356b2cb267f4fb0dd54d5eb826f4",
+    "artifacts/runs/shared_a06_a07_20261102/A06/oof/fold3/complete.json": "e605ff46a3e2040eee5ad37cae5405ba38474f0f381394fd81251e60dd4edcb9",
+    "artifacts/runs/shared_a06_a07_20261102/A07/oof/fold0/models/pair_complete.json": "5dfb5e0d846edcd8c0571dce2a49c091613337801fd8481724273a5c890cc62f",
+    "artifacts/runs/shared_a06_a07_20261102/A07/oof/fold0/complete.json": "035ffc52f219b57dd0c070377f8d13d85b96bb96988a661d90e54a0ea901e3ff",
+    "artifacts/runs/shared_a06_a07_20261102/A07/oof/fold1/models/pair_complete.json": "871f10dea0e6518865e45cbc84190c88da8c31626c72af625e694d755c9e0d07",
+    "artifacts/runs/shared_a06_a07_20261102/A07/oof/fold1/complete.json": "28643ba15ce46e92e4d5e35d7d709c6b5af007c2c18f8151ebebf5aac7242fd1",
+    "artifacts/runs/shared_a06_a07_20261102/A07/oof/fold2/models/pair_complete.json": "f6b2bac80236fb93c04e311049aff5926c62c4454101b0bef29675256d9ceec2",
+    "artifacts/runs/shared_a06_a07_20261102/A07/oof/fold2/complete.json": "2896a5b7a2fe1a943d8416edd7111df5412c5a2e797105a878015f0b0b155520",
+    "artifacts/runs/shared_a06_a07_20261102/A07/oof/fold3/models/pair_complete.json": "c298d8788149d65c9fb71ff7491faa2dcc671ba8d0ef143e7314be1e1877bd99",
+    "artifacts/runs/shared_a06_a07_20261102/A07/oof/fold3/complete.json": "bac4e6056d3ff64fca2efbbb35839ed97f12b16f877210cd901a02a3d1bcb866",
+    "artifacts/runs/shared_a06_a07_20261102/A06/specialists/q1/fit.json": "b9ec3e3ef0d3d7c5af018f689e4bd9bec6449a229459a0ca34613fcb3d9d6828",
+    "artifacts/runs/shared_a06_a07_20261102/A06/specialists/q2/fit.json": "882b2a37d4ee79cec77fb3fcc8fa353ff166ebe23aec38f63259c668e8040d22",
+    "artifacts/runs/shared_a06_a07_20261102/A06/specialists/q3/fit.json": "4b1ebd6209d91de24551868ce03ddc30014015b153a359956576fc592c5e4f68",
+    "artifacts/runs/shared_a06_a07_20261102/A06/specialists/q4/fit.json": "5725ac72dd2a5e77ac6c384c42a3f1c8b740f5e2904b09a2606cfb6e8a5e7d86",
+    "artifacts/runs/shared_a06_a07_20261102/A06/specialists/native_parity.json": "7c8645eed93024a5fceb3a8255fe883cc12c829f14c4d05b453ff7d4879fc2b6",
+    "artifacts/runs/shared_a06_a07_20261102/A07/specialists/q1/fit.json": "e569c00b9aca112e797a740bb320dbc2315332198130d43a530861d95c9e50cb",
+    "artifacts/runs/shared_a06_a07_20261102/A07/specialists/q2/fit.json": "9a111aa1dc97f2db595193b249d7f2dcd1fe7c0e8a5b04465ebaad66aabe9266",
+    "artifacts/runs/shared_a06_a07_20261102/A07/specialists/q3/fit.json": "5009a6dccbd63cd24bc4171d6ac788f3cd7b348ce4266ef0245835325e333eb1",
+    "artifacts/runs/shared_a06_a07_20261102/A07/specialists/q4/fit.json": "6a7d7fd12e154c0c8eb3b9246f4ad2ffd3530634e12a80f9121b18abaf6f7d3e",
+    "artifacts/runs/shared_a06_a07_20261102/A07/specialists/native_parity.json": "7cc445a65016ffe9ba0b6f2468fa486a4c7c6606f14461cffa651c023278d9a3",
+    "artifacts/runs/shared_a06_a07_20261102/A01/final/pair_complete.json": "d9737eb0513846f24a2ac31bed19ccf9d02a757cbcd9645ca26f4548a0f5d161",
+    "artifacts/runs/shared_a06_a07_20261102/A06/final/pair_complete.json": "d3a80ac0776ac483cbcec28f3846622723ea323c1ebab4b5822cb85f123d6d95",
+    "artifacts/runs/shared_a06_a07_20261102/A07/final/pair_complete.json": "d4c5aec03e9c15b14a2dd1eddaf820270eaba4612bc554a8f1b0ba4c3d527b63"
   },
   "records": [
     {
@@ -106,12 +145,156 @@
       "reuse": "eligible_without_refit"
     },
     {
+      "model": "A06/fold0/R0",
+      "checkpoint_sha256": "f5b510c6976a6b6fb06477aea014cca50ed89c1f1b649ea567696c47e1b7aa87",
+      "train_count": 1536,
+      "train_membership_sha256": "6c5657360cb55a0678e1516c1c37c63b011b247bf3c5b0cd37870a39a635f167",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/fold0/R1",
+      "checkpoint_sha256": "44abd8eeedb4e1fd28398c3635cb9663285d4a0f33595523747105cd4fde5758",
+      "train_count": 1536,
+      "train_membership_sha256": "6c5657360cb55a0678e1516c1c37c63b011b247bf3c5b0cd37870a39a635f167",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/fold1/R0",
+      "checkpoint_sha256": "14f642f12518d9a8b61607faff10bdf440f9b3143b295dccc2fb216dbb708a9f",
+      "train_count": 1536,
+      "train_membership_sha256": "d830bc0236904929e35c0fb253af58404e6debd6ea187277b5ca2a0c951349b5",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/fold1/R1",
+      "checkpoint_sha256": "7a6240ebad0da52ed9a2834520387cc8087ade33f2d4b8fdf80dd812fbf7c814",
+      "train_count": 1536,
+      "train_membership_sha256": "d830bc0236904929e35c0fb253af58404e6debd6ea187277b5ca2a0c951349b5",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/fold2/R0",
+      "checkpoint_sha256": "26e1e5e105cccb6e0125b3fde0d45e4e0e89e76693206b4aa378e264be2f5ea9",
+      "train_count": 1536,
+      "train_membership_sha256": "af1e9ed24eb8452ddffd794b577450bb5cf428fca1ecee3008296e95817ed2e7",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/fold2/R1",
+      "checkpoint_sha256": "9ef68952c8f7f79373a59c87c840ee9a161dfb1eea9db4e6027544e7508887f9",
+      "train_count": 1536,
+      "train_membership_sha256": "af1e9ed24eb8452ddffd794b577450bb5cf428fca1ecee3008296e95817ed2e7",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/fold3/R0",
+      "checkpoint_sha256": "a2a6a1da45c78c771a63d8f061a75f7273b167fca750f574b4711afff804a78b",
+      "train_count": 1536,
+      "train_membership_sha256": "4988b8103d43a6e72ffce861db79716b612be98a84b23aae99e770787740d777",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/fold3/R1",
+      "checkpoint_sha256": "5c2345db83d9d012efb7b71f47b10c6cc2365385d2eae44faa1de4a02c3dafd4",
+      "train_count": 1536,
+      "train_membership_sha256": "4988b8103d43a6e72ffce861db79716b612be98a84b23aae99e770787740d777",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/fold0/R0",
+      "checkpoint_sha256": "bed6b2693f7b4001e3fcb20b103dfff4e219a907f6d322d3dc75aa07c952dde8",
+      "train_count": 1536,
+      "train_membership_sha256": "6c5657360cb55a0678e1516c1c37c63b011b247bf3c5b0cd37870a39a635f167",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/fold0/R1",
+      "checkpoint_sha256": "e132fba29c5bbafdac55700e3e701fda2a04bb14d79534982212be891aa7a149",
+      "train_count": 1536,
+      "train_membership_sha256": "6c5657360cb55a0678e1516c1c37c63b011b247bf3c5b0cd37870a39a635f167",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/fold1/R0",
+      "checkpoint_sha256": "0a2e773c6301115ab87ce2ffd67bc1549c2f6212bd510baa934c1242c7121f16",
+      "train_count": 1536,
+      "train_membership_sha256": "d830bc0236904929e35c0fb253af58404e6debd6ea187277b5ca2a0c951349b5",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/fold1/R1",
+      "checkpoint_sha256": "0eabf65115271e2fafb97d5b730c2f85d0a6c588d21c1521625d05cd6cb827fc",
+      "train_count": 1536,
+      "train_membership_sha256": "d830bc0236904929e35c0fb253af58404e6debd6ea187277b5ca2a0c951349b5",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/fold2/R0",
+      "checkpoint_sha256": "e48b06a29d3009fc9b4fce4ea000ffe551ebce6b1948c1bae0f34546868d7b46",
+      "train_count": 1536,
+      "train_membership_sha256": "af1e9ed24eb8452ddffd794b577450bb5cf428fca1ecee3008296e95817ed2e7",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/fold2/R1",
+      "checkpoint_sha256": "f66445a28d4819fd473588b93a2dd5a26f21bbf24631f8823a58659674cf61b1",
+      "train_count": 1536,
+      "train_membership_sha256": "af1e9ed24eb8452ddffd794b577450bb5cf428fca1ecee3008296e95817ed2e7",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/fold3/R0",
+      "checkpoint_sha256": "eb2a048e3ce09a6129210a3349c1afd2098e9110c838013660031aaa0c97e117",
+      "train_count": 1536,
+      "train_membership_sha256": "4988b8103d43a6e72ffce861db79716b612be98a84b23aae99e770787740d777",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/fold3/R1",
+      "checkpoint_sha256": "acd6f0190a6cd072b017a6ab1d9f321237d7613f64328f4594a91b6f457834a0",
+      "train_count": 1536,
+      "train_membership_sha256": "4988b8103d43a6e72ffce861db79716b612be98a84b23aae99e770787740d777",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
       "model": "A06/q1",
       "checkpoint_sha256": "5a20f57b475b3d5b7f2a46ab73b258fdf1befffeb3b38cda11fd425c66956e9c",
       "train_count": 771,
       "train_membership_sha256": "150f6f14851ad55d3f13c0319333c07e4ce7e211058dbf143b6ec959a52a8ed9",
       "u512_overlap": 0,
-      "reuse": "eligible_after_native_parity"
+      "reuse": "eligible_after_existing_native_parity"
     },
     {
       "model": "A06/q2",
@@ -119,7 +302,7 @@
       "train_count": 719,
       "train_membership_sha256": "a6a3a4848ca8dd5d7f6e0b5ee5138691ae801f658405553084a2bc3519326b3f",
       "u512_overlap": 0,
-      "reuse": "eligible_after_native_parity"
+      "reuse": "eligible_after_existing_native_parity"
     },
     {
       "model": "A06/q3",
@@ -127,7 +310,7 @@
       "train_count": 2008,
       "train_membership_sha256": "bfd2a9333f779f98283e552f400e4ef5736f61641285f068d862e50ffe662ff0",
       "u512_overlap": 0,
-      "reuse": "eligible_after_native_parity"
+      "reuse": "eligible_after_existing_native_parity"
     },
     {
       "model": "A06/q4",
@@ -135,22 +318,118 @@
       "train_count": 2646,
       "train_membership_sha256": "63f4650417f8107b2025fe51c0985b3f5acf4e869bcd74c6c11bfefd38a5e625",
       "u512_overlap": 0,
-      "reuse": "eligible_after_native_parity"
+      "reuse": "eligible_after_existing_native_parity"
+    },
+    {
+      "model": "A07/q1",
+      "checkpoint_sha256": "bcabeb9bb63d5fb20b00e6fade29d7285ed7d011ef240f8c9616660135a4ac29",
+      "train_count": 771,
+      "train_membership_sha256": "150f6f14851ad55d3f13c0319333c07e4ce7e211058dbf143b6ec959a52a8ed9",
+      "u512_overlap": 0,
+      "reuse": "eligible_after_existing_native_parity"
+    },
+    {
+      "model": "A07/q2",
+      "checkpoint_sha256": "515adc407bb4da8d165361cb82e4c20b2ef50eb4381b6ea9c8fd19658e21060f",
+      "train_count": 719,
+      "train_membership_sha256": "a6a3a4848ca8dd5d7f6e0b5ee5138691ae801f658405553084a2bc3519326b3f",
+      "u512_overlap": 0,
+      "reuse": "eligible_after_existing_native_parity"
+    },
+    {
+      "model": "A07/q3",
+      "checkpoint_sha256": "6da7732677e476b5e88b99c8424fc5ce00f1e93476947f4173e6f7e3f55ec31d",
+      "train_count": 2008,
+      "train_membership_sha256": "bfd2a9333f779f98283e552f400e4ef5736f61641285f068d862e50ffe662ff0",
+      "u512_overlap": 0,
+      "reuse": "eligible_after_existing_native_parity"
+    },
+    {
+      "model": "A07/q4",
+      "checkpoint_sha256": "4663122ba9916af8afd02332f665ef9661e0745cc392216e15f91906d401f5ad",
+      "train_count": 2646,
+      "train_membership_sha256": "63f4650417f8107b2025fe51c0985b3f5acf4e869bcd74c6c11bfefd38a5e625",
+      "u512_overlap": 0,
+      "reuse": "eligible_after_existing_native_parity"
+    },
+    {
+      "model": "A01/final/R0",
+      "checkpoint_sha256": "28de02b4aa66f2314b7e80441c7631ec79c23f97aa8e8255742cd8142a602ce5",
+      "train_count": 2048,
+      "train_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A01/final/R1",
+      "checkpoint_sha256": "63330f07778f876cc2d0127643ce70551739e779fe3ebb4f75083bab1d3b81c5",
+      "train_count": 2048,
+      "train_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/final/R0",
+      "checkpoint_sha256": "96b7ca89087f2d0dbc8ebbbabc11602ae9ca434a9e017eb86fc7d96f15c1bc72",
+      "train_count": 2048,
+      "train_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A06/final/R1",
+      "checkpoint_sha256": "c3f83113bcbec78e3bbcc0ebaa69f557fdfeca2ce0305807709bc9eb6a74a394",
+      "train_count": 2048,
+      "train_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/final/R0",
+      "checkpoint_sha256": "510a67d9ce61db42f0f133b0519ab4e1b1cfb8f2161be7cca1da3939a18ce83a",
+      "train_count": 2048,
+      "train_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
+    },
+    {
+      "model": "A07/final/R1",
+      "checkpoint_sha256": "9a7242e49ecb4142d9f35b145b67ee7f931b031fb9b38dfca152f872e4d6e08b",
+      "train_count": 2048,
+      "train_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+      "holdout_overlap": 0,
+      "u512_overlap": 0,
+      "reuse": "eligible_without_refit"
     }
   ],
   "eligible_reuse": [
-    "A01 four-fold R0/R1 checkpoints, native parity and OOF arrays",
-    "A06 q1-q4 specialist checkpoints after rerunning native parity"
+    "A06 q1-q4 specialists with existing native parity",
+    "A07 q1-q4 specialists with existing native parity",
+    "A01/fold0 checkpoints and durable outputs",
+    "A01/fold1 checkpoints and durable outputs",
+    "A01/fold2 checkpoints and durable outputs",
+    "A01/fold3 checkpoints and durable outputs",
+    "A06/fold0 checkpoints and durable outputs",
+    "A06/fold1 checkpoints and durable outputs",
+    "A06/fold2 checkpoints and durable outputs",
+    "A06/fold3 checkpoints and durable outputs",
+    "A07/fold0 checkpoints and durable outputs",
+    "A07/fold1 checkpoints and durable outputs",
+    "A07/fold2 checkpoints and durable outputs",
+    "A07/fold3 checkpoints and durable outputs",
+    "A01 final Meta pair",
+    "A06 final Meta pair",
+    "A07 final Meta pair"
   ],
-  "refit_required": [
-    "A06 four-fold residual R0/R1",
-    "A07 q1-q4 specialists and four-fold residual R0/R1",
-    "A01/A06/A07 final Meta fits"
-  ],
+  "refit_required": [],
   "remaining_nonfit": [
-    "A01 recipe-specific Meta gate/result",
-    "A06 native parity and Meta predictions",
-    "U512 inference/scoring and publication"
+    "A07 OOF aggregation and stage completion",
+    "exact U512 inference/scoring and publication"
   ],
   "forbidden_reuse": [
     "superseded P3-rebased A01/A06/A07 artifacts"

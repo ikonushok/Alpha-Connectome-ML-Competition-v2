@@ -118,6 +118,38 @@ def test_system_snapshot_retries_transient_process_detail_race(tmp_path, monkeyp
         parallel.system_snapshot(tmp_path)
 
 
+def test_system_snapshot_tolerates_lingering_exited_process(tmp_path, monkeypatch):
+    from alpha_connectome import research_scale_resources as resources
+
+    processes = [
+        {'pid': 1001, 'parent_pid': 0, 'name': 'python.exe'},
+        {'pid': 3004, 'parent_pid': 1001, 'name': 'python.exe'},
+    ]
+    health = {'ram_available_bytes': 64 * GIB, 'disk_free_bytes': 200 * GIB}
+    inventories = {'count': 0}
+
+    def inventory():
+        inventories['count'] += 1
+        if inventories['count'] <= 3:
+            return copy.deepcopy(processes)
+        return [copy.deepcopy(processes[0])]
+
+    def details(pid):
+        if pid == 3004:
+            raise OSError('process telemetry unavailable: 3004')
+        return {'created': str(pid), 'rss_bytes': GIB, 'cpu_seconds': 0.0}
+
+    monkeypatch.setattr(parallel, '_HOST_VISIBILITY_CONFIRMED', True)
+    monkeypatch.setattr(resources, 'windows_health_snapshot', lambda directory: dict(health))
+    monkeypatch.setattr(resources, '_windows_processes', inventory)
+    monkeypatch.setattr(parallel, '_process_details', details)
+
+    snapshot = parallel.system_snapshot(tmp_path)
+
+    assert inventories['count'] == 4
+    assert {item['pid'] for item in snapshot['processes']} == {1001}
+
+
 def test_disabled_policy_does_not_create_coordination_or_evidence(harness):
     config, policy, health, env, process, make_pool = harness
     policy['execution_enabled'] = False
@@ -161,6 +193,102 @@ def test_cpu_only_preparation_does_not_consume_gpu_budget(harness):
     lease.close()
     with pytest.raises(ValueError, match='CUDA'):
         make_pool().acquire('residual_lgb', 'A10L', cuda=True)
+
+
+def test_owner_can_shrink_live_reservation_append_only(harness):
+    config, policy, health, env, process, make_pool = harness
+    worker = policy['workers']['shared']
+    pool = make_pool()
+    lease = pool.acquire('shared', 'A06')
+    resized = lease.resize(
+        cpu_threads=max(1, worker['cpu_threads'] // 2),
+        ram_limit=worker['max_ram_bytes'] // 2,
+        vram_limit=worker['max_vram_bytes'] // 2,
+        disk_limit=worker['max_disk_bytes'] // 2,
+    )
+    state = read_state(pool)
+    entry = state['leases'][lease.token]
+    assert {key: entry[key] for key in resized} == resized
+    assert state['events'][-1]['event'] == 'lease_resized'
+    assert state['events'][-1]['before']['cpu_threads'] == worker['cpu_threads']
+    with pytest.raises(ValueError, match='expansion'):
+        lease.resize(cpu_threads=worker['cpu_threads'])
+    lease.close()
+
+
+def test_resize_rejects_limit_below_observed_usage(harness):
+    config, policy, health, env, process, make_pool = harness
+    pool = make_pool()
+    lease = pool.acquire('shared', 'A06')
+    pool.job.memory = 9 * GIB
+    with pytest.raises(parallel.WorkerBusy, match='observed peak'):
+        lease.resize(ram_limit=8 * GIB)
+    assert read_state(pool)['leases'][lease.token]['ram_limit'] == (
+        policy['workers']['shared']['max_ram_bytes'])
+    lease.close()
+
+
+def test_owner_can_terminally_yield_gpu_slot(harness):
+    config, policy, health, env, process, make_pool = harness
+    pool = make_pool()
+    lease = pool.acquire('shared', 'A06')
+    with pytest.raises(PermissionError, match='quiesced'):
+        lease.yield_gpu()
+    assert lease.yield_gpu(quiesced=True) == {'gpu': False, 'vram_limit': 0}
+    state = read_state(pool)
+    assert state['leases'][lease.token]['gpu'] is False
+    assert state['leases'][lease.token]['vram_limit'] == 0
+    assert state['events'][-1]['event'] == 'lease_gpu_yielded'
+    lease.check(force=True)
+    lease.close()
+
+
+def test_resized_reservation_is_used_by_next_admission(harness):
+    config, policy, health, env, process, make_pool = harness
+    first = make_pool()
+    lease = first.acquire('lgb_a11', 'A11L_meta')
+    health['processes'].append(process(1002))
+    second = make_pool(1002)
+    with pytest.raises(parallel.WorkerBusy, match='reserved cpu_threads'):
+        second.acquire('cat_a11_a12', 'preparation')
+    env['pid'] = 1001
+    lease.resize(cpu_threads=4, ram_limit=16 * GIB, disk_limit=47 * GIB)
+    admitted = make_pool(1002).acquire('cat_a11_a12', 'preparation')
+    admitted.close()
+    env['pid'] = 1001
+    lease.close()
+
+
+def test_non_owner_cannot_resize_or_yield_lease(harness):
+    config, policy, health, env, process, make_pool = harness
+    pool = make_pool()
+    lease = pool.acquire('shared', 'A06')
+    health['processes'].append(process(1002))
+    env['pid'] = 1002
+    with pytest.raises(parallel.WorkerBusy, match='owning process'):
+        lease.resize(cpu_threads=1)
+    with pytest.raises(parallel.WorkerBusy, match='owning process'):
+        lease.yield_gpu(quiesced=True)
+    env['pid'] = 1001
+    lease.close()
+
+
+def test_cat_specialists_parallel_profile_fits_exact_host_floors(harness):
+    config, policy, health, env, process, make_pool = harness
+    worker = policy['workers']['cat_a11_a12']
+    assert worker['max_ram_bytes'] == 32 * GIB
+    assert worker['max_disk_bytes'] == 64 * GIB
+    assert policy['limits']['minimum_available_ram_bytes'] == 8 * GIB
+    assert policy['limits']['minimum_free_disk_bytes'] == 32 * GIB
+    # The synthetic owner already has 1 GiB resident, so only 31 GiB of the
+    # 32 GiB worker cap remains to reserve on top of the 8 GiB host floor.
+    health['ram_available_bytes'] = 39 * GIB
+    health['disk_free_bytes'] = 96 * GIB
+    lease = make_pool().acquire('cat_a11_a12', 'preparation')
+    lease.close()
+    health['ram_available_bytes'] = 39 * GIB - 1
+    with pytest.raises(parallel.WorkerBusy, match='RAM'):
+        make_pool().acquire('cat_a11_a12', 'preparation')
 
 
 def test_known_launcher_is_not_a_second_experiment(harness):
@@ -284,7 +412,10 @@ def test_later_stage_credits_only_same_live_cuda_context(harness):
 
 def test_owned_outputs_still_count_after_worker_exit(harness, monkeypatch):
     config, policy, health, env, process, make_pool = harness
-    monkeypatch.setattr(parallel, '_disk_bytes', lambda path: 60 * GIB if 'shared_' in str(path) else 0)
+    occupied = (policy['limits']['max_owned_disk_bytes']
+                - policy['workers']['residual_lgb']['max_disk_bytes'] + GIB)
+    monkeypatch.setattr(
+        parallel, '_disk_bytes', lambda path: occupied if 'shared_' in str(path) else 0)
     with pytest.raises(parallel.WorkerBusy, match='disk'):
         make_pool().acquire('residual_lgb', 'A10L')
 

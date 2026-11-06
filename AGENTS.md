@@ -84,6 +84,23 @@ predictions, scoring на Screen, Dev/Remaining, сборку ZIP или соз�
 Отрицательный Meta-gate не открывает Screen. Новое семейство моделей, второй
 seed, иной split и k-fold основных моделей — отдельные эксперименты.
 
+## Политика вычислительного устройства
+
+- Любое обучение модели выполняется на GPU: neural fit, boosting, gate,
+  classifier/regressor, learned blend и иные обучаемые компоненты. CPU-fit и
+  автоматический fallback обучения на CPU запрещены.
+- CPU разрешён для подготовки данных и признаков, I/O, orchestration, scoring,
+  тестов, reviews и упаковки evidence, но не для обучения модели.
+- Исследовательские predictions и evaluation inference выполняются на GPU по
+  замороженному inference protocol. CPU inference разрешён только для финальной
+  проверки submission runtime/parity и измерения времени; его результат не
+  используется для tuning или выбора кандидата.
+- Freeze фиксирует device/backend, версии библиотек, dtype и determinism. Перед
+  submission CPU/GPU parity проверяется на заранее замороженном наборе.
+- Если GPU временно недоступен, training-stage освобождает CPU/RAM lease и
+  возвращается в READY; coordinator запускает совместимый non-training backfill,
+  а не переносит обучение на CPU.
+
 ## Неизменяемые научные контракты
 
 - `seq_ix` — только ключ, не признак и не время; split и folds состоят из целых

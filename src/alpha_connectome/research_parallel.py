@@ -313,17 +313,22 @@ def system_snapshot(directory):
                 # Process enumeration and detail collection are not atomic.  A
                 # short-lived foreign process may exit between the two without
                 # invalidating telemetry for the live worker.  A terminating
-                # process can also remain listed briefly while OpenProcess is
-                # transiently unavailable, so retry details once.  Persistent
-                # failures for a still-listed process remain hard errors and
-                # cannot silently reap an owned reservation.
-                if process['pid'] not in {item['pid'] for item in _windows_processes()}:
-                    continue
-                try:
-                    process.update(_process_details(process['pid']))
-                except OSError:
-                    if process['pid'] in {item['pid'] for item in _windows_processes()}:
-                        raise
+                # process can also remain listed for several snapshots while
+                # OpenProcess is already unavailable, so use a bounded retry.
+                # Persistent failures for a still-listed process remain hard
+                # errors and cannot silently reap an owned reservation.
+                for _ in range(3):
+                    if process['pid'] not in {
+                            item['pid'] for item in _windows_processes()}:
+                        break
+                    try:
+                        process.update(_process_details(process['pid']))
+                        break
+                    except OSError:
+                        continue
+                else:
+                    raise
+                if 'created' not in process:
                     continue
         visible.append(process)
     health['processes'] = visible
@@ -615,6 +620,109 @@ class WorkerLease:
 
     def __enter__(self):
         return self
+
+    def resize(self, *, cpu_threads=None, ram_limit=None, vram_limit=None,
+               disk_limit=None):
+        """Shrink this live reservation; expansion requires close/reacquire.
+
+        The owner must first apply any matching thread-pool/runtime change.  A
+        smaller reservation is an enforceable ceiling, not permission for the
+        process to keep consuming the old allowance.
+        """
+        if self.closed:
+            raise ValueError('resource lease already closed')
+        requested = {
+            'cpu_threads': cpu_threads,
+            'ram_limit': ram_limit,
+            'vram_limit': vram_limit,
+            'disk_limit': disk_limit,
+        }
+        if all(value is None for value in requested.values()):
+            raise ValueError('resize requires at least one resource')
+        pool, usage = self.pool, self.pool.job.usage()
+        health, now = pool.snapshot(), pool.clock()
+        pool._health(health)
+        own = next((p for p in health['processes'] if p['pid'] == os.getpid()), None)
+        if own is None or not own.get('created') or own['created'] != self.entry['created']:
+            raise WorkerBusy('lease resize requires the owning process identity')
+        with pool._locked() as state:
+            entry = state['leases'][self.token]
+            if entry['closed']:
+                raise ValueError('registry lease already closed')
+            if entry['pid'] != own['pid'] or entry['created'] != own['created']:
+                raise PermissionError('only the lease owner may resize it')
+            targets = {key: entry[key] if value is None else value
+                       for key, value in requested.items()}
+            for key, value in targets.items():
+                minimum = 0 if key == 'vram_limit' else 1
+                if type(value) is not int or value < minimum:
+                    raise ValueError('invalid resized ' + key)
+                if value > entry[key]:
+                    raise ValueError('lease expansion requires close/reacquire')
+            if entry['gpu'] and targets['vram_limit'] == 0:
+                raise ValueError('use yield_gpu to release the CUDA slot')
+            cpu = usage['cpu_seconds'] - self.cpu_baseline
+            wall = now - entry['started']
+            pool._charge(state, entry, cpu, wall, reason='sample')
+            members = _descendants(health['processes'], entry['pid'])
+            resident = sum(p.get('rss_bytes', 0) for p in health['processes']
+                           if p['pid'] in members)
+            entry['peak_ram_bytes'] = max(entry['peak_ram_bytes'],
+                                          usage['peak_ram_bytes'], resident)
+            owned_disk = _disk_bytes(_owned_path(
+                pool.root, pool.policy['workers'][entry['worker_id']]['output_directory']))
+            if entry['peak_ram_bytes'] > targets['ram_limit']:
+                raise WorkerBusy('resized RAM below observed peak')
+            if owned_disk > targets['disk_limit']:
+                raise WorkerBusy('resized disk below owned bytes')
+            if entry['gpu'] and targets['vram_limit'] < entry['vram_limit']:
+                used_vram = health['gpu_total_bytes'] - health['gpu_free_bytes']
+                if used_vram > entry['gpu_baseline_bytes'] + targets['vram_limit']:
+                    raise WorkerBusy('resized VRAM below observed device use')
+            before = {key: entry[key] for key in targets}
+            entry.update(targets)
+            state['events'].append({
+                'event': 'lease_resized', 'lease': entry['id'],
+                'worker': entry['worker_id'], 'stage': entry['stage'],
+                'before': before, 'after': dict(targets),
+            })
+            self.entry = dict(entry)
+            self.expenses = {key: dict(value) for key, value in state['expenses'].items()}
+        return {key: self.entry[key] for key in targets}
+
+    def yield_gpu(self, *, quiesced=False):
+        """Permanently release this lease's CUDA slot after owner quiescence."""
+        if quiesced is not True:
+            raise PermissionError('GPU yield requires an explicit quiesced=True assertion')
+        if self.closed:
+            raise ValueError('resource lease already closed')
+        pool, usage = self.pool, self.pool.job.usage()
+        health, now = pool.snapshot(), pool.clock()
+        pool._health(health)
+        own = next((p for p in health['processes'] if p['pid'] == os.getpid()), None)
+        if own is None or not own.get('created') or own['created'] != self.entry['created']:
+            raise WorkerBusy('GPU yield requires the owning process identity')
+        with pool._locked() as state:
+            entry = state['leases'][self.token]
+            if entry['closed']:
+                raise ValueError('registry lease already closed')
+            if entry['pid'] != own['pid'] or entry['created'] != own['created']:
+                raise PermissionError('only the lease owner may yield GPU')
+            if not entry['gpu']:
+                return {'gpu': False, 'vram_limit': 0}
+            pool._charge(state, entry, usage['cpu_seconds'] - self.cpu_baseline,
+                         now - entry['started'], reason='sample')
+            before = {'gpu': entry['gpu'], 'vram_limit': entry['vram_limit']}
+            entry['gpu'], entry['vram_limit'] = False, 0
+            state['events'].append({
+                'event': 'lease_gpu_yielded', 'lease': entry['id'],
+                'worker': entry['worker_id'], 'stage': entry['stage'],
+                'before': before, 'after': {'gpu': False, 'vram_limit': 0},
+                'owner_asserted_quiesced': True,
+            })
+            self.entry = dict(entry)
+            self.expenses = {key: dict(value) for key, value in state['expenses'].items()}
+        return {'gpu': False, 'vram_limit': 0}
 
     def check(self, *, phase=None, force=False):
         if self.closed:

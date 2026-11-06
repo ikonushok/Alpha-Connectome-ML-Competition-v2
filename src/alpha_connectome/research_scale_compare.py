@@ -25,14 +25,6 @@ from .research import (
     EVIDENCE, MOMENT_NAMES, ROOT, canonical_hash, file_hash, paired_comparison,
     utc_now, write_json,
 )
-from .research_residual import (
-    LinearResidualGRU,
-    corrected_prediction,
-    fit_linear_residual,
-    predict_linear_residual,
-    predict_linear_residual_correction,
-    residual_features,
-)
 from .research_scale import routed_specialist_predictions
 from .research_scale_experiment import MODELS, MetaView, SequenceView, inspect_candidate
 from .research_scale_io import SOURCE_INDEX, source_binding, verify_artifacts
@@ -370,6 +362,12 @@ def _moments(metric: GlobalWeightedPearson) -> np.ndarray:
 
 def run() -> dict:
     """Fit the locked final LIN, then evaluate the fixed pair exactly once."""
+    from .research_residual import (
+        fit_linear_residual,
+        predict_linear_residual,
+        residual_features,
+    )
+
     if (OUTPUT / "result.json").exists() or (OUTPUT / "failure.json").exists():
         raise FileExistsError("comparison already attempted; evidence is append-only")
     protocol, _ = _verify_frozen()
@@ -624,6 +622,7 @@ def _verify_linear_residual_confirm_frozen() -> tuple[dict, dict]:
 
 def _load_linear_residual_models(protocol: dict):
     import torch
+    from .research_residual import LinearResidualGRU
 
     models = []
     directory = ROOT / protocol["candidate"]["final_directory"]
@@ -640,6 +639,13 @@ def _load_linear_residual_models(protocol: dict):
 
 def run_linear_residual_confirm() -> dict:
     """Atomically score fixed L08 and exact LIN on the same reused Confirm768."""
+    from .research_residual import (
+        corrected_prediction,
+        predict_linear_residual,
+        predict_linear_residual_correction,
+        residual_features,
+    )
+
     if LIN_RESIDUAL_OUTPUT.exists():
         raise FileExistsError("L08 comparable Confirm evidence already exists")
     protocol, authorization = _verify_linear_residual_confirm_frozen()

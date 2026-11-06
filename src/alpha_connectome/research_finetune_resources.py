@@ -35,7 +35,7 @@ from .research_parallel import (
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICY = ROOT / "configs/experiment_finetune_resources_v1.json"
-FREEZE = ROOT / "configs/experiment_finetune_resources_v1.r25.freeze.json"
+FREEZE = ROOT / "configs/experiment_finetune_resources_v1.r26.freeze.json"
 
 
 class AdmissionDenied(WorkerBusy):
@@ -817,10 +817,10 @@ def freeze_resources() -> dict:
                    "artifacts/coordination/finetune_a02/admission.lock"],
                "append_only_revision": {
                    "previous_resource_freeze_sha256": file_hash(
-                       ROOT / "configs/experiment_finetune_resources_v1.r24.freeze.json"),
+                       ROOT / "configs/experiment_finetune_resources_v1.r25.freeze.json"),
                    "previous_transfer_sha256": file_hash(
-                       ROOT / "configs/experiment_finetune_resources_v1.r12.transfer.json"),
-                   "reason": "bind A02-FT-only r27 publisher-only correction; resource limits and execution policy are unchanged",
+                       ROOT / "configs/experiment_finetune_resources_v1.r13.transfer.json"),
+                   "reason": "bind the current shared resource runtime after an append-only source update; resource limits and execution policy are unchanged",
                },
                "real_transfer_performed": False, "external_data_opened": False,
                "fit_or_scoring_run": False, "execution_enabled": True,

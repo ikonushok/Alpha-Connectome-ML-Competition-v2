@@ -1,5 +1,5 @@
 {
-  "schema": "shared_a06_a07_u512_freeze_v3",
+  "schema": "shared_a06_a07_u512_freeze_v4",
   "status": "frozen-candidate",
   "run_permission": false,
   "training_user_command": "Подготовь допуск параллельных workers и создай две сессии: A06/A07 и residual LightGBM. Текущий запуск не прерывай, задай общие лимиты ресурсов. Все эксперименты доводи до конца, результаты добавляй в docs/model_results.md.",
@@ -10835,6 +10835,32 @@
       }
     }
   },
+  "benchmark_result_reuse": {
+    "status": "approved_durable_result_recovery",
+    "result_path": "artifacts/runs/shared_a06_a07_20261102/result.json",
+    "result_sha256": "c161270fc0be429ae9144814172819f9e07a4855f6207ebeded4b5f251d9fab5",
+    "source_freeze_path": "configs/superseded_8ac64ea3fd86ff4e/experiment_shared_v1.freeze.json",
+    "source_freeze_sha256": "8ac64ea3fd86ff4e9f567a854a94dd4ad29b7db83b6d8f1f75f0b0116d119225",
+    "source_authorization_path": "configs/superseded_8ac64ea3fd86ff4e/experiment_shared_v1.authorization.json",
+    "source_authorization_sha256": "3fbba875d148e380f7ebbe10a8a10a6f3ef677e1848b1f0658271c9f93d2ea79",
+    "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "variants": [
+      "A01",
+      "A01-LIN",
+      "A06",
+      "A06-LIN",
+      "A07",
+      "A07-LIN"
+    ],
+    "scored_rows_each": 10189312,
+    "rescore_forbidden": true,
+    "remaining_actions": [
+      "publication",
+      "reviews",
+      "stage marker",
+      "inventory seal"
+    ]
+  },
   "budget_snapshot": {
     "thread_id": "01a199db-8379-7763-b184-8b90f34a2d3a",
     "allowed_experiments": [
@@ -10932,27 +10958,27 @@
   "reviews": {
     "leakage_reproducibility": {
       "path": "configs/experiment_shared_v1.leakage_review.json",
-      "sha256": "562a8f775e2a9b0bcbd8451a299b894816011610ae2c9dcc164cb6cec99f0772",
+      "sha256": "518a4d09718a43d61b8cc0cc6233c101dbd1c7d6a35f30cb1ba44c10931c0786",
       "verdict": "PASS_WITH_RISKS"
     },
     "validation": {
       "path": "configs/experiment_shared_v1.validation_review.json",
-      "sha256": "7d9bd0b96a6f469d4f6cc12bf025a86c0fd1643487a21f73e3e953a8a3ff44af",
+      "sha256": "375e0a9c38e79c0c9558e5555ebbede9b20d36767c6017ac9bcc90b5b2bacf54",
       "verdict": "PASS_WITH_RISKS",
       "achieved_level": "L0"
     },
     "checkpoint_reuse": {
       "path": "configs/experiment_shared_v1.checkpoint_reuse_review.json",
-      "sha256": "0731c1ca9910e7d1238618ce377badafa12d83efa0adad68f2220183f499650f",
+      "sha256": "109f061fef1f661c5165b3765a15ade45d7ba3790fcf4457a5592e7282fefdaf",
       "verdict": "PASS_WITH_RISKS"
     }
   },
   "files_sha256": {
     "configs/experiment_shared_v1.toml": "e04cf7e606355d17fedf69df8f14c8bd7655c57d3d3c71b6d5e6b58212144f70",
-    "configs/parallel_workers_v1.json": "94ccee8c6a34a965d455ec770ec08a29ec3b233479f0dc2a0d51ae665edf2011",
+    "configs/parallel_workers_v1.json": "26c64e3619ed8de2f4c5ade8fb719dc45673f00ba48744411e7bdc7891591fad",
     "docs/working_plans/scale_specialists_followup_20261102.md": "f03ff289aee6af4f74cb4d6ef5c8d2de2c298ad563702a58acb8212e0048d5e1",
     "configs/universal_compare_u512.json": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
-    "src/alpha_connectome/research_shared.py": "7578ce53bac0c417b241ee1d153510b4fc270b085c02c69cd3ed9b52aaadd948",
+    "src/alpha_connectome/research_shared.py": "ae35d83c6872161a779b050b2d3283cbd874313ccfb0c72af6ce0d70582d6bf4",
     "scripts/prepare_shared.py": "9c8bc8f022d7ec983bca20f63e400cbd63425c083aeaaee3d2973cd515a8722d",
     "scripts/build_research_gru.py": "e821d22801932bf1bc27211a01b2eafdd049d859e488b16213794809bd8a8851",
     "src/alpha_connectome/native_gru.cpp": "98a7034ee15b28f2492bf30d97a5b4d8dc6d2209a185e0f6262846796be39fb2",
@@ -10965,16 +10991,19 @@
     "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
     "src/alpha_connectome/research_scale_experiment.py": "f192354ccf8939327276a5a5e16beb56ffe8b0f448d9e66146c38926630f17a0",
     "src/alpha_connectome/research_scale_io.py": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
-    "src/alpha_connectome/research_parallel.py": "1a1a1bdfa0f3335bd6fc41bd8f3099e1f703d96fd3982ffc49127c903948e91b",
+    "src/alpha_connectome/research_parallel.py": "23f568d161afcba5feabdbc71a2a501291fbb1e64e874a0309d1eadcdcf0d8f0",
     "src/alpha_connectome/research_neural.py": "091d01578a8fa750fda872c7bfcdeb1459c8d2bd6042a0c5f1b049f6cc71018b",
     "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
-    "tests/test_research_shared.py": "9f2dfced3efad1397dad172aab2ae3b9e06a1a12dd608d27ea3d9de199fcd215",
-    "tests/test_research_parallel.py": "91b933628714f15d0789c9d4aa7b279f7ad8efdaa59008d91fe15bafea586682",
-    "configs/experiment_shared_v1.leakage_review.json": "562a8f775e2a9b0bcbd8451a299b894816011610ae2c9dcc164cb6cec99f0772",
-    "configs/experiment_shared_v1.validation_review.json": "7d9bd0b96a6f469d4f6cc12bf025a86c0fd1643487a21f73e3e953a8a3ff44af",
-    "configs/experiment_shared_v1.checkpoint_reuse_review.json": "0731c1ca9910e7d1238618ce377badafa12d83efa0adad68f2220183f499650f"
+    "tests/test_research_shared.py": "ed1cbe261a2470ddc6192712d5b8988c7dc5cf5f815a619cfc8089eea31e0402",
+    "tests/test_research_parallel.py": "f99d940958074e3636c3c9bbae964a922e3adea3be9375a94fa172fb5efbc955",
+    "configs/superseded_8ac64ea3fd86ff4e/experiment_shared_v1.freeze.json": "8ac64ea3fd86ff4e9f567a854a94dd4ad29b7db83b6d8f1f75f0b0116d119225",
+    "configs/superseded_8ac64ea3fd86ff4e/experiment_shared_v1.authorization.json": "3fbba875d148e380f7ebbe10a8a10a6f3ef677e1848b1f0658271c9f93d2ea79",
+    "artifacts/runs/shared_a06_a07_20261102/result.json": "c161270fc0be429ae9144814172819f9e07a4855f6207ebeded4b5f251d9fab5",
+    "configs/experiment_shared_v1.leakage_review.json": "518a4d09718a43d61b8cc0cc6233c101dbd1c7d6a35f30cb1ba44c10931c0786",
+    "configs/experiment_shared_v1.validation_review.json": "375e0a9c38e79c0c9558e5555ebbede9b20d36767c6017ac9bcc90b5b2bacf54",
+    "configs/experiment_shared_v1.checkpoint_reuse_review.json": "109f061fef1f661c5165b3765a15ade45d7ba3790fcf4457a5592e7282fefdaf"
   },
-  "file_set_sha256": "ca9b4e4019b6c6c9911136af2e1a1393802033f53193c38071b9572d4164dfca",
+  "file_set_sha256": "a15325d1f32392ef1e3aee572f4d677e13ab979e203239ff2191bf58897b4297",
   "forbidden": {
     "screen": true,
     "independent_confirm": true,
@@ -10983,5 +11012,5 @@
     "p3_rebased_split_reuse": true,
     "joint_G_specialist_training": true
   },
-  "payload_sha256": "b572b1caa6b39d8dabb83ff9f09bb49d3414f9ecc2668c6a4823580d78aedeab"
+  "payload_sha256": "fcdfebce954a22f8e821a6885e87aae04b94a98fcebb8254338dc140358c2651"
 }

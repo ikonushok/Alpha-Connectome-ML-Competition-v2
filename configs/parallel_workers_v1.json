@@ -4,7 +4,7 @@
   "enforce_time_budgets": false,
   "block_foreign_python": false,
   "time_budget_role": "planning and cumulative reporting only; no CPU/GPU/wall timeouts for scientific completion",
-  "validation_status": "passed_x1_a09_activation_29_foreign_python_telemetry_only",
+  "validation_status": "passed_cat_a11_a12_parallel_profile_31_tests",
   "validation_evidence": {
     "utc": "2026-11-03T03:01:38.3958026Z",
     "command": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp .venv/test-tmp/parallel-x1-activation tests/test_research_parallel.py tests/test_research_x1_specialists.py",
@@ -71,6 +71,65 @@
     "independent_confirm_permission": false,
     "submission_permission": false
   },
+  "cat_a11_a12_resource_amendment": {
+    "user_command": "надо запустить параллельно с выполняемыми задачами - срок неприемлемо большой",
+    "approved_scope": "parallel admission; sequential branch-owned scratch cleanup; worker disk cap 64 GiB; disk floor 32 GiB; worker RAM cap 32 GiB; host RAM floor 8 GiB; scientific freeze and recipe unchanged",
+    "technical_lease_is_not_fit_permission": true,
+    "ancestor_or_unrelated_cleanup_permission": false,
+    "resource_failure_rule": "fail the current stage without expanding seeds, epochs, models or data"
+  },
+  "lgb_a11_resource_amendment": {
+    "user_command": "да",
+    "approved_scope": "A11L now under a host-bounded worker; A12L deferred to a separate freeze after A11L telemetry",
+    "technical_lease_is_not_fit_permission": true,
+    "a12l_run_permission": false,
+    "ancestor_or_unrelated_cleanup_permission": false
+  },
+  "cat_a11_a12_validation_evidence": {
+    "utc": "2026-11-04T10:58:00Z",
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .venv/test-tmp-cat-parallel-final2-20261104 tests/test_research_parallel.py tests/test_research_catboost_specialists.py",
+    "exit_code": 0,
+    "tests_passed": 31,
+    "elapsed_seconds": 14.26,
+    "sources_sha256": {
+      "src/alpha_connectome/research_parallel.py": "3b332e78b14490d3ac1a7152a0a604b3f53b6879c21f5d73507ce4988847a2b8",
+      "tests/test_research_parallel.py": "42bd13deb050f530ea3f9e54738a6e9f7c9a1371824702d9c928dd3559c24106",
+      "configs/experiment_catboost_specialists_v1.toml": "c202a155b010eaf82b25aa26840fa4aece66287d69168cacaac1493dec977fc7",
+      "src/alpha_connectome/research_catboost_specialists.py": "4538e4d0e428c56c23b950065c988d6fa7d5fbe75079d36f870dab4937bea133",
+      "tests/test_research_catboost_specialists.py": "9924d9672818246b8e223ef264e55942aeada9a6c8b290ad2194eca3ca0c4eff",
+      "scripts/run_catboost_specialists.py": "9971e500b09a93f71d89d0865eb4bf4057b818620e5935ea5e501a28251ad925"
+    },
+    "data_opened": false,
+    "fit_or_scoring_run": false
+  },
+  "lgb_a11_validation_evidence": {
+    "utc": "2026-11-04T03:07:44.5494790Z",
+    "command": ".venv/Scripts/python.exe -B -m pytest tests/test_research_lgb_specialists.py tests/test_research_parallel.py tests/test_research_x1_specialists.py -q",
+    "exit_code": 0,
+    "tests_passed": 45,
+    "elapsed_seconds": 13.33,
+    "sources_sha256": {
+      "src/alpha_connectome/research_parallel.py": "3b332e78b14490d3ac1a7152a0a604b3f53b6879c21f5d73507ce4988847a2b8",
+      "src/alpha_connectome/research_lgb_specialists.py": "e55656c743c93abb4a8c9007a85516f1d10e5984fd7f20573c42aae9e5fed090",
+      "scripts/prepare_lgb_specialists.py": "e181747ed34a5b6375a001dc8adc028fdf7865bdf329ba5069fe9404b26894f2",
+      "tests/test_research_parallel.py": "1084bcd26989de76cab6562ede74aa205ddb5b80c215ff7b80479d29583420fd",
+      "tests/test_research_lgb_specialists.py": "acef58b8d48e2ff916b2ecfbb2be5d502c3b9eb81661496ed4e4c0eb4ead9047",
+      "tests/test_research_x1_specialists.py": "22a5bb174203fc337fbd6b5db1ddac55b24229d1559f05ecbd025d0d514d891c",
+      "configs/experiment_lgb_specialists_v1.toml": "f8efde10cba3d33d1099ccdac936414e7f50ae53d6f6bd28cde536790aea72c6"
+    },
+    "data_opened": false,
+    "fit_or_scoring_run": false,
+    "provenance_reproduction": {
+      "before": "3 failed, 8 passed",
+      "after": "11 passed",
+      "full_related_suite": "45 passed in 13.33s"
+    },
+    "transient_windows_replace_retry": {
+      "first_combined_run": "40 passed, 1 failed with WinError 5 in isolated pytest tmp state replace",
+      "focused_retry": "1 passed in 0.11s",
+      "full_retry": "41 passed in 9.34s"
+    }
+  },
   "registry_directory": "artifacts/coordination/parallel_workers_v1",
   "protected_legacy": {
     "thread_id": "01a19903-e7ee-7872-bf9b-e500d241079f",
@@ -92,9 +151,9 @@
     "max_workers": 2,
     "max_gpu_workers": 1,
     "max_cpu_threads": 12,
-    "max_ram_bytes": 34359738368,
+    "max_ram_bytes": 51539607552,
     "max_vram_bytes": 12884901888,
-    "max_owned_disk_bytes": 103079215104,
+    "max_owned_disk_bytes": 120259084288,
     "minimum_available_ram_bytes": 8589934592,
     "minimum_free_vram_bytes": 2147483648,
     "minimum_free_disk_bytes": 34359738368,
@@ -102,15 +161,15 @@
     "lock_timeout_seconds": 10
   },
   "cumulative_budget": {
-    "expected_gpu_seconds": 126000,
-    "expected_cpu_seconds": 781200,
-    "expected_wall_seconds": 597600,
-    "max_gpu_seconds": 252000,
-    "max_cpu_seconds": 1710000,
-    "max_wall_seconds": 1195200,
-    "reserve_gpu_seconds": 64800,
-    "reserve_cpu_seconds": 520200,
-    "protected_completion_cpu_seconds": 75600
+    "expected_gpu_seconds": 154800,
+    "expected_cpu_seconds": 1558800,
+    "expected_wall_seconds": 756000,
+    "max_gpu_seconds": 309600,
+    "max_cpu_seconds": 3283200,
+    "max_wall_seconds": 1512000,
+    "reserve_gpu_seconds": 79200,
+    "reserve_cpu_seconds": 914400,
+    "protected_completion_cpu_seconds": 147600
   },
   "workers": {
     "shared": {
@@ -385,6 +444,256 @@
           "max_wall_seconds": 21600,
           "reserve_gpu_seconds": 1800.0,
           "reserve_cpu_seconds": 7200.0,
+          "protected_completion_cpu_seconds": 3600
+        }
+      }
+    },
+    "lgb_a11": {
+      "thread_id": "lgb-specialists-a11l",
+      "allowed_experiments": [
+        "A11L",
+        "A11L-NOE"
+      ],
+      "cpu_threads": 8,
+      "max_ram_bytes": 30064771072,
+      "max_vram_bytes": 8589934592,
+      "max_disk_bytes": 51539607552,
+      "output_directory": "artifacts/runs/lgb_specialists_a11l_a12l_20261103",
+      "stages": {
+        "preparation": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 1800,
+          "expected_wall_seconds": 900,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 7200,
+          "max_wall_seconds": 1800,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 900,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11L_base": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 25200,
+          "expected_wall_seconds": 10800,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 50400,
+          "max_wall_seconds": 21600,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 12600,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11L_meta": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 3600,
+          "expected_wall_seconds": 1800,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 7200,
+          "max_wall_seconds": 3600,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 1800,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11L_oof": {
+          "expected_gpu_seconds": 5400,
+          "expected_cpu_seconds": 28800,
+          "expected_wall_seconds": 7200,
+          "max_gpu_seconds": 10800,
+          "max_cpu_seconds": 57600,
+          "max_wall_seconds": 14400,
+          "reserve_gpu_seconds": 2700,
+          "reserve_cpu_seconds": 14400,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11L_final": {
+          "expected_gpu_seconds": 1800,
+          "expected_cpu_seconds": 14400,
+          "expected_wall_seconds": 4500,
+          "max_gpu_seconds": 3600,
+          "max_cpu_seconds": 28800,
+          "max_wall_seconds": 9000,
+          "reserve_gpu_seconds": 900,
+          "reserve_cpu_seconds": 7200,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11L_native": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 3600,
+          "expected_wall_seconds": 900,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 7200,
+          "max_wall_seconds": 1800,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 1800,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11L_benchmark": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 9000,
+          "expected_wall_seconds": 2700,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 18000,
+          "max_wall_seconds": 5400,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 4500,
+          "protected_completion_cpu_seconds": 3600
+        }
+      }
+    },
+    "cat_a11_a12": {
+      "thread_id": "catboost-specialists-a11c-a12c",
+      "allowed_experiments": [
+        "A11C",
+        "A11C-NOE",
+        "A12C",
+        "A12C-NOE"
+      ],
+      "cpu_threads": 8,
+      "max_ram_bytes": 34359738368,
+      "max_vram_bytes": 12884901888,
+      "max_disk_bytes": 68719476736,
+      "output_directory": "artifacts/runs/catboost_specialists_a11c_a12c_20261103",
+      "stages": {
+        "preparation": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 3600,
+          "expected_wall_seconds": 3600,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 14400,
+          "max_wall_seconds": 7200,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 7200,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11C_base": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 230400,
+          "expected_wall_seconds": 28800,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 460800,
+          "max_wall_seconds": 57600,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 115200,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11C_meta": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 28800,
+          "expected_wall_seconds": 7200,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 57600,
+          "max_wall_seconds": 14400,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 14400,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11C_oof": {
+          "expected_gpu_seconds": 5400,
+          "expected_cpu_seconds": 43200,
+          "expected_wall_seconds": 10800,
+          "max_gpu_seconds": 10800,
+          "max_cpu_seconds": 86400,
+          "max_wall_seconds": 21600,
+          "reserve_gpu_seconds": 2700,
+          "reserve_cpu_seconds": 21600,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11C_final": {
+          "expected_gpu_seconds": 1800,
+          "expected_cpu_seconds": 14400,
+          "expected_wall_seconds": 5400,
+          "max_gpu_seconds": 3600,
+          "max_cpu_seconds": 28800,
+          "max_wall_seconds": 10800,
+          "reserve_gpu_seconds": 900,
+          "reserve_cpu_seconds": 7200,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11C_native": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 7200,
+          "expected_wall_seconds": 1800,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 14400,
+          "max_wall_seconds": 3600,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 3600,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A11C_u512": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 18000,
+          "expected_wall_seconds": 7200,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 36000,
+          "max_wall_seconds": 14400,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 9000,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A12C_base": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 172800,
+          "expected_wall_seconds": 28800,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 345600,
+          "max_wall_seconds": 57600,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 86400,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A12C_meta": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 28800,
+          "expected_wall_seconds": 7200,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 57600,
+          "max_wall_seconds": 14400,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 14400,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A12C_oof": {
+          "expected_gpu_seconds": 10800,
+          "expected_cpu_seconds": 86400,
+          "expected_wall_seconds": 14400,
+          "max_gpu_seconds": 21600,
+          "max_cpu_seconds": 172800,
+          "max_wall_seconds": 28800,
+          "reserve_gpu_seconds": 5400,
+          "reserve_cpu_seconds": 43200,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A12C_final": {
+          "expected_gpu_seconds": 3600,
+          "expected_cpu_seconds": 28800,
+          "expected_wall_seconds": 7200,
+          "max_gpu_seconds": 7200,
+          "max_cpu_seconds": 57600,
+          "max_wall_seconds": 14400,
+          "reserve_gpu_seconds": 1800,
+          "reserve_cpu_seconds": 14400,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A12C_native": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 7200,
+          "expected_wall_seconds": 1800,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 14400,
+          "max_wall_seconds": 3600,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 3600,
+          "protected_completion_cpu_seconds": 3600
+        },
+        "A12C_u512": {
+          "expected_gpu_seconds": 0,
+          "expected_cpu_seconds": 21600,
+          "expected_wall_seconds": 5400,
+          "max_gpu_seconds": 0,
+          "max_cpu_seconds": 50400,
+          "max_wall_seconds": 10800,
+          "reserve_gpu_seconds": 0,
+          "reserve_cpu_seconds": 10800,
           "protected_completion_cpu_seconds": 3600
         }
       }

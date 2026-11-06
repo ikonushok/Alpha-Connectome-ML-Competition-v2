@@ -78,9 +78,11 @@ A02-NOE снят после отказа G+ по native parity и больше �
 Строки A11L-NOE/A11C-NOE оставлены для штатной публикации парных
 результатов: они используют готовый A09S-NOE, отдельного обучения не ждут.
 
-| Модель / рецепт | Этап · выборка | WP t0 | WP t1 | Средний WP | Δ к контролю | Submissions | Итог |
+| Модель / рецепт | Этап · выборка | WP t0 | WP t1 | Средний WP | Δ к A16-ENS | Submissions | Итог |
 |---|---|---:|---:|---:|---:|---|---|
-| [A16-ENS: A14 + A11L-LIN](../artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json) | U512 | 0,421929 | 0,437969 | **0,429949** | **0,000000** | **0,64829** · 45 мин 12 с · 644 MB · ID `OUT2AJYB` | Новый U512-контроль; development/reused pair-blend; Meta-frozen weights `{"A11L-LIN":[0.5400000214576721,0.47999998927116394]}`; platform SCORE 2026-11-05 |
+| [A18-ENS: post-A16 joint](../artifacts/runs/post_a16_joint_20261106/u512/A18-ENS/metrics.json) | U512 | 0,422360 | 0,438232 | **0,430296** | **0,000347** |  | K3; source `A12L`; Meta-frozen weights `[[0.42,0.36,0.22],[0.49,0.31,0.2]]`; development/reused |
+| [A17-ENS: post-A16 joint](../artifacts/runs/post_a16_joint_20261106/u512/A17-ENS/metrics.json) | U512 | 0,421929 | 0,438349 | **0,430139** | **0,000190** |  | K2; Meta-frozen weights `[[0.45999999999999996,0.54,0.0],[0.53,0.47,0.0]]`; development/reused |
+| [A16-ENS: A14 + A11L-LIN](../artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json) | U512 | 0,421929 | 0,437969 | **0,429949** | **0,000000** | **0,64829** · 45 мин 12 с · 644 MB · ID `OUT2AJYB` | Текущий фиксированный U512-контроль; development/reused pair-blend; Meta-frozen weights `{"A11L-LIN":[0.5400000214576721,0.47999998927116394]}`; platform SCORE 2026-11-05 |
 | [A16-ENS-FAST 288/160: A14 + A11L-LIN](../artifacts/runs/a16_fast_288_160_u512_20261105/metrics.json) | U512 | 0,420127 | 0,436664 | **0,428396** | **−0,001553** | **0,64711** · 38 мин 7 с · 653 MB · ID `2HL3GPJ5` | Сопоставимый development/reused; platform SCORE 2026-11-05; относительно A16-ENS: быстрее на 7 мин 5 с (−15,7%), score ниже на 0,00118, RAM выше на 9 MB |
 | [K1: conditional A14 r7](../artifacts/runs/a14_scale_blend_20261104/posthoc_u512/result.json) | U512 | 0,416254 | 0,428602 | **0,422428** | **−0,007521** |  | Сопоставимый development/reused результат; post-hoc после frozen Meta-gate fail; продолжение разрешено пользователем; exploratory paired 95% CI Δ к A14-ENS `[+0,000074; +0,000828]` |
 | [A14-ENS: BLEND-RAW](../artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/metrics.json) | U512 | 0,416254 | 0,427713 | **0,421983** | **−0,007966** | **0,64377** · 23 мин 1 с · 625 MB · ID `OGTM06C1` | Прежний U512-контроль; development/reused; coefficients `{"weights":[[0.0,0.699999988079071,0.30000001192092896],[0.10000000149011612,0.6000000238418579,0.30000001192092896]]}` |
@@ -200,14 +202,11 @@ A02-NOE снят после отказа G+ по native parity и больше �
 | [P1: grouped MLP](../artifacts/runs/universal_compare_u512_history_20261102/p1/result.json) | U512 | 0,291992 | 0,314133 | **0,303062** | **−0,126887** |  | Сопоставимый результат |
 | [P1: diagonal SSM](../artifacts/runs/universal_compare_u512_history_20261102/p1/result.json) | U512 | 0,297795 | 0,305814 | **0,301804** | **−0,128145** |  | Сопоставимый результат |
 | [P1: attention W256](../artifacts/runs/universal_compare_u512_history_20261102/p1/result.json) | U512 | 0,257920 | 0,276488 | **0,267204** | **−0,162745** |  | Сопоставимый результат |
-| A12C: G CatBoost + E из A11C | U512 · план | — | — | — | — |  | Не запущен: очередь того же драйвера после A11C; артефактов A12C нет |
-| A12C-NOE: G CatBoost без специалистов | U512 · план | — | — | — | — |  | Не запущен: собственный парный контроль A12C, модели ещё не обучены |
+| [A12C: G CatBoost + E из A11C](../artifacts/runs/catboost_specialists_a11c_a12c_20261103/A12C/benchmark/variants/A12C/metrics.json) | U512 | 0,394316 | 0,408328 | **0,401322** | **−0,028627** |  | Сопоставимый development-результат; Δ к A16-ENS по отображаемому mean; paired CI к A16-ENS не рассчитывался |
+| [A12C-NOE: G CatBoost без специалистов](../artifacts/runs/catboost_specialists_a11c_a12c_20261103/A12C/benchmark/variants/A12C-NOE/metrics.json) | U512 | 0,389820 | 0,409120 | **0,399470** | **−0,030479** |  | Сопоставимый development-результат; Δ к A16-ENS по отображаемому mean; paired CI к A16-ENS не рассчитывался |
 | C1: A02 fine-tune + R* | U512 · план | — | — | — | — |  | Не запущен; условная комбинация, отдельного результата U512 нет |
-| C2: лучший A06/A07 + R* | U512 · план | — | — | — | — |  | Не запущен; закрыт исходным Meta-gate A06/A07 (A13) |
 | C3: лучший A11L/A11C + R* | U512 · план | — | — | — | — |  | Не запущен; ожидает результаты A11L/A11C |
 | C4: G/E GRU(448,96,2), X1/full + R-STD | U512 · план | — | — | — | — |  | Не запущен; условная комбинация, отдельного результата U512 нет |
-| MIX: лучший residual отдельно для t0/t1 | U512 · план | — | — | — | — |  | Не запущен; исходный MIX пропущен по gate A13; ансамбль A14-ENS уже опубликован отдельно |
-| T1: лучшая комбинация C + Q* | U512 · план | — | — | — | — |  | Не запущен; закрыт исходным gate: нет допустимого Q* (A13) |
 | B17score: финалист 1, seed17 | U512 · план | — | — | — | — |  | Не запущен; финалист и отдельный запуск этой стадии ещё не зафиксированы |
 | B17score: финалист 2, seed17 | U512 · план | — | — | — | — |  | Не запущен; финалист и отдельный запуск этой стадии ещё не зафиксированы |
 | B19score: финалист 1, seed19 | U512 · план | — | — | — | — |  | Не запущен; финалист и отдельный запуск этой стадии ещё не зафиксированы |

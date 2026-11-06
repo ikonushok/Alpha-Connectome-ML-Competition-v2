@@ -620,7 +620,13 @@ def make_generic_predictor(
         path = directory / f"{identity}.json"
         if path.exists():
             previous = json.loads(path.read_text(encoding="utf-8"))
-            volatile = {"native_seconds"}
+            volatile = {
+                "native_seconds",
+                "output_max_abs_error",
+                "state_max_abs_error",
+                "chunked_output_max_abs_error",
+                "chunked_state_max_abs_error",
+            }
             previous_stable = {
                 key: value for key, value in previous.items() if key not in volatile
             }

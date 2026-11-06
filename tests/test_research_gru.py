@@ -113,3 +113,66 @@ def test_generic_factory_reuses_identical_evidence(native_model, tmp_path, monke
         assert second.provenance["parity_evidence_sha256"] == evidence_sha256
     finally:
         second.close()
+
+
+def test_generic_factory_reuses_passing_evidence_with_measurement_jitter(
+        native_model, tmp_path, monkeypatch):
+    import alpha_connectome.research_gru as module
+
+    if not module.GENERIC_LIBRARY.is_file():
+        pytest.fail("Build native GRU v2 before testing generic evidence reuse")
+    monkeypatch.setattr(module, "GENERIC_PARITY_EVIDENCE_DIR", tmp_path / "generic_parity")
+    template = {
+        "status": "passed",
+        "kind": "synthetic_native_v2_parity",
+        "shape": [112, 64, 2, 2],
+        "steps": 257,
+        "atol": module.PARITY_ATOL,
+        "rtol": module.PARITY_RTOL,
+        "output_max_abs_error": 1.0e-7,
+        "state_max_abs_error": 1.0e-7,
+        "chunked_output_max_abs_error": 1.0e-7,
+        "chunked_state_max_abs_error": 1.0e-7,
+        "full_chunk_warmup_reset_causal": "pass",
+        "native_seconds": 0.1,
+        "reference_device": "cpu",
+        "torch_version": module.torch.__version__,
+        "numpy_version": module.np.__version__,
+        "parameter_sha256": "a" * 64,
+        "library_sha256": "b" * 64,
+        "python_source_sha256": "c" * 64,
+        "native_build": {"library_sha256": "b" * 64},
+    }
+    measurements = [
+        template,
+        {
+            **template,
+            "output_max_abs_error": 1.1e-7,
+            "state_max_abs_error": 1.2e-7,
+            "chunked_output_max_abs_error": 1.1e-7,
+            "chunked_state_max_abs_error": 1.3e-7,
+            "native_seconds": 0.2,
+        },
+    ]
+    monkeypatch.setattr(
+        module,
+        "_check_generic_synthetic_parity",
+        lambda *args, **kwargs: measurements.pop(0),
+    )
+
+    first = module.make_generic_predictor(
+        native_model, library=module.GENERIC_LIBRARY, parity_steps=257,
+    )
+    try:
+        evidence_path = first.provenance["parity_evidence"]
+        evidence_sha256 = first.provenance["parity_evidence_sha256"]
+    finally:
+        first.close()
+    second = module.make_generic_predictor(
+        native_model, library=module.GENERIC_LIBRARY, parity_steps=257,
+    )
+    try:
+        assert second.provenance["parity_evidence"] == evidence_path
+        assert second.provenance["parity_evidence_sha256"] == evidence_sha256
+    finally:
+        second.close()

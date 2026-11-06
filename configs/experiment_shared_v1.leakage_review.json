@@ -16,15 +16,21 @@
     "screen_confirm_seed19_submission_closed": true
   },
   "missing_evidence": [
-    "A06/A07 shared native parity and unfinished residual fits",
-    "unfinished final fits and U512 predictions"
+    "A07 residual folds 1-3 and stage completion",
+    "A06/A07 final fits and exact U512 predictions"
   ],
   "tests": {
-    "utc": "2026-11-02T05:27:04.2505013Z",
-    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_shared_u512_final2 tests/test_research_shared.py tests/test_research_parallel.py",
+    "utc": "2026-11-02T20:54:31.6748395Z",
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_shared_transfer tests/test_research_shared.py tests/test_research_parallel.py",
     "exit_code": 0,
-    "tests_passed": 27,
-    "elapsed_seconds": 7.63,
+    "tests_passed": 32,
+    "elapsed_seconds": 25.56,
+    "sources_sha256": {
+      "src/alpha_connectome/research_shared.py": "ae35d83c6872161a779b050b2d3283cbd874313ccfb0c72af6ce0d70582d6bf4",
+      "src/alpha_connectome/research_parallel.py": "23f568d161afcba5feabdbc71a2a501291fbb1e64e874a0309d1eadcdcf0d8f0",
+      "tests/test_research_shared.py": "ed1cbe261a2470ddc6192712d5b8988c7dc5cf5f815a619cfc8089eea31e0402",
+      "tests/test_research_parallel.py": "f99d940958074e3636c3c9bbae964a922e3adea3be9375a94fa172fb5efbc955"
+    },
     "data_opened": false,
     "fit_or_scoring_run": false
   },

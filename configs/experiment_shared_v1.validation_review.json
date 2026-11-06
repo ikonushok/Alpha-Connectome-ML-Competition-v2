@@ -6,12 +6,13 @@
   "claims_supported": [
     "exact recipe and numerical budget are specified",
     "U512 comparison binding and exact saved control are present",
-    "29 focused shared/policy tests passed after two runtime regressions were fixed",
-    "current A01/A06 checkpoint memberships and file hashes were verified",
+    "32 focused shared/policy tests passed after publication/recovery regressions were fixed",
+    "current A01/A06/A07 durable checkpoint memberships and file hashes were verified",
+    "completed exact U512 result is reused only by explicit SHA-bound provenance transfer",
     "no train.parquet access occurred during inspection"
   ],
   "missing_evidence": [
-    "parallel admission/lease telemetry",
-    "fit, parity, metric, cost and publication evidence"
+    "A07 resumed lease telemetry and remaining fits",
+    "final A06/A07 fit, exact U512 metric, cost and publication evidence"
   ]
 }
