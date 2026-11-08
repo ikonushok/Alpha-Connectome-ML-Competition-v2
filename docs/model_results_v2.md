@@ -5,7 +5,7 @@
 Этот файл — единственное место записи результатов всех текущих исследований.
 Исключение: результаты A12C и A12C-NOE записываются одновременно сюда и в
 `docs/model_results.md`. Сейчас здесь зафиксированы контроль A16 и завершённые exact U512-результаты
-A17-ENS, A18-ENS, E10_s17, A18-E10-50/50, T02, T02-v2-NZ, T04, T05, A12C и A12C-NOE.
+A17-ENS, A18-ENS, E10_s17, A18-E10-50/50, T02, T02-v2-NZ, T04, T05, A12C, A12C-NOE и D01-LIN-v1.
 Строка D01-FRESHNESS отдельно помечена как диагностический потолок на exact U512.
 Для незавершённых направлений числовые поля заполняются после заморозки протокола,
 проверки на утечки и воспроизводимость и сравнения на exact U512.
@@ -49,6 +49,7 @@ U512 уже использован и остаётся development/reused, а н
 | CONTROL | A16-ENS: A14 + A11L-LIN | frozen Meta weights | **0,421929** | **0,437969** | **0,429949** | **0,000000** | **0,64829** | Единственный контроль v2; development/reused |
 | T02-v2-NZ | q-route selective shrink, forced nonzero | post-hoc forced-nonzero: Meta2048 выбрал `alpha[q1..q4]=[0,25;0;0;0]`; Meta Δ `−0,00000558` | 0,421929 | 0,437964 | 0,429946 | −0,000003 | — | 4 CPU exact U512; paired 95% CI mean `[−0,00000587; −0,00000065]`; на `0,00000307` хуже A16; development/reused, не новый лидер |
 | E10_s17 | [Отдельный GRU из смеси A18-E10](../artifacts/runs/research_v2/T01/e10_s17_base6144/u512/metrics.json) | Base6144, checkpoint `epoch-010.pt`, GPU. Пересечение Fit с U512 равно 0 | 0,423682 | 0,434359 | **0,429021** | **−0,000929** | — | Exact U512, development/reused. Парный 95% ДИ Δ к A16 `[−0,009531; +0,009570]` |
+| D01-LIN-v1 | [A16 + обученные линейные головы свежести i0/i1](#d01-trained-u512) | GPU FP64 МНК; Meta256, 4-fold только для новых голов: Δ −0,002608; финальный fit на 256, SHA коэффициентов до U512 | 0,421511 | 0,436522 | **0,429017** | **−0,000933** | — | **Реальный fit, прироста нет**. Парный 95% ДИ Δ mean `[−0,003168; +0,001613]`; хуже A16 по обеим targets. Exact U512, development/reused |
 | T02 | q-lattice snap / shrink-to-grid | Meta2048 выбрал `alpha=0,25`; exact U512 gate fail | 0,420706 | 0,436487 | **0,428596** | **−0,001353** | — | Лучший working-вариант `predicted_shrink_025`; paired 95% CI mean `[−0,001771; −0,000938]`; hard snap `0,412476`; max oracle-gap `0,000118`; `escalate_to_t04=false` |
 | A12C | G CatBoost + E из A11C | frozen A12C recipe; exact U512 | 0,394316 | 0,408328 | **0,401322** | **−0,028627** | — | Сопоставимый development/reused-результат; Δ к A16 по exact mean; paired CI к A16 не рассчитывался; записан также в `docs/model_results.md` |
 | A12C-NOE | G CatBoost без специалистов | frozen A12C noE ablation; exact U512 | 0,389820 | 0,409120 | **0,399470** | **−0,030479** | — | Сопоставимый development/reused-результат; Δ к A16 по exact mean; paired CI к A16 не рассчитывался; записан также в `docs/model_results.md` |
@@ -155,3 +156,55 @@ development/reused, интервалы описательные, независ�
 (`protocol.freeze.json`, `result.json`, `moments.npz`, `bootstrap.npz`, `ledger.jsonl`
 и логи команд); эти generated artifacts в данный Git-коммит не входят.
 Protocol SHA: `7c2b913b86d6a7bbe218dc997c948da3cd2621ba81ed9aed913731a57d80ebfc`.
+
+<a id="d01-trained-u512"></a>
+
+## Обученный D01-LIN-v1: exact U512, 2026-11-09
+
+По команде пользователя обучены две аффинные головы поверх замороженного A16:
+по 37 параметров (intercept, множитель A16 и 35 признаков B8/R3/B×R).
+Взвешенный МНК решён на GPU в FP64 без перебора, ridge и новых seeds.
+Использованы прежние Meta256 и четыре fold 192/64; затем один финальный fit
+на всех 256. OOF относится только к новым головам: A16 уже выбирался на Meta2048.
+Истинный масштаб и сдвиговый контроль в признаки не входят.
+
+Meta head-only OOF: mean **0,4504827208** против A16 **0,4530906870**,
+Δ **−0,0026079662**. Коэффициенты зафиксированы до открытия U512;
+проверка U512 выполнена сразу, без порога по размеру улучшения.
+
+Фактический exact U512: t0 **0,4215114060**, t1 **0,4365222569**,
+mean **0,4290168314**. Δ к A16: t0 **−0,0004179440**,
+t1 **−0,0014471096**, mean **−0,0009325268**.
+Парный bootstrap по 512 целым последовательностям, 1000 draws, seed 20261109:
+95% ДИ Δ mean **[−0,0031675734; +0,0016132564]**.
+
+**Прирост не подтверждён.** Обученный кандидат уступил A16; диагностический
+потолок D01-FRESHNESS `+0,001005†` не является его результатом и не заменяется
+числом обученной модели. U512 остаётся development/reused.
+
+Выполнены 9 synthetic tests, 5 GPU fits (4 fold + final), проверка SHA/order/mask,
+причинности и сброса на всех Meta256 и U512. Обработаны 10 240 000 U512-строк,
+оценены 10 189 312. CPU/GPU arithmetic parity новых голов на четырёх заранее
+выбранных полных Meta-последовательностях: max abs **0**. Это ещё не проверка
+полного submission runtime и не platform CHECK.
+
+Evidence: [protocol](../artifacts/runs/research_v2/freshness_regimes_20261109/trained_d01_lin_v1/protocol.freeze.json),
+[Meta](../artifacts/runs/research_v2/freshness_regimes_20261109/trained_d01_lin_v1/meta_result.json),
+[коэффициенты до U512](../artifacts/runs/research_v2/freshness_regimes_20261109/trained_d01_lin_v1/final_coefficients.freeze.json),
+[U512 result](../artifacts/runs/research_v2/freshness_regimes_20261109/trained_d01_lin_v1/result.json),
+[ledger](../artifacts/runs/research_v2/freshness_regimes_20261109/trained_d01_lin_v1/ledger.jsonl).
+SHA протокола `1614e821e96a1a576aff4a0bc4d381e4c4692766603902412192a4a1eda82913`;
+SHA коэффициентов `c4cee59460e6e291f1a31de2a66c12c072c4983fb673d90f825dda44714e30f4`;
+SHA U512 predictions `467e07b8a58ce89b3b6cf3e4315b8a3bc1a53bdecbf88b07c6d44db5645273c6`.
+
+Локальная подготовка сабмита — **HOLD**: native package собран из разрешённого
+шаблона A14 и замороженных компонентов A16/D01, но полная CPU/GPU parity на тех же
+четырёх Meta-последовательностях не прошла: **31 из 159 208** значений превысили
+допуск `0,0001`, max abs **0,0068076253**. Прогрев/None, форма, finite/clipping и
+повтор после сброса прошли. Причина расхождения ещё не изолирована; новая голова
+отдельно показала max abs 0 на фиксированных входах A16, а проверка полного стека
+использовала заново рассчитанный GPU-контроль финальных компонентов.
+Финальный ZIP и platform CHECK отсутствуют; `scripts/build_submission.py` до
+устранения блокера не запускался. Проверка не меняет сохранённую U512-метрику.
+Evidence: [submission parity](../artifacts/runs/research_v2/freshness_regimes_20261109/trained_d01_lin_v1/submission_parity.json),
+[план упаковки](../artifacts/runs/research_v2/freshness_regimes_20261109/trained_d01_lin_v1/submission_plan.freeze.json).
