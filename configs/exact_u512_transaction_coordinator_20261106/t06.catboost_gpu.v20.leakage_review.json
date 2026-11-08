@@ -1,0 +1,99 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-08T16:17:39.8332405+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v20.freeze.json",
+  "freeze_sha256": "e29236a86aba875c573868eb5814fddd94ad5ad5552c47fb3aeaf7ede1ff11d1",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-018",
+      "severity": "blocking",
+      "title": "Compare completion trusts an unsealed pre-existing diversity document",
+      "evidence": [
+        "If compare256_diversity.json already exists while compare256_gate_seal.json is absent, _complete_compare_gate skips the frozen GPU replay and validates only source_summary_sha256 and the current freeze SHA.",
+        "It does not validate the diversity schema/status, prediction_device, u512_opened, row count, per-target records or recompute/bind the weighted moments before using mean_weighted_error_correlation to issue the final positive/negative gate.",
+        "The frozen synthetic test itself pre-creates a minimal diversity JSON containing only status, a caller-chosen mean correlation, source summary SHA and freeze SHA; the code accepts it and seals a positive gate.",
+        "Therefore a stale, partial or modified intermediate file can bypass the declared one exact GPU replay and change the scientific verdict."
+      ],
+      "required_action": "Fail closed when diversity evidence exists without the final gate seal, or require a new immutable freeze that binds the complete diversity file SHA before sealing. Validate the full schema/status/device/U512/rows/per-target structure and add negative tamper/crash-resume tests. Do not infer a gate from an unbound intermediate file."
+    },
+    {
+      "id": "T06-GPU-REPRO-019",
+      "severity": "blocking",
+      "title": "Frozen v19 primary-seal and artifact chain are enforced after protected data access",
+      "evidence": [
+        "compare_completion.primary_gate_seal_sha256 is frozen but never read by _complete_compare_gate.",
+        "The same seal is included in fit_artifact_resume.artifacts_sha256, but that map is validated from _load_pair through _model_manifest_matches_authority.",
+        "In the replay branch T05SequenceStore and ReusableIndexBundle are constructed before _load_pair, so external Compare data and retrieval artifacts can be opened before a changed/missing primary seal or another frozen artifact is rejected.",
+        "The review request requires exact v19 membership/summary/authorization provenance; the current ordering does not enforce the complete source binding before protected I/O."
+      ],
+      "required_action": "Validate the exact primary-gate seal SHA and the complete fit/source artifact map before constructing T05SequenceStore, ReusableIndexBundle or loading models. Add a sentinel test proving any changed source artifact is rejected before protected data/index access."
+    }
+  ],
+  "confirmed_contracts": {
+    "freeze_identity": "PASS: freeze SHA-256 is e29236a86aba875c573868eb5814fddd94ad5ad5552c47fb3aeaf7ede1ff11d1 and the review request binds the same value.",
+    "sha_bindings": "PASS statically: config, split, nine code files, four test files, AGENTS, current plan, spec, queue, CatBoost binary, v19 freeze/review/authorization, source authorization/binding, 20 Fit/Tune/Compare artifacts, Compare source and retrieval artifacts match (52 checks, zero mismatches).",
+    "primary_result_preserved": "PASS: compare256_summary.json remains SHA 5ac2ef0e... and records primary_passed=false; compare256_primary_gate_seal.json binds that summary, reports t0 +0.0026036389, t1 -0.0024575769, mean +0.0000730310 and leaves diversity unevaluated/U512 closed.",
+    "split_and_u512": "PASS: Fit512, Tune128 and Compare256 are unique and pairwise disjoint; four 128-sequence folds exactly partition Fit512; U512 overlap is 0/0/0.",
+    "retrieval_provenance": "PASS: sealed retrieval index has exact ordered unique Fit512 membership and all three retrieval artifact SHA values match.",
+    "scope": "PASS statically: v20 permissions and run_permission are false; no v20 authorization, diversity output or final gate seal exists; Fit, Tune, U512 and Confirm remain closed.",
+    "gpu_only_recipe": "PASS statically: exact v11 checkpoints remain four fixed 300-tree CatBoost GPU models; research prediction requests GPU and CPU fallback is false.",
+    "shared_resources": "PASS statically: foreign processes are telemetry, future resources are not reserved and the stage must use live admission."
+  },
+  "review_questions": {
+    "v19_primary_summary_append_only": "PASS",
+    "one_exact_diversity_replay_enforced": "FAIL",
+    "preexisting_diversity_fail_closed": "FAIL",
+    "source_chain_before_protected_io": "FAIL",
+    "no_fit_tune_u512_confirm": "PASS",
+    "run_permission_absent": "PASS"
+  },
+  "sha_verification": {
+    "checks": 52,
+    "matched": 52,
+    "mismatched": 0,
+    "plan_sha256": "77aa39b76e7d8972f25978b43fe3bad0adff34bf4e1b8ad1e27eabd8d28695ea"
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_v20_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "87 passed in 14.55s"
+    },
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/runtime/v19 lineage/source authorization+binding/20 artifacts/Compare source/retrieval artifacts",
+      "exit_code": 0,
+      "result": "52 checks, 52 matched, zero mismatches"
+    },
+    {
+      "command": "Repository-only split/fold/U512/retrieval membership recount",
+      "exit_code": 0,
+      "result": "roles 512/128/256 unique and pairwise disjoint; folds 128x4 exact Fit partition; U512 overlaps 0/0/0; retrieval exact ordered Fit512"
+    },
+    {
+      "command": "Static control-flow review of validate_run_authority, evaluate_stage, _complete_compare_gate, _validate_fit_artifact_resume and the diversity completion test",
+      "exit_code": 0,
+      "result": "found unbound intermediate-diversity trust and late source-artifact validation"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "diversity_replay_started": false,
+    "u512_opened": false,
+    "models_or_existing_evidence_modified": false,
+    "achieved_level": "static repository and exact artifact provenance plus synthetic/regression tests; no diversity replay evidence"
+  },
+  "residual_risks": [
+    "Compare diversity GPU numerical behavior and wall time remain untested because no replay was authorized or started.",
+    "Live RAM/VRAM/disk availability is transient and must be re-admitted without stopping foreign processes after a future PASS and exact authorization.",
+    "The active plan and every source artifact must remain at the reviewed SHA through any future authorization."
+  ],
+  "next_gate": "Make diversity completion fail closed for pre-existing intermediate evidence and validate every frozen source artifact before protected I/O. Add focused tamper/order tests, create a new immutable freeze and repeat independent review. This BLOCK grants no run permission."
+}

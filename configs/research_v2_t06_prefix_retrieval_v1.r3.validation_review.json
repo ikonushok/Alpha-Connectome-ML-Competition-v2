@@ -1,0 +1,37 @@
+{
+  "schema": "alpha_connectome_t06_validation_review_v1",
+  "reviewed_local": "2026-11-06T16:27:00+11:00",
+  "role": "agents/validation_reviewer.md",
+  "freeze_sha256": "4e3348c0deebaa54643b84103c1e247705c86dfd5363a23e92fdd952087bff3a",
+  "authorization_sha256": "89b2467d07c9762192ac381097d3b65c90393b50ef9d6f5ed3595cfb7999698f",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 synthetic/runtime-boundary scenario; real r3 fit not yet run",
+  "claim_scope": "The approved runtime bug is FIX_PROVEN and r3 is internally consistent, leakage-reviewed and authorized to begin a clean fit. No model-quality, Compare or U512 result is claimed.",
+  "evidence": {
+    "bug_reproducer": "same fresh-process test changed from 1 failed to 1 passed",
+    "t05_t06_suite": "31 passed in 2.29s",
+    "generic_windows_runtime_test": "1 passed in 1.16s sequentially",
+    "prefix_parity": "32/32 randomized inputs bit-exact",
+    "syntax": "py_compile exit 0",
+    "diff_check": "exit 0",
+    "authority": "all four r3 stages accepted freeze 4e3348c0...bff3a while PyArrow remained unloaded",
+    "leakage_review": "PASS; SHA fd1b50f4d1f62b4519b24c45a753316ea9bdb3b6a17199b304fc4e409171530d",
+    "live_preflight": "20 CPU, 35.63GB available RAM, 130.61GB free disk, no GPU requested",
+    "r3_output_absent": true,
+    "r3_scratch_absent": true
+  },
+  "unproven": [
+    "real r3 LightGBM fit completion and measured peak resources",
+    "Compare256 metrics or positive gate",
+    "U512 eligibility or score",
+    "improvement over X1, A16 or A18",
+    "common-table, Confirm, submission or release readiness"
+  ],
+  "residual_risks": [
+    "Real LightGBM training can still fail for resource or distribution-dependent reasons.",
+    "U512 remains conditional and development-only.",
+    "T00 A16/A18 lineage remains HOLD."
+  ],
+  "next_authorized_step": "Run the exact r3 Fit command into the new roots and retain the failed r2 attempt unchanged.",
+  "permissions_granted_by_review": false
+}

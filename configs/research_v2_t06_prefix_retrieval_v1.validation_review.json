@@ -1,0 +1,122 @@
+{
+  "schema": "alpha_connectome_t06_validation_review_v1",
+  "reviewed_local": "2026-11-06 Asia/Sakhalin",
+  "role": "agents/validation_reviewer.md",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 for the synthetic T06 causal/retrieval/guard path only",
+  "experiment_gate": "HOLD: no run authorization; no real Fit/Meta/Compare evidence; T00 comparison lineage unresolved",
+  "result": "T06 is implemented as a fail-closed CPU-only internal pilot. Exact Fit512/Tune128/Compare256 memberships and four Fit cross-fit folds are frozen with zero U512 overlap. Synthetic causal/fold-target exclusion tests and reused X1/LightGBM helper tests pass. No external dataset, fit, Meta/Compare prediction or U512 scoring was run.",
+  "next_step": {
+    "action": "Obtain the user's explicit confirmation to run freeze 41535711e9d72e1d65155a110081d66453219ee5abb52c2925d8bcea78fc5ee6, then create a stage authorization bound to that SHA and repeat live preflight before each stage.",
+    "purpose": "Open only the frozen matched X1 versus X1+retrieval Fit/Tune/Compare256 path while preserving the T00 common-comparison HOLD and T06 U512 prohibition.",
+    "status": "requires_separate_user_permission"
+  },
+  "validated_artifacts": {
+    "configs/research_v2_t06_prefix_retrieval_v1.toml": "2c99c6dfbc5449ae3d443aa36d8522e114a849ae3e1f9bb1d40db20935b69b83",
+    "configs/research_v2_t06_prefix_retrieval_v1.split.json": "76e46c3b0fcbe97354a2e08b60583b109df4f51eb461381b576f706cc2ea2925",
+    "configs/research_v2_t06_prefix_retrieval_v1.freeze.json": "41535711e9d72e1d65155a110081d66453219ee5abb52c2925d8bcea78fc5ee6",
+    "configs/research_v2_t06_prefix_retrieval_v1.leakage_review.json": "a6abd5430b9cd864c72796bcecc072a4ed70cc990d7e19b6052d8e7f0694a872",
+    "configs/research_v2_t06_prefix_retrieval_v1.preflight.json": "eaaacb95998b248eb5a9d19f1a8ef95d731e558265391a6858e6886b12d2ec45",
+    "src/alpha_connectome/research_t06.py": "610a92b4e6b243467327c6dd5129448bf91f9e45c178ddfeeb46b1d5bd8d8908",
+    "src/alpha_connectome/research_t06_runner.py": "55abb5707c0ae56c5f9fcd85f6c9bb7520d4be1b54d96ae9a0a266b15912de21",
+    "scripts/run_t06_prefix_retrieval.py": "9908d8be98b8fb21b70567eb254d630d6b8149092f687c91dd8faee284682ae1",
+    "tests/test_research_t06.py": "e33a5d71bda62025895a6c9fdc8e659074f601fa3f65e116d023d7fbf01720da"
+  },
+  "claims_supported": [
+    "The candidate differs from matched X1 only by one frozen 15-column retrieval block.",
+    "The query embedding uses only raw rows0..98; future query rows do not affect retrieval features.",
+    "Fit retrieval normalizers, q centroids and target templates are cross-fitted by whole sequence.",
+    "Held-fold target mutation cannot affect that fold's retrieval features.",
+    "Tune/Compare retrieval state is Fit512-only.",
+    "seq_ix is identity/split/self-exclusion only; exact distance ties preserve frozen membership order.",
+    "Exact frozen counts are Fit512/Tune128/Compare256 with four 128-sequence folds and zero U512 overlap.",
+    "A16 artifact, metric, scorer, mask, dtype, clipping, leader and inference recipe are SHA-bound; A18 is recorded without silently changing the control.",
+    "The command surface contains only validate-candidate, print-split, project, fit and evaluate; U512/Confirm is absent and overbroad authorization is rejected.",
+    "Current projected stages fit the 6 CPU/12GiB/0 GPU ceilings and disk floor, but the live check must be repeated at execution time."
+  ],
+  "commands_run": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -m pytest tests\\test_research_t06.py tests\\test_research_t05.py -q",
+      "exit_code": 0,
+      "result": "28 passed in 1.03s after the final seq_ix tie-break correction"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B -m pytest tests\\test_research_lgb.py -q -k custom_wp/.../descriptor",
+      "exit_code": 0,
+      "result": "5 passed, 4 deselected in 1.26s"
+    },
+    {
+      "command": "frozen binding audit",
+      "exit_code": 0,
+      "result": "11 bindings checked, 0 mismatches; freeze SHA 41535711...fc5ee6"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B scripts\\run_t06_prefix_retrieval.py validate-candidate",
+      "exit_code": 0,
+      "result": "candidate_valid_hold_t00_and_run_permission; external_data_read=false; fit_started=false; u512_opened=false"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B scripts\\run_t06_prefix_retrieval.py project",
+      "exit_code": 0,
+      "result": "X1 448 columns / 22.82GB spool / 8.24GB projected peak; candidate 463 / 23.59GB / 8.58GB; GPU0"
+    },
+    {
+      "command": "validate_run_authority with freeze passed as a non-authorization",
+      "exit_code": 1,
+      "result": "expected fail-closed PermissionError: authorization does not bind the final freeze"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B scripts\\run_t06_prefix_retrieval.py --help",
+      "exit_code": 0,
+      "result": "no U512/Confirm command"
+    },
+    {
+      "command": "git diff --check -- T06-owned files",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "first fail-closed probe with literal escaped newlines",
+      "exit_code": 1,
+      "result": "discarded as command quoting SyntaxError; corrected probe above produced the expected PermissionError"
+    }
+  ],
+  "live_preflight": {
+    "path": "configs/research_v2_t06_prefix_retrieval_v1.preflight.json",
+    "status": "pass_now_not_run_authorization",
+    "logical_cpu": 20,
+    "cpu_load_pct": 28.4,
+    "ram_available_bytes": 36707176448,
+    "disk_free_bytes": 130583724032,
+    "gpu_telemetry": "RTX 5080, 16303 MiB total, 1429 MiB used, 1% utilization",
+    "gpu_requested": false,
+    "all_frozen_stage_vectors_fit_now": true,
+    "future_resources_reserved": false,
+    "repeat_required_before_each_stage": true
+  },
+  "artifact_lifecycle": {
+    "durable_root_exists": false,
+    "scratch_root_exists": false,
+    "task_owned_scratch_deleted": [],
+    "durable_evidence_deleted": false,
+    "shared_cache_deleted": false,
+    "foreign_processes_modified": false,
+    "stage_resources_released": true
+  },
+  "missing_checks": [
+    "No external train.parquet row group was opened.",
+    "No real prefix index, target-template model state, LightGBM model or measured fit peak exists.",
+    "No Tune selection, Compare256 predictions/metric/diversity or measured callback latency exists.",
+    "No U512, Confirm, platform, submission, commit or push action was run.",
+    "Full repository pytest was not run; validation was intentionally targeted.",
+    "T00 has not resolved whether/when A18 atomically replaces A16 as the common-table control."
+  ],
+  "residual_risk": [
+    "Synthetic tests prove implemented contracts, not model quality on real data.",
+    "Projected RAM/disk are not measured peaks and may require a smaller live stage request if concurrent load changes.",
+    "Python feature generation may be too slow for a future platform callback.",
+    "The current recipe is a bounded Fit512/Tune128/Compare256 pilot, not a full Base6144/Meta2048 refit.",
+    "A positive internal gate would only create a T07 proposal; it would not authorize T06 U512 scoring or a common-table row."
+  ],
+  "permissions_granted_by_review": false
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-08T16:39:56.2652347+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v23.freeze.json",
+  "freeze_sha256": "25cd8e03a59f6518589b7792ab9382a9e0d420dedcbe0093fb2b40b1652a1e13",
+  "grants_run_permission": false,
+  "review_scope": "resource-only successor review against PASS v22; exact Compare256 diversity completion disk admission only, without external data, fit or inference",
+  "blocking_findings": [
+    {
+      "id": "T06-V23-RESOURCE-OVERRIDE-NOT-COMPLETION-FAIL-CLOSED",
+      "severity": "blocking",
+      "finding": "The 1 GiB override is selected from the presence of freeze.compare_completion, not from proof that the exact bound compare256_summary.json exists and matches its frozen SHA. evaluate_stage admits the compare stage first, then branches on summary_path.exists(); when that file is absent it proceeds into the full Compare256 scoring path instead of rejecting the diversity-completion-only authority.",
+      "evidence": [
+        "_stage_resource_request validates only that compare_completion is a dict and that the override fields are exact.",
+        "evaluate_stage calls _admit_and_persist(... stage='compare') before checking compare256_summary.json.",
+        "When summary_path.exists() is false, evaluate_stage loads stores/models, runs _score_role for both layouts and writes a new primary summary.",
+        "validate_run_authority does not bind the completion source summary before admission; its exact SHA/status checks are reached only inside _complete_compare_gate after the existence branch succeeds."
+      ],
+      "required_resolution": "Fail closed before stage admission or any protected I/O unless the exact frozen source summary and primary gate seal both exist and match the completion bindings. Add a regression test proving a missing or changed source summary cannot fall through to full Compare256, then issue a new freeze/review binding the corrected code and tests."
+    }
+  ],
+  "confirmed_contracts": {
+    "predecessor": "PASS: v23 binds exact v22 freeze SHA 1dec5490ba56e74e515afc4c63975401cfb3b10de036f4aec8e7a8add3e11a89 and PASS review SHA baf20a1ef7b2df1a58c1c2694c703b289b5b227f4e76c00d42428117cf473f5d.",
+    "active_plan": "PASS: current docs/working_plans/post_a16_parallel_research_20261106.md SHA-256 is ea0efd382b627f246a0a1f4502c394c0af901dbcf7bfb0b408924f5bcf169ff4, exactly matching v23.",
+    "sha_bindings": "PASS: all frozen code, test, config, split, plan, spec, queue, AGENTS, predecessor and directly path-bound source artifact hashes checked in this review match.",
+    "scientific_scope": "PASS: recursive v22/v23 comparison found no change to split, recipe, models, memberships, retrieval provenance, source summary, gates, thresholds or U512 closure.",
+    "resource_delta": "PASS: the declared delta is exactly a Compare-only 1 GiB disk request composed of 64 MiB bounded writes plus 960 MiB host reserve; the frozen RAM request remains 25817255424 bytes and VRAM request remains 10509044736 bytes.",
+    "override_field_validation": "PASS: direct synthetic probes rejected fit-stage use and mutations of RAM, VRAM, disk sum, write set and key set.",
+    "shared_gpu_policy": "PASS: stage-only lease, no future reservations, foreign processes treated as telemetry, GPU-only inference and no CPU fallback remain unchanged.",
+    "permissions": "PASS: every frozen permission and run_permission is false; U512 remains closed and this review grants no execution permission."
+  },
+  "diff_summary": {
+    "scientific_binding_changes": 0,
+    "intended_resource_changes": [
+      "add exact Compare completion stage_resource_override",
+      "change Compare disk admission to 1073741824 bytes",
+      "preserve training-sized RAM and VRAM admission",
+      "bind updated implementation and one added resource-override test"
+    ],
+    "metadata_changes": [
+      "frozen_local, scope and user_command",
+      "leakage review destination/status",
+      "PASS-v22 successor lineage",
+      "validation command/results annotations"
+    ]
+  },
+  "commands_run": [
+    {
+      "command": "recursive JSON diff of v22.freeze.json and v23.freeze.json plus SHA-256 verification of frozen bindings",
+      "exit_code": 0,
+      "result": "scientific bindings unchanged; active plan and all checked file/artifact bindings matched"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_v23_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "88 passed in 16.25s"
+    },
+    {
+      "command": "synthetic _stage_resource_request probes for exact override and mutated stage/RAM/VRAM/disk-sum/write-set/key-set",
+      "exit_code": 0,
+      "result": "exact request retained 1 GiB disk and frozen RAM/VRAM; all six mismatch probes failed closed"
+    },
+    {
+      "command": "static control-flow inspection of validate_run_authority, _stage_resource_request, _complete_compare_gate and evaluate_stage",
+      "exit_code": 0,
+      "result": "found missing-summary fallthrough from diversity-only completion to full Compare256"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "diversity_replay_started": false,
+    "u512_opened": false,
+    "tests_rerun": true,
+    "tests_result": "88 passed in 16.25s",
+    "created_files": [
+      "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v23.leakage_review.json"
+    ],
+    "achieved_level": "independent static resource-policy review with frozen-binding verification and local synthetic regression tests; no scientific execution"
+  },
+  "residual_risks": [
+    "No v23 execution is permitted while the diversity-only completion authority can fall through to full Compare256 when its bound source summary is absent.",
+    "Live RAM, VRAM, disk and competing WorkerPool leases remain transient and would require immediate shared-resource admission after a corrected PASS freeze and separate authorization."
+  ],
+  "next_gate": "Correct the missing/changed source-summary fail-closed boundary, bind the implementation and regression test in a new freeze, and obtain a new independent PASS review. This BLOCK grants no run permission."
+}

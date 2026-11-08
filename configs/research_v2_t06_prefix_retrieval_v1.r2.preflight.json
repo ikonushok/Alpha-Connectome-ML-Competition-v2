@@ -1,0 +1,47 @@
+{
+  "schema": "alpha_connectome_t06_preflight_v1",
+  "status": "admitted_with_live_recheck_required_per_stage",
+  "measured_local": "2026-11-06T16:01:32.631+11:00",
+  "freeze_path": "configs/research_v2_t06_prefix_retrieval_v1.r2.freeze.json",
+  "freeze_sha256": "f17a4c086e80d3dc6a35403e5c15ce15950e95de1f169b07d559a63a6a5d84ea",
+  "telemetry": {
+    "method": "kernel32 GlobalMemoryStatusEx/GetSystemTimes + shutil.disk_usage + nvidia-smi",
+    "logical_cpu": 20,
+    "cpu_load_pct": 17.6,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 45145006080,
+    "commit_available_bytes": 47501197312,
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 109071306752,
+    "gpu": "0, NVIDIA GeForce RTX 5080, 16303 MiB total, 1441 MiB used, 1 percent utilization",
+    "foreign_processes_are_telemetry_not_veto": true
+  },
+  "requests": {
+    "control_fit": {"cpu_threads": 4, "ram_upper_bytes": 8239990785, "scratch_bytes": 22824058880, "gpu_or_vram": 0},
+    "retrieval_index": {"cpu_threads": 2, "ram_upper_bytes": 2147483648, "durable_target_template_bytes": 81920000, "gpu_or_vram": 0},
+    "candidate_fit": {"cpu_threads": 4, "ram_upper_bytes": 8579827745, "scratch_bytes": 23588257280, "gpu_or_vram": 0},
+    "compare256": {"cpu_threads": 2, "ram_upper_bytes": 4294967296, "prediction_bytes": 81920000, "gpu_or_vram": 0},
+    "conditional_u512": {"cpu_threads": 2, "ram_upper_bytes": 4294967296, "prediction_bytes": 163840000, "gpu_or_vram": 0}
+  },
+  "disk_check": {
+    "largest_additional_bytes": 23588257280,
+    "projected_free_after_largest_stage_bytes": 85483049472,
+    "frozen_minimum_free_bytes": 75161927680,
+    "projected_margin_bytes": 10321121792,
+    "admitted_now": true,
+    "live_recheck_before_every_stage": true
+  },
+  "ram_check": {
+    "largest_projected_peak_bytes": 8579827745,
+    "authorization_cap_bytes": 12884901888,
+    "available_at_measurement_bytes": 45145006080,
+    "admitted_now": true
+  },
+  "gpu_requested": false,
+  "writer_slots": 1,
+  "future_resources_reserved": false,
+  "foreign_processes_modified": false,
+  "external_data_opened": false,
+  "fit_started": false,
+  "note": "This snapshot does not reserve resources. The runner repeats the same admission with live telemetry immediately before every data/fit/evaluation stage."
+}

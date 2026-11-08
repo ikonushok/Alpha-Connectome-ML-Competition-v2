@@ -1,0 +1,40 @@
+{
+  "schema": "alpha_connectome_t06_validation_review_v1",
+  "reviewed_local": "2026-11-06T16:10:00+11:00",
+  "role": "agents/validation_reviewer.md",
+  "freeze_path": "configs/research_v2_t06_prefix_retrieval_v1.r2.freeze.json",
+  "freeze_sha256": "f17a4c086e80d3dc6a35403e5c15ce15950e95de1f169b07d559a63a6a5d84ea",
+  "authorization_path": "configs/research_v2_t06_prefix_retrieval_v1.r2.authorization.json",
+  "authorization_sha256": "8f95d08a5d72aa779f3fa078ccaab9ced8a595d38b7faca7a0615b7cbb08b3be",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 synthetic protocol/implementation scenario; no real-data or model-quality evidence yet",
+  "claim_scope": "T06 r2 is internally consistent and authorized to begin the exact frozen Fit/Compare workflow; this does not claim successful fit, achieved WP, measured peak resources, U512 eligibility or U512 quality.",
+  "evidence": {
+    "syntax": "py_compile for research_t06.py, research_t06_runner.py, entrypoint and tests; exit 0",
+    "unit_tests_initial": "tests/test_research_t06.py: 14 passed in 0.25s",
+    "unit_tests_regression": "tests/test_research_t05.py plus tests/test_research_t06.py: 30 passed in 1.22s",
+    "candidate_validation": "read-only validate-candidate; exact Fit512/Tune128/Compare256, four folds, zero U512 overlap, A16/A18 bindings; exit 0",
+    "authority_validation": "validate_run_authority accepted the same r2 freeze/authorization for fit, evaluate, freeze_u512 and u512; no Parquet opened",
+    "cli_surface": "fit, evaluate, freeze-u512 and u512 present; exact U512 described as conditional on a positive frozen Compare256 gate",
+    "diff_check": "git diff --check on T06 config/code/entrypoint/tests; exit 0",
+    "leakage_review": "PASS, SHA 29cdea21ffda5cf58a48eb808dae624d48d01c7f154b3122b77fad6e97c97efa",
+    "live_preflight": "20 logical CPU, 45.15GB available RAM, 109.07GB free disk, GPU unused by recipe; candidate stage projected to preserve the frozen disk floor by 10.32GB"
+  },
+  "claims_rejected_as_unproven": [
+    "real Parquet/source fingerprint validation passed",
+    "LightGBM fit completed",
+    "Compare256 gate is positive",
+    "U512 was opened or scored",
+    "candidate improves X1, A16 or A18",
+    "projected peak RAM and runtime equal measured values",
+    "common-table or release readiness"
+  ],
+  "residual_risks": [
+    "Free-disk margin for the largest spool is only 10.32GB at the preflight snapshot; live admission can still stop the run without modifying foreign processes.",
+    "Synthetic tests cannot expose distribution-dependent numerical or LightGBM resource failures.",
+    "T00 A16/A18 lineage remains HOLD, so any later U512 numbers are diagnostic and cannot update the shared table.",
+    "U512 remains closed unless the real stored Compare256 gate is positive."
+  ],
+  "next_authorized_step": "Remeasure live resources and execute only the r2-bound fit command. Its purpose is to create the sealed X1 and X1+RETRIEVAL models and retrieval state before any Compare256 prediction.",
+  "permissions_granted_by_review": false
+}

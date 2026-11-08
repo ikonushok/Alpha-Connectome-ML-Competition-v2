@@ -1,0 +1,84 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-06T17:34:11.0492962+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v1.freeze.json",
+  "freeze_sha256": "3233992d0e75c423d0bd255ff5803d671966681c58a40cea1e9414cc4dd1abbc",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-001",
+      "severity": "blocking",
+      "title": "Frozen device and runtime identity are recorded but not enforced by stage admission",
+      "evidence": [
+        "validate_run_authority verifies config, split and code hashes but does not verify the frozen Python, NumPy, PyArrow or CatBoost binary SHA-256 values.",
+        "gpu_capability verifies CatBoost 1.2.10, at least one GPU and index 0, but does not compare GPU name, driver version, compute capability or total VRAM with the freeze.",
+        "admit_training_stage consumes the reported free VRAM only; a synthetic capability result with name DIFFERENT_GPU and driver 0.0 was admitted=True.",
+        "The freeze requires NVIDIA GeForce RTX 5080, driver 576.88, compute capability 12.0, exact CatBoost binary SHA-256 and float32, so the current checks do not bind the execution environment promised by the freeze."
+      ],
+      "required_action": "Before a new freeze, make authority/admission fail closed on the frozen GPU identity, driver/compute capability policy, runtime versions, CatBoost binary SHA-256 and dtype; add synthetic rejection tests and rerun independent review."
+    }
+  ],
+  "confirmed_contracts": {
+    "split": "Fit512, Tune128 and Compare256 are pairwise disjoint whole-sequence roles; four Fit folds contain 128 unique sequences each and exactly partition Fit512.",
+    "u512": "Exact U512 has zero overlap with Fit, Tune and Compare; U512 permissions and execution paths remain closed.",
+    "retrieval_provenance": "The reusable retrieval manifest, arrays and target templates match their frozen SHA-256 values and bind source freeze 9800e8eeef703af807e6cf32df670c18d431492b9b1e3cfcc80777f4a03ab697. The index sequence order exactly equals Fit512.",
+    "cpu_weight_exclusion": "The GPU runner opens only model.json, index_arrays.npz and target_templates.npy from the retrieval source. It does not load the neighboring CPU LightGBM model files.",
+    "cross_fit": "For a Fit query, ReusableIndexBundle selects an index built from the other three folds; Tune and Compare select the full Fit512 index. PrefixRetrievalIndex rejects a query sequence present in its index.",
+    "causality": "The retrieval query uses raw rows 0..98 only; synthetic tests prove future-query perturbations do not change retrieval features and held-fold targets do not affect their own cross-fitted features.",
+    "fixed_recipe": "Both layouts and targets use a fixed 300-tree CatBoost recipe. Tune is executed only after both layouts are fitted and is marked diagnostic_not_selection.",
+    "gpu_paths": "Model fit requests task_type=GPU and devices=0; research prediction explicitly requests task_type=GPU. No CPU fallback branch was found.",
+    "permissions": "Freeze, config and review request grant no data read, fit, Tune/Compare inference, U512, submission or Git permission; run_permission is false."
+  },
+  "review_questions": {
+    "split_folds_u512": "PASS",
+    "retrieval_provenance_and_no_cpu_weights": "PASS",
+    "cross_fit_and_full_fit_roles": "PASS",
+    "gpu_only_training_and_prediction": "PASS_WITH_BLOCKING_ENVIRONMENT_BINDING_GAP",
+    "fixed_300_tune_diagnostic_only": "PASS",
+    "nondeterminism_accounting": "PASS",
+    "resource_and_environment_admission": "FAIL",
+    "compare_and_u512_closed": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "51 passed in 14.83s"
+    },
+    {
+      "command": "SHA-256 verification of freeze, config, split, frozen code/tests and three retrieval artifacts",
+      "exit_code": 0,
+      "result": "no mismatches; freeze SHA-256 3233992d0e75c423d0bd255ff5803d671966681c58a40cea1e9414cc4dd1abbc"
+    },
+    {
+      "command": "Repository-only membership/index recount using NumPy and frozen JSON manifests",
+      "exit_code": 0,
+      "result": "index order equals Fit512; folds partition Fit512; all role intersections and U512 overlaps are zero"
+    },
+    {
+      "command": "Synthetic admit_training_stage probe with sufficient resources but DIFFERENT_GPU and driver 0.0",
+      "exit_code": 0,
+      "result": "admitted=True; confirms T06-GPU-REPRO-001"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository evidence plus synthetic contract tests; no empirical experiment evidence"
+  },
+  "residual_risks": [
+    "GPU CatBoost numerical nondeterminism remains an accepted protocol risk and cannot be eliminated by the static review.",
+    "Real memory use, GPU execution, checkpoint resume and end-to-end scoring were not exercised because run permission is absent.",
+    "The historical retrieval artifact provenance is hash-bound, but this review did not reread the external source dataset."
+  ],
+  "next_gate": "Patch and test exact frozen environment enforcement, create a new immutable freeze SHA-256, then request a new independent review. No authorization or run is allowed from this verdict."
+}

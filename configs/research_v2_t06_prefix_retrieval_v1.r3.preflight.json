@@ -1,0 +1,33 @@
+{
+  "schema": "alpha_connectome_t06_preflight_v1",
+  "status": "admitted_with_live_recheck_required_per_stage",
+  "measured_local": "2026-11-06T16:23:30+11:00",
+  "freeze_sha256": "4e3348c0deebaa54643b84103c1e247705c86dfd5363a23e92fdd952087bff3a",
+  "telemetry": {
+    "logical_cpu": 20,
+    "cpu_load_pct": 31.1,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 35631779840,
+    "commit_available_bytes": 37541441536,
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 130605486080,
+    "gpu": "NVIDIA GeForce RTX 5080; 16303 MiB total; 1436 MiB used; 2 percent utilization",
+    "foreign_processes_are_telemetry_not_veto": true
+  },
+  "largest_stage": {
+    "name": "candidate_fit",
+    "cpu_threads": 4,
+    "ram_upper_bytes": 8579827745,
+    "scratch_bytes": 23588257280,
+    "projected_free_after_bytes": 107017228800,
+    "minimum_free_disk_bytes": 75161927680,
+    "projected_margin_bytes": 31855301120,
+    "gpu_or_vram": 0
+  },
+  "admitted": true,
+  "live_recheck_before_each_stage": true,
+  "future_resources_reserved": false,
+  "foreign_processes_modified": false,
+  "r3_output_exists": false,
+  "r3_scratch_exists": false
+}

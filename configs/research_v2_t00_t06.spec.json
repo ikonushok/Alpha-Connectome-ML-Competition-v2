@@ -1,0 +1,292 @@
+{
+  "schema": "alpha_connectome_research_v2_specs_v1",
+  "status": "draft_not_authorized",
+  "execution_enabled": false,
+  "created_local": "2026-11-06 Asia/Sakhalin",
+  "canonical_plan": "docs/working_plans/post_a16_parallel_research_20261106.md",
+  "result_report": "docs/research_report_v2.md",
+  "control": {
+    "id": "A16-ENS",
+    "name": "A14 + A11L-LIN",
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "wp_t0": 0.421929,
+    "wp_t1": 0.437969,
+    "wp_mean_exact": 0.429949358224216,
+    "platform_score": 0.64829,
+    "artifact_path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+    "artifact_sha256": null,
+    "freeze_status": "artifact_sha_required_before_any_comparison"
+  },
+  "permissions": {
+    "legacy_project_read": false,
+    "artifact_read": false,
+    "data_read": false,
+    "fit": false,
+    "meta_prediction": false,
+    "u512_scoring": false,
+    "confirm_scoring": false,
+    "platform_submission": false,
+    "cleanup_task_owned_scratch": true
+  },
+  "shared_contracts": {
+    "whole_sequences_only": true,
+    "seq_ix_is_key_not_feature_or_time": true,
+    "causal_current_and_past_rows_only": true,
+    "warmup_rows_update_state": [0, 98],
+    "state_reset_between_sequences": true,
+    "feature_order_source": [
+      "docs/data_contract.md",
+      "src/alpha_connectome/features.py"
+    ],
+    "fit_only_preprocessing": true,
+    "training_device": "gpu_only",
+    "cpu_model_fit_forbidden": true,
+    "research_inference_device": "gpu",
+    "cpu_inference_scope": "submission_runtime_timing_and_parity_only",
+    "cpu_non_training_work_allowed": ["data_and_feature_preparation", "io", "orchestration", "scoring", "tests", "reviews", "evidence_packaging"],
+    "metric": "Global Weighted Pearson; float32 then clip[-2,2]; abs(clipped target); t0/t1 mean",
+    "u512_reused_development_only": true,
+    "max_frozen_u512_finalists": 3,
+    "public_leaderboard_is_not_a_gate": true
+  },
+  "artifact_lifecycle": {
+    "durable_root": "artifacts/runs/research_v2",
+    "scratch_root": "artifacts/scratch/research_v2",
+    "one_owned_root_per_task": true,
+    "cleanup_required_after_every_stage_with_scratch": true,
+    "cleanup_requires_zero_consumers": true,
+    "cleanup_requires_owned_path_validation": true,
+    "cleanup_requires_before_after_free_disk_receipt": true,
+    "never_delete_ancestor_shared_or_durable_evidence": true,
+    "retain": [
+      "protocol",
+      "memberships_and_folds",
+      "source_config_data_sha256",
+      "ledger",
+      "selected_models_or_weights",
+      "aligned_predictions_or_sufficient_moments",
+      "metrics_and_reviews",
+      "cleanup_receipt"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "T00",
+      "title": "Reconcile current control and historical best lineage",
+      "priority": "P0",
+      "status": "draft_blocked_permissions",
+      "goal": "Bind the 0.67166 platform result and all relevant submissions to reproducible artifacts, local cohorts and SHA, and reconcile v1/v2 status documents.",
+      "non_goals": ["model fit", "data scoring", "legacy import", "submission"],
+      "required_permissions": ["legacy_project_read", "artifact_read"],
+      "inputs": [
+        "docs/model_results.md",
+        "docs/research_report.md",
+        "docs/research_report_v2.md",
+        "user-provided leaderboard screenshot",
+        "legacy artifacts only after explicit permission"
+      ],
+      "stages": [
+        {"id": "reconcile_current_docs", "resource_class": "cpu_light", "can_run_without_legacy": true, "produces_scratch": false},
+        {"id": "bind_legacy_lineage", "resource_class": "cpu_io_light", "can_run_without_legacy": false, "produces_scratch": true},
+        {"id": "seal_submission_ledger", "resource_class": "cpu_light", "can_run_without_legacy": false, "produces_scratch": false},
+        {"id": "cleanup", "resource_class": "cleanup", "can_run_without_legacy": false, "produces_scratch": false}
+      ],
+      "acceptance": [
+        "every claimed platform score has submission id, artifact identity and provenance",
+        "A16 control artifact SHA is frozen",
+        "local and platform scores are not mixed",
+        "research_report_v2 retains one numeric control until a candidate completes"
+      ],
+      "stop": ["missing artifact remains unknown rather than reconstructed by assumption"],
+      "output_root": "artifacts/runs/research_v2/T00",
+      "scratch_root": "artifacts/scratch/research_v2/T00"
+    },
+    {
+      "id": "T01",
+      "title": "Aligned legacy-best plus A16 constrained blend",
+      "priority": "P0",
+      "status": "draft_blocked_T00_and_permissions",
+      "goal": "Measure whether the historical best and A16 have complementary whole-sequence errors and whether a frozen non-negative blend improves both targets.",
+      "non_goals": ["legacy refit", "U512 weight tuning", "platform tuning"],
+      "required_permissions": ["legacy_project_read", "artifact_read", "data_read", "meta_prediction"],
+      "dependencies": ["T00.seal_submission_ledger"],
+      "selection": "exact cohort frozen before aligned prediction generation",
+      "evaluation": "different exact cohort; U512 only after separate finalist authorization",
+      "controls": ["legacy-best", "A16", "simple 50/50 average"],
+      "recipe": "non-negative per-target weights summing to one; grid or solver frozen before evaluation",
+      "stages": [
+        {"id": "bind_sources", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "align_predictions", "resource_class": "cpu_io_light", "produces_scratch": true},
+        {"id": "select_blend", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "evaluate", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "seal", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "cleanup", "resource_class": "cleanup", "produces_scratch": false}
+      ],
+      "acceptance": [
+        "positive mean delta and non-negative t0/t1 deltas on evaluation",
+        "paired whole-sequence interval and error-correlation report",
+        "selection and evaluation predictions have exact aligned row order and mask"
+      ],
+      "stop": ["no reproducible legacy artifact", "selection/evaluation overlap", "negative matched result"],
+      "output_root": "artifacts/runs/research_v2/T01",
+      "scratch_root": "artifacts/scratch/research_v2/T01"
+    },
+    {
+      "id": "T02",
+      "title": "q-lattice prediction post-processing",
+      "priority": "P0",
+      "status": "draft_blocked_permissions",
+      "goal": "Test whether the exact target lattice can improve existing predictions without new base-model fit.",
+      "non_goals": ["oracle q as working result", "large alpha search", "new base model"],
+      "required_permissions": ["artifact_read", "data_read", "meta_prediction"],
+      "controls": ["raw prediction"],
+      "variants": [
+        "hard snap: clip(q_hat*round(p/q_hat),-2,2)",
+        "one frozen shrink-to-grid family selected outside evaluation"
+      ],
+      "stages": [
+        {"id": "bind_predictions_and_gate", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "select_variant", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "evaluate_predicted_q", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "oracle_diagnostic", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "seal", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "cleanup", "resource_class": "cleanup", "produces_scratch": false}
+      ],
+      "acceptance": [
+        "predicted-q result reported separately from oracle ceiling",
+        "clipping-edge and misroute diagnostics retained",
+        "variant frozen before evaluation"
+      ],
+      "escalation": "T04 if matched delta is positive or oracle/predicted gap identifies q-gate as the blocker",
+      "output_root": "artifacts/runs/research_v2/T02",
+      "scratch_root": "artifacts/scratch/research_v2/T02"
+    },
+    {
+      "id": "T03",
+      "title": "Causal q-gate v2",
+      "priority": "P0",
+      "status": "draft_blocked_permissions",
+      "goal": "Improve prefix-only q prediction and quantify its downstream effect without using future rows or targets at inference.",
+      "non_goals": ["using true q outside training/oracle diagnostics", "changing downstream models in the same experiment"],
+      "required_permissions": ["data_read", "fit", "meta_prediction"],
+      "controls": ["current linear gate using prefix mean and log1p std"],
+      "candidate_features": [
+        "prefix mean/std",
+        "robust quantiles",
+        "min/max/range/RMS",
+        "first/last/delta",
+        "grouped i0/i1/a statistics"
+      ],
+      "stages": [
+        {"id": "freeze_folds_and_features", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "build_prefix_features", "resource_class": "cpu_ram", "produces_scratch": true},
+        {"id": "fit_cross_fitted_gate", "resource_class": "gpu_fit", "produces_scratch": true},
+        {"id": "downstream_misroute_diagnostic", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "seal", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "cleanup", "resource_class": "cleanup", "produces_scratch": false}
+      ],
+      "acceptance": [
+        "whole-sequence cross-fitting",
+        "all learned prefix transforms fit only on fold-train",
+        "balanced accuracy plus downstream WP impact",
+        "working result uses predicted q"
+      ],
+      "output_root": "artifacts/runs/research_v2/T03",
+      "scratch_root": "artifacts/scratch/research_v2/T03"
+    },
+    {
+      "id": "T04",
+      "title": "Shared q-normalized or ordinal target model",
+      "priority": "P1",
+      "status": "draft_blocked_T02_T03_and_permissions",
+      "goal": "Pool all q regimes by predicting z=y/q and reconstructing with predicted or soft q instead of splitting data among independent specialists.",
+      "non_goals": ["four new independent experts", "oracle-q candidate", "simultaneous tree and neural HPO"],
+      "required_permissions": ["data_read", "fit", "meta_prediction"],
+      "dependencies": ["T02.seal", "T03.seal"],
+      "controls": ["same learner predicting raw y", "current A16 control only at finalist scoring"],
+      "pilot_order": ["LightGBM regression on z", "ordinal head after lattice-index census", "one shared GRU only after positive cheap signal"],
+      "stages": [
+        {"id": "census_lattice_indices", "resource_class": "cpu_io_light", "produces_scratch": true},
+        {"id": "freeze_tree_pilot", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "fit_tree_pilot", "resource_class": "gpu_fit", "produces_scratch": true},
+        {"id": "evaluate_predicted_q", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "optional_neural_fit", "resource_class": "gpu_fit", "produces_scratch": true},
+        {"id": "seal", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "cleanup", "resource_class": "cleanup", "produces_scratch": false}
+      ],
+      "acceptance": [
+        "raw-y matched control differs only by target formulation",
+        "official target weights retained",
+        "predicted-q primary and oracle-q diagnostic separated",
+        "optional neural stage requires positive tree or ordinal signal"
+      ],
+      "output_root": "artifacts/runs/research_v2/T04",
+      "scratch_root": "artifacts/scratch/research_v2/T04"
+    },
+    {
+      "id": "T05",
+      "title": "Relational and multi-horizon causal feature boosting",
+      "priority": "P1",
+      "status": "draft_blocked_permissions",
+      "goal": "Test explicit relational and multi-scale causal features before further architecture search.",
+      "non_goals": ["full Cartesian feature grid", "future-window statistics", "CatBoost duplicate unless it adds diversity"],
+      "required_permissions": ["data_read", "fit", "meta_prediction"],
+      "controls": ["LightGBM X1 on the same split", "raw/diff/EMA feature blocks"],
+      "feature_blocks": [
+        "matched i0+i1 and i0-i1",
+        "norms/products/stable ratios",
+        "selected-channel lags 1,2,4,8,16,32,64,128,256",
+        "causal rolling and EW mean/std/range/slope",
+        "state interactions with a0..7",
+        "prefix-regime features fixed after row98"
+      ],
+      "stages": [
+        {"id": "freeze_feature_blocks", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "build_streaming_features", "resource_class": "io_heavy", "produces_scratch": true},
+        {"id": "fit_lightgbm_ablations", "resource_class": "gpu_fit", "produces_scratch": true},
+        {"id": "evaluate_and_measure_diversity", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "runtime_projection", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "seal", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "cleanup", "resource_class": "cleanup", "produces_scratch": false}
+      ],
+      "acceptance": [
+        "one feature block changed per ablation",
+        "Fit-only feature selection",
+        "matched Global WP and error-correlation report",
+        "bounded streaming path"
+      ],
+      "output_root": "artifacts/runs/research_v2/T05",
+      "scratch_root": "artifacts/scratch/research_v2/T05"
+    },
+    {
+      "id": "T06",
+      "title": "Prefix retrieval and Fit prototypes",
+      "priority": "P1",
+      "status": "draft_blocked_permissions",
+      "goal": "Use the informative causal prefix to retrieve similar Fit regimes and add cross-fitted prototype features.",
+      "non_goals": ["test-to-test state sharing", "future/time-order reconstruction", "target templates outside fold-train"],
+      "required_permissions": ["data_read", "fit", "meta_prediction"],
+      "optional_dependency": "T03 may provide improved prefix representation but does not block the base retrieval pilot",
+      "controls": ["same learner without retrieval features"],
+      "stages": [
+        {"id": "freeze_embedding_and_distance", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "build_fold_train_index", "resource_class": "cpu_ram_io", "produces_scratch": true},
+        {"id": "generate_cross_fitted_features", "resource_class": "cpu_ram_io", "produces_scratch": true},
+        {"id": "fit_matched_learner", "resource_class": "gpu_fit", "produces_scratch": true},
+        {"id": "evaluate_and_profile", "resource_class": "cpu_light", "produces_scratch": true},
+        {"id": "seal", "resource_class": "cpu_light", "produces_scratch": false},
+        {"id": "cleanup", "resource_class": "cleanup", "produces_scratch": false}
+      ],
+      "acceptance": [
+        "index and target aggregates use fold-train only",
+        "query uses prefix and causal current/past state only",
+        "matched gain or measurable ensemble diversity",
+        "bounded index memory and callback latency"
+      ],
+      "output_root": "artifacts/runs/research_v2/T06",
+      "scratch_root": "artifacts/scratch/research_v2/T06"
+    }
+  ]
+}

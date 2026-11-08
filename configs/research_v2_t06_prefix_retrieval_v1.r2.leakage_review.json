@@ -1,0 +1,70 @@
+{
+  "schema": "alpha_connectome_t06_leakage_review_v1",
+  "reviewed_local": "2026-11-06T16:05:00+11:00",
+  "role": "agents/leakage_reproducibility_reviewer.md",
+  "freeze_path": "configs/research_v2_t06_prefix_retrieval_v1.r2.freeze.json",
+  "freeze_sha256": "f17a4c086e80d3dc6a35403e5c15ce15950e95de1f169b07d559a63a6a5d84ea",
+  "verdict": "PASS",
+  "review_scope": "r2 T06 implementation, exact Fit512/Tune128/Compare256 split, four Fit cross-fit folds, conditional two-layout U512 transaction, comparison binding and synthetic evidence; no real-data result claim",
+  "nearest_action": "Create the separate r2 authorization bound to this freeze, remeasure resources, then run Fit and Compare256. Freeze and open exact U512 only if the stored Compare256 gate is positive.",
+  "checked_contracts": {
+    "seq_ix_key_only": "PASS_STATIC: seq_ix selects whole-sequence roles/folds and enforces self-exclusion; stable frozen membership order, not numeric seq_ix, resolves exact distance ties",
+    "whole_sequence_roles": "PASS_STATIC: exact Fit512/Tune128/Compare256 roles are pairwise disjoint complete sequences and each has zero overlap with ordered U512",
+    "fit_cross_folds": "PASS_STATIC: four exact 128-sequence q-stratified folds partition Fit512 once; fold SHA 900780a2...b1b4",
+    "prefix_causality": "PASS_SYNTHETIC: the 224-column query embedding and all retrieval columns are invariant to every query row from step 99 onward",
+    "arbitrary_cut_causality": "PASS_SYNTHETIC: X1 plus retrieval output before an arbitrary perturbed future cut is bit-exact",
+    "warmup_and_state": "PASS_SYNTHETIC_STATIC: a fresh X1 stream is created for each sequence; all rows are transformed; retrieval is zero on 0..98 and row99 receives only the completed causal prefix plus Fit-derived model state",
+    "fold_train_only_learning": "PASS_SYNTHETIC_STATIC: held Fit queries use index normalization, q centroids, q labels and target templates from the other three folds only; changing held targets leaves held features bit-exact",
+    "query_target_exclusion": "PASS_STATIC: query APIs accept raw112 and identity only; query target, need_prediction/is_scored, future raw values and numeric seq_ix never enter a retrieval feature",
+    "tune_compare_u512_exclusion": "PASS_STATIC: Tune128, Compare256 and U512 query only the full frozen Fit512 index; their targets enter scoring only",
+    "feature_order": "PASS_STATIC: canonical FEATURE_NAMES order feeds X1; the candidate appends exactly one unique frozen 15-column block",
+    "tree_learning_and_selection": "PASS_STATIC: LightGBM bins/splits fit on Fit only; Tune references Fit bins and selects target-wise tree counts; Compare remains inaccessible until both layouts and the retrieval state are sealed",
+    "metric": "PASS_STATIC: canonical GlobalWeightedPearson casts float32, clips [-2,2], weights by abs(clipped target) and pools global t0/t1 moments; no sequence-WP averaging",
+    "compare_gate": "PASS_STATIC: U512 freeze requires the immutable Compare256 summary, positive predeclared primary-or-diversity gate and unchanged selected sources",
+    "u512_transaction": "PASS_SYNTHETIC_STATIC: one source-bound transaction freezes both X1 and X1+RETRIEVAL, exact ordered U512, model/index hashes and Compare result before U512 data read; negative gate fails closed; no post-U512 tuning",
+    "comparison_binding": "PASS_WITH_CONTAINED_HOLD: ordered U512, A16 metrics/control recipe/scorer/mask and A18 observed artifact are SHA-bound; T00 HOLD prevents common-table publication",
+    "runtime_binding": "PASS_STATIC: config, split, entrypoint and all directly executed data/features/metric/path/bootstrap/LightGBM/fold/scale/T05/T06 modules are SHA-bound",
+    "resource_scope": "PASS_STATIC: CPU<=6, RAM authorization<=12GiB, GPU=0, writer count one, live stage admission, fixed free-disk floor and no future reservation",
+    "artifact_lifecycle": "PASS_STATIC: only exact task-owned spool filenames are removed after consumers close; durable evidence and shared caches are never cleanup targets",
+    "run_gate": "PASS_STATIC: frozen hashes, PASS review, stage permissions, resource caps and user command are checked before LightGBM/PyArrow opens data"
+  },
+  "frozen_provenance": {
+    "config_sha256": "b98c0770c9e433f0a73cb5eb7cd4e8ca9bae2f0760ae8c7c0758fe691930cfe0",
+    "split_sha256": "76e46c3b0fcbe97354a2e08b60583b109df4f51eb461381b576f706cc2ea2925",
+    "source_split_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+    "q_labels_file_sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "q_labels_payload_sha256": "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695",
+    "u512_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "a16_metrics_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "a16_wp_mean_exact": 0.429949358224216,
+    "a18_metrics_sha256": "df85f76c4752feec3b85fd0a7dad2aa994cae1c624d7a557ee1a9a02b79e8da2",
+    "a18_wp_mean_exact": 0.430296179137308,
+    "t00_lineage_status": "HOLD"
+  },
+  "evidence": {
+    "tests_t06": "14 passed in 0.25s",
+    "tests_t05_t06": "30 passed in 1.05s",
+    "syntax_check": "research_t06.py, research_t06_runner.py, entrypoint and tests compiled; exit 0",
+    "read_only_candidate_validation": "exact split, zero U512 overlaps and frozen A16/A18 bindings validated; exit 0",
+    "u512_fail_closed_tests": ["positive gate creates a no-data transaction freeze for both layouts", "negative gate creates no U512 directory"],
+    "external_data_opened": false,
+    "fit_started": false,
+    "compare_started": false,
+    "u512_opened": false
+  },
+  "blocking_findings": [],
+  "contained_holds": [
+    "The separate r2 authorization has not yet been created in this review pass.",
+    "U512 is unavailable until the real frozen Compare256 gate is positive.",
+    "T00 has not atomically reconciled A16 versus the numerically higher A18, so T06 U512 remains development-only and cannot change docs/model_results.md."
+  ],
+  "residual_risks": [
+    "Synthetic causality tests do not establish real-data WP or runtime performance.",
+    "The 8.58GiB peak-RAM and 23.59GB spool figures are projections; each real stage must pass live admission and preserve the 75.16GB free-disk floor.",
+    "Same-step Fit target templates are legitimate frozen model state but their empirical value and future native-runtime packaging are unproven.",
+    "The bounded LightGBM helper interface is private but is included in the runtime SHA binding.",
+    "The original coordinator plan routed U512 through T07; the user's newer direct command overrides that routing only for this single frozen development transaction, not for publication or Confirm."
+  ],
+  "permissions_granted_by_review": false
+}

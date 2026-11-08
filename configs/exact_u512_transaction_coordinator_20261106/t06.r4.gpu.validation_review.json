@@ -1,0 +1,25 @@
+{
+  "schema": "alpha_connectome_t06_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "validation_level": "L1",
+  "reviewed_local": "2026-11-06T17:58:00+11:00",
+  "freeze_sha256": "e1d2b812402b1c35dd92060c4a7927434707972dbfa5ee774a52b0b4ed8d408b",
+  "evidence": {
+    "t06_unit_tests": "18 passed",
+    "python_compile": "PASS",
+    "lightgbm_cuda_smoke": "PASS; two targets; selected tree counts 6/6 through the host Docker bridge",
+    "nvforest_gpu_smoke": "PASS; two GPUForestInferenceRegressor models; float32 [16,2] output",
+    "gpu": "NVIDIA GeForce RTX 5080; UUID GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b; compute capability 12.0",
+    "runtime_image_id": "sha256:f347f081dc5cf54409543b80cbe6d44ee3475a08130891fbc600343abbaed112"
+  },
+  "not_proven": [
+    "No external project data were read under r4.",
+    "No full Fit512/Tune128 model was trained.",
+    "No Compare256 or U512 prediction or metric exists.",
+    "Peak VRAM/RAM and wall time for the full 448/463-column recipes are not measured."
+  ],
+  "run_permission_present": false,
+  "fit_started": false,
+  "compare_opened": false,
+  "u512_opened": false
+}

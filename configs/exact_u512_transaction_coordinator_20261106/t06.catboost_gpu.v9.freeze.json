@@ -1,0 +1,194 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_freeze_v1",
+  "status": "frozen",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "frozen_local": "2026-11-06T23:08:40.3731586+11:00",
+  "owner": "exact_u512_transaction_coordinator_20261106",
+  "supersedes_unreviewed_freeze": {
+    "path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v8.freeze.json",
+    "sha256": "9c724a1e5a8e2450b95b09f0d48e4f342a2f9465ba49b5d11de7f3688c8ece2d",
+    "reason": "complete the frozen description of initial and per-layout Fit preflight ledger paths"
+  },
+  "user_command": "да",
+  "scope": "GPU-only CatBoost T06 preparation with fail-closed gates and immutable stage-aware admitted/blocked fit/Tune/Compare preflight ledger. Grants no data read, fit, Tune/Compare inference, U512, Confirm, submission or Git permission.",
+  "predecessor_review": {
+    "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v7.freeze.json",
+    "freeze_sha256": "fef66b08dc02a9ccf3266f73fba0e133068aac4a604a9de758b23e7eecd654ba",
+    "review_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v7.leakage_review.json",
+    "review_sha256": "81ca3dd2f77611222bdb6d9386cbdb750fb3a1ecd9d7b41104271d03add13a9c",
+    "verdict": "BLOCK",
+    "resolved_finding": "T06-GPU-REPRO-008"
+  },
+  "config_path": "configs/research_v2_t06_prefix_retrieval_catboost_gpu_v1.toml",
+  "config_sha256": "7830cfa3a82adb708da4c9a787f49ebebca382a260fc2209356dda169a716b5f",
+  "split_path": "configs/research_v2_t06_prefix_retrieval_v1.split.json",
+  "split_sha256": "76e46c3b0fcbe97354a2e08b60583b109df4f51eb461381b576f706cc2ea2925",
+  "code_sha256": {
+    "scripts/run_t06_catboost_gpu.py": "42331511c0bbb3acf78d78356682ee9e378811bafd4382c6cf5911dab84adb75",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_t05_runner.py": "22118383a8951f0816f3278d3111a50e0adff2016cabd7e3a029ed2a8b09f2ae",
+    "src/alpha_connectome/research_t06.py": "9f4035efb007ee884ef22e025120a5d5a57a02d995f39b0c42eae9a4a2ea04c9",
+    "src/alpha_connectome/research_t06_runner.py": "e31ffcf1d87387ad08bba9a605d701398796587e1f3dc02e31e25b9d68e9bb5b",
+    "src/alpha_connectome/research_t06_catboost_gpu.py": "ceb62bb6dfdf7475a809be2cfa968ce4c35942c02da97e6b1580c67df9d3d5b3"
+  },
+  "tests_sha256": {
+    "tests/test_research_t06_catboost_gpu.py": "088042be245a4e40675de5f26f64529f69095d70cd2800bafe3cbedbc6a85c7b",
+    "tests/test_research_t06.py": "b4e53ad291d203e6ef71c5b7ecaefc794a500310ecd02ba93d97e6455f01a645",
+    "tests/test_research_t05.py": "a26960cb608b1c489a0daa5c8c2ba08e7ca25f05b154cd6adebe7ed74de3c49a",
+    "tests/test_research_lgb.py": "d5b3881771452e1503edbc8dba27bf29b41f7050fafb816f715a733302150391"
+  },
+  "policy_binding": {
+    "agents_sha256": "393ce87317e97943a98a6461b1c8b10bcc6ffbf49b358d9ffcf3ddbefc1c3c8d",
+    "plan_path": "docs/working_plans/post_a16_parallel_research_20261106.md",
+    "plan_sha256": "a26c8ef457d5debf0df0a8a578d49eb3498b4564e05b7127240d9d9ccf0be7bd",
+    "spec_path": "configs/research_v2_t00_t06.spec.json",
+    "spec_sha256": "cf1e0750bd7e9fe03fe91139ab644e5e216d80dcf04df6aa2f7e410d5958095b",
+    "queue_path": "configs/research_v2_work_conserving_queue_v3.json",
+    "queue_sha256": "8fe007417abf60ab3a51b48367f1d42be78c51065e49a733909ca15092ea3fc9",
+    "training_device": "gpu_only",
+    "research_inference_device": "gpu",
+    "cpu_fallback": false
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "pyarrow": "18.1.0",
+    "catboost": "1.2.10",
+    "catboost_binary": ".venv/Lib/site-packages/catboost/_catboost.pyd",
+    "catboost_binary_sha256": "1ee52d699651cb7fcab3810186ff6b581eceb6e575e0557bd0cafda5b2987164"
+  },
+  "device": {
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 5080",
+    "driver_version": "576.88",
+    "compute_capability": "12.0",
+    "observed_total_vram_bytes": 17094934528,
+    "training_backend": "CatBoost GPU",
+    "research_inference_backend": "CatBoost GPU formula evaluator",
+    "dtype": "float32",
+    "determinism": "non-deterministic GPU floating-point summation order; random_seed=17; one authorized attempt; reuse target checkpoints rather than retrain",
+    "nondeterminism_acceptance_required": true
+  },
+  "split": {
+    "counts": {"fit": 512, "tune": 128, "compare": 256},
+    "fit_folds": 4,
+    "fit_fold_counts": [128, 128, 128, 128],
+    "fit_folds_sha256": "900780a2620100a53317d060d5b95f9425225b0decbde9b7d619fc49f1b9b1b4",
+    "whole_sequences": true,
+    "roles_disjoint": true,
+    "u512_overlap": {"fit": 0, "tune": 0, "compare": 0},
+    "seed": 17
+  },
+  "retrieval_index": {
+    "source_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_20261106_coordinator_r3/models/retrieval",
+    "manifest_sha256": "fe6ef6026517de255ee804ff2560bcb230bcf7d6736bc10b33e38b5cd4ac7767",
+    "index_arrays_sha256": "bd18fa3eac11cb4e4378f1f61be81019b346db37e68deba3ab57b3dd87dbfca0",
+    "target_templates_sha256": "8a1cb94d48c999b42b331fe5ce96963696dbc9aa86d2294f9de8f030c22fa799",
+    "source_freeze_sha256": "9800e8eeef703af807e6cf32df670c18d431492b9b1e3cfcc80777f4a03ab697",
+    "cpu_preparation_allowed": true,
+    "cpu_model_weights_reused": false
+  },
+  "recipe": {
+    "layouts": ["X1", "X1+RETRIEVAL"],
+    "features": [448, 463],
+    "targets": ["t0", "t1"],
+    "models": "one independent CatBoostRegressor per target and layout",
+    "iterations": 300,
+    "selection": "fixed 300 trees; Tune128 is diagnostic only and cannot select tree count or recipe",
+    "loss_function": "RMSE",
+    "learning_rate": 0.05,
+    "depth": 6,
+    "grow_policy": "SymmetricTree",
+    "bootstrap_type": "No",
+    "border_count": 63,
+    "random_seed": 17,
+    "gpu_ram_part": 0.75,
+    "target_clip": [-2.0, 2.0],
+    "mask": "need_prediction",
+    "weight": "abs(clipped target) divided by Fit mean per target",
+    "one_factor_within_experiment": "candidate adds only the frozen 15-column retrieval block to matched CatBoost-GPU X1"
+  },
+  "resources": {
+    "preparation_cpu_threads": 4,
+    "candidate_raw_spool_bytes": 18870605824,
+    "candidate_quantized_payload_bytes": 4717651456,
+    "candidate_peak_scratch_bytes": 23686548992,
+    "candidate_ram_request_bytes": 25817255424,
+    "candidate_vram_request_bytes": 10509044736,
+    "tune_inference_resource_policy": "conservative reuse of maximum X1+RETRIEVAL training admission immediately before Tune model load",
+    "compare_inference_resource_policy": "conservative reuse of maximum X1+RETRIEVAL training admission before any Compare artifact or data access",
+    "inference_ram_request_bytes": 25817255424,
+    "inference_scratch_request_bytes": 23686548992,
+    "inference_vram_request_bytes": 10509044736,
+    "stage_only_lease": true,
+    "no_future_reservations": true,
+    "gpu_unavailable_action": "release CPU/RAM and return READY; no CPU fallback"
+  },
+  "validation_evidence": {
+    "training_reproducer_before_fix": "8 failed, 7 passed in 1.54s",
+    "evaluate_reproducer_before_fix": "1 failed, 15 passed in 1.45s",
+    "fit_ordering_reproducer_before_fix": "1 failed, 16 passed in 1.46s",
+    "gpu_unavailable_reproducer_before_fix": "2 failed, 17 passed in 1.58s",
+    "permission_and_inference_admission_reproducer_before_fix": "3 failed, 19 passed in 1.47s",
+    "stage_evidence_reproducer_before_fix": "3 failed, 21 passed in 1.61s",
+    "blocked_evidence_reproducer_before_fix": "5 failed, 20 passed in 1.66s",
+    "targeted_after_fix": "25 passed in 0.53s",
+    "full_command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_full_blocked_evidence_fixed_20261106 tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+    "full_result": "69 passed in 13.89s",
+    "gpu_capability_preflight": "exact frozen device/runtime identity observed; free VRAM 4127195136 bytes at probe, below training request",
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false
+  },
+  "gates": {
+    "compare_membership": "Compare256 only",
+    "positive_action": "propose one internal finalist; U512 remains closed",
+    "negative_action": "seal negative",
+    "live_resource_admission_required": true
+  },
+  "comparison_binding": {
+    "common_table_claim_allowed": false,
+    "u512_scoring_by_experiment": false,
+    "t00_status": "HOLD",
+    "development_reused": false
+  },
+  "artifact_lifecycle": {
+    "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106",
+    "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106",
+    "target_checkpoint_resume": true,
+    "stage_preflight_evidence": {
+      "fit": {
+        "stage": "fit_preflight[.resumeN].json",
+        "layout": "models/<layout>/preflight[.resumeN].json"
+      },
+      "tune": "tune_preflight[.resumeN].json",
+      "compare": "compare_preflight[.resumeN].json",
+      "binding": ["freeze_sha256", "authorization_sha256"],
+      "overwrite": false,
+      "blocked_ready_persisted_before_raise": true,
+      "gpu_unavailable_cpu_ram_telemetry": "not_collected_before_READY",
+      "fit_evidence_only_root_resume_allowed": true
+    },
+    "cleanup": "only exact task-owned raw/quantized spools after zero consumers; preserve models/manifests/histories and source retrieval index"
+  },
+  "leakage_review": {
+    "path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v9.leakage_review.json",
+    "required_verdict": "PASS",
+    "current_status": "pending_independent_review"
+  },
+  "permissions": {
+    "external_data_read": false,
+    "fit": false,
+    "tune_inference": false,
+    "compare_inference": false,
+    "u512_scoring": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false
+  },
+  "run_permission": false
+}

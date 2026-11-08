@@ -1,0 +1,158 @@
+{
+  "schema": "alpha_connectome_t06_freeze_v1",
+  "status": "frozen",
+  "experiment_id": "T06-prefix-retrieval-lgb-v1",
+  "frozen_local": "2026-11-06 Asia/Sakhalin",
+  "user_command": "Вести T06: implementation, synthetic causal/leakage tests, exact U512-clean split/recipe/comparison freeze and reviews/preflight; Fit/Meta only after separate confirmation of this frozen recipe; T06 U512 scoring forbidden.",
+  "authorization_interpretation": "This file freezes implementation, split, recipe, internal matched comparison and resources. It does not authorize external data read, fit, Meta/Compare prediction, U512, submission, commit or push.",
+  "config_sha256": "2c99c6dfbc5449ae3d443aa36d8522e114a849ae3e1f9bb1d40db20935b69b83",
+  "split_sha256": "76e46c3b0fcbe97354a2e08b60583b109df4f51eb461381b576f706cc2ea2925",
+  "code_sha256": {
+    "src/alpha_connectome/research_t06.py": "610a92b4e6b243467327c6dd5129448bf91f9e45c178ddfeeb46b1d5bd8d8908",
+    "src/alpha_connectome/research_t06_runner.py": "55abb5707c0ae56c5f9fcd85f6c9bb7520d4be1b54d96ae9a0a266b15912de21",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_t05_runner.py": "22118383a8951f0816f3278d3111a50e0adff2016cabd7e3a029ed2a8b09f2ae",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085"
+  },
+  "entrypoint_sha256": {
+    "scripts/run_t06_prefix_retrieval.py": "9908d8be98b8fb21b70567eb254d630d6b8149092f687c91dd8faee284682ae1"
+  },
+  "tests_sha256": {
+    "tests/test_research_t06.py": "e33a5d71bda62025895a6c9fdc8e659074f601fa3f65e116d023d7fbf01720da"
+  },
+  "split": {
+    "source_manifest": "configs/research_wave2_split.json",
+    "source_manifest_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+    "source_roles": ["fit", "tune", "compare"],
+    "counts": {"fit": 512, "tune": 128, "compare": 256},
+    "ordered_membership_sha256": "6b1de4988c52fd8e4c83047836b68607f8695b3b3558f47070bd50669897fdaa",
+    "fit_folds": 4,
+    "fold_counts": [128, 128, 128, 128],
+    "fit_folds_sha256": "900780a2620100a53317d060d5b95f9425225b0decbde9b7d619fc49f1b9b1b4",
+    "split_payload_sha256": "c9e394a9e73c94b77add4cb2c57464ae6d1e3dc596ae54ab55d3656c21d61ae2",
+    "whole_sequences": true,
+    "roles_disjoint": true,
+    "u512_overlap": {"fit": 0, "tune": 0, "compare": 0},
+    "confirm_excluded": true,
+    "seed": 17,
+    "fold_algorithm": "T03 q-stratified whole-sequence SHA-rank algorithm reused exactly; no membership reselection"
+  },
+  "q_distribution": {
+    "fit": [67, 50, 186, 209],
+    "tune": [13, 21, 41, 53],
+    "compare": [34, 31, 78, 113],
+    "folds": [
+      [17, 13, 46, 52],
+      [17, 12, 47, 52],
+      [17, 12, 47, 52],
+      [16, 13, 46, 53]
+    ],
+    "artifact": "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+    "artifact_sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "labels_sha256": "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695",
+    "coverage": 10607
+  },
+  "recipe": {
+    "control": "X1 LightGBM, 448 columns",
+    "candidate": "the identical X1 LightGBM plus one frozen 15-column retrieval block, 463 columns total",
+    "prefix_embedding": "raw112 mean + log1p population std on rows0..98, 224 float32 values",
+    "normalization": "fold-train mean/population std floor1e-6; z clip[-8,8]",
+    "distance": "sqrt(mean squared normalized embedding difference)",
+    "neighbors": 8,
+    "tie_break": "distance then frozen Fit-membership ordinal; seq_ix is only an identity/self-exclusion key",
+    "retrieval_features": [
+      "nearest/mean/kth neighbor distance",
+      "inverse-distance q1..q4 posterior from fold-train labels",
+      "distance to four fold-train q centroids",
+      "inverse-distance mean/std of fold-train clipped targets at the same current step for t0/t1"
+    ],
+    "fit_crossfit": "each Fit fold queries an index, normalizer, centroids and target templates from the other three folds only",
+    "tune_compare": "full Fit512 index only; query targets never enter features",
+    "warmup": "retrieval columns zero on rows0..98; row99 gets the complete allowed prefix",
+    "dtype": "float32 features/targets",
+    "target_clip": [-2.0, 2.0],
+    "target_weight": "abs(clipped target) divided by Fit mean per target",
+    "learner": "LightGBM 4.7.0 deterministic CPU; two target regressors; 300 rounds max; Tune128 earliest maximum Global WP; early stopping30",
+    "learner_parameters_source": "configs/research_v2_t06_prefix_retrieval_v1.toml#lightgbm",
+    "compare_barrier": "both layouts and target-wise tree counts sealed before Compare256 opens",
+    "one_factor_changed": "only the retrieval block differs from matched X1"
+  },
+  "internal_gates": {
+    "primary": "Compare256 mean delta versus X1 > 0 and both target deltas >= -0.001",
+    "diversity_only": "mean delta >= -0.001, both target deltas >= -0.003 and mean weighted error correlation < 0.98",
+    "positive_action": "proposal to T07/coordinator only",
+    "negative_action": "seal T06 negative",
+    "u512_action": "forbidden in T06"
+  },
+  "comparison_binding": {
+    "membership_config": "configs/universal_compare_u512.json",
+    "membership_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "control_id": "A16-ENS",
+    "control_name": "A14 + A11L-LIN",
+    "control_artifact": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+    "control_artifact_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "control_result_sha256": "72aa9bb469e5beb03157c500122a3b34773505ec0cb9a8e16dfdfc901e83cd32",
+    "control_leader_sha256": "3f8de5ce831a3094b0f45ab5ce754e158b13b39bf819f9b5ab30037797947590",
+    "control_recipe_freeze_sha256": "3e8591a6a39fbae6f1665a4c8de123d0a4fc20d2a7f22bcc96ce1d91e2389699",
+    "wp_t0": 0.42192935003564674,
+    "wp_t1": 0.4379693664127852,
+    "wp_mean_exact": 0.429949358224216,
+    "scorer": "src/alpha_connectome/metric.py:GlobalWeightedPearson",
+    "scorer_sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "mask": "need_prediction AND is_scored",
+    "dtype": "targets/predictions cast float32 before clip",
+    "clipping": [-2.0, 2.0],
+    "weight": "abs(clipped target), separate pooled global t0/t1 moments",
+    "inference": "clip(float32((1-w_k)*clip(A14_k)+w_k*clip(A11L-LIN_k)),-2,2); w=[0.5400000214576721,0.47999998927116394] frozen before U512",
+    "a18_observed_artifact": "artifacts/runs/post_a16_joint_20261106/u512/A18-ENS/metrics.json",
+    "a18_observed_artifact_sha256": "df85f76c4752feec3b85fd0a7dad2aa994cae1c624d7a557ee1a9a02b79e8da2",
+    "a18_observed_wp_mean_exact": 0.430296179137308,
+    "lineage_status": "HOLD_T00: A16 remains the sole delta-zero documented control while A18 is numerically higher; no common-table comparison claim is allowed until T00 atomically resolves/rebinds the control",
+    "common_table_claim_allowed": false,
+    "development_reused": true,
+    "u512_scoring_by_t06": false
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "cpu_threads_cap": 6,
+    "ram_bytes_cap": 12884901888,
+    "gpu_or_vram": 0,
+    "writer_slots": 1,
+    "control_scratch_spool_bytes": 22824058880,
+    "candidate_scratch_spool_bytes": 23588257280,
+    "candidate_target_template_bytes": 81920000,
+    "candidate_estimated_peak_ram_upper_bytes": 8579827745,
+    "minimum_free_disk_after_scratch_bytes": 75161927680,
+    "policy": "live work-conserving admission before every stage; no future reservation; close/release after durable checkpoint; foreign processes are telemetry, never stopped"
+  },
+  "artifact_lifecycle": {
+    "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_20261106",
+    "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_v1_20261106",
+    "shared_cache": "none",
+    "cleanup": "only manifest-listed task-owned layout spools after zero consumers; before/after free bytes and deleted path/size receipt required",
+    "retain": ["protocol/bindings", "memberships/folds/SHA", "retrieval model state", "selected LightGBM models", "predictions/moments", "metrics/reviews", "cleanup receipts"]
+  },
+  "leakage_review": {
+    "path": "configs/research_v2_t06_prefix_retrieval_v1.leakage_review.json",
+    "required_verdict": "PASS"
+  },
+  "permissions": {
+    "artifact_read_for_frozen_provenance": true,
+    "external_data_read": false,
+    "fit": false,
+    "meta_prediction": false,
+    "u512_scoring": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false,
+    "stop_foreign_processes": false
+  },
+  "run_permission": false,
+  "run_permission_source": "a later separate authorization file must bind this freeze SHA and quote the user's explicit confirmation"
+}

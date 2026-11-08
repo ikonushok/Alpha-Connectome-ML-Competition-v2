@@ -1,0 +1,89 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-08T15:37:14.3097324+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v14.freeze.json",
+  "freeze_sha256": "b60d1303730689451bb3a33cee035e2644e54f2414cad8cb686ee1573e8fdf0c",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-013",
+      "severity": "blocking",
+      "title": "Frozen policy plan changed after freeze v14",
+      "evidence": [
+        "freeze v14 binds docs/working_plans/post_a16_parallel_research_20261106.md to SHA-256 a26c8ef457d5debf0df0a8a578d49eb3498b4564e05b7127240d9d9ccf0be7bd.",
+        "The current repository file hashes to 1a24f2eff3e0dd9bc29fa79fa9d2429b861cdab5b937b35d694526d41c056c92 and is modified in the worktree.",
+        "The file timestamp is 2026-11-08T15:35:44+11:00, after freeze v14 at 2026-11-08T15:34:25.4451913+11:00.",
+        "The diff changes active run/resource policy and T06 gates, so this is not an ignorable formatting-only mismatch.",
+        "validate_run_authority compares only config, split and code SHA; therefore the stale policy binding would not be rejected automatically at authorization time. Independent review must fail closed."
+      ],
+      "required_action": "After the working plan is stable, create a new immutable freeze binding its current SHA, keep code/tests/models unchanged, and repeat independent review. Do not authorize or run v14."
+    }
+  ],
+  "resolved_findings": {
+    "T06-GPU-AUTH-012": "PASS: continuation freezes reject stage=evaluate and reject compare_inference=true authority before returning run authority.",
+    "T06-GPU-REPRO-011": "PASS: a missing completed model manifest fails before scratch creation, materialization or training.",
+    "wp_metric_mapping": "PASS: GlobalWeightedPearson.result['wp'] is exposed as wp_mean without changing scorer semantics.",
+    "empty_scratch_cleanup": "PASS: only allowlisted empty Fit scaffolding is released; files, symlinks and unrelated directories remain fail-closed."
+  },
+  "confirmed_contracts": {
+    "sha_bindings_except_plan": "Freeze, config, split, nine code files, four test files, AGENTS, spec, queue, predecessor freeze/review, source authorization, source binding, sixteen Fit artifacts and CatBoost binary match; 40 of 41 checks match.",
+    "completed_models": "X1 and X1+RETRIEVAL each have two exact SHA-bound 300-tree GPU targets; manifests bind the v11 freeze/authorization and record compare_opened=false.",
+    "source_binding": "The source binding matches the v11 freeze/authorization and records compare_opened=false, u512_opened=false and cpu_fallback=false.",
+    "split_and_u512": "Fit/Tune/Compare counts are 512/128/256, unique and pairwise disjoint; four 128-sequence folds exactly partition Fit512; U512 overlap is 0/0/0.",
+    "continuation_scope": "Existing exact artifacts may be reused; missing manifests fail before materialize; evaluate/Compare authority is rejected; U512/Confirm/submission/Git remain closed.",
+    "shared_gpu_policy": "No process-termination path was found. Foreign processes are telemetry, future_resources_reserved=false, and admission compares actual free VRAM/RAM/disk with the current stage request; CPU fallback is false."
+  },
+  "review_questions": {
+    "auth012_compare_rejected": "PASS",
+    "continuation_cannot_retrain": "PASS",
+    "all_v11_fit_artifacts_exact_sha_bound": "PASS",
+    "shared_gpu_without_monopoly": "PASS",
+    "split_u512_isolation": "PASS",
+    "frozen_policy_binding_current": "FAIL",
+    "run_permission": "NOT_GRANTED"
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v14_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "85 passed in 14.54s"
+    },
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor/source authorization/source binding/sixteen Fit artifacts/CatBoost binary",
+      "exit_code": 1,
+      "result": "41 checks; 40 match; plan mismatch expected a26c8ef457d5debf0df0a8a578d49eb3498b4564e05b7127240d9d9ccf0be7bd, actual 1a24f2eff3e0dd9bc29fa79fa9d2429b861cdab5b937b35d694526d41c056c92"
+    },
+    {
+      "command": "Repository-only split/fold/U512 membership recount",
+      "exit_code": 0,
+      "result": "roles 512/128/256 unique and pairwise disjoint; folds 128x4 exact Fit partition; U512 overlaps 0/0/0"
+    },
+    {
+      "command": "Static review of validate_run_authority, fit-artifact resume, admission and process-control paths",
+      "exit_code": 0,
+      "result": "Compare/evaluate rejected for continuation; no-retrain fail-before-materialize; no process termination; actual-free-resource admission; no future reservation or CPU fallback"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "models_or_existing_evidence_modified": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository/model provenance plus frozen synthetic tests; no new empirical inference evidence"
+  },
+  "residual_risks": [
+    "Freeze v14 is stale because its active policy plan SHA no longer matches; it must not be authorized.",
+    "The continuation command still uses nominal fit=true authority even though point-of-use guards forbid retraining; a dedicated resume-Tune authority would make the vocabulary narrower but is not the current blocker.",
+    "CatBoost GPU nondeterminism remains frozen; no retrain is allowed.",
+    "External data was not reread and Tune inference was not run by this review."
+  ],
+  "next_gate": "Bind the stable current plan SHA in a new freeze, preserve the already verified code/tests/checkpoints and closed Compare/U512 scope, then repeat independent review. This BLOCK grants no run permission."
+}

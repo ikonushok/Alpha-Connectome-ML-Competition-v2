@@ -1,0 +1,104 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-07T08:10:35.0857297+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v10.freeze.json",
+  "freeze_sha256": "184cd4b30e826a8611fc65a1faaf128c35a72bca2a2acb988b760346adff06ce",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-010",
+      "severity": "blocking",
+      "title": "Evidence-only Fit resume still follows symbolic links",
+      "evidence": [
+        "The v9 required action explicitly required rejecting directories and symlinks before binding creation.",
+        "_valid_fit_preflight_ledger rejects non-files with child.is_file(), but pathlib.Path.is_file() follows symbolic links and returns true when the link target is a regular file.",
+        "The helper has no child.is_symlink() or equivalent no-follow check before _read_json opens the evidence path, so a correctly named link to SHA-bound JSON can be accepted and its target can change outside the ledger directory after validation.",
+        "The repository regression tests cover stale SHA, schema/stage/layout, admitted state, blockers, CPU fallback, malformed name and empty root, but do not cover a symbolic-link entry.",
+        "A live Windows symlink probe was attempted but the current account lacks SeCreateSymbolicLinkPrivilege (WinError 1314); this does not remove the statically observable no-follow gap."
+      ],
+      "required_action": "Reject child.is_symlink() before child.is_file() and before JSON parsing, add a synthetic no-follow regression test that does not depend on host symlink privilege (or a privilege-gated real-link test plus a deterministic mocked path-status test), then create a new immutable freeze and repeat independent review."
+    }
+  ],
+  "resolved_findings": {
+    "T06-GPU-REPRO-001": "PASS: exact frozen GPU/runtime identity remains fail-closed.",
+    "T06-GPU-REPRO-002": "PASS: environment mismatch is rejected before protected fit/evaluate/model I/O.",
+    "T06-GPU-REPRO-003": "PASS: maximum candidate-layout admission remains the first Fit action.",
+    "T06-GPU-REPRO-004": "PASS: unavailable GPU normalizes to READY without CPU fallback or CPU/RAM acquisition.",
+    "T06-GPU-AUTH-005": "PASS: Fit authority requires data_read, fit and tune_inference and blocks excess protected permissions.",
+    "T06-GPU-REPRO-006": "PASS: maximum-layout admission repeats before Tune model load and Compare artifact/data access.",
+    "T06-GPU-REPRO-007": "PASS: stage-aware admitted/blocked preflight evidence is append-only and SHA-bound.",
+    "T06-GPU-REPRO-008": "PASS: initial Fit and blocked Fit/Tune/Compare attempts persist evidence before re-raise.",
+    "T06-GPU-REPRO-009": "PASS for empty, stale SHA, malformed/gapped/unrelated filenames, invalid schema/stage/layout/dicts, admitted/non-blocked records, empty blockers and CPU fallback; exact contiguous current-SHA blocked ledger is accepted. No-follow handling remains blocked separately as REPRO-010."
+  },
+  "confirmed_contracts": {
+    "sha_bindings": "Freeze, config, split, nine code files, four test files, AGENTS, plan, spec, queue, predecessor freeze/review, three retrieval artifacts, retrieval source freeze/authorization and CatBoost binary match: 28 checks, zero mismatches.",
+    "split": "Fit512, Tune128 and Compare256 are unique pairwise-disjoint whole-sequence roles; four 128-sequence folds exactly partition Fit512.",
+    "u512": "Exact U512 contains 512 sequences and has zero overlap with Fit, Tune or Compare; scoring remains closed.",
+    "retrieval_and_causality": "Frozen retrieval artifacts match SHA; synthetic tests cover prefix rows 0..98, self-exclusion and whole-sequence cross-fit target isolation.",
+    "fixed_gpu_recipe": "Config and implementation retain CatBoost 1.2.10 GPU device 0, fixed 300 trees, GPU prediction and no CPU fallback; live identity matched the freeze.",
+    "closed_gates": "Freeze and config keep data read, fit, Tune/Compare, U512/Confirm, submission and Git permissions false; run_permission is false."
+  },
+  "review_questions": {
+    "prior_findings_001_through_008_resolved": "PASS",
+    "repro009_content_and_filename_validation": "PASS",
+    "empty_stale_malformed_gapped_unrelated_nonblocked_rejection": "PASS",
+    "exact_current_sha_contiguous_ledger_acceptance": "PASS",
+    "symlink_rejection": "FAIL_STATIC_NO_FOLLOW_GAP",
+    "sha_split_retrieval_causality": "PASS",
+    "fixed_recipe_gpu_only_and_u512_closed": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v10_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "80 passed in 13.91s"
+    },
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor/retrieval/source-freeze/source-authorization/CatBoost binary",
+      "exit_code": 0,
+      "result": "28 checks, zero mismatches; freeze SHA-256 184cd4b30e826a8611fc65a1faaf128c35a72bca2a2acb988b760346adff06ce"
+    },
+    {
+      "command": "Repository-only split/fold/U512 membership recount",
+      "exit_code": 0,
+      "result": "roles 512/128/256 unique and pairwise disjoint; folds 128x4 exact Fit partition; U512 overlaps 0/0/0"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B scripts/run_t06_catboost_gpu.py gpu-preflight",
+      "exit_code": 0,
+      "result": "RTX 5080 device 0, driver 576.88, compute 12.0, 17094934528 total VRAM bytes, Python/NumPy/PyArrow/CatBoost/dtype and CatBoost binary SHA all matched freeze; free VRAM was 16391340032 bytes at this transient probe"
+    },
+    {
+      "command": "Corrected repository-local ephemeral evidence-ledger attack matrix",
+      "exit_code": 0,
+      "result": "empty/stale/malformed/gapped/unrelated/nonblocked/bad-dict=false; exact valid contiguous ledger=true; symlink creation unavailable with WinError 1314"
+    },
+    {
+      "command": "Two preliminary ephemeral probe attempts",
+      "exit_code": 1,
+      "result": "first lacked PYTHONPATH; second used an inaccessible sandbox temp root. Both were probe-environment failures and produced no contract conclusion or durable files."
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository evidence, SHA/membership recount, live GPU identity and synthetic contract tests; no empirical experiment evidence"
+  },
+  "residual_risks": [
+    "CatBoost GPU numerical nondeterminism remains an explicitly accepted protocol risk.",
+    "Real fit/inference memory use, training, checkpoint resume and end-to-end scoring remain untested because run permission is absent.",
+    "External source data was not reread; retrieval provenance is limited to frozen repository artifact hashes.",
+    "Live resource availability is transient and does not replace stage-time admission.",
+    "Concurrent ledger writers and TOCTOU replacement were not stress-tested; exclusive binding creation alone does not provide a no-follow guarantee."
+  ],
+  "next_gate": "Add explicit symbolic-link rejection and deterministic regression coverage, create a new immutable freeze and repeat independent review. This BLOCK grants no data, fit, inference, scoring or Git permission."
+}

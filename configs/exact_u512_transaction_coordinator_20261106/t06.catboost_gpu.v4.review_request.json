@@ -1,0 +1,23 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v4.freeze.json",
+  "freeze_sha256": "838644eec4eb918253fe2a4209a81e134e116f673b389a911ea2161a7adbd9c6",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v4.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify T06-GPU-REPRO-001, 002 and 003 are resolved.",
+    "Verify maximum-layout live CPU/RAM/disk/VRAM admission is the first fit-stage action before binding hashes, filesystem mutation, dataset store or retrieval index access.",
+    "Verify frozen environment enforcement for admission, fit, evaluate and model loading.",
+    "Reconfirm SHA bindings, split/U512 isolation, retrieval cross-fit causality, fixed recipe, GPU-only paths and closed permissions."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_verify_freeze_sha_before_review": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_research_inference": true,
+    "must_not_grant_run_permission": true
+  }
+}

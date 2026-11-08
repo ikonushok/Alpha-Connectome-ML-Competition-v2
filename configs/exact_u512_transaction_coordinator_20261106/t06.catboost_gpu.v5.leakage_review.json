@@ -1,0 +1,123 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-06T19:47:51.8603942+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v5.freeze.json",
+  "freeze_sha256": "7faa3ff1b433399afec2bad147000a9f340f2f097ccec5d9b087da1f7fcb4488",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-AUTH-005",
+      "severity": "blocking",
+      "title": "Fit authorization implicitly opens Tune inference without tune_inference permission",
+      "evidence": [
+        "validate_run_authority requires only data_read and fit when stage=fit; tune_inference is not required.",
+        "fit_stage unconditionally loads both fitted GPU model pairs and calls _score_role(..., 'tune') for both layouts before sealing fit.",
+        "The frozen config and freeze keep tune_inference=false and distinguish it from fit permission, so a future fit-only authorization would execute an inference stage outside its granted scope.",
+        "Tune is diagnostic-only, but diagnostic status does not waive the explicit inference permission gate."
+      ],
+      "required_action": "Separate fit from Tune inference, or require an explicit tune_inference=true authorization bound to the same freeze before any Tune model loading/prediction. Preserve Compare and U512 closure, add a synthetic authorization-path regression test, then create a new freeze and repeat independent review."
+    },
+    {
+      "id": "T06-GPU-REPRO-006",
+      "severity": "blocking",
+      "title": "Evaluate/Tune GPU inference has no frozen live resource admission despite the every-stage resource contract",
+      "evidence": [
+        "The frozen config says live CPU/RAM/disk/GPU/VRAM admission is required before every stage, and the freeze sets live_resource_admission_required=true.",
+        "evaluate_stage calls only _check_frozen_environment, which compares total VRAM and runtime identity but does not inspect free VRAM, RAM or disk and never calls live_resources.",
+        "A synthetic evaluate probe with exact frozen identity and memory_free_bytes=0 reached the fit_seal artifact-read sentinel; live_resources_calls remained empty.",
+        "No numeric inference RAM/disk/VRAM request is frozen, so a meaningful fail-closed inference admission cannot currently be reproduced from the protocol."
+      ],
+      "required_action": "Freeze explicit Tune/Compare inference resource requests and run a fail-closed live admission before Tune or Compare artifact/data/model access. GPU/resource unavailability must return a stable READY status with no CPU fallback. Add synthetic low-resource ordering tests, then repeat independent review."
+    }
+  ],
+  "resolved_prior_findings": {
+    "T06-GPU-REPRO-001": "PASS: all 11 frozen GPU/runtime identity fields are compared fail-closed.",
+    "T06-GPU-REPRO-002": "PASS: environment mismatch is rejected before fit/evaluate/model protected I/O.",
+    "T06-GPU-REPRO-003": "PASS: fit_stage begins with maximum-layout admission before binding, filesystem, dataset or retrieval access.",
+    "T06-GPU-REPRO-004": "PASS: RuntimeError, subprocess failure and missing nvidia-smi are normalized to READY_GPU_STAGE_BLOCKED:gpu_unavailable before live CPU/RAM acquisition or I/O."
+  },
+  "confirmed_contracts": {
+    "sha_bindings": "Freeze, config, split, nine code files, four test files, AGENTS, plan, spec, queue, predecessor freeze/review and three retrieval artifacts match their frozen SHA-256 values (25 checks, zero mismatches).",
+    "split": "Fit512, Tune128 and Compare256 are pairwise disjoint whole-sequence roles; four 128-sequence folds exactly partition Fit512.",
+    "u512": "Exact ordered U512 has zero overlap with Fit, Tune and Compare; U512 permissions and execution paths remain closed.",
+    "retrieval_provenance": "The sealed retrieval index contains 512 unique seq_ix values in exact Fit512 order and all three retrieval artifacts match their frozen SHA-256 values.",
+    "cross_fit_and_causality": "Existing synthetic tests verify prefix rows 0..98 only, self-exclusion, whole-sequence four-fold cross-fit and held-fold target exclusion.",
+    "fixed_recipe": "Both targets and layouts use fixed 300-tree CatBoost GPU models; Tune cannot select the recipe or tree count.",
+    "gpu_only": "Fit requests task_type=GPU/devices=0 and prediction requests task_type=GPU; no CPU training or research-inference fallback was found.",
+    "environment_and_fit_admission": "Exact environment binding and pre-I/O maximum-layout fit admission are present; unavailable GPU capability is normalized to READY before live CPU/RAM acquisition.",
+    "closed_high_risk_gates": "Compare, U512, Confirm, submission and Git permissions remain false; run_permission is false."
+  },
+  "review_questions": {
+    "prior_findings_001_through_004_resolved": "PASS",
+    "gpu_unavailable_ready_before_cpu_ram_or_io": "PASS",
+    "maximum_layout_fit_admission_first": "PASS",
+    "exact_environment_fit_evaluate_model_load": "PASS",
+    "fit_does_not_open_tune_without_permission": "FAIL",
+    "live_resource_admission_before_every_inference_stage": "FAIL",
+    "sha_split_retrieval_causality": "PASS",
+    "fixed_recipe_gpu_only_and_u512_closed": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v5_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "63 passed in 14.47s"
+    },
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor and retrieval artifacts",
+      "exit_code": 0,
+      "result": "25 checks, zero mismatches; freeze SHA-256 7faa3ff1b433399afec2bad147000a9f340f2f097ccec5d9b087da1f7fcb4488"
+    },
+    {
+      "command": "Repository-only split/fold/U512/retrieval membership recount",
+      "exit_code": 0,
+      "result": "roles 512/128/256; folds 128x4 exact Fit partition; all U512 overlaps zero; retrieval order exact unique Fit512"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B scripts/run_t06_catboost_gpu.py gpu-preflight",
+      "exit_code": 0,
+      "result": "live identity matched freeze; RTX 5080 free VRAM 16436428800 bytes at this transient probe"
+    },
+    {
+      "command": "Synthetic capability-failure probe for RuntimeError, CalledProcessError and FileNotFoundError before live_resources",
+      "exit_code": 0,
+      "result": "all three returned READY_GPU_STAGE_BLOCKED:gpu_unavailable; CPU/RAM sentinel was not touched"
+    },
+    {
+      "command": "Synthetic frozen-environment mismatch probe across all 11 bound fields",
+      "exit_code": 0,
+      "result": "all 11 fields were independently detected as mismatches"
+    },
+    {
+      "command": "Synthetic evaluate_stage probe with exact identity, memory_free_bytes=0, artifact-read sentinel and live_resources counter",
+      "exit_code": 0,
+      "result": "artifact I/O sentinel reached; live_resources_calls=[]; proves missing inference resource admission"
+    },
+    {
+      "command": "Initial repository-only membership recount using a nonexistent split.memberships key",
+      "exit_code": 1,
+      "result": "invalid harness KeyError; corrected recount used the frozen source_manifest and passed"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository evidence plus synthetic contract tests; no empirical experiment evidence"
+  },
+  "residual_risks": [
+    "CatBoost GPU numerical nondeterminism remains an explicitly accepted protocol risk.",
+    "Real fit/inference memory use, GPU training, checkpoint resume and end-to-end scoring remain untested because run permission is absent.",
+    "Retrieval provenance is hash-bound, but the external source dataset was not reread during this review.",
+    "Live resource availability is transient; the successful capability probe does not replace stage-time admission."
+  ],
+  "next_gate": "Split fit from Tune authorization and freeze/enforce live Tune/Compare inference resource admission before any I/O. Add focused synthetic permission and low-resource ordering tests, create a new immutable freeze SHA-256, and request independent review again. This BLOCK grants no authorization or run permission."
+}

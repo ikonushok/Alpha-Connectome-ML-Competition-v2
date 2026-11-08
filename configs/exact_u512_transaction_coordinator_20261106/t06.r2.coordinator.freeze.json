@@ -1,0 +1,147 @@
+{
+  "schema": "alpha_connectome_t06_freeze_v1",
+  "status": "frozen",
+  "experiment_id": "T06-prefix-retrieval-lgb-v1",
+  "frozen_local": "2026-11-06 Asia/Sakhalin",
+  "owner": "exact_u512_transaction_coordinator_20261106",
+  "user_command": "что не понятного в го? начинай работу",
+  "scope": "Run only the current T06 Fit512/Tune128/Compare256 internal pilot. U512 remains owned by the separate coordinator transaction and is disabled in this freeze.",
+  "predecessor": {
+    "path": "configs/research_v2_t06_prefix_retrieval_v1.freeze.json",
+    "sha256": "41535711e9d72e1d65155a110081d66453219ee5abb52c2925d8bcea78fc5ee6",
+    "status": "superseded_for_execution_after_config_and_source_drift"
+  },
+  "config_path": "configs/research_v2_t06_prefix_retrieval_v1.toml",
+  "config_sha256": "b98c0770c9e433f0a73cb5eb7cd4e8ca9bae2f0760ae8c7c0758fe691930cfe0",
+  "split_path": "configs/research_v2_t06_prefix_retrieval_v1.split.json",
+  "split_sha256": "76e46c3b0fcbe97354a2e08b60583b109df4f51eb461381b576f706cc2ea2925",
+  "code_sha256": {
+    "scripts/run_t06_prefix_retrieval.py": "9908d8be98b8fb21b70567eb254d630d6b8149092f687c91dd8faee284682ae1",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_q_gate_v2.py": "87e62d0a273003710ecd46bc561a62cdae32b32a84446d2f228384008609d352",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_t05_runner.py": "22118383a8951f0816f3278d3111a50e0adff2016cabd7e3a029ed2a8b09f2ae",
+    "src/alpha_connectome/research_t06.py": "b978ef335630daf81468ccf63ccce7639d1f0f49a66c70621123cf36cef9dd0c",
+    "src/alpha_connectome/research_t06_runner.py": "56da2f4a2f82ad79a8e8eff8c3415884eddf6759ac6925d26192da59970fb231"
+  },
+  "tests_sha256": {
+    "tests/test_research_t06.py": "6f22af19a079f2dc3bbccb01f32f211c66bb6af8c81d99eac8335b6305163ea5",
+    "tests/test_research_t05.py": "ba3291d67c4908dd242dec9deec203e95701967369adddc01331802e95870bfa",
+    "tests/test_research_lgb.py": "d5b3881771452e1503edbc8dba27bf29b41f7050fafb816f715a733302150391"
+  },
+  "split": {
+    "source": "configs/research_wave2_split.json",
+    "roles": {
+      "fit": 512,
+      "tune": 128,
+      "compare": 256
+    },
+    "fit_folds": 4,
+    "fit_fold_counts": [128, 128, 128, 128],
+    "whole_sequences": true,
+    "roles_disjoint": true,
+    "u512_overlap": {
+      "fit": 0,
+      "tune": 0,
+      "compare": 0
+    },
+    "confirm_excluded": true,
+    "seed": 17
+  },
+  "recipe": {
+    "control": "X1 LightGBM, 448 columns",
+    "candidate": "the identical X1 LightGBM plus one frozen 15-column retrieval block, 463 columns total",
+    "prefix": "raw112 rows0..98 only",
+    "fit_crossfit": "four whole-sequence folds; held fold queries an index, normalizer, q centroids and target templates from the other three folds only",
+    "tune_compare": "full Fit512 index only",
+    "learner": "LightGBM 4.7.0 deterministic CPU; two targets; Tune128 earliest maximum Global WP; maximum 300 rounds; early stopping 30",
+    "one_factor_changed": "only the retrieval block differs from matched X1",
+    "dtype": "float32",
+    "target_clip": [-2.0, 2.0],
+    "mask": "need_prediction",
+    "weight": "abs(clipped target) divided by Fit mean per target"
+  },
+  "internal_gates": {
+    "primary": "Compare256 mean delta versus X1 > 0 and both target deltas >= -0.001",
+    "diversity_only": "mean delta >= -0.001, both target deltas >= -0.003 and mean weighted error correlation < 0.98",
+    "positive_action": "propose exactly one T06 candidate to the separate coordinator",
+    "negative_action": "seal T06 negative",
+    "u512_action": "forbidden by this freeze and authorization"
+  },
+  "comparison_binding": {
+    "membership_config": "configs/universal_compare_u512.json",
+    "membership_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "control_id": "A16-ENS",
+    "control_name": "A14 + A11L-LIN",
+    "control_artifact": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+    "control_artifact_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "control_result_sha256": "72aa9bb469e5beb03157c500122a3b34773505ec0cb9a8e16dfdfc901e83cd32",
+    "control_leader_sha256": "3f8de5ce831a3094b0f45ab5ce754e158b13b39bf819f9b5ab30037797947590",
+    "control_recipe_freeze_sha256": "3e8591a6a39fbae6f1665a4c8de123d0a4fc20d2a7f22bcc96ce1d91e2389699",
+    "wp_t0": 0.42192935003564674,
+    "wp_t1": 0.4379693664127852,
+    "wp_mean_exact": 0.429949358224216,
+    "scorer": "src/alpha_connectome/metric.py:GlobalWeightedPearson",
+    "scorer_sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "mask": "need_prediction",
+    "dtype": "targets and predictions cast float32 before clipping",
+    "clipping": [-2.0, 2.0],
+    "weight": "abs(clipped target), separate pooled global t0/t1 moments",
+    "inference": "current and past rows only; all 20000 rows update state; reset at seq_ix boundary",
+    "a18_observed_artifact_sha256": "df85f76c4752feec3b85fd0a7dad2aa994cae1c624d7a557ee1a9a02b79e8da2",
+    "a18_observed_wp_mean_exact": 0.430296179137308,
+    "lineage_status": "HOLD_T00: A16 is documented delta-zero control while A18 is numerically higher; no common-table claim or publication is allowed",
+    "common_table_claim_allowed": false,
+    "u512_scoring_by_t06": false,
+    "development_reused": true
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "cpu_threads_cap": 6,
+    "ram_bytes_cap": 12884901888,
+    "gpu_or_vram": 0,
+    "minimum_free_disk_after_stage_bytes": 75161927680,
+    "control_scratch_spool_bytes": 22824058880,
+    "candidate_scratch_spool_bytes": 23588257280,
+    "stage_only_lease": true,
+    "no_future_reservations": true,
+    "release_after_durable_checkpoint": true
+  },
+  "artifact_lifecycle": {
+    "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_20261106",
+    "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_v1_20261106",
+    "cleanup": "only explicit task-owned layout spools after zero consumers; record before/after free bytes and deleted path sizes",
+    "durable_evidence_protected": true,
+    "shared_cache": "none"
+  },
+  "validation_evidence": {
+    "command": ".venv/Scripts/python.exe -B -m pytest tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+    "result": "39 passed in 16.68s",
+    "external_data_read": false,
+    "fit_started": false
+  },
+  "leakage_review": {
+    "path": "configs/exact_u512_transaction_coordinator_20261106/t06.r2.coordinator.leakage_review.json",
+    "required_verdict": "PASS"
+  },
+  "permissions": {
+    "external_data_read": false,
+    "fit": false,
+    "meta_prediction": false,
+    "u512_scoring": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false
+  },
+  "run_permission": false
+}

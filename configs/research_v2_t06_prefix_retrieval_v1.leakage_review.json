@@ -1,0 +1,78 @@
+{
+  "schema": "alpha_connectome_t06_leakage_review_v1",
+  "reviewed_local": "2026-11-06 Asia/Sakhalin",
+  "role": "agents/leakage_reproducibility_reviewer.md",
+  "freeze_path": "configs/research_v2_t06_prefix_retrieval_v1.freeze.json",
+  "freeze_sha256": "41535711e9d72e1d65155a110081d66453219ee5abb52c2925d8bcea78fc5ee6",
+  "verdict": "PASS",
+  "review_scope": "frozen T06 implementation, exact Fit512/Tune128/Compare256 split, four Fit cross-fit folds, recipe, comparison binding and synthetic evidence; no real-data fit or prediction claim",
+  "experiment_gate": "HOLD until a separate user confirmation and authorization bind this exact freeze; common U512-table comparability also remains HOLD_T00",
+  "nearest_action": "After live preflight, create a stage-specific authorization quoting the user's explicit confirmation of freeze 41535711...fc5ee6; run only Fit and internal Compare256. Do not open U512.",
+  "checked_contracts": {
+    "seq_ix_key_only": "PASS_STATIC: seq_ix selects memberships/folds and rejects self-query; exact distance ties preserve frozen membership ordinal, never numeric seq_ix ordering or proximity",
+    "whole_sequence_roles": "PASS_STATIC: exact frozen wave2 Fit512/Tune128/Compare256 roles are pairwise disjoint whole-sequence lists",
+    "fit_cross_folds": "PASS_STATIC: four exact 128-sequence q-stratified folds partition Fit512 once; fold SHA 900780a2...b1b4",
+    "u512_disjointness": "PASS_STATIC: Fit/Tune/Compare overlap counts with exact ordered U512 are all zero",
+    "prefix_causality": "PASS_SYNTHETIC: embedding and all retrieval columns are invariant to every query row from step99 onward",
+    "arbitrary_cut_causality": "PASS_SYNTHETIC: full X1+retrieval output before an arbitrary future perturbation cut is bit-exact",
+    "warmup": "PASS_SYNTHETIC: rows0..98 retrieval columns are zero; row99 receives the complete rows0..98 prefix and current-step Fit template",
+    "state_reset": "PASS_SYNTHETIC: each sequence constructs a fresh X1 stream and independent prefix query; repeated query is bit-exact",
+    "self_exclusion": "PASS_SYNTHETIC: query presence in its own retrieval index is rejected",
+    "fold_train_only_normalization": "PASS_STATIC: every held Fit fold constructs its mean/std and q centroids only from the other three folds",
+    "fold_train_only_targets": "PASS_SYNTHETIC: changing all held-fold targets leaves that fold's retrieval features bit-exact while changing other folds that legitimately train on it",
+    "query_target_exclusion": "PASS_STATIC: query API accepts raw112 plus identity key only; q posterior and target templates use index-side Fit labels/targets",
+    "tune_compare_exclusion": "PASS_STATIC: Tune/Compare always query the full Fit512 index; their labels are used only by LightGBM selection/scoring, never retrieval construction",
+    "feature_order": "PASS_STATIC: X1 uses canonical FEATURE_NAMES; the candidate appends one unique frozen 15-column block",
+    "fit_only_tree_learning": "PASS_STATIC: LightGBM Fit Dataset owns bins/splits; Tune references Fit bins; Compare is inaccessible until fit_seal",
+    "metric": "PASS_STATIC: canonical GlobalWeightedPearson, need_prediction for internal train roles, float32 clip[-2,2], abs(clipped target), pooled t0/t1 moments",
+    "comparison_binding": "PASS_WITH_HOLD: exact A16 artifact/metric/result/leader/recipe/scorer/mask/dtype/clipping/inference are SHA-bound; A18 is recorded as numerically higher but not silently promoted",
+    "u512_scope": "PASS_STATIC: runner exposes no U512/Confirm command; authority rejects any authorization enabling U512/Confirm",
+    "resource_scope": "PASS_STATIC: CPU<=6, RAM<=12GiB, GPU=0, stage-specific live telemetry and no future reservation",
+    "scratch_lifecycle": "PASS_STATIC: only explicit T06 layout files may be deleted after zero consumers; before/after disk receipts are durable; no glob/ancestor/shared deletion path exists",
+    "run_gate": "PASS_STATIC: final freeze SHA, PASS review, exact split, per-stage authorization and explicit user command are checked before LightGBM/PyArrow data open"
+  },
+  "frozen_provenance": {
+    "split_sha256": "76e46c3b0fcbe97354a2e08b60583b109df4f51eb461381b576f706cc2ea2925",
+    "source_split_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+    "q_labels_file_sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "q_labels_payload_sha256": "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695",
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "a16_metrics_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "a16_wp_mean_exact": 0.429949358224216,
+    "a18_metrics_sha256": "df85f76c4752feec3b85fd0a7dad2aa994cae1c624d7a557ee1a9a02b79e8da2",
+    "a18_wp_mean_exact": 0.430296179137308,
+    "t00_lineage_status": "HOLD"
+  },
+  "evidence": {
+    "freeze_binding_audit": "11 bindings checked, 0 mismatches",
+    "tests_t06_t05": "28 passed in 1.03s",
+    "tests_shared_lightgbm_subset": "5 passed, 4 deselected in 1.26s",
+    "git_diff_check": "exit 0",
+    "forbidden_u512_entrypoint_search": "no matches",
+    "external_data_opened": false,
+    "fit_started": false,
+    "meta_prediction_started": false,
+    "u512_opened": false,
+    "artifact_read_scope": [
+      "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+      "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+      "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/result.json",
+      "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/meta/leader.json",
+      "artifacts/runs/post_a16_joint_20261106/u512/A18-ENS/metrics.json"
+    ]
+  },
+  "blocking_findings": [],
+  "contained_holds": [
+    "No Fit/Meta run permission exists yet.",
+    "A18/A16 atomic control decision is unresolved in T00, so no T06 result may enter or claim comparability with the common U512 table.",
+    "U512 scoring is outside T06 under all outcomes."
+  ],
+  "residual_risks": [
+    "Synthetic causality does not prove the real distribution or achieved WP.",
+    "The 8.58GB peak-RAM and 23.59GB spool figures are conservative projections, not measured real-fit peaks.",
+    "Python X1/retrieval latency has not been measured on a real 20000-row sequence.",
+    "Time-aligned target templates are explicitly allowed Fit-derived model state, but their usefulness and future native-runtime packaging remain unproven.",
+    "Private bounded-LightGBM helper APIs are SHA-bound integration dependencies."
+  ],
+  "permissions_granted_by_review": false
+}

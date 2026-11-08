@@ -1,0 +1,98 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-08T15:54:12.2973784+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v17.freeze.json",
+  "freeze_sha256": "efaf64e4ac9d68fe0eb304a84ff68b5b98a832644fbf4a18752d7aab7e950799",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-015",
+      "severity": "blocking",
+      "title": "Compare continuation rejects the exact v16 fit seal that v17 freezes",
+      "evidence": [
+        "Freeze v17 binds artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/fit_seal.json at SHA-256 3a3c3864fd965648c9537cd2cb45e801fa4a76aca4f4c050d6396caa8a8fbe04.",
+        "That immutable seal records freeze_sha256 9a38354b4bb0d1134e34bfbb86e5485ab424b1db443ba3e8febf9cb3d63d2076 (v16), as expected for the completed Tune stage.",
+        "evaluate_stage requires seal.freeze_sha256 == authority.freeze_sha256. Under v17 the authority SHA is efaf64e4ac9d68fe0eb304a84ff68b5b98a832644fbf4a18752d7aab7e950799, so the exact frozen seal is rejected before Compare data/model access.",
+        "The artifact SHA binding does not currently provide a code path that accepts the predecessor seal while verifying its exact v16 freeze and v17-bound SHA."
+      ],
+      "required_action": "Before another Compare freeze, make evaluate_stage accept either a current seal or an explicitly frozen predecessor seal only when the seal file SHA, predecessor freeze SHA, status, GPU devices and closed Compare/U512 flags all match the continuation contract. Add a focused synthetic test proving stale/unbound seals remain rejected and the exact bound predecessor seal is accepted."
+    },
+    {
+      "id": "T06-GPU-REPRO-016",
+      "severity": "blocking",
+      "title": "Active policy plan changed after the v17 freeze",
+      "evidence": [
+        "Freeze v17 binds plan SHA-256 31b4a2c9c7bcd13ca4d6d17e1a52ef5cb79e8caf37bf7ba2648068b02e00ac6d.",
+        "The current plan SHA-256 during independent review is 8ccbce17657fa565d3ca22ab160dc0ea8b27b96b9cc988ec88a4106c0dbb0a38.",
+        "The plan is the active run/resource policy binding, so this mismatch cannot be ignored even though code, recipe, models and Tune evidence remain unchanged."
+      ],
+      "required_action": "After the plan writer stabilizes, create a new immutable Compare-only freeze bound to the current plan SHA and repeat independent review."
+    }
+  ],
+  "confirmed_contracts": {
+    "tests": "PASS: 85 frozen synthetic/regression tests passed.",
+    "compare_only_authority": "PASS statically: Compare continuation requires stage=evaluate, data_read=true and compare_inference=true while fit/tune_inference must be false; U512/Confirm/submission/Git remain prohibited.",
+    "no_retrain": "PASS: the continuation contract remains retraining_allowed=false and missing completed manifests fail before scratch/materialize/training.",
+    "fit_and_tune_provenance": "PASS: all 16 v11 Fit artifacts, source authorization/binding, v16 Tune diagnostic and v16 fit seal match their frozen SHA-256 values.",
+    "checkpoint_shape": "PASS: X1 and X1+RETRIEVAL each contain two GPU checkpoints with tree_counts [300,300], exact v11 freeze/authorization provenance and compare_opened=false.",
+    "tune_evidence": "PASS: diagnostic_not_selection; control WP mean 0.39560421948601565, candidate 0.39759676264259775, mean delta +0.0019925431565821, t0 +0.00467573306649883, t1 -0.0006906467533347.",
+    "primary_gate_definition": "PASS: config and evaluate_stage freeze Compare256 primary gate as mean delta > 0 and each target delta >= -0.001; the code computes pooled Global WP for both matched layouts before applying it.",
+    "split_and_u512": "PASS from frozen evidence and prior reviewed provenance: Fit512/Tune128/Compare256 whole-sequence roles, four 128-sequence Fit folds and U512 overlap 0/0/0; U512 remains closed.",
+    "shared_gpu_policy": "PASS statically: foreign processes are telemetry, no termination or future reservation is present, actual free resources control admission and CPU fallback is false.",
+    "closed_freeze": "PASS: run_permission and every execution/Git permission in v17 are false; this review does not authorize Compare."
+  },
+  "sha_verification": {
+    "checks": 44,
+    "matched": 43,
+    "mismatched": 1,
+    "mismatch": {
+      "path": "docs/working_plans/post_a16_parallel_research_20261106.md",
+      "expected": "31b4a2c9c7bcd13ca4d6d17e1a52ef5cb79e8caf37bf7ba2648068b02e00ac6d",
+      "actual": "8ccbce17657fa565d3ca22ab160dc0ea8b27b96b9cc988ec88a4106c0dbb0a38"
+    }
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v17_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "85 passed in 14.61s"
+    },
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor/source authorization/binding/16 Fit artifacts/Tune diagnostic/fit seal/CatBoost binary",
+      "exit_code": 1,
+      "result": "44 checks: 43 matched, active plan mismatch only"
+    },
+    {
+      "command": "Read-only inspection of evaluate_stage and exact frozen fit_seal.json",
+      "exit_code": 0,
+      "result": "fit seal is correctly bound to v16 SHA 9a38354b...d2076, while evaluate_stage requires current authority SHA v17 efaf64e4...50799; Compare would fail before protected data access"
+    },
+    {
+      "command": "Read-only model manifest and Tune diagnostic inspection",
+      "exit_code": 0,
+      "result": "four 300-tree GPU checkpoints remain exact; Tune diagnostic and gate inputs match the freeze"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "models_or_existing_evidence_modified": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository and exact artifact provenance plus frozen synthetic tests; no Compare inference evidence"
+  },
+  "residual_risks": [
+    "Compare256 remains unexecuted; no primary-gate outcome exists.",
+    "Live RAM/VRAM/disk availability is transient and must be measured at the authorized stage without stopping foreign processes.",
+    "CatBoost GPU numerical nondeterminism remains an accepted property of the already completed checkpoints.",
+    "The active plan has changed repeatedly during recent reviews and must be stable at the next freeze/review boundary."
+  ],
+  "next_gate": "Fix the exact predecessor-seal acceptance path without broadening Compare/U512 scope, bind the stable current plan SHA in a new immutable Compare-only freeze, and repeat independent review. This BLOCK grants no run permission."
+}

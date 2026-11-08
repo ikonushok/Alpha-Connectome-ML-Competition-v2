@@ -1,0 +1,47 @@
+{
+  "schema": "alpha_connectome_t06_leakage_review_v1",
+  "reviewed_local": "2026-11-06T16:24:00+11:00",
+  "role": "agents/leakage_reproducibility_reviewer.md",
+  "freeze_path": "configs/research_v2_t06_prefix_retrieval_v1.r3.freeze.json",
+  "freeze_sha256": "4e3348c0deebaa54643b84103c1e247705c86dfd5363a23e92fdd952087bff3a",
+  "verdict": "PASS",
+  "review_scope": "r3 runtime-order amendment plus unchanged T06 split, causal retrieval recipe, Compare gate and conditional U512 transaction",
+  "checked_contracts": {
+    "scientific_equivalence_to_r2": "PASS: split file, memberships, fold SHA, feature order, learner parameters, seeds, rounds, gates and comparison binding are unchanged",
+    "prefix_embedding_equivalence": "PASS_EXECUTED: 32/32 randomized float32 sequences were bit-exact against the prior frozen prefix_statistics implementation",
+    "fold_equivalence": "PASS_EXECUTED: exact repository split reconstruction still equals the frozen split; fold SHA remains 900780a2...b1b4",
+    "runtime_import_boundary": "PASS_EXECUTED: a fresh T06 runner process does not load PyArrow before stage authorization; LightGBM binds the system MSVCP140 runtime before PyArrow",
+    "seq_ix_key_only": "PASS_STATIC: identity/self-exclusion and frozen membership tie order only; numeric seq_ix is not a feature or time",
+    "cross_fit": "PASS_STATIC_SYNTHETIC: every held Fit fold excludes its own normalization, centroids, q labels and target templates",
+    "causality": "PASS_SYNTHETIC: prefix/retrieval output ignores query rows 99 onward and earlier output is invariant to arbitrary future perturbations",
+    "warmup_state": "PASS_STATIC_SYNTHETIC: fresh state per sequence, all rows processed, retrieval zero on 0..98",
+    "metric": "PASS_STATIC: canonical float32 clip[-2,2], abs target weight, pooled Global WP separately for t0/t1",
+    "u512": "PASS_STATIC: zero Fit/Tune/Compare overlap; negative or missing Compare gate cannot create the U512 transaction; positive path freezes both layouts and exact membership before read",
+    "failed_attempt_isolation": "PASS: r2 output is SHA-bound, contains no model/Compare/U512 result and is never reused by the distinct r3 roots",
+    "cleanup": "PASS_EVIDENCE: r2 deleted exactly its two owned feature spools after zero consumers; durable evidence was retained",
+    "lineage": "PASS_WITH_CONTAINED_HOLD: A16/A18 are bound, but T00 HOLD forbids common-table publication"
+  },
+  "evidence": {
+    "runtime_reproducer_red": "1 failed, 14 deselected: runner loaded PyArrow before stage authorization",
+    "runtime_reproducer_green": "1 passed, 14 deselected",
+    "t05_t06_suite": "31 passed in 2.43s",
+    "generic_runtime_test": "1 passed in 1.16s when run sequentially",
+    "prefix_parity": "32/32 bit-exact",
+    "candidate_validation": "exit 0; exact counts/folds/U512 overlaps and A16/A18 bindings unchanged",
+    "external_data_read_by_r3": false,
+    "r3_fit_started": false,
+    "r3_u512_opened": false
+  },
+  "blocking_findings": [],
+  "contained_holds": [
+    "U512 remains closed until the real r3 Compare256 gate is positive.",
+    "T00 lineage remains HOLD; no common-table update is allowed."
+  ],
+  "residual_risks": [
+    "Real LightGBM resource use and model quality remain unmeasured for r3.",
+    "The immutable 20000/99 constants are now local to the pure T06 modules to avoid pre-authorization PyArrow; unit and split tests bind them to the data contract.",
+    "The generic runtime test initially hit a concurrent pytest tmp-directory race; its sequential rerun passed and no production behavior was implicated."
+  ],
+  "nearest_action": "Create an r3 authorization bound to this freeze, remeasure resources and start only the new r3 Fit root.",
+  "permissions_granted_by_review": false
+}

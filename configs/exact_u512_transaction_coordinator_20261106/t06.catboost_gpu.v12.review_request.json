@@ -1,0 +1,25 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v12.freeze.json",
+  "freeze_sha256": "6feec9427a0721021decc4894679d775b2dd0f2d96161b7bfc0f9340ebeb55ea",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v12.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify the wp-to-wp_mean fix matches GlobalWeightedPearson.result without changing scorer semantics.",
+    "Verify only allowlisted empty scratch directories are released and any file, symlink or unrelated directory remains fail-closed.",
+    "Verify all completed v11 Fit artifacts and the source binding/authorization are exact SHA-bound and v12 cannot retrain.",
+    "Verify continuation can reuse four exact 300-tree GPU checkpoints and proceed only to Tune128 GPU inference.",
+    "Re-run frozen tests and reconfirm Compare/U512/Confirm/submission/Git remain closed."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_verify_freeze_and_fit_artifact_sha": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_research_inference": true,
+    "must_not_grant_run_permission": true,
+    "must_not_modify_models_or_existing_evidence": true
+  }
+}

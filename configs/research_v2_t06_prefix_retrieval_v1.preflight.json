@@ -1,0 +1,75 @@
+{
+  "schema": "alpha_connectome_t06_preflight_v1",
+  "status": "pass_now_not_run_authorization",
+  "measured_local": "2026-11-06T15:47:57.314912+11:00",
+  "freeze_sha256": "41535711e9d72e1d65155a110081d66453219ee5abb52c2925d8bcea78fc5ee6",
+  "leakage_review_sha256": "a6abd5430b9cd864c72796bcecc072a4ed70cc990d7e19b6052d8e7f0694a872",
+  "telemetry": {
+    "method": "kernel32 GlobalMemoryStatusEx/GetSystemTimes + shutil.disk_usage + nvidia-smi",
+    "logical_cpu": 20,
+    "cpu_load_pct": 28.4,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 36707176448,
+    "commit_available_bytes": 39451430912,
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 130583724032,
+    "gpu_telemetry": [
+      "0, NVIDIA GeForce RTX 5080, 16303, 1429, 1"
+    ],
+    "gpu_requested": false,
+    "foreign_processes_are_telemetry_not_veto": true
+  },
+  "preflight_stage_request": {
+    "cpu_threads": 1,
+    "ram_bytes": 1073741824,
+    "gpu_or_vram": 0
+  },
+  "frozen_stage_vectors": {
+    "control_fit": {
+      "cpu_threads": 4,
+      "ram_bytes": 8239990785,
+      "additional_disk_bytes": 22824058880,
+      "gpu_or_vram": 0,
+      "fits_now": true,
+      "projected_free_disk_after_bytes": 107759665152
+    },
+    "build_fold_train_index": {
+      "cpu_threads": 2,
+      "ram_bytes": 2147483648,
+      "additional_disk_bytes": 98697216,
+      "gpu_or_vram": 0,
+      "fits_now": true,
+      "projected_free_disk_after_bytes": 130485026816
+    },
+    "candidate_fit": {
+      "cpu_threads": 4,
+      "ram_bytes": 8579827745,
+      "additional_disk_bytes": 23588257280,
+      "gpu_or_vram": 0,
+      "fits_now": true,
+      "projected_free_disk_after_bytes": 106995466752
+    },
+    "evaluate_and_profile": {
+      "cpu_threads": 2,
+      "ram_bytes": 4294967296,
+      "additional_disk_bytes": 83886080,
+      "gpu_or_vram": 0,
+      "fits_now": true,
+      "projected_free_disk_after_bytes": 130499837952
+    }
+  },
+  "minimum_free_disk_after_stage_bytes": 75161927680,
+  "future_resources_reserved": false,
+  "gpu_used": false,
+  "foreign_processes_modified": false,
+  "external_data_read": false,
+  "fit_started": false,
+  "u512_opened": false,
+  "repeat_live_preflight_before_each_stage": true,
+  "cleanup_snapshot": {
+    "t06_scratch_exists": false,
+    "deleted": [],
+    "durable_evidence_deleted": false,
+    "shared_cache_deleted": false
+  }
+}

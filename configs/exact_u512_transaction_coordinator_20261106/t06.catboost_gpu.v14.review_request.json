@@ -1,0 +1,23 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v14.freeze.json",
+  "freeze_sha256": "b60d1303730689451bb3a33cee035e2644e54f2414cad8cb686ee1573e8fdf0c",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v14.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify AUTH-012 closure: continuation freeze rejects evaluate stage and any compare_inference=true authority.",
+    "Verify continuation can only reuse exact v11 checkpoints and cannot materialize or retrain.",
+    "Verify shared-GPU policy: foreign processes are telemetry, no termination, no monopoly or future reservation; admission uses actual free resources.",
+    "Verify wp mapping, scratch recovery and all prior findings remain closed; run frozen tests without external data/inference."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_inference": true,
+    "must_not_modify_models_or_existing_evidence": true,
+    "must_not_grant_run_permission": true
+  }
+}

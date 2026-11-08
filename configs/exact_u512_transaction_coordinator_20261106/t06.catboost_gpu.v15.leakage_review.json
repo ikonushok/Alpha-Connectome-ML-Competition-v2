@@ -1,0 +1,87 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-08T15:41:07.1972004+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v15.freeze.json",
+  "freeze_sha256": "d7a2365f6312fca5a714a773d00bbd79ae042f7a12f74aee8a69c1cf7f8e0936",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-014",
+      "severity": "blocking",
+      "title": "Active policy plan changed again after the v15 rebind",
+      "evidence": [
+        "Freeze v15 binds docs/working_plans/post_a16_parallel_research_20261106.md to SHA-256 1a24f2eff3e0dd9bc29fa79fa9d2429b861cdab5b937b35d694526d41c056c92.",
+        "At independent review the current plan SHA-256 is 31b4a2c9c7bcd13ca4d6d17e1a52ef5cb79e8caf37bf7ba2648068b02e00ac6d; file LastWriteTime is 2026-11-08 15:38:56 local, overlapping the v15 freeze/rebind window.",
+        "The plan is the active run/resource policy and its changed bytes cannot be accepted through a note inside an earlier freeze. Forty-three other checked freeze, code, test, predecessor, source authorization/binding, model, retrieval and runtime hashes match.",
+        "The current plan remains semantically compatible with continuation, shared non-monopolistic GPU use, latest-freeze discovery and duplicate-Fit prohibition, but the exact immutable policy binding is absent."
+      ],
+      "required_action": "Wait until the active plan writer is stable, then create a new immutable freeze bound to the final observed plan SHA and repeat independent review. Do not edit an older freeze and do not start Tune from v15."
+    }
+  ],
+  "confirmed_contracts": {
+    "unchanged_implementation": "PASS: frozen T06 code and four test files match their v15 SHA bindings.",
+    "tests": "PASS: 85 frozen synthetic/regression tests passed.",
+    "auth_012": "PASS: continuation authority rejects evaluate stage and compare_inference=true.",
+    "no_retrain": "PASS: a missing completed model manifest fails before scratch creation, materialize or training.",
+    "fit_artifact_provenance": "PASS: sixteen v11 model/border/manifest/preflight/cleanup artifacts plus source binding and authorization match exact SHA-256 values.",
+    "checkpoint_shape": "PASS: X1 and X1+RETRIEVAL each contain two GPU checkpoints with tree_counts [300, 300], bound to the v11 freeze and authorization.",
+    "split": "PASS: Fit512, Tune128 and Compare256 are unique and pairwise disjoint; four 128-sequence folds exactly partition Fit512.",
+    "u512": "PASS: exact U512 contains 512 unique sequences and has zero overlap with Fit, Tune and Compare.",
+    "shared_gpu_policy": "PASS in current plan and code: foreign processes are telemetry, no process termination or future-stage reservation is allowed, actual free resources control admission, CPU fallback is forbidden.",
+    "closed_scope": "PASS: freeze keeps data, fit, Tune, Compare, U512/Confirm, submission and Git permissions false; run_permission is false."
+  },
+  "sha_verification": {
+    "checks": 44,
+    "matched": 43,
+    "mismatched": 1,
+    "mismatch": {
+      "path": "docs/working_plans/post_a16_parallel_research_20261106.md",
+      "frozen_sha256": "1a24f2eff3e0dd9bc29fa79fa9d2429b861cdab5b937b35d694526d41c056c92",
+      "current_sha256": "31b4a2c9c7bcd13ca4d6d17e1a52ef5cb79e8caf37bf7ba2648068b02e00ac6d"
+    }
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v15_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "85 passed in 14.85s"
+    },
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor/source authorization/source binding/16 Fit artifacts/retrieval artifacts/CatBoost binary",
+      "exit_code": 1,
+      "result": "44 checks: 43 matched, 1 mismatch (active plan)"
+    },
+    {
+      "command": "Repository-only split/fold/U512 recount",
+      "exit_code": 0,
+      "result": "roles 512/128/256 unique and pairwise disjoint; folds 128x4 exact Fit partition; U512 overlaps 0/0/0"
+    },
+    {
+      "command": "Read-only model manifest inspection",
+      "exit_code": 0,
+      "result": "X1 and X1+RETRIEVAL status fit_fixed_300_gpu, two targets each, tree_counts [300,300], GPU/GPU, exact v11 freeze and authorization provenance"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "models_or_existing_evidence_modified": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository and exact artifact provenance plus frozen synthetic tests; no new empirical inference evidence"
+  },
+  "residual_risks": [
+    "The active policy plan is being edited concurrently; rebinding before the writer stabilizes can repeat the mismatch.",
+    "Tune128 GPU inference and metric sealing remain incomplete after the v11 runtime failure.",
+    "Live RAM/VRAM/disk availability is transient and must be measured at the authorized stage without stopping foreign processes.",
+    "CatBoost GPU numerical nondeterminism remains accepted for the already completed fixed checkpoints."
+  ],
+  "next_gate": "After the active plan is stable, freeze its final SHA without changing code, tests, recipe or model artifacts; repeat independent review. This BLOCK grants no run permission."
+}

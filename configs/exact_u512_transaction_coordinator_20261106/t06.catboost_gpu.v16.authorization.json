@@ -1,0 +1,28 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_authorization_v1",
+  "status": "authorized",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "authorized_local": "2026-11-08T15:45:00+11:00",
+  "user_command": "работу не останавливай - исправляй и го дальше; монополия на ресурсы запрещена - обучение и инференс делаем на gpu вместе с другими процессами",
+  "freeze_sha256": "9a38354b4bb0d1134e34bfbb86e5485ab424b1db443ba3e8febf9cb3d63d2076",
+  "permissions": {
+    "data_read": true,
+    "fit": true,
+    "tune_inference": true,
+    "compare_inference": false,
+    "u512_scoring": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false
+  },
+  "training_device": "GPU",
+  "research_inference_device": "GPU",
+  "continuation_only": true,
+  "retraining_allowed": false,
+  "shared_gpu": true,
+  "foreign_processes_are_telemetry_not_veto": true,
+  "future_resources_reserved": false,
+  "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106"
+}

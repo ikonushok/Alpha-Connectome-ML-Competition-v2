@@ -1,0 +1,34 @@
+{
+  "schema": "alpha_connectome_t06_authorization_v1",
+  "status": "authorized",
+  "experiment_id": "T06-prefix-retrieval-lgb-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.r4.gpu.freeze.json",
+  "freeze_sha256": "e1d2b812402b1c35dd92060c4a7927434707972dbfa5ee774a52b0b4ed8d408b",
+  "created_local": "2026-11-06T17:59:00+11:00",
+  "user_command": "да",
+  "authorized_scope": "Exact r4 GPU-only Fit512/Tune128 for both matched T06 layouts, followed by matched Compare256. U512, Confirm, submission, commit and push remain forbidden.",
+  "acknowledges_t00_lineage_hold": true,
+  "conditional_u512_only_after_compare_gate": true,
+  "permissions": {
+    "data_read": true,
+    "fit": true,
+    "meta_prediction": true,
+    "u512_scoring": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "ram_bytes_cap": 12884901888,
+    "gpu_uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "training_device": "GPU",
+    "research_inference_device": "GPU",
+    "cpu_fallback": false,
+    "stage_only_lease": true,
+    "no_future_reservations": true
+  },
+  "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_lgb_gpu_v1_r4_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_lgb_gpu_v1_r4_20261106"
+}

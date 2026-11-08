@@ -1,0 +1,79 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "PASS",
+  "reviewed_local": "2026-11-08T16:43:18.1665370+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v24.freeze.json",
+  "freeze_sha256": "79624dc7b0478007010dae48ee5319be88efa3e35fbc1b3be824e847d3381495",
+  "grants_run_permission": false,
+  "review_scope": "final resource-only successor review against PASS v22 and the bound v23 BLOCK finding; exact Compare256 diversity completion disk admission only, without external data, fit or inference",
+  "blocking_findings": [],
+  "confirmed_contracts": {
+    "blocked_finding_resolution": "PASS: v24 binds v23 BLOCK review SHA e28671b315509283e913da1e8663f86b033d0e889e55311da266dd0fd56b2178 and resolves its sole finding by validating the exact frozen Compare summary and primary gate seal before live resource admission.",
+    "fail_closed_completion_source": "PASS: the stage override now requires regular non-symlink summary and primary-seal files with exact frozen SHA, closed-U512 statuses and source bindings before resource telemetry; missing or changed sources raise PermissionError and cannot reach the full Compare branch.",
+    "active_plan": "PASS: current docs/working_plans/post_a16_parallel_research_20261106.md SHA-256 is ea0efd382b627f246a0a1f4502c394c0af901dbcf7bfb0b408924f5bcf169ff4, exactly matching v24.",
+    "sha_bindings": "PASS: 19 frozen code, test, config, split and policy bindings plus 10 path-bound artifact/lineage pairs match their current files.",
+    "scientific_scope": "PASS: direct recursive comparison to independently PASS v22 found no change to split, recipe, models, memberships, retrieval provenance, source summary, gates, thresholds, permissions or U512 closure.",
+    "resource_delta": "PASS: the only operational delta remains the exact Compare-completion disk request of 1073741824 bytes, composed of 67108864 bounded-write bytes plus 1006632960 reserve; RAM remains 25817255424 bytes and VRAM remains 10509044736 bytes.",
+    "shared_gpu_policy": "PASS: stage-only lease, no future reservations, foreign processes as telemetry, GPU-only research inference and no CPU fallback remain unchanged; no monopoly is introduced.",
+    "permissions": "PASS: every frozen permission and run_permission is false; Fit, Tune, full Compare, U512, Confirm, submission and Git remain closed."
+  },
+  "diff_summary": {
+    "scientific_binding_changes_from_v22": 0,
+    "reviewed_resource_and_guard_changes": [
+      "exact Compare completion stage_resource_override with 1 GiB disk admission",
+      "pre-admission exact summary and primary gate seal SHA/status validation",
+      "regression coverage for missing completion source and refusal of full Compare",
+      "updated implementation/test SHA and validation evidence"
+    ],
+    "metadata_changes": [
+      "frozen_local, scope and user_command",
+      "v24 leakage review destination/status",
+      "bound v23 BLOCK finding and resolution annotations"
+    ]
+  },
+  "commands_run": [
+    {
+      "command": "recursive JSON diff of PASS v22 freeze and v24 freeze",
+      "exit_code": 0,
+      "result": "only resource override, fail-closed implementation/test bindings and review/validation metadata changed; scientific bindings and permissions did not drift"
+    },
+    {
+      "command": "SHA-256 verification of v24 freeze, active plan, frozen code/tests/config/split/spec/queue/AGENTS and path-bound source artifacts",
+      "exit_code": 0,
+      "result": "19/19 frozen source/test/policy bindings and 10/10 path-bound artifact/lineage pairs matched"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_v24_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "89 passed in 16.33s"
+    },
+    {
+      "command": "static control-flow inspection of _stage_resource_request and evaluate_stage plus regression-test inspection",
+      "exit_code": 0,
+      "result": "exact completion sources are validated before live admission; absent/changed source cannot enter full Compare"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "diversity_replay_started": false,
+    "u512_opened": false,
+    "tests_rerun": true,
+    "tests_result": "89 passed in 16.33s",
+    "created_files": [
+      "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v24.leakage_review.json"
+    ],
+    "achieved_level": "independent static resource-policy and reproducibility review with frozen-binding verification and local synthetic regression tests; no scientific execution"
+  },
+  "residual_risks": [
+    "GPU diversity replay remains unexecuted and requires a separate exact v24 authorization plus live shared-resource admission.",
+    "Live RAM, VRAM, disk and competing WorkerPool leases are transient and must be checked immediately before any separately authorized stage.",
+    "The historical v23 freeze path was revised after its BLOCK review; v24 therefore relies on the immutable bound BLOCK review SHA and an independent direct comparison to PASS v22 rather than reusing the mutable v23 freeze file."
+  ],
+  "next_gate": "A separate exact v24 diversity-only authorization and live shared-resource preflight are required. This PASS grants no run permission."
+}

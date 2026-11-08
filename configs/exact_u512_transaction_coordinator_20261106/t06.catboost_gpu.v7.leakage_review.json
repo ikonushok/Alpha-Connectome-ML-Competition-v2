@@ -1,0 +1,101 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-06T22:15:34.4952782+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v7.freeze.json",
+  "freeze_sha256": "fef66b08dc02a9ccf3266f73fba0e133068aac4a604a9de758b23e7eecd654ba",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-008",
+      "severity": "blocking",
+      "title": "The pre-I/O Fit admission and every blocked admission still have no durable evidence",
+      "evidence": [
+        "fit_stage calls the maximum-layout fit admission before binding, filesystem, dataset and retrieval access, but discards the returned result; the first durable Fit preflight is written later inside _fit_layout after output binding plus T05SequenceStore and ReusableIndexBundle construction.",
+        "admit_training_stage constructs request, telemetry, GPU identity, environment mismatches and blockers, then raises READY_GPU_STAGE_BLOCKED whenever blockers are non-empty instead of returning the result.",
+        "All _persist_preflight and training preflight writes occur only after a successful return, so every durable preflight necessarily has admitted=true and blockers=[]; RAM/disk/VRAM/environment/GPU-unavailable attempts cannot enter the ledger.",
+        "The new synthetic tests prove successful Tune/Compare persistence and stage labels, but do not test durable blocked-attempt evidence or persistence of the initial maximum-layout Fit admission before protected I/O.",
+        "The review request requires full blockers in immutable stage evidence, and AGENTS.md requires a complete attempt/budget ledger; the current implementation cannot satisfy either claim for READY outcomes."
+      ],
+      "required_action": "Persist the initial maximum-layout Fit admission before any protected I/O and make every Fit/Tune/Compare admission attempt, including READY/blocked and gpu_unavailable outcomes, produce append-only freeze/authorization-bound evidence. A typed READY result/exception may carry the exact telemetry to a persistence boundary. Add synthetic tests for blocked Fit/Tune/Compare evidence and repeat independent review."
+    }
+  ],
+  "resolved_prior_findings": {
+    "T06-GPU-REPRO-001": "PASS: all frozen GPU/runtime identity fields are compared fail-closed.",
+    "T06-GPU-REPRO-002": "PASS: environment mismatch is rejected before fit/evaluate/model protected I/O.",
+    "T06-GPU-REPRO-003": "PASS for enforcement: maximum-layout resource admission is the first fit-stage action. Its durable provenance remains blocked separately by REPRO-008.",
+    "T06-GPU-REPRO-004": "PASS for enforcement: GPU/CatBoost/nvidia-smi failures normalize to READY before CPU/RAM and protected I/O. Their evidence remains blocked separately by REPRO-008.",
+    "T06-GPU-AUTH-005": "PASS: fit authority requires data_read, fit and tune_inference and identifies missing permissions.",
+    "T06-GPU-REPRO-006": "PASS: conservative maximum-layout admission repeats before Tune model load and precedes Compare artifact/data access; inference requests are frozen.",
+    "T06-GPU-REPRO-007": "PASS for successful stages: admission is stage-aware and successful Fit/Tune/Compare telemetry is append-only and SHA-bound. Blocked-attempt and initial-Fit provenance remains blocked by REPRO-008."
+  },
+  "confirmed_contracts": {
+    "sha_bindings": "Freeze/config/split, nine code files, four test files, AGENTS, plan, spec, queue, predecessor freeze/review, three retrieval artifacts, retrieval source freeze and CatBoost binary all match (27 checks, zero mismatches).",
+    "split": "Fit512, Tune128 and Compare256 are unique pairwise-disjoint whole-sequence roles; four 128-sequence folds exactly partition Fit512.",
+    "u512": "Exact U512 has zero overlap with Fit, Tune and Compare; U512 permission and execution path remain closed.",
+    "retrieval_provenance": "The sealed retrieval index contains 512 unique seq_ix values in exact ordered Fit512 membership; manifest, arrays, targets and source freeze match frozen SHA-256 values.",
+    "cross_fit_and_causality": "Repository code and synthetic tests enforce other-three-fold Fit retrieval, full-Fit Tune/Compare retrieval, self-exclusion and prefix rows 0..98 only.",
+    "fixed_recipe": "Both layouts and targets use the fixed 300-tree CatBoost GPU recipe; Tune remains diagnostic-only and cannot select iterations or recipe.",
+    "gpu_only": "Fit and quantization request GPU device 0 and prediction explicitly requests task_type=GPU; no CPU training or research-inference fallback was found.",
+    "successful_stage_evidence": "Successful Fit-layout, Tune and Compare preflights carry explicit stage/layout, request, telemetry, GPU identity, blockers, cpu_fallback=false, freeze SHA and authorization SHA; existing paths are preserved through resumeN files opened exclusively.",
+    "closed_gates": "Freeze and config keep data, fit, Tune/Compare, U512/Confirm, submission and Git permissions false; run_permission is false."
+  },
+  "review_questions": {
+    "prior_findings_001_through_006_resolved": "PASS",
+    "stage_labels_and_successful_preflight_fields": "PASS",
+    "successful_tune_compare_persistence_before_io": "PASS",
+    "resume_without_overwrite": "PASS_STATIC",
+    "initial_fit_pre_io_admission_durable": "FAIL",
+    "blocked_ready_admission_evidence_durable": "FAIL",
+    "sha_split_retrieval_causality": "PASS",
+    "fixed_recipe_gpu_only_and_u512_closed": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v7_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "68 passed in 13.92s"
+    },
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor/retrieval/source-freeze/CatBoost binary",
+      "exit_code": 0,
+      "result": "27 checks, zero mismatches; freeze SHA-256 fef66b08dc02a9ccf3266f73fba0e133068aac4a604a9de758b23e7eecd654ba"
+    },
+    {
+      "command": "Repository-only split/fold/U512/retrieval membership recount",
+      "exit_code": 0,
+      "result": "roles 512/128/256 unique and pairwise disjoint; folds 128x4 exact Fit partition; U512 overlaps zero; retrieval order exact unique Fit512"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B scripts/run_t06_catboost_gpu.py gpu-preflight",
+      "exit_code": 0,
+      "result": "live identity matched freeze; RTX 5080 free VRAM 16415457280 bytes at this transient probe"
+    },
+    {
+      "command": "Static control-flow review of admit_training_stage, fit_stage, _fit_layout and _persist_preflight call sites",
+      "exit_code": 0,
+      "result": "initial maximum-layout Fit admission result is discarded; blocker results raise before every persistence call; only successful admissions can be durable"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository evidence plus synthetic contract tests; no empirical experiment evidence"
+  },
+  "residual_risks": [
+    "CatBoost GPU numerical nondeterminism remains an explicitly accepted protocol risk.",
+    "Real fit/inference memory use, GPU training, checkpoint resume and end-to-end scoring remain untested because run permission is absent.",
+    "Retrieval provenance is hash-bound, but the external source dataset was not reread.",
+    "Live resource availability is transient; the capability probe does not replace stage-time admission.",
+    "Resume filename selection is statically append-only, but concurrent-writer behavior has not been stress-tested."
+  ],
+  "next_gate": "Persist append-only, SHA-bound evidence for the initial pre-I/O Fit admission and all blocked/READY Fit/Tune/Compare attempts, prove it with synthetic tests, create a new immutable freeze and request independent review. This BLOCK grants no authorization or run permission."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v1.freeze.json",
+  "freeze_sha256": "3233992d0e75c423d0bd255ff5803d671966681c58a40cea1e9414cc4dd1abbc",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v1.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_questions": [
+    "Does the candidate preserve the frozen Fit512/Tune128/Compare256 split, four 128-sequence Fit folds, and zero overlap with exact U512?",
+    "Is the sealed retrieval index traceable to the bound source freeze and limited to CPU preparation artifacts, with no CPU-trained model weights reused?",
+    "Does cross-fitting use only the other three Fit folds, while Tune and Compare use an index built from full Fit512 only?",
+    "Are both model training and research prediction fail-closed to CatBoost GPU device 0, with no CPU fallback?",
+    "Does the fixed 300-tree recipe keep Tune diagnostic-only and prevent Tune-driven model or iteration selection?",
+    "Are CatBoost GPU nondeterminism, random seed, checkpoint reuse, and one-authorized-attempt policy stated precisely enough for reproducibility accounting?",
+    "Do the admission checks bind actual scratch, RAM, VRAM, device identity, backend versions, dtype, and release-on-unavailable behavior?",
+    "Are Compare256 inference and all U512 access still closed pending their separate gates and permissions?"
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_verify_freeze_sha_before_review": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_research_inference": true,
+    "must_not_grant_run_permission": true
+  },
+  "current_execution_permissions": {
+    "external_data_read": false,
+    "fit": false,
+    "tune_inference": false,
+    "compare_inference": false,
+    "u512_scoring": false,
+    "submission": false
+  }
+}

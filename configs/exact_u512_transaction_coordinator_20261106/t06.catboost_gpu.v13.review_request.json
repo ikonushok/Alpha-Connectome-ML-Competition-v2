@@ -1,0 +1,23 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v13.freeze.json",
+  "freeze_sha256": "36d12af50c171a3dec8203462b80fa21ec632e142ef0ee60307dade531918ef6",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v13.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify T06-GPU-REPRO-011 is closed: any missing completed model manifest fails before scratch creation, materialize or training.",
+    "Verify all v11 Fit artifacts, source binding and source authorization remain exact SHA-bound and no retraining path exists under continuation freeze.",
+    "Verify wp-to-wp_mean and empty-scratch fixes remain correct.",
+    "Re-run frozen tests and reconfirm only Tune128 GPU continuation can be authorized; Compare/U512/Confirm/submission/Git remain closed."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_inference": true,
+    "must_not_modify_models_or_existing_evidence": true,
+    "must_not_grant_run_permission": true
+  }
+}

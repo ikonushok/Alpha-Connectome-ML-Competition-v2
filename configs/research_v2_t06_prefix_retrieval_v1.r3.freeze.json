@@ -1,0 +1,136 @@
+{
+  "schema": "alpha_connectome_t06_freeze_v1",
+  "status": "frozen",
+  "experiment_id": "T06-prefix-retrieval-lgb-v1",
+  "revision": "r3-runtime-import-order-fix",
+  "frozen_local": "2026-11-06T16:21:33.443+11:00",
+  "user_commands": ["да и проверка на U512", "да", "да"],
+  "scope": "Scientifically identical to r2. The approved fix removes all top-level PyArrow paths from the T06 runner so stage authorization precedes LightGBM and LightGBM precedes PyArrow. Fit/Compare remain authorized; U512 remains conditional on the frozen positive Compare256 gate.",
+  "config_sha256": "34f07b81fb5d9c2c8fcc7caea6c87e065d6aff7c18da65228bd6c33eb795a06c",
+  "split_sha256": "76e46c3b0fcbe97354a2e08b60583b109df4f51eb461381b576f706cc2ea2925",
+  "code_sha256": {
+    "scripts/run_t06_prefix_retrieval.py": "9908d8be98b8fb21b70567eb254d630d6b8149092f687c91dd8faee284682ae1",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_q_gate_v2.py": "87e62d0a273003710ecd46bc561a62cdae32b32a84446d2f228384008609d352",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_t05_runner.py": "22118383a8951f0816f3278d3111a50e0adff2016cabd7e3a029ed2a8b09f2ae",
+    "src/alpha_connectome/research_t06.py": "9f4035efb007ee884ef22e025120a5d5a57a02d995f39b0c42eae9a4a2ea04c9",
+    "src/alpha_connectome/research_t06_runner.py": "beb6eea3bd1266cd4166bc933db47f81cc5329b4d7ddd1c1a297dd2bd0ae89ad"
+  },
+  "tests_sha256": {
+    "tests/test_research_t06.py": "b4e53ad291d203e6ef71c5b7ecaefc794a500310ecd02ba93d97e6455f01a645"
+  },
+  "runtime_fix_evidence": {
+    "classification": "FIX_PROVEN",
+    "reproducer": "tests/test_research_t06.py::test_runner_does_not_load_pyarrow_before_lightgbm_in_fresh_process",
+    "before": "1 failed, 14 deselected; T06 runner loaded PyArrow before stage authorization",
+    "after": "1 passed, 14 deselected",
+    "broader": ["T05+T06: 31 passed", "generic Windows runtime-order test: 1 passed", "32/32 synthetic prefix embeddings bit-exact"],
+    "scientific_recipe_changed": false
+  },
+  "failed_r2_attempt": {
+    "freeze_sha256": "f17a4c086e80d3dc6a35403e5c15ce15950e95de1f169b07d559a63a6a5d84ea",
+    "authorization_sha256": "8f95d08a5d72aa779f3fa078ccaab9ced8a595d38b7faca7a0615b7cbb08b3be",
+    "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_20261106",
+    "binding_sha256": "014528a20f591637974fe4f2346cdda19ecbffe376a0cca6d97458c19add8bf4",
+    "x1_preflight_sha256": "84ed18da0bacae41649975149a30249e46c58c1fbbd61aa2743ac46015ccf5fb",
+    "x1_cleanup_sha256": "80ad2305372079242c3443147a84ca030d43fd8273e047fb4f531a6ed6a5b971",
+    "outcome": "stopped before LightGBM Dataset construction; no model, Compare or U512 result; 22,824,058,880 scratch bytes deleted by the owned cleanup path",
+    "reused": false
+  },
+  "split": {
+    "source_manifest": "configs/research_wave2_split.json",
+    "source_manifest_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+    "counts": {"fit": 512, "tune": 128, "compare": 256},
+    "fit_folds": 4,
+    "fold_counts": [128, 128, 128, 128],
+    "fit_folds_sha256": "900780a2620100a53317d060d5b95f9425225b0decbde9b7d619fc49f1b9b1b4",
+    "whole_sequences": true,
+    "roles_disjoint": true,
+    "u512_overlap": {"fit": 0, "tune": 0, "compare": 0},
+    "seed": 17
+  },
+  "recipe": {
+    "control": "X1 LightGBM, 448 columns",
+    "candidate": "identical X1 LightGBM plus one frozen 15-column retrieval block, 463 columns",
+    "prefix_embedding": "raw112 mean and log1p population std on rows 0..98; r3 local pure implementation proven bit-exact to the frozen prior helper",
+    "retrieval": "8NN in fold-train-normalized prefix space with frozen-membership tie order, q posterior, q-centroid distances and same-step clipped target mean/std templates",
+    "fit_crossfit": "four exact folds; every held sequence uses only the other three folds",
+    "tune_compare_u512": "full Fit512 index only; query targets never enter features",
+    "learner": "LightGBM 4.7.0 deterministic CPU; two targets; maximum 300 rounds; target-wise earliest Tune128 maximum; early stopping 30",
+    "one_factor_changed": "only the retrieval block differs from matched X1"
+  },
+  "internal_gates": {
+    "primary": "Compare256 mean Global WP delta versus X1 > 0 and each target delta >= -0.001",
+    "diversity_only": "mean delta >= -0.001, each target delta >= -0.003 and mean weighted error correlation < 0.98",
+    "negative_action": "seal negative; U512 stays closed",
+    "positive_action": "freeze one exact two-layout U512 transaction before data read",
+    "no_post_u512_tuning": true
+  },
+  "comparison_binding": {
+    "membership_config": "configs/universal_compare_u512.json",
+    "membership_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "control_id": "A16-ENS",
+    "control_name": "A14 + A11L-LIN",
+    "control_artifact": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+    "control_artifact_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "wp_t0": 0.42192935003564674,
+    "wp_t1": 0.4379693664127852,
+    "wp_mean_exact": 0.429949358224216,
+    "scorer": "src/alpha_connectome/metric.py:GlobalWeightedPearson",
+    "scorer_sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "mask": "need_prediction AND is_scored",
+    "dtype": "float32 before clip",
+    "clipping": [-2.0, 2.0],
+    "weight": "abs(clipped target), pooled global moments separately for t0/t1",
+    "a18_observed_artifact": "artifacts/runs/post_a16_joint_20261106/u512/A18-ENS/metrics.json",
+    "a18_observed_artifact_sha256": "df85f76c4752feec3b85fd0a7dad2aa994cae1c624d7a557ee1a9a02b79e8da2",
+    "a18_observed_wp_mean_exact": 0.430296179137308,
+    "lineage_status": "HOLD_T00: development diagnostic only; no common-table update",
+    "development_reused": true,
+    "u512_scoring_by_t06": true,
+    "common_table_claim_allowed": false
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "cpu_threads_cap": 6,
+    "ram_bytes_cap": 12884901888,
+    "gpu_or_vram": 0,
+    "candidate_scratch_spool_bytes": 23588257280,
+    "candidate_estimated_peak_ram_upper_bytes": 8579827745,
+    "u512_prediction_bytes": 163840000,
+    "minimum_free_disk_after_scratch_bytes": 75161927680,
+    "policy": "live admission before every stage; no reservation; foreign processes remain untouched"
+  },
+  "artifact_lifecycle": {
+    "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_r3_20261106",
+    "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_v1_r3_20261106",
+    "failed_r2_preserved": true,
+    "cleanup": "only exact task-owned spools after zero consumers; durable evidence is never deleted"
+  },
+  "leakage_review": {
+    "path": "configs/research_v2_t06_prefix_retrieval_v1.r3.leakage_review.json",
+    "required_verdict": "PASS"
+  },
+  "permissions": {
+    "external_data_read": false,
+    "fit": false,
+    "meta_prediction": false,
+    "u512_scoring": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false
+  },
+  "run_permission": false,
+  "run_permission_source": "separate r3 authorization bound to this exact freeze SHA"
+}

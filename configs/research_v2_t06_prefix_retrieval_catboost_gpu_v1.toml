@@ -1,0 +1,123 @@
+[experiment]
+id = "T06-prefix-retrieval-catboost-gpu-v1"
+status = "prepared_no_run_permission"
+scientific_change = "replace the non-compliant CPU LightGBM learner with one fixed CatBoost GPU learner; keep split, X1/retrieval features, targets, weights and Compare gate"
+user_scope = "prepare only; no data read, fit, Tune/Compare/U512 inference or scoring"
+canonical_plan = "docs/working_plans/post_a16_parallel_research_20261106.md"
+task_spec = "configs/research_v2_t00_t06.spec.json#T06"
+non_goals = ["CPU training fallback", "CPU research inference", "U512", "Confirm", "submission", "commit", "push", "second seed", "hyperparameter search"]
+
+[split]
+path = "configs/research_v2_t06_prefix_retrieval_v1.split.json"
+fit_sequences = 512
+tune_sequences = 128
+compare_sequences = 256
+fit_folds = 4
+whole_sequences = true
+seed = 17
+u512_overlap_required = 0
+
+[retrieval_index]
+source_root = "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_20261106_coordinator_r3/models/retrieval"
+manifest = "model.json"
+manifest_sha256 = "fe6ef6026517de255ee804ff2560bcb230bcf7d6736bc10b33e38b5cd4ac7767"
+index_arrays = "index_arrays.npz"
+index_arrays_sha256 = "bd18fa3eac11cb4e4378f1f61be81019b346db37e68deba3ab57b3dd87dbfca0"
+target_templates = "target_templates.npy"
+target_templates_sha256 = "8a1cb94d48c999b42b331fe5ce96963696dbc9aa86d2294f9de8f030c22fa799"
+source_freeze_sha256 = "9800e8eeef703af807e6cf32df670c18d431492b9b1e3cfcc80777f4a03ab697"
+reuse_reason = "GPU policy permits CPU data/index preparation; this index was sealed before candidate model fit and is independent of the non-compliant CPU model weights"
+
+[features]
+dtype = "float32"
+raw_order = "src/alpha_connectome/features.py:FEATURE_NAMES"
+control = "X1: raw112 + diff1 + EMA16 + EMA128"
+candidate = "X1 plus exactly one frozen 15-column retrieval block"
+control_dimensions = 448
+candidate_dimensions = 463
+query = "raw rows0..98 only; seq_ix identity/self-exclusion key only"
+fit_crossfit = "four whole-sequence folds; held Fit fold queries index state from the other three folds only"
+tune_compare = "full Fit512 index only"
+state_reset = "new causal X1 state and prefix query at each seq_ix"
+
+[targets]
+order = ["t0", "t1"]
+dtype = "float32"
+clip = [-2.0, 2.0]
+mask_train = "need_prediction"
+fit_weight = "abs(clipped target) / Fit scored-row mean abs(clipped target), separately per target"
+
+[catboost]
+version = "1.2.10"
+task_type = "GPU"
+devices = "0"
+loss_function = "RMSE"
+eval_metric = "RMSE"
+iterations = 300
+learning_rate = 0.05
+depth = 6
+grow_policy = "SymmetricTree"
+l2_leaf_reg = 3.0
+boosting_type = "Plain"
+bootstrap_type = "No"
+border_count = 63
+feature_border_type = "GreedyLogSum"
+nan_mode = "Forbidden"
+leaf_estimation_method = "Gradient"
+leaf_estimation_iterations = 1
+boost_from_average = true
+has_time = true
+random_seed = 17
+allow_writing_files = false
+gpu_ram_part = 0.75
+fixed_tree_count = 300
+selection = "no Tune selection; both targets and layouts use the fixed 300-tree recipe"
+determinism = "CatBoost GPU 1.2.10 is non-deterministic because floating-point summation order is non-deterministic; one authorized attempt only, target-level checkpoints are reused rather than retrained"
+official_gpu_contract = "https://catboost.ai/docs/en/features/training-on-gpu"
+
+[inference]
+research_task_type = "GPU"
+prediction_api = "CatBoostRegressor.predict(..., task_type='GPU')"
+numeric_features_only = true
+sequence_batch_rows = 20000
+cpu_research_inference = false
+tune_role = "diagnostic only after both fixed models are sealed; never selects tree count or recipe"
+compare_role = "opens only after both layouts and Tune diagnostics are sealed"
+
+[gates]
+primary = "Compare256 mean Global WP delta versus matched CatBoost-GPU X1 > 0 and each target delta >= -0.001"
+diversity_only = "candidate mean delta >= -0.001, each target delta >= -0.003, and mean weighted error correlation versus X1 < 0.98"
+negative_action = "seal T06-CatBoost-GPU negative"
+positive_action = "propose one internal finalist to the coordinator; U512 remains closed"
+
+[resources]
+preparation_cpu_threads = 4
+gpu_device_index = 0
+observed_gpu_name = "NVIDIA GeForce RTX 5080"
+observed_compute_capability = "12.0"
+observed_total_vram_bytes = 17094934528
+estimated_candidate_raw_spool_bytes = 18870605824
+estimated_candidate_quantized_payload_bytes = 4717651456
+estimated_candidate_peak_scratch_bytes = 23686548992
+estimated_candidate_ram_request_bytes = 25817255424
+estimated_candidate_vram_request_bytes = 10509044736
+resource_policy = "live CPU/RAM/disk/GPU/VRAM admission before every stage; no future reservation; release GPU after each target/layout checkpoint"
+gpu_unavailable_action = "release CPU/RAM and return READY; never fall back to CPU training or inference"
+
+[artifacts]
+output_root = "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106"
+scratch_root = "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106"
+cleanup = "delete only exact task-owned raw and quantized spools after zero consumers; preserve models, manifests, histories and source retrieval index"
+
+[execution]
+data_read = false
+fit = false
+tune_inference = false
+compare_inference = false
+u512_scoring = false
+confirm_scoring = false
+submission = false
+commit = false
+push = false
+run_permission = false
+required_before_run = ["implementation and tests frozen by SHA", "PASS leakage/reproducibility review", "live resource preflight", "explicit user authorization bound to final freeze SHA"]

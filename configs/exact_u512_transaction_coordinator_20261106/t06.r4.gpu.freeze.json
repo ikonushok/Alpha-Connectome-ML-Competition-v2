@@ -1,0 +1,98 @@
+{
+  "schema": "alpha_connectome_t06_freeze_v1",
+  "status": "frozen",
+  "experiment_id": "T06-prefix-retrieval-lgb-v1",
+  "revision": "r4-lightgbm-cuda-nvforest-gpu",
+  "frozen_local": "2026-11-06T17:56:03.1650258+11:00",
+  "user_commands": ["да и проверка на U512", "го", "продолжай"],
+  "scope": "Fresh GPU-only refit of both matched T06 layouts. CPU preparation and I/O are allowed; model fit uses LightGBM CUDA and all research prediction uses nvForest GPU. Compare256 remains the selection gate; U512 remains separately frozen and conditional.",
+  "config_sha256": "34f07b81fb5d9c2c8fcc7caea6c87e065d6aff7c18da65228bd6c33eb795a06c",
+  "gpu_runtime_sha256": "a3b055854b9877d59488a6b1100a0b24841285b673c7020b28b4d260af092c1e",
+  "split_sha256": "76e46c3b0fcbe97354a2e08b60583b109df4f51eb461381b576f706cc2ea2925",
+  "code_sha256": {
+    "scripts/run_t06_prefix_retrieval.py": "9908d8be98b8fb21b70567eb254d630d6b8149092f687c91dd8faee284682ae1",
+    "scripts/t06_lgb_gpu_worker.py": "6ed671be24b6d2900ee89d159fcc8930afde7a0c0cd13377978d1f857ed9ad0f",
+    "docker/t06-gpu/Dockerfile": "f60dcd10b09b55f658b11c01b53f8070fe1f9a61d7935beee1e2e86e0a30f884",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_q_gate_v2.py": "87e62d0a273003710ecd46bc561a62cdae32b32a84446d2f228384008609d352",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_t05_runner.py": "22118383a8951f0816f3278d3111a50e0adff2016cabd7e3a029ed2a8b09f2ae",
+    "src/alpha_connectome/research_t06.py": "9f4035efb007ee884ef22e025120a5d5a57a02d995f39b0c42eae9a4a2ea04c9",
+    "src/alpha_connectome/research_t06_gpu_backend.py": "7964e3bdadeb7d999879242456f97f2fc18dbe8f68c7bcc618248b404fc265d3",
+    "src/alpha_connectome/research_t06_runner.py": "e31ffcf1d87387ad08bba9a605d701398796587e1f3dc02e31e25b9d68e9bb5b"
+  },
+  "split": {
+    "counts": {"fit": 512, "tune": 128, "compare": 256},
+    "fit_folds": 4,
+    "whole_sequences": true,
+    "roles_disjoint": true,
+    "u512_overlap": {"fit": 0, "tune": 0, "compare": 0},
+    "seed": 17
+  },
+  "recipe": {
+    "control": "X1 LightGBM CUDA, 448 columns",
+    "candidate": "identical X1 LightGBM CUDA plus the frozen 15-column retrieval block, 463 columns",
+    "learner": "LightGBM 4.7.0 CUDA129; two targets; maximum 300 rounds; target-wise earliest Tune128 maximum; early stopping 30",
+    "training_device": "GPU",
+    "research_inference": "nvForest 26.10 GPU, precision=double",
+    "cpu_fallback": false,
+    "determinism": "seeds fixed at 17; GPU arithmetic is explicitly not claimed deterministic",
+    "one_factor_changed": "only the retrieval block differs within this matched r4 run"
+  },
+  "runtime": {
+    "image": "alpha-connectome-t06-gpu:26.10-lgb4.7.0",
+    "image_id": "sha256:f347f081dc5cf54409543b80cbe6d44ee3475a08130891fbc600343abbaed112",
+    "gpu_uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "driver": "576.88",
+    "cuda": "12.9.86",
+    "compute_capability": "12.0"
+  },
+  "internal_gates": {
+    "primary": "Compare256 mean Global WP delta versus X1 > 0 and each target delta >= -0.001",
+    "diversity_only": "mean delta >= -0.001, each target delta >= -0.003 and mean weighted error correlation < 0.98",
+    "negative_action": "seal negative; U512 stays closed",
+    "positive_action": "freeze one exact two-layout U512 transaction before data read",
+    "no_post_u512_tuning": true
+  },
+  "comparison_binding": {
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control_id": "A16-ENS",
+    "control_artifact": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+    "control_artifact_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "lineage_status": "HOLD_T00: development diagnostic only; no common-table update",
+    "u512_scoring_by_t06": true,
+    "common_table_claim_allowed": false
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "ram_bytes_cap": 12884901888,
+    "gpu_uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "gpu_min_free_memory_mib": 4096,
+    "minimum_free_disk_after_scratch_bytes": 75161927680
+  },
+  "artifact_lifecycle": {
+    "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_lgb_gpu_v1_r4_20261106",
+    "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_lgb_gpu_v1_r4_20261106",
+    "r3_cpu_artifact_status": "audit_only_non_compliant_never_reuse_for_selection",
+    "cleanup": "delete only exact task-owned spools after zero consumers; preserve durable evidence"
+  },
+  "leakage_review": {
+    "path": "configs/exact_u512_transaction_coordinator_20261106/t06.r4.gpu.leakage_review.json",
+    "required_verdict": "PASS"
+  },
+  "permissions": {
+    "data_read": false,
+    "fit": false,
+    "compare_inference": false,
+    "u512_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false
+  }
+}

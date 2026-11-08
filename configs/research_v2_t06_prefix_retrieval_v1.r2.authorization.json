@@ -1,0 +1,57 @@
+{
+  "schema": "alpha_connectome_t06_authorization_v1",
+  "status": "authorized",
+  "experiment_id": "T06-prefix-retrieval-lgb-v1",
+  "issued_local": "2026-11-06T16:07:00+11:00",
+  "user_command": "да и проверка на U512",
+  "scope_interpretation": "Run the exact r2-frozen matched T06 X1 versus X1+RETRIEVAL recipe on Fit512/Tune128, score the sealed models once on Compare256, and only if its predeclared gate is positive freeze and execute one exact two-layout U512 development diagnostic.",
+  "freeze_path": "configs/research_v2_t06_prefix_retrieval_v1.r2.freeze.json",
+  "freeze_sha256": "f17a4c086e80d3dc6a35403e5c15ce15950e95de1f169b07d559a63a6a5d84ea",
+  "leakage_review_path": "configs/research_v2_t06_prefix_retrieval_v1.r2.leakage_review.json",
+  "leakage_review_sha256": "29cdea21ffda5cf58a48eb808dae624d48d01c7f154b3122b77fad6e97c97efa",
+  "preflight_path": "configs/research_v2_t06_prefix_retrieval_v1.r2.preflight.json",
+  "preflight_sha256": "f4331ae493f4f81e3d6e3202fdde8903bd3d086a9c83b758db5839282be58eee",
+  "permissions": {
+    "artifact_read": true,
+    "data_read": true,
+    "fit": true,
+    "meta_prediction": true,
+    "u512_scoring": true,
+    "docs_update": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false,
+    "legacy_project_read": false,
+    "stop_foreign_processes": false
+  },
+  "conditional_u512_only_after_compare_gate": true,
+  "acknowledges_t00_lineage_hold": true,
+  "u512_constraints": {
+    "layouts": ["X1", "X1+RETRIEVAL"],
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "single_transaction": true,
+    "freeze_selected_sources_before_data_read": true,
+    "no_post_u512_tuning": true,
+    "development_reused": true,
+    "common_table_claim_allowed": false
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "ram_bytes_cap": 12884901888,
+    "gpu_or_vram": 0,
+    "writer_slots": 1,
+    "minimum_free_disk_after_scratch_bytes": 75161927680,
+    "live_recheck_before_each_stage": true,
+    "future_resources_reserved": false
+  },
+  "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_v1_20261106",
+  "forbidden_outcomes": [
+    "opening U512 after a negative or missing Compare256 gate",
+    "changing split, seed, recipe, model family, tree budget or selected models",
+    "post-U512 tuning or selection",
+    "updating docs/model_results.md while T00 is HOLD",
+    "Confirm scoring, submission, commit or push"
+  ]
+}

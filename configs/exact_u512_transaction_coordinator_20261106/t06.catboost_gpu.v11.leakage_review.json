@@ -1,0 +1,93 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "PASS",
+  "reviewed_local": "2026-11-07T08:38:51.7449909+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v11.freeze.json",
+  "freeze_sha256": "f6b2d7712899704e49d3f39d8019b46961e52b92e68956e64376eccc8770c29c",
+  "grants_run_permission": false,
+  "blocking_findings": [],
+  "resolved_findings": {
+    "T06-GPU-REPRO-001": "PASS: frozen GPU/runtime identity is compared fail-closed.",
+    "T06-GPU-REPRO-002": "PASS: environment mismatch is rejected before protected fit/evaluate/model I/O.",
+    "T06-GPU-REPRO-003": "PASS: maximum-layout admission is the first Fit-stage action.",
+    "T06-GPU-REPRO-004": "PASS: GPU/backend failures return READY before CPU/RAM and protected I/O.",
+    "T06-GPU-AUTH-005": "PASS: Fit authority requires data_read, fit and tune_inference.",
+    "T06-GPU-REPRO-006": "PASS: conservative admission repeats before Tune and Compare protected I/O.",
+    "T06-GPU-REPRO-007": "PASS: admitted stage evidence is append-only and SHA-bound.",
+    "T06-GPU-REPRO-008": "PASS: blocked Fit/Tune/Compare evidence is persisted before re-raise.",
+    "T06-GPU-REPRO-009": "PASS: evidence-only Fit resume validates a non-empty exact contiguous blocked ledger and current freeze/authorization bindings before binding creation.",
+    "T06-GPU-REPRO-010": "PASS: every ledger child is explicitly rejected when Path.is_symlink() is true, before is_file/content checks, binding creation or protected data I/O; the deterministic regression case passes."
+  },
+  "confirmed_contracts": {
+    "sha_bindings": "Freeze, config, split, nine code files, four test files, AGENTS, plan, spec, queue, predecessor freeze/review, three retrieval artifacts, retrieval source freeze and CatBoost binary all match: 27 checks, zero mismatches.",
+    "split": "Fit512, Tune128 and Compare256 are unique and pairwise-disjoint whole-sequence roles; four 128-sequence folds exactly partition Fit512.",
+    "u512": "Exact U512 has zero overlap with Fit, Tune and Compare; U512 scoring remains closed.",
+    "retrieval_provenance": "The sealed retrieval index has 512 unique seq_ix values in exact ordered Fit512 membership and all three retrieval artifact SHA values match.",
+    "cross_fit_and_causality": "Frozen tests enforce other-three-fold Fit retrieval, full-Fit Tune/Compare retrieval, self-exclusion and prefix rows 0..98 only.",
+    "fixed_recipe": "Both layouts and targets retain the fixed 300-tree CatBoost GPU recipe; Tune is diagnostic-only.",
+    "gpu_only": "Fit and research prediction request GPU; live preflight matched the frozen RTX 5080/runtime identity and no CPU fallback is enabled.",
+    "resume_ledger": "Empty, directory, malformed/gapped, unrelated, admitted/non-blocked, stale-binding and symlink cases reject; only an exact contiguous current-SHA blocked regular-file ledger reaches binding.",
+    "closed_gates": "Freeze/config keep data, fit, Tune/Compare, U512/Confirm, submission and Git permissions false; run_permission is false."
+  },
+  "review_questions": {
+    "findings_001_through_010_resolved": "PASS",
+    "symlink_rejected_before_binding_and_protected_io": "PASS",
+    "directory_empty_stale_malformed_gapped_unrelated_rejected": "PASS",
+    "valid_contiguous_current_sha_blocked_ledger_accepted": "PASS",
+    "sha_split_retrieval_causality": "PASS",
+    "fixed_recipe_gpu_only_and_u512_closed": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor/retrieval/source-freeze/CatBoost binary",
+      "exit_code": 0,
+      "result": "27 checks, zero mismatches; freeze SHA-256 f6b2d7712899704e49d3f39d8019b46961e52b92e68956e64376eccc8770c29c"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v11_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "81 passed in 13.94s"
+    },
+    {
+      "command": "Repository-only split/fold/U512/retrieval membership recount",
+      "exit_code": 0,
+      "result": "roles 512/128/256 unique and pairwise disjoint; folds 128x4 exact Fit partition; U512 overlaps 0/0/0; retrieval order exact unique Fit512"
+    },
+    {
+      "command": "Ephemeral repository-only ledger probe for empty/directory/gap/unrelated/admitted/valid and deterministic symlink branch",
+      "exit_code": 0,
+      "result": "all invalid cases false; exact valid ledger true; temp directory auto-removed"
+    },
+    {
+      "command": "Attempt to create a real Windows file symlink in an auto-deleted temporary directory",
+      "exit_code": 1,
+      "result": "WinError 1314: host process lacks symlink privilege; no artifact remained. Static explicit is_symlink guard and deterministic regression/probe cover the branch."
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B scripts/run_t06_catboost_gpu.py gpu-preflight",
+      "exit_code": 0,
+      "result": "CatBoost 1.2.10; RTX 5080 index 0; driver 576.88; compute 12.0; total VRAM 17094934528; free VRAM 16391340032; frozen runtime and binary SHA matched"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository evidence plus frozen and ephemeral synthetic contract tests; no empirical model evidence"
+  },
+  "residual_risks": [
+    "CatBoost GPU numerical nondeterminism remains an explicitly frozen protocol risk.",
+    "Real fit/inference memory use, GPU training, checkpoint resume and end-to-end scoring remain untested because run permission is absent.",
+    "Retrieval provenance is hash-bound, but the external source dataset was not reread.",
+    "Live resource availability is transient; the capability probe does not replace stage-time admission.",
+    "Concurrent hostile filesystem mutation between ledger checks was not stress-tested; coordinator-exclusive operation remains assumed."
+  ],
+  "next_gate": "PASS satisfies the independent leakage/reproducibility review requirement but grants no execution permission. A separate user authorization bound to freeze SHA f6b2d7712899704e49d3f39d8019b46961e52b92e68956e64376eccc8770c29c is still required before any data read, fit or Tune/Compare inference."
+}

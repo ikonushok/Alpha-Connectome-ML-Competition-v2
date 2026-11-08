@@ -1,0 +1,89 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-08T15:21:30.1176477+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v12.freeze.json",
+  "freeze_sha256": "6feec9427a0721021decc4894679d775b2dd0f2d96161b7bfc0f9340ebeb55ea",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-011",
+      "severity": "blocking",
+      "title": "Continuation-only freeze does not fail closed before the training branch",
+      "evidence": [
+        "The v12 freeze declares fit_artifact_resume.retraining_allowed=false and scope='Continuation-only GPU Tune recovery'.",
+        "_fit_artifact_resume validates only status and a non-empty artifacts_sha256 mapping; it never enforces retraining_allowed=false or allowed_next_stage='Tune128 GPU inference only'.",
+        "_fit_layout checks the resume provenance only when model.json already exists. If model.json is absent at the point of use, execution creates Fit scratch, materializes Fit rows and can reach CatBoostRegressor.fit.",
+        "A repository-only synthetic probe supplied a valid-shaped fit_artifact_resume with retraining_allowed=false, omitted model.json and replaced _materialize with a sentinel. _fit_layout reached the sentinel: RETRAIN_BRANCH_REACHED_WITH_RETRAINING_ALLOWED_FALSE.",
+        "The initial binding check verifies all frozen artifacts once, but there is no continuation-only guard at the later training decision. Disappearance or replacement between validation and use therefore opens a new Fit attempt instead of failing closed.",
+        "The 83-test suite covers wp mapping and acceptance of empty scratch scaffolding but has no regression test proving a v12 resume can never enter materialization/model.fit when a required completed artifact is absent or changes."
+      ],
+      "required_action": "Before a new freeze, enforce the continuation contract at the training decision: require retraining_allowed=false and the exact Tune-only next stage, and when fit_artifact_resume is present reject any absent, stale or mismatched layout manifest/checkpoint before scratch creation, Fit materialization or model.fit. Prefer a dedicated resume-Tune path that does not request or execute Fit; otherwise prove the existing path cannot train. Add a synthetic fail-before-materialize regression test, freeze new SHA values and repeat independent review."
+    }
+  ],
+  "confirmed_contracts": {
+    "wp_metric_mapping": "PASS: GlobalWeightedPearson.result exposes wp as the mean of wp_t0/wp_t1, and _score_role now maps that unchanged value to its public wp_mean field; the focused synthetic test passes.",
+    "empty_scratch_cleanup": "PASS for inspected cases: allowlisted empty fit scaffolding is removed; a contained file or unrelated directory is rejected. The helper also explicitly rejects descendant symlinks and non-directories.",
+    "sha_bindings": "Freeze, config, split, nine code files, four test files, AGENTS, plan, spec, queue, predecessor freeze/review, source authorization, source binding, sixteen completed Fit artifacts and CatBoost binary all match: 41 checks, zero mismatches.",
+    "completed_models": "Both X1 and X1+RETRIEVAL manifests are status fit_fixed_300_gpu, contain two 300-tree targets, bind the exact v11 freeze and authorization SHA, and record compare_opened=false.",
+    "source_binding": "The v11 binding matches the frozen v11 freeze/authorization and records compare_opened=false and u512_opened=false.",
+    "split_and_u512": "The split/config SHA values are unchanged from independently reviewed v11: Fit512/Tune128/Compare256, four 128-sequence folds and frozen zero U512 overlap remain bound.",
+    "closed_current_permissions": "v12 freeze has run_permission=false and all data/Fit/Tune/Compare/U512/Confirm/submission/Git permissions false; this review grants none."
+  },
+  "review_questions": {
+    "wp_to_wp_mean_contract": "PASS",
+    "allowlisted_empty_scratch_only": "PASS",
+    "all_v11_fit_artifacts_exact_sha_bound": "PASS",
+    "four_completed_300_tree_gpu_models_reusable": "PASS_FOR_PROVENANCE",
+    "continuation_cannot_retrain": "FAIL",
+    "tune_only_stage_enforced": "FAIL",
+    "compare_u512_confirm_submission_git_currently_closed": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor/source authorization/source binding/sixteen Fit artifacts/CatBoost binary",
+      "exit_code": 0,
+      "result": "41 checks, zero mismatches; freeze SHA-256 6feec9427a0721021decc4894679d775b2dd0f2d96161b7bfc0f9340ebeb55ea"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v12_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "83 passed in 14.25s"
+    },
+    {
+      "command": "Repository-only parse of X1/X1+RETRIEVAL model manifests and v11 binding",
+      "exit_code": 0,
+      "result": "two layouts, two targets each, tree_counts 300/300, exact v11 freeze/authorization binding, Compare and U512 false"
+    },
+    {
+      "command": "Ephemeral synthetic _release_empty_fit_scratch probe in auto-deleted workspace temp directories",
+      "exit_code": 0,
+      "result": "allowlisted empty fit removed; file rejected; unrelated empty directory rejected"
+    },
+    {
+      "command": "Ephemeral synthetic _fit_layout probe with fit_artifact_resume.retraining_allowed=false, missing manifest and _materialize sentinel",
+      "exit_code": 0,
+      "result": "RETRAIN_BRANCH_REACHED_WITH_RETRAINING_ALLOWED_FALSE"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository/model provenance plus frozen and ephemeral synthetic contract tests; no new empirical inference evidence"
+  },
+  "residual_risks": [
+    "The completed v11 GPU models are exact-hash bound, but v12 cannot be authorized until the no-retrain control-flow gap is closed.",
+    "CatBoost GPU numerical nondeterminism remains frozen; any accidental retrain would not reproduce the exact completed checkpoints.",
+    "External data was not reread and Tune inference was not run by this review.",
+    "Concurrent mutation between initial artifact validation and point-of-use was not stress-tested; current control flow demonstrably fails open to Fit if a manifest is absent."
+  ],
+  "next_gate": "Add and pass a fail-before-materialize/no-model.fit continuation regression, enforce Tune-only no-retrain at point of use, create a new immutable freeze and repeat independent review. This BLOCK grants no run permission."
+}

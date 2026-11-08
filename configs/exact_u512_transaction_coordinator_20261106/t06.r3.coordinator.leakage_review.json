@@ -1,0 +1,46 @@
+{
+  "schema": "alpha_connectome_t06_leakage_review_v1",
+  "status": "complete",
+  "verdict": "PASS",
+  "reviewed_local": "2026-11-06T16:26:00+11:00",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.r3.coordinator.freeze.json",
+  "freeze_sha256": "9800e8eeef703af807e6cf32df670c18d431492b9b1e3cfcc80777f4a03ab697",
+  "scope": "Corrected-runtime retry of T06 Fit512/Tune128/Compare256 only.",
+  "checks": {
+    "whole_sequence_roles_disjoint": true,
+    "fit_tune_compare_u512_overlap_zero": true,
+    "fit_retrieval_cross_fitted": true,
+    "tune_compare_retrieval_uses_fit512_only": true,
+    "query_uses_raw_prefix_rows_0_98_only": true,
+    "seq_ix_identity_only": true,
+    "trainable_transforms_fit_on_allowed_fit_partition_only": true,
+    "runtime_import_fix_changes_scientific_recipe": false,
+    "internal_mask_bound_to_need_prediction": true,
+    "compare_closed_until_fit_seal": true,
+    "u512_closed": true,
+    "confirm_submission_git_closed": true
+  },
+  "config_conflict_resolution": {
+    "observed": "The mutable TOML contains dormant conditional-U512 clauses from a parallel task.",
+    "binding": "This coordinator freeze and its authorization set u512_scoring=false; the current user confirmation covered only Fit512/Tune128/Compare256.",
+    "effect": "No U512 transaction can be created or executed under this freeze."
+  },
+  "comparison_lineage": {
+    "status": "HOLD_T00",
+    "control_id": "A16-ENS",
+    "common_table_claim_allowed": false,
+    "development_u512_allowed": false
+  },
+  "evidence": {
+    "runtime_regression_red": "1 failed in 1.79s before the parallel import-order correction",
+    "runtime_regression_green": "1 passed in 1.18s after the correction",
+    "relevant_suite": "40 passed in 17.62s",
+    "external_data_read_by_tests": false
+  },
+  "permissions_granted_by_review": false,
+  "residual_risks": [
+    "T00 lineage remains unresolved, so no common-table claim is permitted.",
+    "The first real-data retry may expose a different implementation or resource failure not covered by synthetic tests.",
+    "The mutable TOML must not be treated as U512 authorization."
+  ]
+}

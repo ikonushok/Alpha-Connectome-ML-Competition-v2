@@ -1,0 +1,120 @@
+{
+  "schema": "alpha_connectome_work_conserving_queue_v3",
+  "status": "draft_static_only",
+  "execution_enabled": false,
+  "task_spec": "configs/research_v2_t00_t06.spec.json",
+  "planner_module": "src/alpha_connectome/research_queue_v3.py",
+  "registry_directory": "artifacts/coordination/research_v2_queue_v3",
+  "stage_source": "task_spec.tasks[].stages",
+  "resource_vectors_status": "absolute_stage_requests_and_host_reserves_must_be_frozen_after_real_preflight_before_execution",
+  "compute_device_policy": {
+    "training_device": "gpu_only",
+    "cpu_model_fit_forbidden": true,
+    "cpu_training_fallback_forbidden": true,
+    "research_inference_device": "gpu",
+    "cpu_inference_scope": "submission_runtime_timing_and_parity_only",
+    "cpu_non_training_work_allowed": true,
+    "gpu_unavailable_action": "release_cpu_ram_and_return_training_stage_to_ready_then_backfill_non_training_work"
+  },
+  "policy": {
+    "no_future_stage_reservations": true,
+    "one_active_stage_per_task": true,
+    "backfill_any_ready_stage_that_fits": true,
+    "allow_exclusive_task_ownership": false,
+    "foreign_processes_are_telemetry_only": true,
+    "release_resources_at_durable_checkpoint": true,
+    "yield_gpu_after_gpu_stage": true,
+    "shrink_cpu_ram_lease_for_sealing": true,
+    "do_not_hold_slot_while_waiting_dependency_or_permission": true,
+    "technical_failure_releases_resources": true,
+    "technical_failure_does_not_expand_scientific_scope": true,
+    "append_only_events_and_accounting": true
+  },
+  "states": [
+    "BLOCKED_PERMISSION",
+    "BLOCKED_DEPENDENCY",
+    "READY",
+    "RUNNING_STAGE",
+    "SEALING",
+    "CLEANUP_REQUIRED",
+    "COMPLETE",
+    "STOPPED_BY_GATE",
+    "FAILED_TECHNICAL"
+  ],
+  "priority": {
+    "order": ["cleanup_under_disk_pressure", "P0", "P1", "P2"],
+    "within_priority": ["shorter_time_to_first_signal", "higher_decision_value", "smaller_scarce_resource_request", "older_ready_timestamp", "lexicographic_stage_key"],
+    "skip_unfittable_head_and_backfill": true,
+    "aging_prevents_starvation": true
+  },
+  "resource_classes": {
+    "cpu_light": {"cpu": "low", "ram": "low", "vram": "none", "io": "low"},
+    "cpu_io_light": {"cpu": "low", "ram": "low", "vram": "none", "io": "medium"},
+    "cpu_ram": {"cpu": "high", "ram": "high", "vram": "none", "io": "medium"},
+    "cpu_ram_io": {"cpu": "high", "ram": "high", "vram": "none", "io": "high"},
+    "gpu_fit": {"cpu": "medium", "ram": "medium", "vram": "measured_fit_request", "io": "medium"},
+    "io_heavy": {"cpu": "medium", "ram": "measured_streaming_request", "vram": "none", "io": "writer_token"},
+    "cleanup": {"cpu": "low", "ram": "low", "vram": "none", "io": "writer_token"}
+  },
+  "concurrency": {
+    "cpu_light_backfills_all_safe_capacity": true,
+    "gpu_fit_may_coexist_with_cpu_tasks_after_live_preflight": true,
+    "cpu_heavy_tasks_may_coexist_when_combined_live_requests_fit": true,
+    "conflicting_io_writers_are_serialized": true,
+    "io_writer_does_not_automatically_block_gpu_compute": true,
+    "no_static_max_worker_count": true,
+    "capacity_is_live_inventory_minus_host_reserve_minus_active_stage_leases": true
+  },
+  "disk_policy": {
+    "monitor_before_every_admission": true,
+    "monitor_on_heartbeat": true,
+    "monitor_after_stage_and_cleanup": true,
+    "minimum_free_disk_bytes": null,
+    "minimum_free_disk_status": "must_be_frozen_from_preflight_before_execution",
+    "block_new_disk_growing_stage_below_floor": true,
+    "never_kill_running_stage_for_disk_pressure": true,
+    "schedule_owned_cleanup_first_under_pressure": true,
+    "cleanup_after_every_stage_with_scratch": true,
+    "cleanup_requires_zero_consumers": true,
+    "cleanup_requires_resolved_path_inside_task_scratch_root": true,
+    "cleanup_rejects_globs_symlink_escape_and_protected_paths": true,
+    "cleanup_records_before_after_free_bytes_deleted_paths_and_sizes": true,
+    "shared_cache_requires_content_sha_and_consumer_registry": true,
+    "shared_cache_deleted_only_after_last_consumer": true,
+    "durable_evidence_and_ancestor_artifacts_are_never_cleanup_targets": true
+  },
+  "required_before_enable": [
+    "explicit user authorization for selected task stages",
+    "exact split recipe source and comparison freeze",
+    "real CPU RAM VRAM and disk preflight",
+    "absolute minimum and preferred resource vector for every enabled stage",
+    "frozen host reserve and disk floor",
+    "leakage_reproducibility review",
+    "synthetic queue tests",
+    "owned cleanup manifest templates",
+    "proof that active legacy registries are not modified or evicted"
+  ],
+  "task_parallelism": {
+    "T00": "cpu-light stages can run beside any admitted fit; legacy stage waits only for permission",
+    "T01": "starts after T00 lineage binding; does not block T02-T06",
+    "T02": "independent CPU-light path using existing predictions",
+    "T03": "CPU/RAM feature preparation then GPU-only gate training; independent of T01 T05 T06",
+    "T04": "implementation may prepare in parallel; GPU-only fit/evaluation waits for T02 and T03 gates",
+    "T05": "independent CPU/RAM/I/O feature preparation followed by GPU-only training",
+    "T06": "CPU/RAM/I/O retrieval preparation followed by GPU-only matched-learner training; optional T03 representation is not a hard dependency"
+  },
+  "event_contract": [
+    "stage_ready",
+    "stage_admitted",
+    "stage_heartbeat",
+    "durable_checkpoint",
+    "resources_released",
+    "cleanup_required",
+    "cleanup_started",
+    "cleanup_completed",
+    "stage_completed",
+    "task_stopped_by_gate",
+    "task_completed",
+    "technical_failure"
+  ]
+}

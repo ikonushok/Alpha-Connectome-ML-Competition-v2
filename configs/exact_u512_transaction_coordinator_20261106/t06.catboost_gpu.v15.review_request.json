@@ -1,0 +1,23 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v15.freeze.json",
+  "freeze_sha256": "d7a2365f6312fca5a714a773d00bbd79ae042f7a12f74aee8a69c1cf7f8e0936",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v15.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify unchanged v14 code/tests/models are rebound to current active plan SHA 1a24f2ef... without scope drift.",
+    "Verify the active plan permits continuation, shared non-monopolistic GPU use and latest-freeze discovery while forbidding duplicate Fit.",
+    "Reconfirm AUTH-012, no-retrain, exact v11 artifact SHA and Tune-only scope.",
+    "Run frozen tests without external data, fit or inference."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_inference": true,
+    "must_not_modify_models_or_existing_evidence": true,
+    "must_not_grant_run_permission": true
+  }
+}

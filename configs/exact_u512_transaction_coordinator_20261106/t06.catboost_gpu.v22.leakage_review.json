@@ -1,0 +1,72 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "PASS",
+  "reviewed_local": "2026-11-08T16:29:03.9043629+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v22.freeze.json",
+  "freeze_sha256": "1dec5490ba56e74e515afc4c63975401cfb3b10de036f4aec8e7a8add3e11a89",
+  "grants_run_permission": false,
+  "blocking_findings": [],
+  "review_scope": "policy-SHA rebind only; reuse the independently PASS v21 scientific and technical review without external data, fit or inference",
+  "confirmed_contracts": {
+    "predecessor": "PASS: v22 binds the exact v21 freeze SHA 18818cce810174ac6be721b3a184215005cb38220793c7af5a59c670393acfd2 and PASS review SHA 99fe97b899d8b28495f6971d0acb04007fd05813c4345cf97dac4dc98c1aef10.",
+    "json_diff": "PASS: recursive JSON comparison found changes only in frozen_local, leakage-review destination/status, policy plan SHA/note, predecessor-rebind metadata and two validation annotations describing the rebind.",
+    "active_plan": "PASS: current docs/working_plans/post_a16_parallel_research_20261106.md SHA-256 is ea0efd382b627f246a0a1f4502c394c0af901dbcf7bfb0b408924f5bcf169ff4, exactly matching v22.",
+    "scientific_scope": "PASS: recipe, split, models, memberships, retrieval provenance, source summary, primary gate seal, diversity thresholds and append-only output names are byte-identical to PASS v21.",
+    "execution_scope": "PASS: diversity-only Compare256 completion remains the sole prospective stage; Fit, Tune, primary-summary replacement, U512, Confirm, submission and Git remain closed.",
+    "permissions": "PASS: all frozen permissions and run_permission remain false; this review grants no execution permission.",
+    "v21_evidence_reused": "PASS: v21 independently verified 51/51 SHA bindings, 87 tests, full artifact-chain validation before protected I/O, fail-closed diversity resume, exact disjoint memberships and zero U512 overlap. None of those bound fields changed in v22."
+  },
+  "diff_summary": {
+    "scientific_or_runtime_fields_changed": 0,
+    "policy_or_review_metadata_changes": [
+      "frozen_local",
+      "leakage_review.path",
+      "leakage_review.current_status",
+      "policy_binding.plan_sha256",
+      "policy_binding.plan_revision_note",
+      "replace v21 supersedes_blocked_freeze with exact PASS-v21 policy-rebind lineage",
+      "validation_evidence.v21_review",
+      "validation_evidence.v22_change"
+    ]
+  },
+  "commands_run": [
+    {
+      "command": "recursive JSON diff of v21.freeze.json and v22.freeze.json",
+      "exit_code": 0,
+      "result": "only policy/review/lineage metadata changed; no scientific, code, model, artifact, threshold or permission drift"
+    },
+    {
+      "command": "SHA-256 verification of v21 freeze, v21 review, v22 freeze and current workplan",
+      "exit_code": 0,
+      "result": "v21 freeze 18818cce..., v21 PASS review 99fe97b8..., v22 freeze 1dec5490..., current plan ea0efd38...; all equal their frozen bindings"
+    },
+    {
+      "command": "static inspection of v21 PASS review, v22 scope/permissions/compare_completion and v22 review request",
+      "exit_code": 0,
+      "result": "narrow diversity-only scope unchanged; run permission absent"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "diversity_replay_started": false,
+    "u512_opened": false,
+    "tests_rerun": false,
+    "tests_reused_from_v21": "87 passed in 15.10s",
+    "created_files": [
+      "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v22.leakage_review.json"
+    ],
+    "achieved_level": "independent static policy-rebind validation over an unchanged independently PASS scientific package"
+  },
+  "residual_risks": [
+    "GPU diversity replay remains unexecuted and requires a separate exact v22 authorization plus live shared-resource admission.",
+    "Live RAM, VRAM, disk and competing WorkerPool leases are transient and must be checked immediately before any authorized stage.",
+    "The active plan and all frozen source artifacts must remain at the reviewed SHA through authorization and execution."
+  ],
+  "next_gate": "A separate exact v22 diversity-only authorization and live shared-resource preflight are required. This PASS grants no run permission."
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-08T15:31:42.8125559+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v13.freeze.json",
+  "freeze_sha256": "36d12af50c171a3dec8203462b80fa21ec632e142ef0ee60307dade531918ef6",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-AUTH-012",
+      "severity": "blocking",
+      "title": "Continuation-only freeze does not enforce its Tune-only authorization scope",
+      "evidence": [
+        "The v13 scope and fit_artifact_resume.allowed_next_stage declare Tune128 GPU inference only, with Compare closed.",
+        "_fit_artifact_resume validates status and a non-empty artifact map but does not validate allowed_next_stage or retraining_allowed against the frozen continuation contract.",
+        "validate_run_authority applies the same generic evaluate authority to every freeze. For stage=evaluate it requires data_read and compare_inference, but never rejects evaluate when fit_artifact_resume is present or compares the requested stage with allowed_next_stage.",
+        "The freeze permissions and run_permission are preparation-time fields; validate_run_authority does not use them to constrain a future authorization.",
+        "A repository-only synthetic authority probe supplied a freeze-bound authorization with data_read=true and compare_inference=true, mocked only the still-pending review as bound PASS, and called validate_run_authority(..., stage='evaluate'). It returned authority successfully: COMPARE_AUTH_ACCEPTED 36d12af50c171a3dec8203462b80fa21ec632e142ef0ee60307dade531918ef6.",
+        "The existing no-retrain guard closes REPRO-011, but it does not protect the separate evaluate_stage path. Therefore v13 does not prove the review-request claim that only Tune128 continuation can be authorized."
+      ],
+      "required_action": "Before a new freeze, enforce continuation scope in validate_run_authority: validate exact retraining_allowed=false and allowed_next_stage, reject stage=evaluate/compare for this continuation freeze, and preferably expose a dedicated resume-Tune authority that does not require a nominal fit permission. Add a synthetic authorization rejection test, freeze new SHA values and repeat independent review."
+    }
+  ],
+  "resolved_findings": {
+    "T06-GPU-REPRO-011": "PASS: if a completed layout manifest is absent, _fit_layout detects fit_artifact_resume and raises before scratch creation, _materialize and model.fit; the focused regression passes.",
+    "wp_metric_mapping": "PASS: GlobalWeightedPearson.result exposes wp and _score_role maps that unchanged mean to wp_mean.",
+    "empty_scratch_cleanup": "PASS: only allowlisted empty Fit scaffolding is released; files, symlinks, non-directories and unrelated directories remain fail-closed."
+  },
+  "confirmed_contracts": {
+    "sha_bindings": "Freeze, config, split, nine code files, four test files, AGENTS, plan, spec, queue, predecessor freeze/review, source authorization, source binding, sixteen Fit artifacts and CatBoost binary match: 41 checks, zero mismatches.",
+    "completed_models": "X1 and X1+RETRIEVAL each have two exact SHA-bound 300-tree GPU targets; both manifests bind the v11 freeze and authorization and record compare_opened=false.",
+    "source_binding": "The source binding matches the v11 freeze/authorization and records compare_opened=false and u512_opened=false.",
+    "split_and_u512": "Frozen counts are Fit512/Tune128/Compare256 with four 128-sequence Fit folds; whole-sequence/disjoint flags are true and U512 overlap is 0/0/0.",
+    "no_retrain_point_of_use": "Missing completed manifests fail before scratch/materialization/training, and existing manifests revalidate the full frozen artifact map before reuse.",
+    "current_freeze_closed": "v13 itself has run_permission=false and all data/Fit/Tune/Compare/U512/Confirm/submission/Git permission fields false; this review grants none."
+  },
+  "review_questions": {
+    "repro011_fail_before_materialize": "PASS",
+    "all_v11_fit_artifacts_exact_sha_bound": "PASS",
+    "continuation_cannot_retrain": "PASS",
+    "wp_and_empty_scratch_fixes": "PASS",
+    "only_tune128_can_be_authorized": "FAIL",
+    "compare_authorization_rejected": "FAIL",
+    "u512_confirm_submission_git_currently_closed": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor/source authorization/source binding/sixteen Fit artifacts/CatBoost binary",
+      "exit_code": 0,
+      "result": "41 checks, zero mismatches; freeze SHA-256 36d12af50c171a3dec8203462b80fa21ec632e142ef0ee60307dade531918ef6"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v13_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "84 passed in 14.51s"
+    },
+    {
+      "command": "Repository-only parse of X1/X1+RETRIEVAL manifests, source binding and frozen split",
+      "exit_code": 0,
+      "result": "four 300-tree targets; exact v11 freeze/authorization; Compare/U512 false; split 512/128/256, folds 128x4, U512 overlap zero"
+    },
+    {
+      "command": "Initial ephemeral continuation-authority probe invocation",
+      "exit_code": 1,
+      "result": "PowerShell quoting ParserError; no contract conclusion and no persistent file"
+    },
+    {
+      "command": "Corrected ephemeral validate_run_authority probe with v13-bound Compare authorization and mocked pending review only",
+      "exit_code": 0,
+      "result": "COMPARE_AUTH_ACCEPTED 36d12af50c171a3dec8203462b80fa21ec632e142ef0ee60307dade531918ef6"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "models_or_existing_evidence_modified": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository/model provenance plus frozen and ephemeral synthetic authorization tests; no new empirical inference evidence"
+  },
+  "residual_risks": [
+    "The exact v11 models are reusable and no-retrain is fail-closed, but v13 cannot be authorized while its generic evaluate path can open Compare contrary to continuation scope.",
+    "The current fit command still requires a nominal fit=true authorization even though continuation is intended to perform Tune only; the no-retrain guard limits behavior but the authorization vocabulary remains broader than the frozen scope.",
+    "CatBoost GPU nondeterminism remains frozen; no retrain is allowed.",
+    "External data was not reread and Tune inference was not run by this review."
+  ],
+  "next_gate": "Enforce the continuation freeze's exact Tune-only stage at authority validation, reject Compare/evaluate authorization, add a focused synthetic regression, create a new immutable freeze and repeat independent review. This BLOCK grants no run permission."
+}

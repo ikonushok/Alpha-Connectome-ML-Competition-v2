@@ -1,0 +1,23 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v17.freeze.json",
+  "freeze_sha256": "efaf64e4ac9d68fe0eb304a84ff68b5b98a832644fbf4a18752d7aab7e950799",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v17.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify exact Compare256-only authority and rejection of fit/Tune/U512/Confirm scopes.",
+    "Verify v11 models, v16 Tune diagnostic and fit seal SHA bindings; no retrain path.",
+    "Verify primary Compare gate is frozen: mean delta > 0 and both target deltas >= -0.001.",
+    "Verify shared GPU/no-monopoly policy and current plan SHA; run tests without external data or inference."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_inference": true,
+    "must_not_modify_models_or_existing_evidence": true,
+    "must_not_grant_run_permission": true
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-06T19:29:10.8624936+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v4.freeze.json",
+  "freeze_sha256": "838644eec4eb918253fe2a4209a81e134e116f673b389a911ea2161a7adbd9c6",
+  "grants_run_permission": false,
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-004",
+      "severity": "blocking",
+      "title": "A fully unavailable or failing GPU backend does not return the frozen READY status",
+      "evidence": [
+        "fit_stage now invokes maximum-layout admit_training_stage before binding hashes, filesystem mutation, T05SequenceStore construction or retrieval-index access.",
+        "admit_training_stage normalizes insufficient free VRAM to READY_GPU_STAGE_BLOCKED:vram, but it calls gpu_capability without handling capability-discovery failures.",
+        "gpu_capability raises a raw RuntimeError when CatBoost reports no GPU and can propagate subprocess failures from nvidia-smi.",
+        "A synthetic capability-unavailable probe propagated RuntimeError('frozen CatBoost GPU backend is unavailable; CPU fallback is forbidden') instead of READY_GPU_STAGE_BLOCKED:gpu_unavailable.",
+        "The frozen recipe and AGENTS.md require a GPU-unavailable training stage to release CPU/RAM and return READY with no CPU fallback. The current raw failure is fail-closed but violates that coordinator state contract."
+      ],
+      "required_action": "Before another freeze, convert GPU capability-discovery failures inside training admission to a stable READY_GPU_STAGE_BLOCKED:gpu_unavailable result without filesystem/data access or CPU fallback; preserve the original cause in telemetry/evidence where possible, add a focused synthetic regression test, and repeat independent review."
+    }
+  ],
+  "resolved_prior_findings": {
+    "T06-GPU-REPRO-001": "PASS: training admission rejects all 11 frozen GPU/runtime identity mismatches.",
+    "T06-GPU-REPRO-002": "PASS: fit, evaluate and model loading reject a mismatched frozen environment before their protected I/O paths.",
+    "T06-GPU-REPRO-003": "PASS: fit_stage starts with maximum-layout live resource admission before binding hashes, filesystem mutation, external-data store construction or retrieval loading."
+  },
+  "confirmed_contracts": {
+    "sha_bindings": "Freeze, config, split, nine code files, four test files, AGENTS, plan, spec, queue, predecessor freeze/review and three retrieval artifacts match their frozen SHA-256 values (25 checks, zero mismatches).",
+    "split": "Fit512, Tune128 and Compare256 are pairwise disjoint whole-sequence roles; four 128-sequence folds exactly partition Fit512.",
+    "u512": "Exact ordered U512 has zero overlap with Fit, Tune and Compare; U512 permissions and execution paths remain closed.",
+    "retrieval_provenance": "Sealed retrieval index order equals exact Fit512; embeddings are float32 [512,224], target templates are float32 [512,20000,2], and all three retrieval artifacts match frozen SHA-256 values.",
+    "cross_fit_and_causality": "Fit queries use the other three folds; Tune/Compare use full Fit512; synthetic tests verify rows 0..98 query causality, self-exclusion and held-fold target exclusion.",
+    "fixed_recipe": "Both layouts and targets use fixed 300-tree CatBoost GPU models; Tune is diagnostic-only and cannot select the recipe or tree count.",
+    "gpu_only": "Fit requests task_type=GPU/devices=0 and prediction requests task_type=GPU; no CPU training or research-inference fallback path was found.",
+    "environment_binding": "Index, GPU name, driver, compute capability, total VRAM, dtype, Python, NumPy, PyArrow, CatBoost and CatBoost-binary SHA are compared fail-closed; model loading was synthetically blocked before model I/O on mismatch.",
+    "fit_admission_order": "AST and sentinel tests confirm the first fit_stage call is admit_training_stage(authority, CANDIDATE_LAYOUT), before file hashing, output/scratch access, dataset construction and retrieval loading.",
+    "permissions": "Freeze and config grant no external data read, fit, Tune/Compare inference, U512/Confirm, submission or Git permission; run_permission is false."
+  },
+  "review_questions": {
+    "prior_findings_001_002_003_resolved": "PASS",
+    "max_layout_admission_first_fit_action": "PASS",
+    "environment_binding_admission_fit_evaluate_model_load": "PASS",
+    "resource_ready_no_cpu_fallback": "FAIL_GPU_UNAVAILABLE_NOT_NORMALIZED_TO_READY",
+    "sha_and_predecessor_bindings": "PASS",
+    "split_retrieval_causality": "PASS",
+    "fixed_recipe_gpu_paths_and_closed_permissions": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v4_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "61 passed in 14.35s"
+    },
+    {
+      "command": "SHA-256 verification of freeze/config/split/code/tests/policy/predecessor and retrieval artifacts plus repository-only membership recount",
+      "exit_code": 0,
+      "result": "25 checks, zero mismatches; roles 512/128/256; folds 128x4; all U512 overlaps zero; retrieval order exact Fit512"
+    },
+    {
+      "command": "Standalone synthetic environment/order/model-load probe with repository src import path",
+      "exit_code": 0,
+      "result": "all 11 frozen identity fields rejected; first fit call is max-layout admission; _load_pair rejected mismatch before model I/O"
+    },
+    {
+      "command": "Initial standalone probe without repository src import path",
+      "exit_code": 1,
+      "result": "invalid harness: ModuleNotFoundError for alpha_connectome; corrected probe above passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B scripts/run_t06_catboost_gpu.py gpu-preflight",
+      "exit_code": 0,
+      "result": "live identity matched freeze; RTX 5080 free VRAM 16425943040 bytes at this transient probe"
+    },
+    {
+      "command": "Synthetic admit_training_stage probe with gpu_capability raising backend-unavailable RuntimeError",
+      "exit_code": 0,
+      "result": "raw backend-unavailable RuntimeError propagated; READY_GPU_STAGE_BLOCKED:gpu_unavailable was not produced"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository evidence plus synthetic contract tests; no empirical experiment evidence"
+  },
+  "residual_risks": [
+    "CatBoost GPU numerical nondeterminism remains an explicitly accepted protocol risk.",
+    "Real fit memory use, GPU training, checkpoint resume and end-to-end scoring remain untested because run permission is absent.",
+    "The retrieval provenance is hash-bound, but the external source dataset was not reread during this review.",
+    "Live resource availability is transient; the successful capability probe does not replace admission at fit time.",
+    "The config says live resource admission before every stage, while no separate numeric inference resource budget is frozen; this review only proves frozen environment enforcement for evaluate and full resource admission for fit."
+  ],
+  "next_gate": "Normalize training GPU capability-discovery failures to READY_GPU_STAGE_BLOCKED:gpu_unavailable before any filesystem/data access, add and pass a focused regression test, create a new immutable freeze SHA-256, and request independent review again. This BLOCK grants no authorization or run permission."
+}

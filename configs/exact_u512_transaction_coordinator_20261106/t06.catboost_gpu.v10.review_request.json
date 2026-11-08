@@ -1,0 +1,24 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v10.freeze.json",
+  "freeze_sha256": "184cd4b30e826a8611fc65a1faaf128c35a72bca2a2acb988b760346adff06ce",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v10.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify T06-GPU-REPRO-009 is resolved and prior findings 001..008 remain resolved.",
+    "Verify evidence-only Fit resume rejects empty, stale, malformed, gapped, unrelated or non-blocked ledgers before binding creation and protected data I/O.",
+    "Verify only a non-empty exact contiguous fit_preflight.json,resume1..N ledger is accepted and every record is bound to the current freeze and authorization SHA.",
+    "Re-run the frozen synthetic tests and verify all code, tests, policy, split, retrieval and runtime SHA bindings.",
+    "Reconfirm GPU-only fixed recipe, split/U512 isolation and all execution permissions closed."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_verify_freeze_sha_before_review": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_research_inference": true,
+    "must_not_grant_run_permission": true
+  }
+}

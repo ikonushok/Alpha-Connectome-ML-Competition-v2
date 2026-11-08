@@ -1,0 +1,21 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_POLICY_REBIND_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v22.freeze.json",
+  "freeze_sha256": "1dec5490ba56e74e515afc4c63975401cfb3b10de036f4aec8e7a8add3e11a89",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v22.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify v22 differs from independently PASS v21 only by current workplan SHA and policy-rebind metadata.",
+    "Verify current plan SHA ea0efd38... and unchanged narrow diversity-only scope.",
+    "Reuse v21 scientific/technical findings; do not duplicate external data or inference."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_inference": true,
+    "must_not_grant_run_permission": true
+  }
+}

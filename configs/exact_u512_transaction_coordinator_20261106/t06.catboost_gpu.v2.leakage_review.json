@@ -1,0 +1,99 @@
+{
+  "schema": "alpha_connectome_t06_catboost_gpu_leakage_review_v1",
+  "status": "completed",
+  "verdict": "BLOCK",
+  "reviewed_local": "2026-11-06T18:42:00.8609893+11:00",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "reviewer_role": "independent_leakage_reproducibility_reviewer",
+  "independent_from_implementation": true,
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v2.freeze.json",
+  "freeze_sha256": "a8eddbf1e729efa8b50a359f4329d756f780c23eb56ee9faff1f332f623a203a",
+  "review_request_sha256": "684dc5c0d5933dae891efc312a4eaacf294c24d4498b334e3f2f3ad4442d4cfc",
+  "grants_run_permission": false,
+  "resolved_predecessor_findings": [
+    {
+      "id": "T06-GPU-REPRO-001",
+      "scope": "training-stage admission",
+      "evidence": "admit_training_stage compares all frozen device/runtime fields and rejects 11 independently mutated identities plus insufficient VRAM without CPU fallback"
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "T06-GPU-REPRO-002",
+      "severity": "blocking",
+      "title": "Frozen environment identity is not enforced for evaluate/research inference",
+      "evidence": [
+        "_environment_mismatches is called only by admit_training_stage.",
+        "evaluate_stage calls gpu_capability but never compares the returned GPU name, driver, compute capability, total VRAM, dtype, runtime versions or CatBoost binary SHA-256 with authority['freeze'].",
+        "_load_pair likewise calls gpu_capability without a freeze comparison before CatBoost GPU prediction.",
+        "validate_run_authority verifies config, split and code hashes but does not enforce the frozen runtime/device identity for either fit or evaluate.",
+        "A separately authorized evaluate process can therefore run on a different GPU/runtime while still satisfying the current authority and GPU-only checks."
+      ],
+      "required_action": "Before another freeze, centralize exact frozen environment validation and invoke it fail-closed for both fit and evaluate before any model/data stage; add a focused rejection test for evaluate/research inference and repeat independent review."
+    }
+  ],
+  "confirmed_contracts": {
+    "freeze_integrity": "Freeze SHA-256 and every bound code/test/config/split/policy SHA match the current repository files.",
+    "training_environment_admission": "Exact index, GPU name, driver, compute capability, total VRAM, dtype, Python, NumPy, PyArrow, CatBoost and CatBoost binary SHA are enforced by training admission.",
+    "resource_failure": "Insufficient free VRAM produces READY_GPU_STAGE_BLOCKED:vram; cpu_fallback remains false.",
+    "split": "Fit512, Tune128 and Compare256 are unique, pairwise disjoint whole-sequence roles; four 128-sequence folds exactly partition Fit512.",
+    "u512": "Fit, Tune and Compare each have zero overlap with exact U512; U512 execution remains closed.",
+    "retrieval_provenance": "Retrieval manifest, index arrays and target templates match all three frozen SHA-256 values; index seq_ix order exactly equals Fit512 and binds source freeze 9800e8eeef703af807e6cf32df670c18d431492b9b1e3cfcc80777f4a03ab697.",
+    "cross_fit_and_causality": "Fit queries use indexes built from the other three folds; Tune/Compare use full Fit512. Existing synthetic tests confirm prefix-only queries, future-row invariance, sequence reset and held-target exclusion.",
+    "fixed_recipe": "CatBoost GPU uses fixed 300 trees for both targets/layouts; Tune is diagnostic-only after fixed models are sealed.",
+    "gpu_only": "Training requests task_type=GPU/devices=0 and prediction requests task_type=GPU; no CPU fallback branch was found.",
+    "permissions": "Freeze and config grant no data read, fit, Tune/Compare inference, U512, submission or Git permission; run_permission is false."
+  },
+  "review_questions": {
+    "predecessor_training_admission_gap": "PASS",
+    "frozen_environment_for_all_research_stages": "FAIL",
+    "resource_ready_without_cpu_fallback": "PASS",
+    "split_folds_u512": "PASS",
+    "retrieval_provenance_cross_fit_causality": "PASS",
+    "fixed_recipe_and_gpu_only_paths": "PASS",
+    "closed_permissions": "PASS"
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -B -m pytest --basetemp .pytest_tmp_t06_gpu_v2_independent_review tests/test_research_t06_catboost_gpu.py tests/test_research_t06.py tests/test_research_t05.py tests/test_research_lgb.py -q",
+      "exit_code": 0,
+      "result": "59 passed in 14.06s"
+    },
+    {
+      "command": "Synthetic admit_training_stage probe using exact v2 freeze with 11 independently mutated environment fields, insufficient VRAM and one matching control",
+      "exit_code": 0,
+      "result": "11 environment mismatches rejected; insufficient VRAM rejected READY; matching environment admitted; cpu_fallback=false"
+    },
+    {
+      "command": "Repository-only split/U512/retrieval recount and SHA verification",
+      "exit_code": 0,
+      "result": "Fit/Tune/Compare=512/128/256; folds=128x4; all U512 overlaps zero; retrieval order equals Fit512; three artifact SHA values match"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -B scripts/run_t06_catboost_gpu.py gpu-preflight",
+      "exit_code": 0,
+      "result": "Live RTX 5080/runtime identity matched freeze; 16462643200 free VRAM bytes at this snapshot"
+    },
+    {
+      "command": "Initial repository-only membership probe",
+      "exit_code": 1,
+      "result": "Probe assumed top-level role arrays and raised KeyError; corrected probe used source_manifest.memberships and passed"
+    }
+  ],
+  "evidence_scope": {
+    "external_data_read": false,
+    "fit_started": false,
+    "research_inference_started": false,
+    "compare_opened": false,
+    "u512_opened": false,
+    "experiment_quality_claimed": false,
+    "achieved_level": "static repository evidence plus synthetic contract tests and live capability telemetry; no empirical experiment evidence"
+  },
+  "residual_risks": [
+    "CatBoost GPU floating-point nondeterminism remains an explicit accepted protocol risk.",
+    "Real fit, checkpoint resume, GPU prediction and end-to-end scoring were not exercised because run permission is absent.",
+    "Live free VRAM is a point-in-time observation and must be rechecked immediately before any separately authorized stage.",
+    "Retrieval provenance is hash-bound; external source data was not reread."
+  ],
+  "next_gate": "Enforce frozen environment identity for evaluate/research inference, add a rejection test, create a new immutable freeze, then repeat independent review. This BLOCK grants no authorization or run permission."
+}

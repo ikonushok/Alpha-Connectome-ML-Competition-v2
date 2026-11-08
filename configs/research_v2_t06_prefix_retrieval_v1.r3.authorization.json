@@ -1,0 +1,60 @@
+{
+  "schema": "alpha_connectome_t06_authorization_v1",
+  "status": "authorized",
+  "experiment_id": "T06-prefix-retrieval-lgb-v1",
+  "issued_local": "2026-11-06T16:25:00+11:00",
+  "user_command": "да и проверка на U512; да — regression test; да — exact runtime fix and clean r3 restart",
+  "scope_interpretation": "Execute the scientifically unchanged r3 T06 recipe after the approved and proven LightGBM-before-PyArrow fix. Run Fit512/Tune128 and sealed Compare256; only a positive frozen Compare gate may create and run one exact two-layout U512 development transaction.",
+  "freeze_path": "configs/research_v2_t06_prefix_retrieval_v1.r3.freeze.json",
+  "freeze_sha256": "4e3348c0deebaa54643b84103c1e247705c86dfd5363a23e92fdd952087bff3a",
+  "leakage_review_path": "configs/research_v2_t06_prefix_retrieval_v1.r3.leakage_review.json",
+  "leakage_review_sha256": "fd1b50f4d1f62b4519b24c45a753316ea9bdb3b6a17199b304fc4e409171530d",
+  "preflight_path": "configs/research_v2_t06_prefix_retrieval_v1.r3.preflight.json",
+  "preflight_sha256": "33d79b335f23913d1d4b1093f4fdbe70f23e3e865ea4cd0737e1aaeb1cd2f107",
+  "permissions": {
+    "artifact_read": true,
+    "data_read": true,
+    "fit": true,
+    "meta_prediction": true,
+    "u512_scoring": true,
+    "docs_update": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false,
+    "legacy_project_read": false,
+    "stop_foreign_processes": false
+  },
+  "conditional_u512_only_after_compare_gate": true,
+  "acknowledges_t00_lineage_hold": true,
+  "runtime_fix": {
+    "classification": "FIX_PROVEN",
+    "scientific_recipe_changed": false,
+    "failed_r2_reuse": false
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "ram_bytes_cap": 12884901888,
+    "gpu_or_vram": 0,
+    "writer_slots": 1,
+    "minimum_free_disk_after_scratch_bytes": 75161927680,
+    "live_recheck_before_each_stage": true,
+    "future_resources_reserved": false
+  },
+  "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_r3_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_v1_r3_20261106",
+  "u512_constraints": {
+    "layouts": ["X1", "X1+RETRIEVAL"],
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "single_transaction": true,
+    "no_post_u512_tuning": true,
+    "development_reused": true,
+    "common_table_claim_allowed": false
+  },
+  "forbidden_outcomes": [
+    "reuse or overwrite of the failed r2 attempt",
+    "U512 after a negative or missing Compare gate",
+    "recipe, seed, split, model-family or tree-budget expansion",
+    "post-U512 tuning, docs/model_results.md update, Confirm, submission, commit or push"
+  ]
+}

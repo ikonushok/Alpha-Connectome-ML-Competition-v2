@@ -1,6 +1,6 @@
 # Post-A16: ускоренное параллельное исследование
 
-Дата основания: **2026-11-06, Asia/Sakhalin**. Ревизия: **2026-11-08, сверка T01-R fix1, T05-next candidate и T06 v18**.
+Дата основания: **2026-11-06, Asia/Sakhalin**. Ревизия: **2026-11-08, T06 Compare256 v19 и подготовка источников T07**.
 Статус: **активный план параллельного завершения; статическая сверка L0**.
 
 Этот документ объединяет три источника следующих гипотез:
@@ -65,7 +65,8 @@ review, live preflight и привязку действующего разреш
   ранее выданные полномочия и не запрашивают их повторно; новая authorization
   должна честно указывать исходную команду и exact scope, без расширения рецепта.
 - **Implementation:** T00 закрыт с provenance-оговорками; исторический T03,
-  T02/T04 и T05 pilot завершены. T06 GPU Fit/Tune запечатаны; Compare ещё закрыт.
+  T02/T04 и T05 pilot завершены. T06 GPU Fit/Tune и Compare256 запечатаны.
+  Primary gate T06 не пройден.
   T01-R не завершён. У T07 есть проверенный metadata-контракт и draft рецепта,
   но нет численного результата.
 - **Validation target/method:** L0 для этой ревизии: статическое чтение docs,
@@ -155,10 +156,10 @@ diverse OOF ensemble.
 
 | Приоритет / ID | Что завершить | Что блокирует следующую численную стадию | Что делать параллельно сейчас |
 |---|---|---|---|
-| P0 — T06 | GPU Fit X1/X1+RETRIEVAL и Tune128 запечатаны. Следующая стадия — GPU Compare256 на сохранённых моделях у текущего owner. После BLOCK v17 в [freeze v18](../../configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v18.freeze.json) зафиксированы поправка проверки seal v16 и успешный целевой тест | [v18 ожидает независимый review](../../configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v18.review_request.json). SHA плана в v18 относится к предыдущей редакции. Для Compare нужны новая неизменяемая привязка к итоговому SHA плана, независимый PASS по привязке и seal, точное разрешение Compare и живой допуск стадии | Owner продолжает подготовку Compare по существующему evidence. Fit/Tune не повторяются. U512 требует отдельного допуска |
-| P0 — T01-R | GPU-контроль A16-GPU-R1 откалиброван. [Fix1](../../artifacts/runs/research_v2/T01/refit_v2_20261108.fix1_review.json) подтвердил арифметику MG14 и GPU-подбор blend синтетическими тестами. Следующая численная стадия — clean GPU refit MG14 r2, затем Selection122 и Evaluation146 | [Разрешение r2](../../configs/research_v2_t01_refit_v2.authorization.json) уже покрывает fit/Selection/Evaluation. Технический допуск закрыт: нужны общий stage admission, отдельные полномочия стадий и seal весов Selection, фиксация determinism до fit, парная диагностика с точным scorer, потоковый SHA кэша и оценка памяти. Затем review актуальных source/policy SHA и живой preflight | T01 owner закрывает технические gates существующего r2. U512 вынесен в отдельную транзакцию |
-| P1 — T05-next | Pilot завершён. [Candidate freeze](../../configs/research_v2_t05_next_v1.freeze.candidate.json) фиксирует matched contrast A16+X1 против A16+ROLLING-EW и 268 последовательностей. Следующая численная стадия — GPU-инференс A16 на Selection122, затем X1/ROLLING-EW и seal весов до Evaluation146 | Нужны reviewed shared WorkerPool policy и привязки workers к стадиям, синтетическая CUDA-проверка selection/replay с каноническим scorer, окончательный freeze с execution reviews, отдельное разрешение на его точный SHA и живой допуск. Candidate не содержит GPU-результата | T05-next готовит допуск неизменных моделей, координатор закрывает общий WorkerPool gate |
-| P1 — T07 | Принять sealed sources и один constrained GPU-blend с average control; максимум три finalists | Membership-контракт проверен; нет aligned GPU receipts, полного source set и exact run freeze. T01 clean refit и T06 gate ещё не завершены; общий атомарный admission не интегрирован. U512 закрыт | Переиспользовать T05-next arrays после sealing; проверить source/target/mask/device SHA, завершить численный runner после фиксации состава |
+| T06 — Compare256 COMPLETE / primary STOPPED_BY_GATE | GPU Fit, Tune128 и Compare256 v19 завершены. В [seal Compare256](../../artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/compare256_primary_gate_seal.json) зафиксированы Δ mean +0,000073, t0 +0,002604 и t1 −0,002458 к X1 | t1 ниже порога −0,001. Diversity-only не оценён, U512 закрыт | Сохранить seal и результаты. T06 исключён из активного DAG и текущего состава T07 |
+| P0 — T01-R | GPU-контроль A16-GPU-R1 откалиброван. [Fix1](../../artifacts/runs/research_v2/T01/refit_v2_20261108.fix1_review.json) подтвердил арифметику MG14 и GPU-подбор blend синтетическими тестами. Следующая численная стадия — clean GPU refit MG14 r2, затем Selection122 и Evaluation146 | [Разрешение r2](../../configs/research_v2_t01_refit_v2.authorization.json) уже покрывает fit/Selection/Evaluation. Общая policy прошла ресурсный review. Остаются проверка точной привязки T01 и актуального source, полномочия стадий, фиксация determinism, SHA кэша, оценка памяти и живой preflight. Веса Selection фиксируются до Evaluation, парная диагностика использует точный scorer | T01 owner закрывает технические gates существующего r2. U512 вынесен в отдельную транзакцию |
+| P1 — T05-next | Pilot завершён. [Candidate freeze](../../configs/research_v2_t05_next_v1.freeze.candidate.json) фиксирует matched contrast A16+X1 против A16+ROLLING-EW и 268 последовательностей. Следующая численная стадия — GPU-инференс A16 на Selection122, затем X1/ROLLING-EW и seal весов до Evaluation146 | Candidate привязан к shared admission PASS. Нужны CUDA-проверка selection/replay с каноническим scorer, окончательный freeze с execution reviews, отдельное разрешение на его точный SHA и живой допуск. GPU-результат ожидается | T05-next готовит научный допуск неизменных моделей |
+| P1 — T07 | Три условных источника в [черновике](../../configs/research_v2_t07_blend_v1.draft.json): A16-GPU-R1, чистый T01-MG14-R и замороженный T05-ROLLING-EW. Один constrained GPU-blend с average control | Нужны clean refit seal T01, шесть GPU-массивов и привязки к модели, когорте и инференсу. Состав и рецепт ещё предстоит зафиксировать, допуск T07 ожидается. U512 закрыт | После sealing сверить артефакты по § 4 T07 и зафиксировать состав до подбора весов |
 | P2 условный — T03 | GPU-successor DEFER; прежний r2 завершён | Нет matched downstream-гипотезы для A16. Повтор исторического CPU-опыта запрещён; новый fit требует GPU recipe, comparison binding и отдельного допуска | Сохранить завершённый результат и его ограничения; не занимать GPU ради accuracy |
 | P2 резерв — T08 | Один metric-aware или auxiliary factor против того же backbone | Нет выбранного фактора, matched recipe, split/freeze и запуска; сначала обосновать сигнал и проверить отсутствие более приоритетного READY GPU-stage | Только конкретизация одной гипотезы после быстрых результатов; не расходовать GPU на широкий поиск |
 | P3 резерв — T09 | Causal SSL или short/long memory против того же learner с нуля | Нет положительного основания для дорогой стадии, exact recipe/freeze и разрешения; не задерживает T01/T05/T06/T07 | Сохранять как резерв, без численного запуска |
@@ -173,9 +174,8 @@ P0 задаёт срочность решения, **не исключитель
 - T01: `configs/research_v2_t01_refit_v2.freeze.json`,
   `configs/research_v2_t01_refit_v2.source_20261108.amendment.json` и fix1 review,
   `configs/research_v2_t01_refit_v2.leakage_review.json` и validation review.
-- T06: `configs/exact_u512_transaction_coordinator_20261106/`,
-  v12 leakage review и v13 freeze/review request; перед продолжением найти
-  последнюю принятую ревизию, не откатывать более новый evidence.
+- T06: [freeze Compare256 v19](../../configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v19.freeze.json)
+  и [seal primary gate](../../artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/compare256_primary_gate_seal.json).
 - T03 (исторический CPU-прогон): `configs/research_v2_t03_q_gate_v2_r2.freeze.json` и reviews.
 - T05: `configs/experiment_t05_relational_boosting_gpu_v2.toml` и r7 freeze;
   для следующего опыта используется `configs/research_v2_t05_next_v1.freeze.candidate.json`.
@@ -301,10 +301,26 @@ future/time-order reconstruction не переносится.
 
 ### T07 — aligned diversity ensemble
 
-Подготовленный source pool: A16-GPU-R1, новый чистый MG14-R, неизменный
-T05 ROLLING-EW и T06 RETRIEVAL только после его branch gate. T04 закрыт;
-исторический MG14 с U512 contamination и T01-blend, использующий Selection122
-для собственных весов, не являются допустимыми training sources.
+Три условно допустимых источника в порядке из [черновика T07](../../configs/research_v2_t07_blend_v1.draft.json).
+Состав фиксируется после проверки артефактов и до подбора весов на Selection122.
+
+| Источник | Недостающие GPU-артефакты для freeze |
+|---|---|
+| A16-GPU-R1 | Два массива прогнозов с манифестами GPU-инференса, привязанными к уже откалиброванной версии A16. Планируемый producer — T05-next. |
+| T01-MG14-R | Seal чистого GPU-refit с точными Fit membership и SHA пары деревьев T168, фиксированных признаков, нейросетевых checkpoints, scaler и DAG MG14. Два массива исходного MG14-R до обучаемого бленда T01. |
+| T05-ROLLING-EW | Два массива из T05-next с привязкой к существующей 300-деревной паре CatBoost, её fit seal и CUDA-протоколу. |
+
+Всего нужны шесть GPU-массивов: по одному на Selection122 и Evaluation146 для
+каждого источника. Для каждой когорты манифесты фиксируют порядок `seq_ix`,
+SHA прогнозов, targets, маски `need_prediction`, модели, инференса и scorer.
+Freeze также фиксирует GPU-стек, dtype и детерминизм. Evaluation146 используется
+для оценки после фиксации состава и весов. Для будущего сравнения на U512
+уже есть привязка к GPU-контролю A16.
+
+T06-RETRIEVAL исключён после провала primary gate на Compare256. Возможный
+diversity-only PASS потребует отдельного решения по составу T07 и GPU-массивов
+на обеих когортах. T04 закрыт. Исторический MG14 пересекается с U512 по Fit,
+а обучаемый T01-blend уже использует Selection122 для своих весов.
 
 Exact Selection122/Evaluation146 взяты из T01 manifest без перестановки;
 пересечения с declared source Fit/Meta/Tune/Compare и U512 равны нулю.
@@ -337,25 +353,21 @@ prediction of target lattice index/delta либо multi-task representation. T09
 ```mermaid
 flowchart LR
     T00[T00 binding verified] --> T01[T01 clean refit]
-    T06[T06 sealed GPU Fit and Tune to Compare]
-    T05[T05 completed pilot to diversity gate] --> T07[T07 aligned OOF and blend]
+    T05[T05-next aligned GPU predictions] --> T07[T07 source freeze and GPU blend]
     T01 --> T07
-    T06 --> T07
-    T08[T08 one metric or auxiliary factor] -. positive only .-> T07
     T07 --> U512[one U512 transaction]
     U512 --> CONFIRM[separately frozen Confirm]
     CONFIRM --> RUNTIME[separately authorized runtime and platform]
-    T09[T09 deferred SSL or memory] -. later positive signal .-> T07
 ```
 
 | Волна | Независимые работы, допускаемые по своим gates | Ожидаемый первый выход |
 |---|---|---|
-| W0 — немедленно | T06 review/continuation, T01 binding/admission, T05 diversity preparation, T07 alignment contract | Проверенные blockers и доступные READY-stages без ожидания чужой ветви |
-| W1 — завершение быстрых ветвей | T06 GPU evaluation, T01 GPU fits/inference, разрешённая T05 evaluation, CPU preparation/review рядом | Branch results и пригодные ensemble sources |
+| W0 — немедленно | T01 binding/admission, T05 diversity preparation, T07 alignment contract | Проверенные blockers и доступные READY-stages без ожидания чужой ветви |
+| W1 — завершение быстрых ветвей | T01 GPU fits/inference, разрешённая T05 evaluation, CPU preparation/review рядом | Branch results и пригодные ensemble sources |
 | W2 — selection | T07 GPU learned blend; при положительных gates T05 escalation либо один T08 factor | До трёх frozen finalists, одна разрешённая U512 transaction |
 | W3 — confirmation/release | Один отдельно разрешённый Confirm; затем runtime/parity/platform | Подтверждённое решение и измеренная практическая пригодность |
 
-Зависимость означает реальную потребность в artifact. T01/T05/T06 стартуют
+Зависимость означает реальную потребность в artifact. T01 и T05-next стартуют
 свои READY-stages независимо; T07 заранее готовит контракт и принимает sources
 по мере появления. Новый GPU-fit T03 отложен. Нельзя
 считать все стадии таблицы READY, пока конкретные gates не закрыты.
@@ -461,21 +473,14 @@ work-conserving successor:
 статический planner, не доказательство работающего общего dispatcher. Исполнители
 переиспользуют действующие stage leases и admission. Самовольное переключение
 execution_enabled не заменяет проверку runner, freeze и разрешений.
-Проверка T07 2026-11-08 выявила разрыв: действующие T01 refit, T05 pilot и T06
-CatBoost GPU вызывают локальные telemetry/preflight, но не `WorkerPool.acquire`.
-Поэтому общий атомарный admission и взаимная видимость reservations не доказаны.
-Новый T05-next entrypoint уже требует reviewed shared WorkerPool policy, но
-такая применимая policy ещё не предоставлена. Свободная VRAM сама по себе
-не закрывает этот gate.
-
-Следующий integration scope — один owner существующего admission: общий
-атомарный учёт только текущих stage requests, GPU/CPU backfill и освобождение
-ресурсов на checkpoint/ошибке. Legacy policy SHA привязан к своему registry и
-численным budgets; их нельзя переносить на новые ветви или менять молча.
-Нужны совместимый reviewed source/config amendment и повторные bindings
-потребителей на безопасной границе стадий. Новые caps не задаются;
-`execution_enabled` не переключается. Чужие registries не переписываются,
-workers не прерываются.
+Общий stage admission для T01-R и T05-next проверен на синтетике. Точные
+SHA [policy](../../configs/research_v2_stage_admission_v1.json) и
+[review PASS](../../configs/research_v2_stage_admission_v1.review.json) —
+`23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d` и
+`217598a8329dc0c59911c3563ae8176c15d6faa2e8b22034b32e85a5afc95c0b`.
+Policy покрывает только ресурсный допуск текущих стадий. Владельцы сверяют
+привязки, научные разрешения и живой preflight отдельно. T07 требует своего
+профиля стадий перед численным запуском.
 
 ### 6.6. Ownership и отсутствие конфликтов
 
@@ -485,7 +490,7 @@ workers не прерываются.
 - T06 — retrieval index/feature evidence;
 - T07 — только aligned predictions, moments и ensemble selection;
 - T07/координация — единственный новый publisher общей таблицы и статусов после
-  проверки evidence; текущий T06 owner заканчивает своё уже начатое исполнение;
+  проверки evidence; завершённый Compare256 остаётся у владельца T06;
 - эта ревизия workplan имеет одного writer — задачу «Определить оставшиеся
   исследования»; после её завершения план ведёт новый T07/координатор.
 
@@ -535,8 +540,8 @@ checkpoints переиспользуются только после прове�
 
 Прежняя оценка 19–36 человеко-дней включала уже выполненные T02/T04/T05 и больше
 не оценивает остаток. Новые сроки не обещаются без telemetry конкретных stages.
-Кратчайший путь к новому решению — завершить уже обученный T06 и независимо
-проверить T05 diversity, пока T01 проходит clean refit. T07 готовится заранее.
+Для freeze T07 нужны seal чистого GPU-refit T01 и согласованные GPU-прогнозы
+трёх источников. T01 и T05-next закрывают свои gates параллельно.
 
 Каждый owner сообщает стадию, фактически запущенную команду/PID, текущий lease,
 durable checkpoint, результат gate и следующий блокер. Ожидание ресурса
@@ -577,7 +582,7 @@ admission и уже разрешённые численные stages; задач
 | «T05 — проверить пользу ROLLING-EW для ансамбля» | Проверить пригодность existing predictions, подготовить один честный matched/diversity contrast и выполнить разрешённую оценку; scaling только после gate и exact recipe | T05-next файлы; завершённый pilot неизменяем; общие T05/T06 helpers без согласованного ownership не редактировать |
 | «T07 — ансамбль и параллельная координация» | Подготовить source registry и GPU blend protocol, проверить общие leases, принимать результаты и вести workplan после передачи; не ждать sources для независимой подготовки | T07-specific код/config; один publisher docs; не второй T06 runner |
 | «T00/T03 — закрыть evidence и GPU-блокеры» | Сверка завершена. T00 закрыт с оговорками, исторический T03 завершён, новый GPU-fit отложен | Closure-записи T00/T03 и статусы в § 3.1 |
-| «U512 — single finalist transaction» | T06 v16 GPU Tune128 запечатан. После BLOCK v17 подготовлен Compare freeze v18, review и допуск остаются у owner `01a1af19-1ad4-7580-b67b-3ea6d726ce7f` | Его T06 configs/evidence и текущий процесс не дублируются новыми чатами |
+| «U512 — single finalist transaction» | T06 Compare256 v19 завершён, primary gate закрыт с отрицательным результатом. U512 закрыт. [Seal](../../artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/compare256_primary_gate_seal.json) | T06 configs и evidence у owner `01a1af19-1ad4-7580-b67b-3ea6d726ce7f` |
 
 До записи общих документов publisher повторно читает текущую версию и учитывает
 других действующих writers. Прямые сообщения между чатами требуют полномочий
@@ -588,8 +593,8 @@ admission и уже разрешённые численные stages; задач
 Сверка после первого параллельного прохода: рабочие чаты T01/T05/T07 запущены,
 T00/T03 завершил evidence closure. Фактический GPU-inference подтверждён у
 T06 Tune128; запуск чатов T01/T05/T07 не означает старт их fit/inference.
-T06 освобождён после seal; общая policy обновляется один раз на этой границе,
-следующий numerical freeze должен ссылаться на новую принятую ревизию.
+После GPU Compare256 v19 primary ветка T06 остановлена по gate.
+Текущие зависимости T07 перечислены в DAG и таблице артефактов.
 
 Критерий завершения программы: каждый активный обязательный track имеет sealed
 результат либо обоснованный STOP, T07 имеет frozen решение по sources, а каждый

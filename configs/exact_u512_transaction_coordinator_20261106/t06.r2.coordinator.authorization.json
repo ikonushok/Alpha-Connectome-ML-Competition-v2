@@ -1,0 +1,31 @@
+{
+  "schema": "alpha_connectome_t06_authorization_v1",
+  "status": "authorized",
+  "experiment_id": "T06-prefix-retrieval-lgb-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.r2.coordinator.freeze.json",
+  "freeze_sha256": "f3b525e022ecc9b3aa7ab3bac51dc4b67232602f23ecfc3be22b96d6dd02a261",
+  "created_local": "2026-11-06T16:11:00+11:00",
+  "user_command": "что не понятного в го? начинай работу",
+  "authorized_scope": "Run exactly current T06 Fit512/Tune128/Compare256 internal pilot; U512/Confirm/submission/commit/push forbidden.",
+  "acknowledges_t00_lineage_hold": true,
+  "conditional_u512_only_after_compare_gate": true,
+  "permissions": {
+    "data_read": true,
+    "fit": true,
+    "meta_prediction": true,
+    "u512_scoring": false,
+    "confirm_scoring": false,
+    "submission": false,
+    "commit": false,
+    "push": false
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "ram_bytes_cap": 12884901888,
+    "gpu_or_vram": 0,
+    "stage_only_lease": true,
+    "no_future_reservations": true
+  },
+  "output_root": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_v1_20261106_coordinator_r2",
+  "scratch_root": "artifacts/scratch/research_v2/T06/t06_prefix_retrieval_v1_20261106_coordinator_r2"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "alpha_connectome_leakage_reproducibility_review_request_v1",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "experiment_id": "T06-prefix-retrieval-catboost-gpu-v1",
+  "freeze_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v18.freeze.json",
+  "freeze_sha256": "c61ad7b7f3a52322e53f4e8867f298612b2836df9dd94eebcce23c1d46787ba8",
+  "requested_output_path": "configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v18.leakage_review.json",
+  "required_verdict": "PASS",
+  "grants_execution_permission": false,
+  "review_focus": [
+    "Verify exact SHA-bound predecessor v16 fit seal is accepted without pretending it belongs to v18.",
+    "Verify any altered seal/source SHA fails before Compare data access.",
+    "Verify current plan SHA, Compare-only authority, no-retrain and frozen primary gate.",
+    "Run frozen tests without external data or inference."
+  ],
+  "reviewer_constraints": {
+    "must_be_independent_from_implementation": true,
+    "must_not_read_external_data": true,
+    "must_not_start_fit_or_inference": true,
+    "must_not_modify_models_or_existing_evidence": true,
+    "must_not_grant_run_permission": true
+  }
+}
