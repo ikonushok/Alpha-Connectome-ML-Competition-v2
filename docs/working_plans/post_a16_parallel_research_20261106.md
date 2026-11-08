@@ -1,6 +1,7 @@
 # Post-A16: ускоренное параллельное исследование
 
-Дата плана: **2026-11-06, Asia/Sakhalin**. Статус: **plan / L0**.
+Дата основания: **2026-11-06, Asia/Sakhalin**. Ревизия: **2026-11-08, сверка T01-R fix1, T05-next candidate и T06 v18**.
+Статус: **активный план параллельного завершения; статическая сверка L0**.
 
 Этот документ объединяет три источника следующих гипотез:
 
@@ -8,51 +9,80 @@
 2. направления, которые ещё не были проверены;
 3. переносимые приёмы из похожих Kaggle-соревнований.
 
-Документ задаёт приоритет, зависимости, оценку затрат и правила параллельного
-исполнения. Он **не разрешает** чтение данных, доступ к старому проекту, fit,
-Meta/U512/Confirm scoring, platform submission или изменение действующих
-workers. Для каждого вычислительного опыта по-прежнему нужны отдельные freeze,
-review, resource preflight и разрешение запуска.
+Документ задаёт текущие статусы, приоритеты, владельцев и блокеры запуска.
+Пользователь 2026-11-08 поручил обновить план и создать/запустить задачи для его
+срочного завершения: «монополия процесса на ресурсы запрещена! запуски
+производятся парллельно, обучение и инференс на gpu».
+Это разрешает запуск рабочих задач и продолжение согласованных исследований.
+Каждая численная стадия сохраняет exact split/recipe/comparison binding,
+review, live preflight и привязку действующего разрешения к конкретному freeze.
+Новый незаданный рецепт, повтор закрытого опыта, Confirm, submission и Git-
+публикация не открываются автоматически.
+
+**Обучение всех компонентов и исследовательский inference — только GPU,
+без CPU fallback. Монопольное владение ресурсами экспериментом запрещено.
+Независимые готовые стадии выполняются параллельно; ожидание одной ветви
+не блокирует остальные.**
 
 ## 1. Task spec и текущие gates
 
-- **Goal:** получить первые проверяемые сигналы по наиболее перспективным
-  направлениям как можно раньше, не оставляя свободные CPU/GPU/RAM/I/O
-  без работы из-за долгих reservations другого эксперимента.
+- **Goal:** довести T06 и T01 до результата, проверить добавочную пользу T05,
+  подготовить T07 и закрыть каждую ветвь результатом либо точным stop verdict;
+  не оставлять доступные CPU/GPU/RAM/I/O без совместимой READY-работы.
 - **Non-goals:** продолжение широкого 5+2-перебора, новая архитектурная «зоология»,
   platform tuning, новый submission, изменение научных результатов прошлых
-  опытов или запуск из этого документа.
+  опытов, автоматическое переоткрытие T02/T04/T10/T11.
 - **Source of truth:** `AGENTS.md`, `docs/data_contract.md`, текущая U512-таблица
   `docs/model_results.md`, затем этот план для порядка продолжения. Исторические
   планы сохраняют provenance, но не определяют новый приоритет.
 - **Existing implementation:** переиспользуются data reader, causal state,
-  scorer, `research_scale.py`, prediction/moment combiners и stage leases из
-  `research_parallel.py`. Новый dated plan нужен, потому что существующие
-  `global_scale_specialists_*` и `scale_specialists_queue_*` организованы вокруг
-  5+2 и статических worker reservations и не покрывают post-A16 направления.
+  scorer, T01/T05/T06 runners, prediction/moment combiners, stage leases из
+  `research_parallel.py` и planner `research_queue_v3.py`. Обновляется этот
+  канонический документ; новый plan/report и альтернативный scheduler не нужны.
 - **Knowledge destination:** этот документ — канонический план; численные
-  результаты новых ветвей заполняются в `docs/research_report_v2.md`; текущая
+  результаты новых ветвей заполняются в `docs/model_results_v2.md`; текущая
   U512-таблица `docs/model_results.md` остаётся источником контрольного A16;
-  будущий execution evidence — в одном evidence set на эксперимент.
+  execution evidence — в одном evidence set на эксперимент. Старые frozen
+  ссылки на `docs/research_report_v2.md` сохраняют provenance, но для продолжения
+  требуют reviewed revision с актуальным путём; старые freeze не переписываются.
 - **Prepared planning artifacts:** specs `configs/research_v2_t00_t06.spec.json`,
   отключённая очередь `configs/research_v2_work_conserving_queue_v3.json` и
   чистый planner `src/alpha_connectome/research_queue_v3.py`. Они не являются
   freeze, preflight или разрешением вычислений.
-- **Files to avoid:** старый проект, внешний dataset, `artifacts/`, `.idea/` и
-  пользовательские незатронутые файлы без отдельной команды.
+- **Allowed files:** этот plan; у исполнителей — только файлы своей ветви и
+  её разрешённый evidence. Общие source/config меняет один согласованный owner.
+- **Files to avoid:** чужие scratch/evidence, `.idea/`, несвязанные файлы;
+  legacy/data access — только в пределах подтверждённого scope конкретной ветви.
 - **Primary role:** experiment manager.
 - **Reviewer trigger:** leakage/reproducibility для split, q, features, OOF,
   retrieval, target transforms и comparison binding; validation перед claims.
-- **Split:** `draft` для новых опытов; существующие Base6144/Meta2048/U512 не
-  становятся автоматически split нового рецепта.
-- **Recipe:** `draft`; ниже зафиксированы гипотезы и минимальные контроли, но не
-  численные training recipes.
+- **Split/recipe:** T01-R r2 и T06 имеют concrete freeze; актуальность SHA и
+  admission проверяются до продолжения. У T05-next есть candidate freeze
+  для Selection122/Evaluation146. T07 требует конкретизации.
+  Новый GPU-fit T03 отложен до проверяемой downstream-гипотезы.
 - **Budget:** открыт; приведённые сроки и ресурсы — оценки планирования, не caps.
-- **Run/data/U512/Confirm/submission permission:** не предоставлены этим планом.
-- **Implementation:** not started.
-- **Validation target:** L0 статической согласованности плана.
+- **Run permission:** запуск задач поручен 2026-11-08. Исполнители сохраняют
+  ранее выданные полномочия и не запрашивают их повторно; новая authorization
+  должна честно указывать исходную команду и exact scope, без расширения рецепта.
+- **Implementation:** T00 закрыт с provenance-оговорками; исторический T03,
+  T02/T04 и T05 pilot завершены. T06 GPU Fit/Tune запечатаны; Compare ещё закрыт.
+  T01-R не завершён. У T07 есть проверенный metadata-контракт и draft рецепта,
+  но нет численного результата.
+- **Validation target/method:** L0 для этой ревизии: статическое чтение docs,
+  configs/reviews и статусов чатов; `git diff --check`, ссылки и контракты.
+  Метрики не пересчитывались; пустая строка отчёта не доказывает отсутствие работы.
+- **Acceptance:** все T00–T11 имеют статус, приоритет и следующий gate; новые
+  чаты запущены, ownership не дублирует действующий T06; реальные fit/inference
+  не объявляются начавшимися по одному факту создания чата.
+- **Model policy:** модель и effort не переопределяются; права не следуют из роли.
+- **Artifact lifecycle:** старые freeze/evidence неизменяемы; cleanup только
+  отдельно разрешённого scratch по точному manifest после проверки consumers.
 
 ## 2. Исходное положение и решение о смене приоритета
+
+Следующие исходные наблюдения относятся к основанию плана 2026-11-06.
+Текущий статус и порядок работ задаёт раздел 3; он имеет приоритет над
+историческими оценками и прежней очередью T00–T06.
 
 На пользовательском снимке leaderboard лидер имеет `0,67586`, строка `ilyai` —
 `0,67166`; разница `0,00420`. Текущий кандидат v2 A16 имеет platform SCORE
@@ -101,33 +131,69 @@ Kaggle-решения ниже не доказывают качество на �
 target, причинные признаки, retrieval, использование всех разрешённых данных и
 diverse OOF ensemble.
 
-## 3. Оценка направлений по скорости и ценности
+## 3. Статусы, оставшиеся исследования и блокеры на 2026-11-08
 
-`Первый сигнал` — время после наличия разрешений, входов и работающего runner.
-Это оценка, а не deadline. `Трудозатраты` включают protocol, implementation,
-synthetic checks и review, но не ожидание пользовательского разрешения.
+Числа и ограничения результатов хранятся в
+[model_results_v2.md](../model_results_v2.md#зарегистрированные-направления-и-результаты).
+Здесь фиксируется решение по очереди, без второй таблицы научных метрик.
 
-| ID | Направление | Источник | Первый сигнал | Трудозатраты | Основной ресурс | Потенциал | Решение |
-|---|---|---|---|---|---|---|---|
-| T00 | Reconciliation: lineage результата `0,67166`, ledger прошлых submissions, согласование текущих docs | ошибка текущего процесса | 2–6 ч | низкие | CPU-light | очень высокий как основание | P0 |
-| T01 | Aligned legacy-best + A16 predictions и заранее замороженный convex blend | ошибка + опыт ансамблей Kaggle | 0,5–2 дня после доступа | средние | CPU/I/O-light | очень высокий | P0 |
-| T02 | q-lattice post-processing существующих predictions | забытое направление + дискретные targets | 2–8 ч | низкие | CPU-light | высокий, дешёвая проверка | P0 |
-| T03 | Улучшенный causal q-gate на всех разрешённых Fit sequences | ошибка hard routing | 0,5–1,5 дня | средние | CPU/RAM preparation + GPU training | высокий как enabler | P0 |
-| T04 | Общая модель нормализованной/ordinal цели `z=y/q` с predicted/soft q | забытое направление | 1–3 дня для tree pilot; 2–5 для neural | средние–высокие | GPU training | очень высокий | P1 |
-| T05 | Relational + multi-horizon causal features и LightGBM/CatBoost | Kaggle feature-first | 2–4 дня | средние–высокие | CPU/RAM/I/O preparation + GPU training | высокий | P1 |
-| T06 | Prefix retrieval / prototypes / nearest neighbours | Kaggle NN features | 2–5 дней | средние–высокие | CPU/RAM/I/O index + GPU training | высокий, неопределённый | P1 |
-| T07 | OOF diversity selection и constrained blend сильных источников | лучший текущий результат + Kaggle | 1–3 дня после готовности sources | средние | CPU/I/O | очень высокий | P1 |
-| T08 | Metric-aware fine-tune и auxiliary/multi-task heads | недопокрытая A1–A7 | 2–4 дня | средние–высокие | GPU | средний | P2 |
-| T09 | Causal self-supervised pretraining и short+long memory | A4/A5 | 5–10 дней | высокие | GPU + I/O | средний, неопределённый | P2 после gates |
-| T10 | Новые scale-specialist residual/adapter/H96 варианты | прежняя ветвь | дни–недели | высокие | mixed | низкий по текущему evidence | STOP |
-| T11 | Широкий Mamba/Transformer/SSM architecture search | model-first | дни–недели | высокие | GPU | низкий без новых features/target formulation | DEFER |
+### 3.1. Завершённые и закрытые ветви
 
-Историческая калибровка, не ресурсные caps: A10L занял 1,87 wall-ч и 8,56 GiB
-peak RAM; A10C — 0,49 wall-ч и 32,62 GiB; A14→A16 prediction-level blend дал
-platform-прирост без нового base fit. Поэтому T00–T03 должны предшествовать
-новым тяжёлым моделям.
+| Ветка | Статус | Решение и условие переоткрытия |
+|---|---|---|
+| T00: control/lineage/ledger | COMPLETE / PASS_WITH_RISKS | A16 остаётся контролем; MG14 №22 уже согласован. Неподтверждённый 0,67166 и platform receipt A18 остаются provenance-оговорками, но не блокируют clean T01-R. [Closure](../../artifacts/runs/research_v2/T00/closure_review_20261108.json). |
+| T03: causal q-gate r2 | COMPLETE исторический CPU-опыт; GPU successor DEFER | Meta downstream gate пройден на прежних G/E; T04 уже использовал этот gate и проиграл raw-контролю. Новый fit требует доказуемой гипотезы о пользе действующему ансамблю. [Closure](../../artifacts/runs/research_v2/T03/closure_review_20261108.json). |
+| T02: snap/shrink и T02-v2-NZ | COMPLETE / STOPPED_BY_GATE | Оба опубликованных варианта хуже A16; повтор и новые alpha не входят в очередь. Нужна новая независимо обоснованная гипотеза. |
+| T04: q-normalized CatBoost, predicted-q hard | COMPLETE / STOPPED_BY_GATE | Проигрыш собственному raw-контролю и A16. Soft-q проверен на U512 как диагностическая абляция и уступил hard-q. Ordinal остаётся отдельной непроверенной гипотезой. |
+| T05: десять feature layouts, GPU pilot | COMPLETE; продолжение отдельно | Выбран ROLLING-EW, matched Compare-gate положителен; одиночный U512 ниже A16. Следующий вопрос — добавочная польза ансамблю, а не повтор pilot. |
+| A17/A18 post-A16 blends | COMPLETE для development U512 | Не заменяют T07 с новыми sources. A18 не прошёл 60-минутный platform limit по сообщению пользователя; platform receipt не проверен. Контролем остаётся A16. |
+| A12C / A12C-NOE | COMPLETE | Результаты записаны в обеих предусмотренных таблицах; новый fit не нужен. |
+| T10: specialist/residual/adapter/H96 micro-variants | STOP | Закрыты до нового независимого сигнала от анализа данных/ошибок; простой перебор ёмкости не основание. |
+| T11: широкий Mamba/Transformer/SSM search | DEFER | Не запускается для заполнения GPU; требуется конкретная проверяемая гипотеза и matched control. |
+
+### 3.2. Активный остаток и точные gates
+
+| Приоритет / ID | Что завершить | Что блокирует следующую численную стадию | Что делать параллельно сейчас |
+|---|---|---|---|
+| P0 — T06 | GPU Fit X1/X1+RETRIEVAL и Tune128 запечатаны. Следующая стадия — GPU Compare256 на сохранённых моделях у текущего owner. После BLOCK v17 в [freeze v18](../../configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v18.freeze.json) зафиксированы поправка проверки seal v16 и успешный целевой тест | [v18 ожидает независимый review](../../configs/exact_u512_transaction_coordinator_20261106/t06.catboost_gpu.v18.review_request.json). SHA плана в v18 относится к предыдущей редакции. Для Compare нужны новая неизменяемая привязка к итоговому SHA плана, независимый PASS по привязке и seal, точное разрешение Compare и живой допуск стадии | Owner продолжает подготовку Compare по существующему evidence. Fit/Tune не повторяются. U512 требует отдельного допуска |
+| P0 — T01-R | GPU-контроль A16-GPU-R1 откалиброван. [Fix1](../../artifacts/runs/research_v2/T01/refit_v2_20261108.fix1_review.json) подтвердил арифметику MG14 и GPU-подбор blend синтетическими тестами. Следующая численная стадия — clean GPU refit MG14 r2, затем Selection122 и Evaluation146 | [Разрешение r2](../../configs/research_v2_t01_refit_v2.authorization.json) уже покрывает fit/Selection/Evaluation. Технический допуск закрыт: нужны общий stage admission, отдельные полномочия стадий и seal весов Selection, фиксация determinism до fit, парная диагностика с точным scorer, потоковый SHA кэша и оценка памяти. Затем review актуальных source/policy SHA и живой preflight | T01 owner закрывает технические gates существующего r2. U512 вынесен в отдельную транзакцию |
+| P1 — T05-next | Pilot завершён. [Candidate freeze](../../configs/research_v2_t05_next_v1.freeze.candidate.json) фиксирует matched contrast A16+X1 против A16+ROLLING-EW и 268 последовательностей. Следующая численная стадия — GPU-инференс A16 на Selection122, затем X1/ROLLING-EW и seal весов до Evaluation146 | Нужны reviewed shared WorkerPool policy и привязки workers к стадиям, синтетическая CUDA-проверка selection/replay с каноническим scorer, окончательный freeze с execution reviews, отдельное разрешение на его точный SHA и живой допуск. Candidate не содержит GPU-результата | T05-next готовит допуск неизменных моделей, координатор закрывает общий WorkerPool gate |
+| P1 — T07 | Принять sealed sources и один constrained GPU-blend с average control; максимум три finalists | Membership-контракт проверен; нет aligned GPU receipts, полного source set и exact run freeze. T01 clean refit и T06 gate ещё не завершены; общий атомарный admission не интегрирован. U512 закрыт | Переиспользовать T05-next arrays после sealing; проверить source/target/mask/device SHA, завершить численный runner после фиксации состава |
+| P2 условный — T03 | GPU-successor DEFER; прежний r2 завершён | Нет matched downstream-гипотезы для A16. Повтор исторического CPU-опыта запрещён; новый fit требует GPU recipe, comparison binding и отдельного допуска | Сохранить завершённый результат и его ограничения; не занимать GPU ради accuracy |
+| P2 резерв — T08 | Один metric-aware или auxiliary factor против того же backbone | Нет выбранного фактора, matched recipe, split/freeze и запуска; сначала обосновать сигнал и проверить отсутствие более приоритетного READY GPU-stage | Только конкретизация одной гипотезы после быстрых результатов; не расходовать GPU на широкий поиск |
+| P3 резерв — T09 | Causal SSL или short/long memory против того же learner с нуля | Нет положительного основания для дорогой стадии, exact recipe/freeze и разрешения; не задерживает T01/T05/T06/T07 | Сохранять как резерв, без численного запуска |
+| После T07 — Confirm/runtime | Один замороженный победитель и контроль на отдельном Confirm; затем практическая проверка кандидата | Победитель ещё не выбран; нужны clean membership/provenance, отдельный exact freeze и разрешение. U512 reused не является независимым подтверждением; submission требует собственного scope | Заранее описать gate и проверить доступность memberships без вскрытия targets/score |
+
+P0 задаёт срочность решения, **не исключительное владение GPU или всей машиной**.
+Наличие task/config/review не означает RUNNING или COMPLETE. Статус должен
+указывать наблюдённую стадию, evidence и конкретный незакрытый gate.
+
+### 3.3. Привязки для продолжения
+
+- T01: `configs/research_v2_t01_refit_v2.freeze.json`,
+  `configs/research_v2_t01_refit_v2.source_20261108.amendment.json` и fix1 review,
+  `configs/research_v2_t01_refit_v2.leakage_review.json` и validation review.
+- T06: `configs/exact_u512_transaction_coordinator_20261106/`,
+  v12 leakage review и v13 freeze/review request; перед продолжением найти
+  последнюю принятую ревизию, не откатывать более новый evidence.
+- T03 (исторический CPU-прогон): `configs/research_v2_t03_q_gate_v2_r2.freeze.json` и reviews.
+- T05: `configs/experiment_t05_relational_boosting_gpu_v2.toml` и r7 freeze;
+  для следующего опыта используется `configs/research_v2_t05_next_v1.freeze.candidate.json`.
+- Старые specs/queue остаются planning inputs, а не актуальным run registry.
+- T00/T03: closure JSON от 2026-11-08 в существующих branch roots;
+  численная история не пересчитана. T06: v16 freeze/review/authorization и
+  `tune_diagnostic.json` + `fit_seal.json` существующего CatBoost GPU evidence.
+- T07: `configs/research_v2_t07_blend_v1.draft.json`,
+  `src/alpha_connectome/research_t07.py`, `scripts/prepare_t07.py`. CLI только
+  проверяет metadata; execution и все численные permissions выключены.
+  Их статусы draft не отменяют завершённые результаты и не разрешают новые runs.
 
 ## 4. Минимальные эксперименты и gates
+
+Ниже сохранены научные контрасты первоначального плана. Это описание гипотез,
+не новая очередь запуска: текущие COMPLETE/STOP/DEFER и блокеры заданы в §3.
+T02/T04 не запускаются повторно; у T01 теперь требуется clean refit T01-R,
+а у T05 уже завершён первый GPU pilot.
 
 ### T00 — reconciliation и настоящий контроль
 
@@ -233,12 +299,26 @@ memory: расстояния до кластеров, q posterior, агрега�
 **Gate:** gain к тому же feature learner и bounded memory/runtime. Optiver-style
 future/time-order reconstruction не переносится.
 
-### T07 — OOF diversity ensemble
+### T07 — aligned diversity ensemble
 
-Кандидаты: legacy-best, A16, лучший T04, лучший T05 и при положительном gate T06
-или T08. Для каждого нужны aligned OOF/evaluation predictions. Selection
-использует constrained ridge/NNLS и error correlation; простой average остаётся
-контролем.
+Подготовленный source pool: A16-GPU-R1, новый чистый MG14-R, неизменный
+T05 ROLLING-EW и T06 RETRIEVAL только после его branch gate. T04 закрыт;
+исторический MG14 с U512 contamination и T01-blend, использующий Selection122
+для собственных весов, не являются допустимыми training sources.
+
+Exact Selection122/Evaluation146 взяты из T01 manifest без перестановки;
+пересечения с declared source Fit/Meta/Tune/Compare и U512 равны нулю.
+Они уже использовались и остаются development; честный OOF или независимый
+holdout не заявляется. A16 full-Meta и T05 Compare256 не подходят для нового
+ensemble selection. Старые CPU arrays заменяются новым GPU-inference.
+
+Один конкретный constrained ridge-simplex proposal, average-контроль, два
+предложенных финалиста и правила gate находятся в T07 draft; это ещё не freeze
+и не разрешение fit. Сначала seal exact source set, artifacts/arrays и
+comparison binding, затем review/authorization. Fit и inference — GPU;
+корреляции, streaming moments и scorer могут работать на CPU. Подготовленный
+metadata-контракт прошёл 19 синтетических тестов; SHA 39 model/source artifacts
+совпали. Это доказательство подготовки, не качества ансамбля.
 
 Максимум три заранее выбранных finalist blends проходят одну U512-транзакцию.
 После просмотра U512 веса и компоненты не меняются. Победитель требует отдельного
@@ -252,36 +332,33 @@ prediction of target lattice index/delta либо multi-task representation. T09
 с нуля. Эти ветви не задерживают T01–T07 и получают GPU только когда READY и
 когда более быстрый P0/P1 GPU-stage не может его использовать.
 
-## 5. DAG и параллельные волны
+## 5. DAG оставшейся работы и параллельные волны
 
 ```mermaid
 flowchart LR
-    T00[T00 lineage/ledger] --> T01[T01 legacy + A16]
-    T02[T02 lattice postprocess] --> T04[T04 y/q model]
-    T03[T03 q-gate v2] --> T04
-    T06[T06 prefix retrieval]
-    T03 -. optional representation .-> T06
-    T05[T05 causal feature boosting] --> T07[T07 OOF ensemble]
+    T00[T00 binding verified] --> T01[T01 clean refit]
+    T06[T06 sealed GPU Fit and Tune to Compare]
+    T05[T05 completed pilot to diversity gate] --> T07[T07 aligned OOF and blend]
     T01 --> T07
-    T04 --> T07
     T06 --> T07
-    T08[T08 metric/multitask] -. positive only .-> T07
+    T08[T08 one metric or auxiliary factor] -. positive only .-> T07
     T07 --> U512[one U512 transaction]
-    U512 --> CONFIRM[one independent Confirm]
-    T09[T09 SSL/multiresolution] -. later track .-> T07
+    U512 --> CONFIRM[separately frozen Confirm]
+    CONFIRM --> RUNTIME[separately authorized runtime and platform]
+    T09[T09 deferred SSL or memory] -. later positive signal .-> T07
 ```
 
-| Волна | Одновременно READY | Ожидаемый первый выход |
+| Волна | Независимые работы, допускаемые по своим gates | Ожидаемый первый выход |
 |---|---|---|
-| W0 — foundation | T00; protocol/implementation specs T02, T03, T05, T06; resource-policy successor | lineage, frozen минимальные контрасты, synthetic-ready designs |
-| W1 — quick signals | T01 после доступа; T02; T03; малый T04-tree; T05-LightGBM; T06 retrieval-feature | несколько независимых сигналов без ожидания завершения одной ветви |
-| W2 — escalation | full T04; лучший T05; bounded T06; подготовка aligned OOF; T08 на свободном GPU | 2–4 сильных и разнообразных sources |
-| W3 — selection | T07, одна transaction максимум трёх finalists | frozen U512 winner |
-| W4 — confirmation/release | один Confirm, затем отдельно разрешённый full refit/runtime/platform | независимое решение, не очередной development tune |
+| W0 — немедленно | T06 review/continuation, T01 binding/admission, T05 diversity preparation, T07 alignment contract | Проверенные blockers и доступные READY-stages без ожидания чужой ветви |
+| W1 — завершение быстрых ветвей | T06 GPU evaluation, T01 GPU fits/inference, разрешённая T05 evaluation, CPU preparation/review рядом | Branch results и пригодные ensemble sources |
+| W2 — selection | T07 GPU learned blend; при положительных gates T05 escalation либо один T08 factor | До трёх frozen finalists, одна разрешённая U512 transaction |
+| W3 — confirmation/release | Один отдельно разрешённый Confirm; затем runtime/parity/platform | Подтверждённое решение и измеренная практическая пригодность |
 
-Зависимость означает только реальную потребность в artifact. Например, T04 не
-ждёт T01; T05 не ждёт T02; отрицательный T03 не блокирует T05/T06. U512 и
-Confirm являются общими gates только после готовности finalists.
+Зависимость означает реальную потребность в artifact. T01/T05/T06 стартуют
+свои READY-stages независимо; T07 заранее готовит контракт и принимает sources
+по мере появления. Новый GPU-fit T03 отложен. Нельзя
+считать все стадии таблицы READY, пока конкретные gates не закрыты.
 
 ## 6. Work-conserving resource policy
 
@@ -301,13 +378,30 @@ Confirm являются общими gates только после готовн
 Coordinator запускает любую другую READY-стадию, помещающуюся в фактически
 свободный resource vector.
 
-### 6.2. GPU-only training
+**Запрет монополии действует на каждый процесс и на совокупность его workers.**
+Нельзя резервировать всю RAM/VRAM, все CPU threads, I/O или GPU на весь опыт,
+держать их во время review/ожидания, либо резервировать будущие стадии через
+дочерние процессы. Число процессов само по себе не доказывает параллельность.
+Admission фиксирует потребность текущей стадии и фактический остаток для других.
+
+GPU-стадии могут исполняться одновременно, если суммарные измеренные
+RAM/VRAM/compute requests помещаются и сохраняют frozen backend/dtype/recipe.
+Если совместное выполнение не помещается, выполняется одна GPU-стадия плюс
+совместимая CPU/I/O preparation; следующая GPU-стадия заново участвует в admission.
+Неделимый fit завершается до собственного checkpoint без чужого kill/preemption,
+но не удерживает остальные ресурсы и следующую GPU-стадию заранее.
+Чужие процессы не останавливаются и не являются veto; учитывается их реальное
+потребление. Новые time/resource caps без команды пользователя не вводятся.
+
+### 6.2. GPU-only обучение и исследовательский inference
 
 Все обучаемые стадии используют GPU. CPU-fit и fallback обучения на CPU
 запрещены. CPU используется для feature/index preparation, I/O, orchestration,
 scoring, тестов и sealing. Research inference также выполняется на GPU; CPU
-inference запускается только для финального submission timing/parity и не
-участвует в tuning или выборе кандидата.
+inference не запускается текущей программой. Финальная CPU submission
+timing/parity допускается только отдельной явной командой на эту проверку.
+Правило GPU относится также к q-gate, classifier/regressor и learned blend;
+CPU preparation не должна скрывать model.fit или исследовательский model.predict.
 
 Если GPU занят, training-stage не удерживает CPU/RAM в ожидании: она возвращается
 в READY, а coordinator запускает совместимый non-training backfill. После fit GPU
@@ -344,6 +438,11 @@ P0 не означает монополию: если P0 ждёт data/access/GP
 I/O запускается. P2 использует простаивающий GPU только при отсутствии READY
 P0/P1 GPU-stage и не резервирует следующий GPU-stage заранее.
 
+Ожидание READY фиксируется timestamp; один owner не получает несколько следующих
+стадий подряд только по своему имени. При одинаковой срочности сначала допускают
+дольше ожидающую совместимую стадию. BLOCKED_PERMISSION/DEPENDENCY/REVIEW/RESOURCE
+не удерживают lease; допускается только краткая telemetry/review работа.
+
 ### 6.5. Переиспользование текущего admission кода
 
 Существующий `WorkerPool` уже даёт stage lease, heartbeat, append-only accounting,
@@ -358,20 +457,37 @@ work-conserving successor:
 - единый I/O writer token и ownership shared caches;
 - явное событие `durable_checkpoint → resources_released`.
 
-Статические specs и чистый admission planner подготовлены; execution остаётся
-выключенным. До synthetic проверки и отдельного freeze/preflight/разрешения
-новые параллельные runs не считаются безопасно допущенными. Действующие workers
-и registries не переписываются и не прерываются; чужие процессы — telemetry,
-не veto.
+В `research_v2_work_conserving_queue_v3.json` execution пока выключен; это
+статический planner, не доказательство работающего общего dispatcher. Исполнители
+переиспользуют действующие stage leases и admission. Самовольное переключение
+execution_enabled не заменяет проверку runner, freeze и разрешений.
+Проверка T07 2026-11-08 выявила разрыв: действующие T01 refit, T05 pilot и T06
+CatBoost GPU вызывают локальные telemetry/preflight, но не `WorkerPool.acquire`.
+Поэтому общий атомарный admission и взаимная видимость reservations не доказаны.
+Новый T05-next entrypoint уже требует reviewed shared WorkerPool policy, но
+такая применимая policy ещё не предоставлена. Свободная VRAM сама по себе
+не закрывает этот gate.
+
+Следующий integration scope — один owner существующего admission: общий
+атомарный учёт только текущих stage requests, GPU/CPU backfill и освобождение
+ресурсов на checkpoint/ошибке. Legacy policy SHA привязан к своему registry и
+численным budgets; их нельзя переносить на новые ветви или менять молча.
+Нужны совместимый reviewed source/config amendment и повторные bindings
+потребителей на безопасной границе стадий. Новые caps не задаются;
+`execution_enabled` не переключается. Чужие registries не переписываются,
+workers не прерываются.
 
 ### 6.6. Ownership и отсутствие конфликтов
 
-- T00/T01 владеют только lineage/blend files;
+- T00 владеет проверкой lineage; T01 — собственными refit/blend files;
 - T02–T04 — q/lattice source, configs и evidence;
 - T05 — causal feature bank и boosting evidence;
 - T06 — retrieval index/feature evidence;
 - T07 — только aligned predictions, moments и ensemble selection;
-- coordinator один обновляет общую U512-таблицу после validated transaction.
+- T07/координация — единственный новый publisher общей таблицы и статусов после
+  проверки evidence; текущий T06 owner заканчивает своё уже начатое исполнение;
+- эта ревизия workplan имеет одного writer — задачу «Определить оставшиеся
+  исследования»; после её завершения план ведёт новый T07/координатор.
 
 Shared caches immutable, content-addressed и readonly; один producer, несколько
 consumers. Scratch удаляется только владельцем после закрытия всех consumers.
@@ -390,9 +506,11 @@ consumers. Scratch удаляется только владельцем посл
    stacking weights и calibration fit только на своей training-part.
 5. T01/T02 quick selection и evaluation используют разные exact cohorts. Нельзя
    выбрать blend/snap на U512 и объявить тот же U512 подтверждением.
-6. Текущий U512 control — A16, но каждый будущий experiment до scoring обязан
-   заморозить exact control artifact, metric, scorer, mask, inference protocol и
-   SHA. Если контроль сменился, таблица пересчитывается атомарно.
+6. Текущий U512 control — A16; T01-R использует отдельно откалиброванный
+   A16-GPU-R1. Каждый experiment до scoring замораживает exact control artifact,
+   metric, scorer, mask, inference protocol и SHA. В `model_results.md` смена
+   принятого контроля требует атомарного пересчёта. Версия `model_results_v2.md`
+   сохраняет свой зафиксированный A16; иной контроль требует новой версии отчёта.
 7. U512 scoring выполняется одной транзакцией максимум для трёх frozen
    finalists. Результат помечается development/reused.
 8. Confirm открывается один раз после выбора; отрицательный Confirm не открывает
@@ -401,27 +519,31 @@ consumers. Scratch удаляется только владельцем посл
 10. Legacy artifact допускается только после отдельного разрешения, provenance
     и проверки совместимости; одно platform число не смешивается с U512.
 
-Leakage/reproducibility verdict текущего документа: **HOLD для запуска** —
-направления и контроли определены, но exact memberships, recipes, source SHA,
-resource policy и permissions ещё не заморожены.
+Общий plan не выдаёт универсальный PASS для вычислений. Для каждого запуска
+действуют его verdict и блокеры из §3. Ни создание чата, ни отдельный PASS
+синтетических тестов не доказывают научный результат или platform readiness.
 
-## 8. Оценка общего объёма работ
+**Изменение policy SHA.** Эта ревизия заменяет plan с SHA
+`a26c8ef457d5debf0df0a8a578d49eb3498b4564e05b7127240d9d9ccf0be7bd`.
+Если freeze связывает прежний plan/spec/report SHA, до следующего запуска нужна
+новая immutable reviewed policy/source amendment с явным перечнем изменений.
+Старый freeze не перезаписывается; mismatch нельзя игнорировать. Принятые
+checkpoints переиспользуются только после проверки их provenance и совместимости;
+изменение docs не является причиной полного refit или новых seed/epochs.
 
-Оценки предполагают независимых owners и параллельные сессии. Это не обещание
-wall time и не численный budget.
+## 8. Критический путь и контроль продвижения
 
-| Пакет | Состав | Инженерные трудозатраты | Календарно при 4 независимых lanes |
-|---|---|---:|---:|
-| Foundation | T00, specs T02/T03/T05/T06, successor resource policy | 3–6 человеко-дней | 1–2 дня |
-| Quick signals | T01, T02, T03, T04-tree pilot, T05 pilot, T06 pilot | 8–14 человеко-дней + compute | 2–5 дней |
-| Escalation/finalists | full T04/T05/T06 по gates, aligned OOF, T07 | 8–16 человеко-дней + compute | 3–7 дней |
-| Advanced optional | T08–T09 | 10–20 человеко-дней + GPU | только после P0/P1 gates |
+Прежняя оценка 19–36 человеко-дней включала уже выполненные T02/T04/T05 и больше
+не оценивает остаток. Новые сроки не обещаются без telemetry конкретных stages.
+Кратчайший путь к новому решению — завершить уже обученный T06 и независимо
+проверить T05 diversity, пока T01 проходит clean refit. T07 готовится заранее.
 
-Основной маршрут до finalists: ориентировочно 19–36 человеко-дней, но
-work-conserving параллелизм должен дать первые результаты в первый день после
-разрешения и сократить календарный путь примерно до 6–14 дней. Главный риск
-сроков — не fit как таковой, а доступность legacy artifact, подготовка больших
-causal features и общий I/O/RAM pressure.
+Каждый owner сообщает стадию, фактически запущенную команду/PID, текущий lease,
+durable checkpoint, результат gate и следующий блокер. Ожидание ресурса
+отделяется от выполнения; «задача запущена» не равно «GPU-fit запущен».
+Публикуются meaningful changes: начало/завершение стадии, снятие/возникновение
+blocker, научный verdict. Отрицательный результат является завершением ветви.
+Общий dispatcher не ждёт одного долгого owner, если есть другая READY-работа.
 
 ## 9. Deliverables и stop rules
 
@@ -442,20 +564,35 @@ predictions/moments, matched controls, metrics/CI и reviewer verdict.
 epochs, model family, split или data. Scale-specialist и architecture-zoo ветви
 остаются закрытыми до нового независимого сигнала от T03–T06.
 
-## 10. Ближайший шаг
+## 10. Запуск задач и распределение ownership
 
-Текущей командой разрешены и подготовлены только статические T00–T06 specs,
-successor-policy, planner и пустой журнал результатов. Ближайший рекомендуемый
-шаг после их принятия:
+Командой пользователя 2026-11-08 поручено создать и немедленно запустить новые
+рабочие чаты в текущем checkout. Стартуют независимые подготовка, reviews,
+admission и уже разрешённые численные stages; задача не должна завершаться
+одним планом, если может продолжать разрешённую работу.
 
-1. измерить live CPU/GPU/VRAM/RAM/disk и заморозить численные resource vectors,
-   host reserve и minimum-free-disk floor;
-2. заморозить split, рецепты, control artifacts/SHA и comparison binding только
-   для выбранных первых стадий;
-3. получить отдельные разрешения на legacy access, data read, quick screening и
-   каждый fit;
-4. лишь затем включить queue execution и создать READY registry.
+| Рабочий чат | Scope и ближайший результат | Граница ownership |
+|---|---|---|
+| «T01-R — завершить GPU refit и blend» | Проверить exact r2 scope, bind текущую команду там, где она разрешает неизменный рецепт; закрыть preflight/review и провести допустимые стадии до итогового verdict | Только T01 code/config/evidence; общие документы передаются publisher |
+| «T05 — проверить пользу ROLLING-EW для ансамбля» | Проверить пригодность existing predictions, подготовить один честный matched/diversity contrast и выполнить разрешённую оценку; scaling только после gate и exact recipe | T05-next файлы; завершённый pilot неизменяем; общие T05/T06 helpers без согласованного ownership не редактировать |
+| «T07 — ансамбль и параллельная координация» | Подготовить source registry и GPU blend protocol, проверить общие leases, принимать результаты и вести workplan после передачи; не ждать sources для независимой подготовки | T07-specific код/config; один publisher docs; не второй T06 runner |
+| «T00/T03 — закрыть evidence и GPU-блокеры» | Сверка завершена. T00 закрыт с оговорками, исторический T03 завершён, новый GPU-fit отложен | Closure-записи T00/T03 и статусы в § 3.1 |
+| «U512 — single finalist transaction» | T06 v16 GPU Tune128 запечатан. После BLOCK v17 подготовлен Compare freeze v18, review и допуск остаются у owner `01a1af19-1ad4-7580-b67b-3ea6d726ce7f` | Его T06 configs/evidence и текущий процесс не дублируются новыми чатами |
 
-Цель следующего шага — безопасно открыть параллельный запуск без будущих
-reservations и монопольного владения ресурсами. Это рекомендация: текущая
-команда не разрешает preflight с внешними данными или вычислительное исполнение.
+До записи общих документов publisher повторно читает текущую версию и учитывает
+других действующих writers. Прямые сообщения между чатами требуют полномочий
+пользователя; чтение статуса и evidence не является разрешением писать от его имени.
+Новым чатам не передаётся право менять чужой runtime, удалять файлы, коммитить,
+пушить или публиковать submission. Подготовка T08/T09 не означает их fit.
+
+Сверка после первого параллельного прохода: рабочие чаты T01/T05/T07 запущены,
+T00/T03 завершил evidence closure. Фактический GPU-inference подтверждён у
+T06 Tune128; запуск чатов T01/T05/T07 не означает старт их fit/inference.
+T06 освобождён после seal; общая policy обновляется один раз на этой границе,
+следующий numerical freeze должен ссылаться на новую принятую ревизию.
+
+Критерий завершения программы: каждый активный обязательный track имеет sealed
+результат либо обоснованный STOP, T07 имеет frozen решение по sources, а каждый
+оставшийся BLOCKED пункт содержит конкретный отсутствующий artifact/permission
+и ближайшее действие. Незавершённый вычислительный track не помечается COMPLETE
+лишь потому, что закончилась подготовка или создан чат.

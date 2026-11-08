@@ -382,6 +382,9 @@ class WorkerPool:
 
     def _validate(self):
         p = self.policy
+        if p.get('schema') == 'parallel_stage_requests_v1':
+            self._validate_stage_requests()
+            return
         if p.get('schema') != 'parallel_workers_v1':
             raise ValueError('unsupported worker policy')
         limits = p['limits']
@@ -523,6 +526,8 @@ class WorkerPool:
                 raise WorkerBudgetExceeded('global ' + key)
 
     def acquire(self, worker_id, stage, *, phase='work', cuda=None):
+        if self.policy.get('schema') == 'parallel_stage_requests_v1':
+            return self._acquire_stage_request(worker_id, stage, cuda=cuda)
         if (self.policy.get('execution_enabled') is not True
                 or not str(self.policy.get('validation_status', '')).startswith('passed')):
             raise WorkerBusy('policy disabled: legacy exit and synthetic validation required')
@@ -610,6 +615,205 @@ class WorkerPool:
             state['leases'][token] = entry
             state['events'].append({'event': 'admitted', 'lease': token, 'worker': worker_id, 'stage': stage})
         return WorkerLease(self, token, usage['cpu_seconds'], phase, entry)
+
+    def _validate_stage_requests(self):
+        """Open-budget successor: requests are reservations, never hard caps.
+
+        Reuse the existing atomic lock/journal and process identity checks.
+        The legacy policy schema and its enforcement remain unchanged.
+        """
+        p = self.policy
+        if p.get('budget') != 'open' or p.get('no_future_stage_reservations') is not True:
+            raise ValueError('stage policy must have open budget and current-stage scope')
+        if set(p['limits']) != {'lock_timeout_seconds', 'health_poll_seconds'}:
+            raise ValueError('stage policy must not introduce worker/time/resource caps')
+        if any(not _finite(v) or v <= 0 for v in p['limits'].values()):
+            raise ValueError('invalid coordination timing')
+        fields = {'cpu_threads', 'ram_bytes', 'vram_bytes', 'disk_bytes'}
+        reserve = p['host_reserve']
+        if set(reserve) != fields or any(type(v) is not int or v < 0 for v in reserve.values()):
+            raise ValueError('invalid host reserve')
+        for worker in p['workers'].values():
+            _owned_path(self.root, worker['output_directory'])
+            if not worker.get('task_id') or type(worker['cpu_threads']) is not int or worker['cpu_threads'] <= 0:
+                raise ValueError('missing worker task/CPU request')
+            for stage in worker['stages'].values():
+                request = stage['request']
+                if set(request) != fields or any(type(v) is not int or v < 0 for v in request.values()):
+                    raise ValueError('invalid current-stage resource request')
+                if request['cpu_threads'] != worker['cpu_threads'] or request['ram_bytes'] <= 0:
+                    raise ValueError('worker/stage CPU or RAM request mismatch')
+                if type(stage['gpu']) is not bool or bool(request['vram_bytes']) != stage['gpu']:
+                    raise ValueError('GPU request differs from stage device')
+                if stage['kind'] in ('fit', 'inference', 'learned_blend') and not stage['gpu']:
+                    raise ValueError('all model fit and research inference require GPU')
+                if stage['kind'] not in ('fit', 'inference', 'learned_blend', 'preparation', 'scoring', 'sealing'):
+                    raise ValueError('unknown stage kind')
+
+    def _stage_health(self, health, *, gpu):
+        if health.get('host_visibility_confirmed') is not True or not isinstance(health.get('processes'), list):
+            raise WorkerBusy('host process visibility unconfirmed')
+        for key in ('logical_cpus', 'ram_available_bytes', 'disk_free_bytes'):
+            if not _finite(health.get(key)) or health[key] <= 0:
+                raise WorkerBusy('missing resource telemetry: ' + key)
+        if gpu and (health.get('gpu_available') is not True
+                    or not _finite(health.get('gpu_free_bytes'))):
+            raise WorkerBusy('GPU unavailable; return READY without a lease')
+
+    def _acquire_stage_request(self, worker_id, stage, *, cuda=None):
+        p = self.policy
+        if p.get('execution_enabled') is not True or not str(p.get('validation_status', '')).startswith('passed'):
+            raise WorkerBusy('stage admission policy not enabled/reviewed')
+        worker = p['workers'][worker_id]
+        spec = worker['stages'][stage]
+        gpu = spec['gpu']
+        if cuda is not None and (type(cuda) is not bool or cuda != gpu):
+            raise ValueError('device differs from frozen stage request')
+        with self._locked() as state:
+            # Live telemetry must be collected under the same lock as admission.
+            health = self.snapshot()
+            self._stage_health(health, gpu=gpu)
+            own = next((x for x in health['processes'] if x['pid'] == os.getpid()), None)
+            if own is None or not own.get('created'):
+                raise WorkerBusy('own process identity unavailable')
+            self._reap(state, health)
+            active = [x for x in state['leases'].values() if not x['closed']]
+            if any(x['pid'] == own['pid'] or x['task_id'] == worker['task_id'] for x in active):
+                raise WorkerBusy('task already has an active stage; close before reacquiring')
+            request, reserve = spec['request'], p['host_reserve']
+            fields = {'cpu_threads': 'cpu_threads', 'ram_bytes': 'ram_limit',
+                      'vram_bytes': 'vram_limit', 'disk_bytes': 'disk_limit'}
+            available = {'cpu_threads': health['logical_cpus'], 'ram_bytes': health['ram_available_bytes'],
+                         'vram_bytes': health.get('gpu_free_bytes', 0) if gpu else 0,
+                         'disk_bytes': health['disk_free_bytes']}
+            for field, recorded in fields.items():
+                if field == 'vram_bytes' and not gpu:
+                    continue  # CPU preparation remains admissible without CUDA.
+                if field == 'ram_bytes':
+                    def resident(pid):
+                        members = _descendants(health['processes'], pid)
+                        return sum(x.get('rss_bytes', 0) for x in health['processes'] if x['pid'] in members)
+                    pending = sum(max(0, x[recorded] - resident(x['pid'])) for x in active)
+                    additional = max(0, request[field] - resident(own['pid']))
+                else:
+                    # WDDM cannot attribute VRAM reliably per process. Count
+                    # full reservations rather than credit foreign allocations.
+                    pending = sum(x[recorded] for x in active)
+                    additional = request[field]
+                needed = additional + reserve[field] + pending
+                if needed >= available[field]:
+                    raise WorkerBusy('current-stage capacity unavailable: ' + field)
+            now, token = self.clock(), uuid.uuid4().hex
+            entry = {'id': token, 'worker_id': worker_id, 'task_id': worker['task_id'],
+                     'stage': stage, 'pid': own['pid'], 'created': own['created'], 'gpu': gpu,
+                     'cpu_threads': request['cpu_threads'], 'ram_limit': request['ram_bytes'],
+                     'vram_limit': request['vram_bytes'], 'disk_limit': request['disk_bytes'],
+                     'started': now, 'heartbeat': now, 'last_cpu': 0., 'last_wall': 0.,
+                     'cpu_baseline': own.get('cpu_seconds', 0.), 'closed': False, 'status': 'running',
+                     'children': [], 'reservation_only': True, 'hard_limits_enforced': False,
+                     'future_resources_reserved': False}
+            state['leases'][token] = entry
+            state['events'].append({'event': 'admitted', 'lease': token, 'worker': worker_id,
+                                    'stage': stage, 'request': request, 'telemetry': health})
+        return StageRequestLease(self, token, entry)
+
+
+class StageRequestLease:
+    """Cooperative stage reservation with no Job, process kill or scientific caps."""
+    def __init__(self, pool, token, entry):
+        self.pool, self.token, self.entry = pool, token, entry
+        self.closed, self.last_probe, self.last_health = False, None, None
+
+    def __enter__(self):
+        return self
+
+    def _owned_entry(self, state):
+        entry = state['leases'][self.token]
+        if self.closed or entry['closed']:
+            raise ValueError('stage lease is already closed')
+        if entry['pid'] != os.getpid():
+            raise PermissionError('only the owning process can change a stage lease')
+        return entry
+
+    def check(self, *, force=False, phase=None):
+        if self.closed:
+            raise ValueError('stage lease is already closed')
+        now = self.pool.clock()
+        if not force and self.last_probe is not None and now - self.last_probe < self.pool.policy['limits']['health_poll_seconds']:
+            return dict(self.last_health)
+        with self.pool._locked() as state:
+            entry = self._owned_entry(state)
+            health = self.pool.snapshot()
+            self.pool._stage_health(health, gpu=entry['gpu'])
+            own = next((x for x in health['processes'] if x['pid'] == entry['pid'] and x.get('created') == entry['created']), None)
+            if own is None:
+                raise WorkerBusy('own process creation identity changed')
+            cluster = _descendants(health['processes'], entry['pid'])
+            children = [dict(pid=x['pid'], created=x['created']) for x in health['processes']
+                        if x['pid'] in cluster and x['pid'] != entry['pid'] and x.get('created')]
+            entry['children'] = children
+            self.pool._charge(state, entry, max(entry['last_cpu'], own.get('cpu_seconds', 0.) - entry['cpu_baseline']),
+                              now - entry['started'], reason='sample')
+            self.entry = dict(entry)
+            self.last_health, self.last_probe = health, now
+        return dict(health)
+
+    def health_snapshot(self):
+        return self.check(force=True)
+
+    def resize(self, *, cpu_threads=None, ram_limit=None, vram_limit=None, disk_limit=None):
+        changes = {k: v for k, v in {'cpu_threads': cpu_threads, 'ram_limit': ram_limit,
+                                   'vram_limit': vram_limit, 'disk_limit': disk_limit}.items() if v is not None}
+        with self.pool._locked() as state:
+            entry = self._owned_entry(state)
+            if any(type(v) is not int or v < 0 or v > entry[k] for k, v in changes.items()):
+                raise ValueError('stage expansion requires close/reacquire')
+            if entry['gpu'] and changes.get('vram_limit') == 0:
+                raise ValueError('use yield_gpu after quiescing CUDA')
+            entry.update(changes)
+            state['events'].append({'event': 'lease_resized', 'lease': self.token, 'after': changes})
+            self.entry = dict(entry)
+
+    def yield_gpu(self, *, quiesced=False):
+        if quiesced is not True:
+            raise ValueError('CUDA must be quiesced before releasing its reservation')
+        with self.pool._locked() as state:
+            entry = self._owned_entry(state)
+            entry.update(gpu=False, vram_limit=0)
+            state['events'].append({'event': 'lease_gpu_yielded', 'lease': self.token})
+            self.entry = dict(entry)
+
+    def close(self, *, status='completed'):
+        if self.closed:
+            return
+        # A failing telemetry probe must not pin resources after the owner has
+        # unwound its stage. Sampled live children still prevent early release.
+        with self.pool._locked() as state:
+            entry = self._owned_entry(state)
+            try:
+                health = self.pool.snapshot()
+            except (OSError, RuntimeError, subprocess.SubprocessError):
+                health = None
+            if health is not None:
+                live = _descendants(health['processes'], entry['pid']) - {entry['pid']}
+                if live:
+                    raise WorkerBusy('join owned children before releasing the stage')
+            elif entry['children']:
+                raise WorkerBusy('cannot confirm sampled children have exited')
+            elapsed = self.pool.clock() - entry['started']
+            own = next((x for x in (health or {}).get('processes', [])
+                        if x['pid'] == entry['pid'] and x.get('created') == entry['created']), None)
+            cpu = max(entry['last_cpu'], own.get('cpu_seconds', 0.) - entry['cpu_baseline']) if own else entry['last_cpu']
+            self.pool._charge(state, entry, cpu, elapsed, reason='released')
+            entry.update(closed=True, status=status)
+            state['events'].append({'event': 'resources_released', 'lease': self.token,
+                                    'stage': entry['stage'], 'status': status})
+            self.entry = dict(entry)
+        self.closed = True
+
+    def __exit__(self, error_type, error, traceback):
+        self.close(status='failed' if error_type else 'completed')
+        return False
 
 
 class WorkerLease:

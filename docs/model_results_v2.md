@@ -4,8 +4,8 @@
 
 Этот файл — единственное место записи результатов всех текущих исследований.
 Исключение: результаты A12C и A12C-NOE записываются одновременно сюда и в
-`docs/model_results.md`. Сейчас здесь зафиксированы контроль A16 и завершённые
-exact U512-результаты A17-ENS, A18-ENS, T02 и T02-v2-NZ.
+`docs/model_results.md`. Сейчас здесь зафиксированы контроль A16 и завершённые exact U512-результаты
+A17-ENS, A18-ENS, T02, T02-v2-NZ, T04, T05, A12C и A12C-NOE.
 Все следующие строки заранее зарегистрированы и остаются пустыми до завершения
 своего frozen protocol, leakage/reproducibility review и exact comparison.
 Символ `—` означает отсутствие результата, а не нулевой эффект.
@@ -44,15 +44,15 @@ U512 уже использован и остаётся development/reused, а н
 | CONTROL | A16-ENS: A14 + A11L-LIN | frozen Meta weights | **0,421929** | **0,437969** | **0,429949** | **0,000000** | **0,64829** | Единственный контроль v2; development/reused |
 | A18-ENS | [post-A16 joint K3 + A12L](../artifacts/runs/post_a16_joint_20261106/u512/A18-ENS/metrics.json) | Meta-frozen before U512; weights `[[0,42;0,36;0,22],[0,49;0,31;0,20]]` | 0,422360 | 0,438232 | **0,430296** | **+0,000347** | **FAIL: >60 мин** (сообщено пользователем) | Победитель frozen exact-U512 транзакции; development/reused; не independent holdout; promotion в контроль не зафиксирован |
 | A17-ENS | [post-A16 joint K2](../artifacts/runs/post_a16_joint_20261106/u512/A17-ENS/metrics.json) | Meta-frozen before U512; weights `[[0,46;0,54;0],[0,53;0,47;0]]` | 0,421929 | 0,438349 | **0,430139** | **+0,000190** | — | Сопоставимый frozen exact-U512 finalist; development/reused; не independent holdout |
-| T00 | Reconciliation: leaderboard lineage, submission ledger и current-control binding | — | — | — | — | — | — | — |
-| T01 | Aligned legacy-best + A16 constrained blend | U512-clean refit r2 frozen; `A16-GPU-R1` control calibrated; fit awaiting exact run authorization | — | — | — | — | — | Числовой результат отсутствует: T01-R fit/Selection/Evaluation/U512 ещё не запускались |
+| T00 | Reconciliation: leaderboard lineage, submission ledger и current-control binding | [Local closure](../artifacts/runs/research_v2/T00/closure_review_20261108.json), PASS_WITH_RISKS | — | — | — | — | — | COMPLETE: A16 control подтверждён; MG14 №22 уже согласован. Неподтверждённый 0,67166, platform receipt A18 и часть provenance A17/A18 остаются оговорками |
+| T01 | Aligned legacy-best + A16 constrained blend | Clean r2 split и A16-GPU-R1 binding проверены; исправление runner и stage admission у T01 owner | — | — | — | — | — | Clean refit/Selection/Evaluation не завершены; старые MG14 diagnostic числа вне таблицы из-за Fit/U512 overlap. U512 — отдельный gate |
 | T02 | q-lattice snap / shrink-to-grid | Meta2048 выбрал `alpha=0,25`; exact U512 gate fail | 0,420706 | 0,436487 | **0,428596** | **−0,001353** | — | Лучший working-вариант `predicted_shrink_025`; paired 95% CI mean `[−0,001771; −0,000938]`; hard snap `0,412476`; max oracle-gap `0,000118`; `escalate_to_t04=false` |
 | T02-v2-NZ | q-route selective shrink, forced nonzero | post-hoc forced-nonzero: Meta2048 выбрал `alpha[q1..q4]=[0,25;0;0;0]`; Meta Δ `−0,00000558` | 0,421929 | 0,437964 | 0,429946 | −0,000003 | — | 4 CPU exact U512; paired 95% CI mean `[−0,00000587; −0,00000065]`; на `0,00000307` хуже A16; development/reused, не новый лидер |
-| T03 | Causal q-gate v2 | — | — | — | — | — | — | — |
-| T04 | [q-normalized / ordinal target model](../artifacts/runs/research_v2/T04/q_normalized_catboost_gpu_v2_20261106_u512/result.json) | Explicit override отрицательного T02; Meta2048 gate fail: `predicted_q_hard` 0,365266 против raw 0,370608, Δ `−0,005342` | 0,334335 | 0,365368 | **0,349852** | **−0,080098** | — | Exact U512 `predicted_q_hard`; GPU research inference, без CPU fallback; хуже собственного raw-контроля на `−0,005582`; paired 95% CI mean к A16 `[−0,087576; −0,072667]`; development/reused, не independent holdout |
+| T03 | Causal q-gate v2 | [Historical Meta gate PASS](../artifacts/runs/research_v2/T03/closure_review_20261108.json); CPU-опыт r2 завершён | — | — | — | — | — | COMPLETE исторический downstream-опыт G/E; T04 уже использовал gate и проиграл raw-контролю. Новый GPU-fit DEFER до matched гипотезы для A16 |
+| T04 | [q-normalized CatBoost](../artifacts/runs/research_v2/T04/q_normalized_catboost_gpu_v2_20261106_u512/result.json) | Explicit override отрицательного T02; Meta2048 gate fail: `predicted_q_hard` 0,365266 против raw 0,370608, Δ `−0,005342` | 0,334335 | 0,365368 | **0,349852** | **−0,080098** | — | Exact U512 `predicted_q_hard`; GPU research inference, без CPU fallback; хуже собственного raw-контроля на `−0,005582`; paired 95% CI mean к A16 `[−0,087576; −0,072667]`; development/reused, не independent holdout. Soft-q проверен на U512 как диагностическая абляция и уступил hard-q. Ordinal не проверен. |
 | T05 | [Relational + multi-horizon causal boosting (`X1+ROLLING-EW`)](../artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2r5_20261106/u512/X1+ROLLING-EW/metrics.json) | Compare256 primary gate pass: mean `0,394468` против X1 `0,391751`, Δ `+0,002717`; обе target-дельты выше порога | 0,374945 | 0,387733 | **0,381339** | **−0,048610** | — | Frozen exact U512 finalist; GPU fit/inference, без CPU fallback; development/reused, не independent holdout; хуже A16 по обеим targets |
-| T06 | Prefix retrieval / Fit prototypes | — | — | — | — | — | — | — |
-| T07 | OOF diversity ensemble лучших T01/T04/T05/T06 | — | — | — | — | — | — | — |
+| T06 | Prefix retrieval / Fit prototypes | [Compare256 v19, GPU](../artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/compare256_summary.json). Primary gate FAIL: Δ t1 −0,002458 при пороге −0,001 | — | — | — | — | — | Δ mean к X1 +0,000073. Diversity-only остаётся без оценки корреляции ошибок. U512 закрыт |
+| T07 | Aligned diversity ensemble A16 + clean MG14-R / ROLLING-EW / admitted RETRIEVAL | [Draft и source contract](../configs/research_v2_t07_blend_v1.draft.json); Selection122/Evaluation146 structurally clean, development/reused | — | — | — | — | — | PREPARATION VERIFIED: нет sealed GPU arrays/final source set; общий admission и numerical freeze ещё блокируют fit. 19 synthetic tests, без научных вычислений |
 | T08 | Metric-aware / auxiliary multi-task model | — | — | — | — | — | — | — |
 | T09 | Causal self-supervised + short/long memory | — | — | — | — | — | — | — |
 | A12C | G CatBoost + E из A11C | frozen A12C recipe; exact U512 | 0,394316 | 0,408328 | **0,401322** | **−0,028627** | — | Сопоставимый development/reused-результат; Δ к A16 по exact mean; paired CI к A16 не рассчитывался; записан также в `docs/model_results.md` |
@@ -63,6 +63,11 @@ U512 уже использован и остаётся development/reused, а н
 длительностью в текущем репозитории не найден. Это не меняет сопоставимость
 локальной exact-U512 метрики, но исключает заявление о практической готовности
 A18 к отправке.
+
+Reconciliation 2026-11-08 подтвердил текущие SHA A16/A17/A18 и порядок U512;
+исходные post-A16 freeze/authorization не восстановлены полностью. Это
+provenance-ограничение сохранённой истории, а не новый fit или смена контроля.
+T00/T03 closure не пересчитывал метрики; численные U512-колонки не менялись.
 
 Правила заполнения:
 
