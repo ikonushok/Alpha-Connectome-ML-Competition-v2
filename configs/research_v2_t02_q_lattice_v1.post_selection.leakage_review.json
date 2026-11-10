@@ -1,0 +1,45 @@
+{
+  "schema": "research_v2_t02_q_lattice_post_selection_leakage_review_v1",
+  "task_id": "T02",
+  "review_scope": "completed exact Meta2048 selection and sealed post-selection U512 freeze; U512 not opened",
+  "verdict": "PASS_WITH_RISKS",
+  "evaluation_status": "HOLD_PENDING_SEPARATE_USER_AUTHORIZATION_AND_FRESH_PREFLIGHT",
+  "created_utc": "2026-11-06T02:38:19.7584913Z",
+  "checks": {
+    "selection_authorization_bound_to_base_freeze_and_source_manifest": true,
+    "selection_is_exact_ordered_meta2048": true,
+    "selection_evaluation_overlap_zero": true,
+    "whole_sequences_only": true,
+    "raw_meta_metric_and_moments_replay_saved_a16_exactly": true,
+    "alpha_selected_only_from_predicted_q_meta_metrics": true,
+    "oracle_diagnostics_did_not_select_alpha": true,
+    "selected_alpha_is_sealed_before_any_u512_access": true,
+    "predicted_q_route_replayed_from_causal_rows_0_through_98": true,
+    "no_model_fit_or_learned_preprocessing": true,
+    "selection_result_explicitly_records_u512_read_false": true,
+    "u512_evaluation_output_does_not_exist": true,
+    "post_selection_freeze_binds_exact_u512_control_and_selected_alpha": true,
+    "u512_screen_confirm_submission_commit_push_remain_closed": true,
+    "selection_and_seal_preflights_passed_with_gpu_requested_false": true
+  },
+  "sealed_evidence": {
+    "base_freeze_sha256": "7ca57fd3df4d3bc0c472e1b8f51649bd19ca89ce6d732cc211c57f1bbda07d12",
+    "selection_authorization_sha256": "366a6cc4be2430d4a6793d1da3f872a947b42c60dfc7999509717342f5d47870",
+    "selection_protocol_sha256": "26621f404592a3f10cb422bcdb9a3e74c3e258269d92c0d4d93fc71b7fd46c88",
+    "selection_result_sha256": "3c5c2b7077f583ae004daf33c961db12c2e0d40ba7a09fa24d2900c19a7b2fe5",
+    "selection_complete_sha256": "b2209dbbd47a78ee3673ae0cda7767813e74cdc7e52f4b17fba86f515ee9ac53",
+    "selection_preflight_sha256": "429917256884c26571cebdb1f1fb2d64fd6cccf558d90bbf46e364e74f5ee93c",
+    "seal_preflight_sha256": "a28fd96d46b52cdfc95adbac0723d7d4cd22f37b6ff7ec77b6ddbc518d1315e7",
+    "evaluation_freeze_sha256": "abef4b1b7439e96f33c2344606fc3f980f5684f1deed5fbbcad3f2b574b0d084",
+    "selection_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "evaluation_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "selected_alpha": 0.25
+  },
+  "risks_and_missing_evidence": [
+    "A16 blend weights were already selected on Meta2048, so all T02 Meta metrics are exploratory.",
+    "All frozen predicted-q Meta variants are worse than raw; U512 is still required for an exact matched evaluation claim.",
+    "U512 is a reused development benchmark and cannot support an independent-holdout claim.",
+    "This review does not authorize reading or scoring U512."
+  ],
+  "review_does_not_grant_permission": true
+}

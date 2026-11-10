@@ -1,0 +1,58 @@
+{
+  "schema": "research_v2_t03_q_gate_leakage_review_v1",
+  "task_id": "T03",
+  "review_scope": "static review of the technical r2 retry before external Base/Meta access",
+  "freeze_path": "configs/research_v2_t03_q_gate_v2_r2.freeze.json",
+  "freeze_sha256": "259addba8afe5c439102a359e4f12e8b82d15a3c28be8d9a3b0b9c02ab80c25d",
+  "verdict": "PASS_WITH_RISKS",
+  "execution_status": "READY_FOR_EXPLICITLY_AUTHORIZED_RETRY_AFTER_FRESH_PREFLIGHT",
+  "created_utc": "2026-11-06T02:04:45.0203503Z",
+  "retry_review": {
+    "r1_preserved": true,
+    "r1_data_rows_read": 0,
+    "scientific_recipe_changed": false,
+    "split_changed": false,
+    "seed_changed": false,
+    "data_scope_changed": false,
+    "only_production_change": "explicitly close Screen and Confirm when constructing canonical BaseMetaReader",
+    "bug_evidence_status": "FIX_PROVEN"
+  },
+  "checks": {
+    "whole_sequence_fit_meta_partition": true,
+    "fit_base_count_6144": true,
+    "evaluation_meta_count_2048": true,
+    "four_exact_fit_folds_of_1536": true,
+    "fit_meta_disjoint": true,
+    "fit_meta_u512_overlap_zero": true,
+    "seq_ix_not_a_feature": true,
+    "candidate_reads_rows_0_through_98_only": true,
+    "fold_train_only_preprocessing": true,
+    "final_candidate_fits_base_only": true,
+    "meta_is_evaluation_only": true,
+    "predicted_q_is_working_route": true,
+    "oracle_q_is_diagnostic_only": true,
+    "same_frozen_g_e1_e4_scaler_native_core": true,
+    "pooled_global_wp_contract_bound": true,
+    "u512_screen_submission_closed": true,
+    "single_seed_no_search": true,
+    "screen_and_confirm_explicitly_closed_at_reader_boundary": true,
+    "task_owned_r2_paths_unused": true,
+    "r1_paths_not_reused_or_deleted": true,
+    "gpu_not_requested": true
+  },
+  "reviewed_evidence": {
+    "split_sha256": "5cdba30007a051623772c14479e9a4834941c66a2b2446387bfbd9dca88835cf",
+    "implementation_sha256": "87e62d0a273003710ecd46bc561a62cdae32b32a84446d2f228384008609d352",
+    "cli_sha256": "1a4edbcc57d6ce8fae36218f7ec5a9403cf3a9c28f25f0945a68f4caeff560bc",
+    "tests_sha256": "8e4493da9c6fafbc413baa1a259004766680b03e844686931b303ff84bef921d",
+    "bug_evidence_path": "reports/bug-reproducer/t03-q-gate-evidence.json",
+    "bug_evidence_sha256": "8482cb991f5653936cf48750c78957cf4eb954f476521d8bd921381ed68974ce"
+  },
+  "risks_and_missing_evidence": [
+    "Real Base/Meta prefix extraction, optimization and downstream routing have not yet run for r2.",
+    "Scientific balanced-accuracy and Weighted Pearson claims remain L0 until sealed r2 evidence verifies.",
+    "Every run stage must still take its own fresh resource snapshot.",
+    "U512, Screen, Confirm and submission remain outside this authorization."
+  ],
+  "review_does_not_grant_permission": true
+}

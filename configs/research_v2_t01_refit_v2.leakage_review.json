@@ -1,0 +1,13 @@
+{
+  "schema": "research_v2_t01_refit_leakage_review_v2",
+  "verdict": "HOLD",
+  "passed": [
+    "whole-sequence clean Fit/U512 split unchanged",
+    "exact ordered U512 A16-GPU-R1 control calibrated and SHA-bound",
+    "GPU-only research inference has no CPU fallback"
+  ],
+  "blockers": [
+    "exact r2 run authorization is absent",
+    "live preflight must pass before each numerical stage"
+  ]
+}

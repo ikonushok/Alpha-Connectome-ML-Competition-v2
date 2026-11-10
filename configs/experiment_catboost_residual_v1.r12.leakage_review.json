@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "01eb11165f260c5b00165a84f82f6db772350ad31c1a1316871fdb5aba87c944",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r11 OOF result complete with exact four-fold coverage and both A10C gates passed",
+    "r12 continuation binds the current residual source SHA and the complete append-only ledger prefix",
+    "concurrent research_residual.py diff changes only neural training gradient clipping calls; A10C residual_features, corrected_prediction, Meta memberships, scorer and U512 binding are unchanged",
+    "scientific CatBoost recipe and resource policy remain unchanged"
+  ],
+  "risks": ["final Meta2048 memory use is not yet measured", "U512 remains reused development comparison"],
+  "scientific_recipe_changed": false
+}

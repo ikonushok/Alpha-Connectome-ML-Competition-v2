@@ -1,0 +1,53 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v2",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3da729f38fc1f8e80f136a313538209bd8155285b9563d59b1889b7e3c43b45d",
+  "scope": "static pre-fit A11C/A12C implementation and bindings",
+  "ancestor_a09s": {
+    "status": "complete_and_bound",
+    "complete_marker_sha256": "74e31930ac837ec3f123ee72ccbb35a7fc9a92eaf0f7ead2d906bd1ae9fe3846",
+    "scaler_sha256": "86befc4987e74f7af53ccc862b97b98e825108ed85764301ee71686d77869677",
+    "global_fit_sha256": "c0ab1a7e2c1541d3d4d706d9f0a83bb9d0cd9f1ba34e34b7eb228cf84ddf47a2",
+    "meta_predictions_sha256": "7bc70ddd5bc6e9e8a68c5e8a2c308569d814deb6b7b7ecb0271edcab01a81427",
+    "noe_meta_predictions_sha256": "78770a447a0b3435961f98696af93bf6aa54eef770f3e875c7042a669fa6359d",
+    "noe_oof_sha256": "c1de30071bda7d94ec7f75e2aaeb9046769ca61fcde851ac17b6037e7fa9b9d6",
+    "noe_final_sha256": "9c27428c42c57ad2ca3e6e5fe4ff61ea53ff830fddbb836b27fc06d92db4a54f"
+  },
+  "checked": {
+    "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+    "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+    "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "training_u512_overlap": 0,
+    "seq_ix_is_feature": false,
+    "s4_is_loss_only": true,
+    "x1_history_rows_per_sequence": 20000,
+    "outside_base_route": "predicted raw112 prefix rows0..98",
+    "residual_mask": "full need_prediction; S4 forbidden",
+    "scaler_and_mu": "exact completed A09S SHA reuse required",
+    "catboost_borders": "training-part only; target1 reuse restricted to the same part",
+    "negative_meta_skips_final_native_u512": false
+  },
+  "implementation_evidence": {
+    "config_sha256": "c202a155b010eaf82b25aa26840fa4aece66287d69168cacaac1493dec977fc7",
+    "implementation_sha256": "95175962d09f2cd2ac314d8251a0c286b1ae823c1ff74e9d975486090afec4a3",
+    "test_sha256": "c79a30969cf682ce4a415f97bb16fe8c94e8190d07ea85112858326635e4d7ea",
+    "tests": "30 joint coordinator/branch tests passed; 10 branch tests",
+    "data_opened": false,
+    "fit_or_scoring_run": false
+  },
+  "scratch_cleanup": "opt-in authorization only; deletes future branch-owned raw/vector/quantized scratch after SHA-bound model completion; never A09S or durable evidence",
+  "blockers": [],
+  "risks": [
+    "fresh host admission must still prove at least 56 GiB available RAM and 112 GiB free disk before a stage lease",
+    "first full-scale CatBoost Pool/quantize/fit remains the measured RAM calibration"
+  ],
+  "review_does_not_authorize": [
+    "data access",
+    "fit",
+    "Meta generation",
+    "U512 scoring",
+    "Screen",
+    "Confirm",
+    "submission"
+  ]
+}

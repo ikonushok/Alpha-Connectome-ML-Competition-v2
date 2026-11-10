@@ -146,6 +146,35 @@ def _disk_bytes(path):
     return total
 
 
+def _allocated_file_bytes(path):
+    """Credit only existing, exclusively linked file allocation."""
+    import msvcrt
+    import stat
+    from ctypes import wintypes as w
+
+    attributes = path.stat().st_file_attributes
+    if attributes & (stat.FILE_ATTRIBUTE_SPARSE_FILE | stat.FILE_ATTRIBUTE_COMPRESSED
+                     | stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        raise ValueError('disk reuse requires non-sparse, uncompressed owned files')
+
+    class FileStandardInfo(ctypes.Structure):
+        _fields_ = [('allocation', ctypes.c_int64), ('length', ctypes.c_int64),
+                    ('links', w.DWORD), ('deleting', ctypes.c_ubyte),
+                    ('directory', ctypes.c_ubyte)]
+
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    query = kernel.GetFileInformationByHandleEx
+    query.argtypes = [w.HANDLE, ctypes.c_int, ctypes.c_void_p, w.DWORD]
+    query.restype = w.BOOL
+    info = FileStandardInfo()
+    with path.open('rb') as stream:
+        if not query(msvcrt.get_osfhandle(stream.fileno()), 1, ctypes.byref(info), ctypes.sizeof(info)):
+            raise ctypes.WinError(ctypes.get_last_error())
+    if info.links != 1 or info.deleting or info.directory:
+        raise ValueError('disk reuse requires an exclusively linked regular file')
+    return max(0, min(info.allocation, info.length))
+
+
 @contextmanager
 def _file_lock(path, timeout):
     path = Path(path)
@@ -278,7 +307,7 @@ class _WindowsJob:
                 'peak_ram_bytes': int(extended.peak_job), 'active_processes': int(accounting.active)}
 
 
-def system_snapshot(directory):
+def system_snapshot(directory, *, allow_incomplete_details=False):
     """Read host health; no dataset read, model import or CUDA allocation.
 
     CIM visibility is mandatory: sandbox-local Get-Process may falsely report no
@@ -315,8 +344,8 @@ def system_snapshot(directory):
                 # invalidating telemetry for the live worker.  A terminating
                 # process can also remain listed for several snapshots while
                 # OpenProcess is already unavailable, so use a bounded retry.
-                # Persistent failures for a still-listed process remain hard
-                # errors and cannot silently reap an owned reservation.
+                # Stage requests can keep an opaque live PID in the inventory.
+                # Legacy Job accounting still requires full details.
                 for _ in range(3):
                     if process['pid'] not in {
                             item['pid'] for item in _windows_processes()}:
@@ -327,7 +356,10 @@ def system_snapshot(directory):
                     except OSError:
                         continue
                 else:
-                    raise
+                    if not allow_incomplete_details:
+                        raise
+                    visible.append({**process, 'telemetry_unavailable': True})
+                    continue
                 if 'created' not in process:
                     continue
         visible.append(process)
@@ -370,7 +402,9 @@ class WorkerPool:
         self.root = self.policy_path.parent.parent
         self.policy = _json(self.policy_path)
         self.policy_sha256 = _digest(self.policy)
-        self.snapshot = snapshot or (lambda: system_snapshot(self.root))
+        self.snapshot = snapshot or (lambda: system_snapshot(
+            self.root, allow_incomplete_details=self.policy['schema'] == 'parallel_stage_requests_v1',
+        ))
         self.clock = clock or time.monotonic
         self.job_factory = job_factory or _WindowsJob
         self.native_job = job_factory is None
@@ -487,11 +521,13 @@ class WorkerPool:
             state['events'].append({'event': reason, 'lease': entry['id'], 'cpu': cpu, 'wall': wall})
 
     def _reap(self, state, snapshot):
+        opaque_pids = {p['pid'] for p in snapshot['processes'] if p.get('telemetry_unavailable')}
         for entry in state['leases'].values():
-            if entry['closed'] or _matches(snapshot['processes'], entry):
+            if entry['closed'] or entry['pid'] in opaque_pids or _matches(snapshot['processes'], entry):
                 continue  # Never evict a live worker because of heartbeat age.
             observed_children = entry.get('children', [])
-            if any(_matches(snapshot['processes'], child) for child in observed_children):
+            if any(child['pid'] in opaque_pids or _matches(snapshot['processes'], child)
+                   for child in observed_children):
                 raise WorkerBusy('orphan worker child still alive')
             elapsed = max(0., self.clock() - entry['heartbeat'])
             # Exited Job counters cannot always be queried. Charge the entire
@@ -525,9 +561,16 @@ class WorkerPool:
             if value > self.policy['cumulative_budget']['max_' + key]:
                 raise WorkerBudgetExceeded('global ' + key)
 
-    def acquire(self, worker_id, stage, *, phase='work', cuda=None):
+    def acquire(self, worker_id, stage, *, phase='work', cuda=None, reuse_disk_paths=(),
+                stage_request=None):
         if self.policy.get('schema') == 'parallel_stage_requests_v1':
-            return self._acquire_stage_request(worker_id, stage, cuda=cuda)
+            return self._acquire_stage_request(worker_id, stage, cuda=cuda,
+                                               reuse_disk_paths=reuse_disk_paths,
+                                               stage_request=stage_request)
+        if stage_request is not None:
+            raise ValueError('smaller reservations require stage admission')
+        if reuse_disk_paths:
+            raise ValueError('disk reuse is only supported by stage requests')
         if (self.policy.get('execution_enabled') is not True
                 or not str(self.policy.get('validation_status', '')).startswith('passed')):
             raise WorkerBusy('policy disabled: legacy exit and synthetic validation required')
@@ -660,7 +703,8 @@ class WorkerPool:
                     or not _finite(health.get('gpu_free_bytes'))):
             raise WorkerBusy('GPU unavailable; return READY without a lease')
 
-    def _acquire_stage_request(self, worker_id, stage, *, cuda=None):
+    def _acquire_stage_request(self, worker_id, stage, *, cuda=None, reuse_disk_paths=(),
+                               stage_request=None):
         p = self.policy
         if p.get('execution_enabled') is not True or not str(p.get('validation_status', '')).startswith('passed'):
             raise WorkerBusy('stage admission policy not enabled/reviewed')
@@ -669,6 +713,15 @@ class WorkerPool:
         gpu = spec['gpu']
         if cuda is not None and (type(cuda) is not bool or cuda != gpu):
             raise ValueError('device differs from frozen stage request')
+        request = spec['request']
+        if stage_request is not None:
+            if (set(stage_request) != set(request)
+                    or any(type(value) is not int or not 0 <= value <= request[key]
+                           for key, value in stage_request.items())
+                    or min(stage_request['cpu_threads'], stage_request['ram_bytes']) == 0
+                    or bool(stage_request['vram_bytes']) != gpu):
+                raise ValueError('smaller reservation must preserve the worker and GPU contract')
+            request = dict(stage_request)
         with self._locked() as state:
             # Live telemetry must be collected under the same lock as admission.
             health = self.snapshot()
@@ -680,7 +733,22 @@ class WorkerPool:
             active = [x for x in state['leases'].values() if not x['closed']]
             if any(x['pid'] == own['pid'] or x['task_id'] == worker['task_id'] for x in active):
                 raise WorkerBusy('task already has an active stage; close before reacquiring')
-            request, reserve = spec['request'], p['host_reserve']
+            reserve = p['host_reserve']
+            disk_credit = 0
+            if reuse_disk_paths:
+                if spec['kind'] != 'preparation' or gpu:
+                    raise ValueError('disk reuse is only supported by CPU preparation')
+                owned = _owned_path(self.root, worker['output_directory']).resolve()
+                paths = [_owned_path(self.root, path).resolve() for path in reuse_disk_paths]
+                if len(set(paths)) != len(paths) or any(not path.is_relative_to(owned) for path in paths):
+                    raise ValueError('disk reuse paths must be distinct and worker-owned')
+                if not any(x['worker_id'] == worker_id and x['stage'] == stage
+                           and x['closed'] and x['status'] == 'failed' for x in state['leases'].values()):
+                    raise PermissionError('disk reuse requires a failed lease for the same stage')
+                disk_credit = sum(_allocated_file_bytes(path) for path in paths)
+                if disk_credit > request['disk_bytes']:
+                    raise ValueError('disk reuse exceeds the frozen stage request')
+            disk_request = request['disk_bytes'] - disk_credit
             fields = {'cpu_threads': 'cpu_threads', 'ram_bytes': 'ram_limit',
                       'vram_bytes': 'vram_limit', 'disk_bytes': 'disk_limit'}
             available = {'cpu_threads': health['logical_cpus'], 'ram_bytes': health['ram_available_bytes'],
@@ -699,7 +767,7 @@ class WorkerPool:
                     # WDDM cannot attribute VRAM reliably per process. Count
                     # full reservations rather than credit foreign allocations.
                     pending = sum(x[recorded] for x in active)
-                    additional = request[field]
+                    additional = disk_request if field == 'disk_bytes' else request[field]
                 needed = additional + reserve[field] + pending
                 if needed >= available[field]:
                     raise WorkerBusy('current-stage capacity unavailable: ' + field)
@@ -707,14 +775,15 @@ class WorkerPool:
             entry = {'id': token, 'worker_id': worker_id, 'task_id': worker['task_id'],
                      'stage': stage, 'pid': own['pid'], 'created': own['created'], 'gpu': gpu,
                      'cpu_threads': request['cpu_threads'], 'ram_limit': request['ram_bytes'],
-                     'vram_limit': request['vram_bytes'], 'disk_limit': request['disk_bytes'],
+                     'vram_limit': request['vram_bytes'], 'disk_limit': disk_request,
                      'started': now, 'heartbeat': now, 'last_cpu': 0., 'last_wall': 0.,
                      'cpu_baseline': own.get('cpu_seconds', 0.), 'closed': False, 'status': 'running',
                      'children': [], 'reservation_only': True, 'hard_limits_enforced': False,
                      'future_resources_reserved': False}
             state['leases'][token] = entry
             state['events'].append({'event': 'admitted', 'lease': token, 'worker': worker_id,
-                                    'stage': stage, 'request': request, 'telemetry': health})
+                                    'stage': stage, 'request': request, 'disk_credit_bytes': disk_credit,
+                                    'telemetry': health})
         return StageRequestLease(self, token, entry)
 
 
@@ -749,8 +818,11 @@ class StageRequestLease:
             if own is None:
                 raise WorkerBusy('own process creation identity changed')
             cluster = _descendants(health['processes'], entry['pid'])
+            known_children = {child['pid']: child for child in entry.get('children', [])}
             children = [dict(pid=x['pid'], created=x['created']) for x in health['processes']
                         if x['pid'] in cluster and x['pid'] != entry['pid'] and x.get('created')]
+            children.extend(known_children[x['pid']] for x in health['processes']
+                            if x.get('telemetry_unavailable') and x['pid'] in known_children)
             entry['children'] = children
             self.pool._charge(state, entry, max(entry['last_cpu'], own.get('cpu_seconds', 0.) - entry['cpu_baseline']),
                               now - entry['started'], reason='sample')

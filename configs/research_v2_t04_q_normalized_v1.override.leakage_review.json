@@ -1,0 +1,44 @@
+{
+  "schema": "research_v2_t04_override_leakage_review_v1",
+  "task_id": "T04",
+  "verdict": "PASS_WITH_RISKS",
+  "execution_scope": "one frozen Fit512/Tune128 plus Meta2048 diagnostic; exact U512 requires a separate post-fit freeze and authorization",
+  "freeze_path": "configs/research_v2_t04_q_normalized_v1.override.freeze.json",
+  "freeze_sha256": "05f6f4d2e0fafd2b9210bb641c487734a7f54b1ed8a1906c4ac88d736f7c35ff",
+  "freeze_payload_sha256": "65bc5afe54963aa2a361b377b00b448a315a89f7c84de1ab498db567bca65e65",
+  "user_override": {
+    "negative_T02_gate": true,
+    "T02_result_unchanged": true,
+    "U512_required_regardless_of_Meta_sign": true,
+    "selection_after_U512": false
+  },
+  "checks": {
+    "fit_tune_meta_are_exact_ordered_whole_sequences": true,
+    "fit_tune_meta_are_disjoint": true,
+    "fit_tune_meta_overlap_exact_U512_is_zero": true,
+    "seq_ix_is_not_a_feature_or_time": true,
+    "raw112_feature_order_is_canonical": true,
+    "raw_y_control_and_q_normalized_candidate_share_rows_features_weights_and_learner": true,
+    "training_weights_are_exact_abs_clipped_y_without_renormalization": true,
+    "true_q_is_training_label_metadata_only": true,
+    "tune_uses_T03_cross_fitted_predicted_q": true,
+    "Meta_primary_uses_sealed_T03_causal_hard_predicted_q": true,
+    "soft_q_is_predeclared_diagnostic": true,
+    "oracle_q_is_diagnostic_only": true,
+    "T03_sealed_dependency_is_pass": true,
+    "T02_sealed_dependency_is_fail_and_cryptographically_bound": true,
+    "negative_T02_override_is_bound_to_exact_user_command": true,
+    "A16_exact_U512_control_metric_predictions_and_moments_are_bound": true,
+    "preflight_caps_two_cpu_threads_four_gib_ram_zero_gpu": true,
+    "fit_authorization_cannot_open_U512": true,
+    "screen_confirm_submission_and_commit_push_are_closed": true
+  },
+  "risks": [
+    "T02 provided negative prior evidence: best predicted-q delta was -0.0013528881220058464 and oracle gap was below its frozen threshold.",
+    "Meta2048 is reused development evidence rather than an independent holdout.",
+    "The two-thread/four-GiB resource projection has not yet been measured on the real T04 fit.",
+    "The override answers a user reporting requirement, not the original scientific escalation gate; the table must label the result as override/development-reused.",
+    "A technical failure does not authorize a changed split, seed, learner, hyperparameter or second attempt."
+  ],
+  "review_does_not_grant_permission": true
+}

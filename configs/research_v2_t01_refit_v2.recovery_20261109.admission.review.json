@@ -1,0 +1,21 @@
+{
+  "schema": "research_v2_stage_admission_review_v1",
+  "verdict": "PASS",
+  "created_utc": "2026-11-08T23:16:07.672502+00:00",
+  "scope": "T01 interrupted CPU preparation only. Prior policy and host reserves retained. Opaque unrelated PID is telemetry, opaque own identity blocks work and cannot reap a lease. Disk credit only for regular preallocated files of the failed same-stage worker.",
+  "policy_path": "configs/research_v2_stage_admission_v1.json",
+  "policy_sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+  "implementation_sha256": "986dc4990eb8ad64272dfba566fb4270a664c556aea3367ea2c3bcd0305e5d63",
+  "parent_review": "configs/research_v2_stage_admission_v1.review.json",
+  "parent_review_sha256": "217598a8329dc0c59911c3563ae8176c15d6faa2e8b22034b32e85a5afc95c0b",
+  "synthetic_checks": {
+    "original_frozen_split_and_recipe": true,
+    "ordered_fit8485_only": true,
+    "fit_u512_overlap": 0,
+    "old_attempt_and_ledger_preserved": true,
+    "preallocated_disk_bytes": 114824790056,
+    "incremental_disk_request_bytes": 1073741568,
+    "free_disk_bytes_snapshot": 18740035584
+  },
+  "grants_run_permission": false
+}

@@ -1,0 +1,1397 @@
+{
+  "schema": "research_v2_t07_blend_preparation_v1",
+  "created_local": "2026-11-08 Asia/Sakhalin",
+  "status": "DRAFT_CONTRAST_SPECIFIED_EXECUTION_HOLD",
+  "execution_enabled": false,
+  "task_spec": {
+    "goal": "Prepare one bounded two-source T07 contrast after MG14-R standalone platform result; verify existing source evidence without a new scientific run.",
+    "non_goals": [
+      "base refit",
+      "T02/T04 rerun",
+      "Confirm",
+      "submission",
+      "Git publication",
+      "duplicate T06 worker",
+      "new scheduler"
+    ],
+    "user_scope": "2026-11-10: read-only SHA/membership/mask/scorer/GPU provenance audit, then one bounded contrast and concrete freeze/review/preflight preparation. No fit/scoring before exact freeze admission; no shared workplan/table edits, Git or platform publication.",
+    "primary_role": "agents/experiment_manager.md",
+    "reviewers": [
+      "agents/leakage_reproducibility_reviewer.md",
+      "agents/validation_reviewer.md"
+    ],
+    "validation_target": "L0 plus synthetic contract tests; no numerical quality claim",
+    "mode": [
+      "inspect",
+      "plan",
+      "validation"
+    ],
+    "source_of_truth": [
+      "current user instruction",
+      "docs/data_contract.md",
+      "configs/universal_compare_u512.json",
+      "docs/model_results_v2.md",
+      "source producer freezes and seals"
+    ],
+    "allowed_changes": [
+      "configs/research_v2_t07_blend_v1.draft.json"
+    ],
+    "existing_implementation": "research_t07.py and prepare_t07.py provide metadata inspection and receipt validation only. T01/T05 GPU producers, canonical metric.py and common WorkerPool are reused as references; no new runner or scheduler was created.",
+    "new_files": [],
+    "knowledge_destination": "This existing T07 draft; no separate status report or future evidence directory.",
+    "files_to_avoid": [
+      "docs/working_plans/post_a16_parallel_research_20261106.md",
+      "docs/model_results_v2.md",
+      "docs/model_results.md",
+      ".idea/",
+      "old project and external datasets",
+      "producer evidence mutations",
+      "shared admission policy/registry mutations"
+    ],
+    "deliverables": {
+      "source_intake": "completed with stated replay limitations",
+      "bounded_contrast": "specified; not accepted run freeze",
+      "leakage_review": "completed for preparation; execution HOLD",
+      "validation": "68 existing synthetic tests passed",
+      "host_preflight": "read-only snapshot completed; live stage admission pending"
+    },
+    "contracts_at_risk": [
+      "ordered full sequences",
+      "no source fit/selection overlap",
+      "GPU lineage",
+      "separate Selection/Evaluation stages",
+      "fixed report control",
+      "reused development honesty"
+    ],
+    "split_status": "exact inherited memberships verified; no reselection or reorder; original split file says candidate, historical producer authority is not T07 authority",
+    "recipe_status": "draft, exactly one candidate; numerical implementation not present",
+    "budget_status": "no numerical time/resource caps added; stage requests need implementation-based review",
+    "run_permission": "absent for every T07 numerical stage; preparation cannot grant run/data/scoring authority",
+    "model_and_permission_policy": "Inherited session model/reasoning; sequential role passes, no subagents; host telemetry escalation used only for read-only preflight.",
+    "validation_method": "Read-only file hashes, JSON references, NPY headers/finite predictions/mask pattern, ledger/lease chain and existing synthetic tests. No target statistics, prediction scoring or external data.",
+    "acceptance_criteria": [
+      "six existing arrays accounted for",
+      "exact memberships and scorer bound",
+      "source gates distinguished from artifact existence",
+      "one predeclared contrast and strict stop rules",
+      "all remaining run blockers explicit"
+    ],
+    "stop_conditions": [
+      "any changed input SHA",
+      "source set or recipe unaccepted",
+      "missing numerical runner/review/admission",
+      "no explicit run command",
+      "negative frozen Evaluation gate"
+    ],
+    "integration_lifecycle": "Retain producer arrays and seals; future runner uses shared WorkerPool with current-stage leases only. Existing pytest scratch retained; no cleanup or artifact directory creation."
+  },
+  "permissions": {
+    "fit": false,
+    "gpu_inference": false,
+    "external_data_read": false,
+    "target_read": false,
+    "selection_scoring": false,
+    "evaluation_scoring": false,
+    "u512": false,
+    "confirm": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "plan_observed": {
+    "path": "docs/working_plans/post_a16_parallel_research_20261106.md",
+    "sha256": "ea0efd382b627f246a0a1f4502c394c0af901dbcf7bfb0b408924f5bcf169ff4",
+    "note": "Read-only observation. Shared workplan/table have another writer and were not edited."
+  },
+  "cohorts": {
+    "selection122": {
+      "path": "configs/research_v2_t01_refit_v1.split.candidate.json",
+      "file_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+      "keys": [
+        "memberships",
+        "selection122"
+      ],
+      "count": 122,
+      "ordered_sha256": "8ee2e4fd93d3b040af576ccc78fc4f142f59d4af4bd71eb1757944a281355c08"
+    },
+    "evaluation146": {
+      "path": "configs/research_v2_t01_refit_v1.split.candidate.json",
+      "file_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+      "keys": [
+        "memberships",
+        "evaluation146"
+      ],
+      "count": 146,
+      "ordered_sha256": "7e04465336a2b332757d775536b61af51fe043fa2844ba60e27373f469d3a2a7"
+    },
+    "u512": {
+      "path": "configs/universal_compare_u512.json",
+      "file_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+      "keys": [
+        "ordered_seq_ix"
+      ],
+      "count": 512,
+      "ordered_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+    }
+  },
+  "cohort_counts_q1_q4": {
+    "selection122": [
+      15,
+      20,
+      34,
+      53
+    ],
+    "evaluation146": [
+      16,
+      20,
+      49,
+      61
+    ],
+    "u512": [
+      63,
+      45,
+      192,
+      212
+    ]
+  },
+  "membership_audit": {
+    "structurally_clean": true,
+    "role_overlap": {
+      "selection122:evaluation146": 0,
+      "selection122:u512": 0,
+      "evaluation146:u512": 0
+    },
+    "source_overlap": {
+      "A16-GPU-R1": {
+        "selection122": {
+          "base": 0,
+          "meta": 0,
+          "screen": 0
+        },
+        "evaluation146": {
+          "base": 0,
+          "meta": 0,
+          "screen": 0
+        },
+        "u512": {
+          "base": 0,
+          "meta": 0,
+          "screen": 0
+        }
+      },
+      "T01-MG14-R": {
+        "selection122": {
+          "fit8485": 0,
+          "fit8192": 0
+        },
+        "evaluation146": {
+          "fit8485": 0,
+          "fit8192": 0
+        },
+        "u512": {
+          "fit8485": 0,
+          "fit8192": 0
+        }
+      },
+      "T05-ROLLING-EW": {
+        "selection122": {
+          "fit": 0,
+          "tune": 0,
+          "compare": 0
+        },
+        "evaluation146": {
+          "fit": 0,
+          "tune": 0,
+          "compare": 0
+        },
+        "u512": {
+          "fit": 0,
+          "tune": 0,
+          "compare": 0
+        }
+      },
+      "T06-RETRIEVAL": {
+        "selection122": {
+          "fit": 0,
+          "tune": 0,
+          "compare": 0
+        },
+        "evaluation146": {
+          "fit": 0,
+          "tune": 0,
+          "compare": 0
+        },
+        "u512": {
+          "fit": 0,
+          "tune": 0,
+          "compare": 0
+        }
+      }
+    },
+    "independent_holdout_claim": false
+  },
+  "honesty_limit": "Selection122, Evaluation146 and U512 are reused development. Existing T01/T05 Evaluation metrics and reported U512 results are already known. The proposed gate is predeclared for a new fixed recipe, not a fresh independent holdout. No U512 values or metrics enter weight/source selection.",
+  "sources": [
+    {
+      "id": "A16-GPU-R1",
+      "status": "ARTIFACT_INTAKE_VERIFIED_PENDING_T07_FREEZE",
+      "consumed_memberships": {
+        "base": {
+          "path": "artifacts/runs/global_scale_specialists_residual_20261101/split.json",
+          "file_sha256": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+          "keys": [
+            "memberships",
+            "base"
+          ],
+          "count": 6144,
+          "ordered_sha256": "d30058140e2256c2ff4102a024a940ed3de173e45f8ff3467081574a865cee27"
+        },
+        "meta": {
+          "path": "artifacts/runs/global_scale_specialists_residual_20261101/split.json",
+          "file_sha256": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+          "keys": [
+            "memberships",
+            "meta"
+          ],
+          "count": 2048,
+          "ordered_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee"
+        },
+        "screen": {
+          "path": "artifacts/runs/global_scale_specialists_residual_20261101/split.json",
+          "file_sha256": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+          "keys": [
+            "memberships",
+            "screen"
+          ],
+          "count": 256,
+          "ordered_sha256": "1e419882d1383d055b234b4a3c6619e1496ba4407cb28ffcf18b1a7afde7478d"
+        }
+      },
+      "artifact_binding_manifest": "configs/research_v2_t01_refit_v3.freeze.json",
+      "artifact_binding_manifest_sha256": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0",
+      "prediction_receipts": {
+        "selection122": {
+          "status": "BYTE_MEMBERSHIP_MASK_FINITE_AND_GPU_CHAIN_VERIFIED",
+          "producer_receipt": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.json",
+          "producer_receipt_sha256": "a32990242070d7dc20641ac9ddf8606dfb58969d4ed5c49c6f7555103678846a",
+          "gpu_prediction": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.a16.npy",
+            "sha256": "497cb64f82c5763df6ef944ed3821d1ffc212b45fe41021c227573575310cd20"
+          },
+          "targets": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.targets.npy",
+            "sha256": "b8e27912db70aae329f922ae203fd31e08b50271602697f7099c24074ed4b9ed"
+          },
+          "mask": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.mask.npy",
+            "sha256": "fe08802389c0bc883d303e5918b732434a7e96e1f79840f95e5902a0bd8ccd1c"
+          },
+          "membership_reference": "selection122",
+          "membership_sha256": "8ee2e4fd93d3b040af576ccc78fc4f142f59d4af4bd71eb1757944a281355c08",
+          "shape": [
+            122,
+            20000,
+            2
+          ],
+          "dtype": "float32",
+          "processed_rows": 2440000,
+          "scored_rows": 2427922,
+          "scorer_sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+          "stage_complete": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/stages/selection_predict.complete.json",
+            "sha256": "fa8b52f59425bcdd9e977baac870646b13cbbe1107c8c85433fe25fd6b4ffa60"
+          },
+          "stage_authorization": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/selection_predict.authorization.json",
+            "sha256": "d4970e338283a82d3b55fd09b95b51441e29d0b6ded42fc2d37aece64eedbab2"
+          },
+          "stage_preflight": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/selection_predict.preflight.json",
+            "sha256": "5ae8dd08277001db602c1cb10721facae78a42c5cf402f146096727cc12c2cf2"
+          },
+          "gpu_lease": "4f7cc1cc3592462d862e8fed74187ce4",
+          "verification_scope": "File bytes, exact sequence order, mask pattern, finite predictions and producer GPU chain. Targets only hashed/header-inspected; no scoring.",
+          "normalized_contract_check": "PASS; composed from reviewed producer references; not a new producer seal"
+        },
+        "evaluation146": {
+          "status": "BYTE_MEMBERSHIP_MASK_FINITE_AND_GPU_CHAIN_VERIFIED",
+          "producer_receipt": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.json",
+          "producer_receipt_sha256": "bfb5a97e3ccd17461d6caced3814e4ba3681c38c5b9430086f83d606bd67480e",
+          "gpu_prediction": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.a16.npy",
+            "sha256": "12b31671d1580df790a29e97d39a34e20f9c7663c7c63c69706b37f7211a9e7a"
+          },
+          "targets": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.targets.npy",
+            "sha256": "c63788253c664edc7b4034c1b273cf7e4688e2f30a38acbd44dee5c629ac10ea"
+          },
+          "mask": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.mask.npy",
+            "sha256": "0228694f7108397350b79842da172aeae178793d07bdca12db2002a9dd2994a3"
+          },
+          "membership_reference": "evaluation146",
+          "membership_sha256": "7e04465336a2b332757d775536b61af51fe043fa2844ba60e27373f469d3a2a7",
+          "shape": [
+            146,
+            20000,
+            2
+          ],
+          "dtype": "float32",
+          "processed_rows": 2920000,
+          "scored_rows": 2905546,
+          "scorer_sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+          "stage_complete": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/stages/evaluation_predict.complete.json",
+            "sha256": "0b35f30e32f01ee49877080c08740590833969130a1ef859092c14bf23b0d981"
+          },
+          "stage_authorization": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/evaluation_predict.authorization.json",
+            "sha256": "7f596df11630f71deae43d96399f99f7ffc9b11510f35a6cae46f5dffdff3529"
+          },
+          "stage_preflight": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/evaluation_predict.preflight.json",
+            "sha256": "e24fe617f962c7c55adac504f7e1ce4835be6dd858fc2d8f0c89ac808b502aca"
+          },
+          "gpu_lease": "24fc2b21badf4bf8b1f5e6a03bdad2aa",
+          "verification_scope": "File bytes, exact sequence order, mask pattern, finite predictions and producer GPU chain. Targets only hashed/header-inspected; no scoring.",
+          "normalized_contract_check": "PASS; composed from reviewed producer references; not a new producer seal"
+        }
+      },
+      "note": "Reuse raw source predictions produced by T01-R r3. A16 copies are byte-identical to T05-next. The upstream learned T01 blend is a fixed comparator only, never a training source; historical contaminated MG14 is excluded.",
+      "scientific_source_admission": "proposed for the new two-source contrast; no numerical authority",
+      "model_binding": {
+        "calibration_freeze": {
+          "path": "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/freeze.snapshot.json",
+          "sha256": "3dbc6ddd41c0d65da532c4bbd76d6beeb30b199bdbc13a212b6fedca1a74d1b7"
+        },
+        "producer_freeze": {
+          "path": "configs/research_v2_t01_refit_v3.freeze.json",
+          "sha256": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0"
+        }
+      },
+      "inference_protocol_binding": {
+        "src/alpha_connectome/research_t01_refit_runner.py": {
+          "path": "src/alpha_connectome/research_t01_refit_runner.py",
+          "sha256": "ea0aacb336515531a049c9404e9a2b68fb792dd69426ba9c85d7e42095fb9037"
+        },
+        "src/alpha_connectome/research_t01_gpu.py": {
+          "path": "src/alpha_connectome/research_t01_gpu.py",
+          "sha256": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6"
+        },
+        "src/alpha_connectome/research_gpu_trees.py": {
+          "path": "src/alpha_connectome/research_gpu_trees.py",
+          "sha256": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7"
+        }
+      },
+      "model_binding_sha256": "0914fa33cadd6ecdab70d4ee3dce00dbbcd7845cdf6dbeebe2ecc55e74e69c55",
+      "inference_protocol_sha256": "7a979bd470376b7cd44d1200ea232d613fa1c387ba3eda40dfda5ed7b107e5ee"
+    },
+    {
+      "id": "T01-MG14-R",
+      "status": "ARTIFACT_INTAKE_VERIFIED_PENDING_T07_FREEZE",
+      "consumed_memberships": {
+        "fit8485": {
+          "path": "configs/research_v2_t01_refit_v1.split.candidate.json",
+          "file_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+          "keys": [
+            "memberships",
+            "fit8485"
+          ],
+          "count": 8485,
+          "ordered_sha256": "4b559313398673c72537f946b6601fb700d3b914bcfd5ba70608caacde66a220"
+        },
+        "fit8192": {
+          "path": "configs/research_v2_t01_refit_v1.split.candidate.json",
+          "file_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+          "keys": [
+            "memberships",
+            "fit8192"
+          ],
+          "count": 8192,
+          "ordered_sha256": "23bfd8863ebcd56e79d7d3734e99bfb5a0881decb995d1c2e73c95d8e2bd228d"
+        }
+      },
+      "artifact_binding_manifest": "configs/research_v2_t01_refit_v3.freeze.json",
+      "artifact_binding_manifest_sha256": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0",
+      "prediction_receipts": {
+        "selection122": {
+          "status": "BYTE_MEMBERSHIP_MASK_FINITE_AND_GPU_CHAIN_VERIFIED",
+          "producer_receipt": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.json",
+          "producer_receipt_sha256": "a32990242070d7dc20641ac9ddf8606dfb58969d4ed5c49c6f7555103678846a",
+          "gpu_prediction": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.mg14.npy",
+            "sha256": "0cfbe56f5c69532ef473d436dc53c0bee54784687e21b107a46f7b2dea2d18c5"
+          },
+          "targets": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.targets.npy",
+            "sha256": "b8e27912db70aae329f922ae203fd31e08b50271602697f7099c24074ed4b9ed"
+          },
+          "mask": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.mask.npy",
+            "sha256": "fe08802389c0bc883d303e5918b732434a7e96e1f79840f95e5902a0bd8ccd1c"
+          },
+          "membership_reference": "selection122",
+          "membership_sha256": "8ee2e4fd93d3b040af576ccc78fc4f142f59d4af4bd71eb1757944a281355c08",
+          "shape": [
+            122,
+            20000,
+            2
+          ],
+          "dtype": "float32",
+          "processed_rows": 2440000,
+          "scored_rows": 2427922,
+          "scorer_sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+          "stage_complete": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/stages/selection_predict.complete.json",
+            "sha256": "fa8b52f59425bcdd9e977baac870646b13cbbe1107c8c85433fe25fd6b4ffa60"
+          },
+          "stage_authorization": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/selection_predict.authorization.json",
+            "sha256": "d4970e338283a82d3b55fd09b95b51441e29d0b6ded42fc2d37aece64eedbab2"
+          },
+          "stage_preflight": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/selection_predict.preflight.json",
+            "sha256": "5ae8dd08277001db602c1cb10721facae78a42c5cf402f146096727cc12c2cf2"
+          },
+          "gpu_lease": "4f7cc1cc3592462d862e8fed74187ce4",
+          "verification_scope": "File bytes, exact sequence order, mask pattern, finite predictions and producer GPU chain. Targets only hashed/header-inspected; no scoring.",
+          "normalized_contract_check": "PASS; composed from reviewed producer references; not a new producer seal"
+        },
+        "evaluation146": {
+          "status": "BYTE_MEMBERSHIP_MASK_FINITE_AND_GPU_CHAIN_VERIFIED",
+          "producer_receipt": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.json",
+          "producer_receipt_sha256": "bfb5a97e3ccd17461d6caced3814e4ba3681c38c5b9430086f83d606bd67480e",
+          "gpu_prediction": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.mg14.npy",
+            "sha256": "7c9ca5e164ca07ea7aeda187ee65ffe393f357e0d03c4761f1ad2d10bbfa7a0a"
+          },
+          "targets": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.targets.npy",
+            "sha256": "c63788253c664edc7b4034c1b273cf7e4688e2f30a38acbd44dee5c629ac10ea"
+          },
+          "mask": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.mask.npy",
+            "sha256": "0228694f7108397350b79842da172aeae178793d07bdca12db2002a9dd2994a3"
+          },
+          "membership_reference": "evaluation146",
+          "membership_sha256": "7e04465336a2b332757d775536b61af51fe043fa2844ba60e27373f469d3a2a7",
+          "shape": [
+            146,
+            20000,
+            2
+          ],
+          "dtype": "float32",
+          "processed_rows": 2920000,
+          "scored_rows": 2905546,
+          "scorer_sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+          "stage_complete": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/stages/evaluation_predict.complete.json",
+            "sha256": "0b35f30e32f01ee49877080c08740590833969130a1ef859092c14bf23b0d981"
+          },
+          "stage_authorization": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/evaluation_predict.authorization.json",
+            "sha256": "7f596df11630f71deae43d96399f99f7ffc9b11510f35a6cae46f5dffdff3529"
+          },
+          "stage_preflight": {
+            "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/evaluation_predict.preflight.json",
+            "sha256": "e24fe617f962c7c55adac504f7e1ce4835be6dd858fc2d8f0c89ac808b502aca"
+          },
+          "gpu_lease": "24fc2b21badf4bf8b1f5e6a03bdad2aa",
+          "verification_scope": "File bytes, exact sequence order, mask pattern, finite predictions and producer GPU chain. Targets only hashed/header-inspected; no scoring.",
+          "normalized_contract_check": "PASS; composed from reviewed producer references; not a new producer seal"
+        }
+      },
+      "note": "Reuse raw source predictions produced by T01-R r3. A16 copies are byte-identical to T05-next. The upstream learned T01 blend is a fixed comparator only, never a training source; historical contaminated MG14 is excluded.",
+      "scientific_source_admission": "proposed for the new two-source contrast; no numerical authority",
+      "model_binding": {
+        "producer_freeze": {
+          "path": "configs/research_v2_t01_refit_v3.freeze.json",
+          "sha256": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0"
+        },
+        "parent_freeze": {
+          "path": "configs/research_v2_t01_refit_v2.freeze.json",
+          "sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77"
+        },
+        "source_transfer_review": {
+          "path": "configs/research_v2_t01_refit_v3.post_t168.review.json",
+          "sha256": "2c3c1f3656ad28af5ad977a2c6e7cdb883f6e4d4930854aebc459786d60d1cb0"
+        },
+        "old_runner_snapshot": {
+          "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/t168_fit_runner.source.txt",
+          "sha256": "33a3ca39cc909d161e7636ec2ceccd40e9c22a3f019bdbe5c27db84fb4b7d3ad"
+        },
+        "tree_seal": {
+          "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/t168.complete.json",
+          "sha256": "fb66870a5aa2cc8784e85922d01ace35fb5246910c7b6033cd92bc1bc0684237"
+        },
+        "neural_seal": {
+          "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/neural_fit.verified.json",
+          "sha256": "8f9f0d2c2291bed88b39bf69367bd7582a2a73b48b8b63f1293b5b0a5376a910"
+        },
+        "scalers_seal": {
+          "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/stages/scalers.complete.json",
+          "sha256": "ce1204ee58a98fbddb1fa8e7278d17f3881992463bcc3ce1086f6d3c0a1cc05d"
+        },
+        "feature_transform": {
+          "path": "artifacts/runs/research_v2/T01/refit_v2/t168/frozen_features.json",
+          "sha256": "55e56e852de6f819f6814e19f077a5ceed144045aaff331b46078ebecb01e148"
+        },
+        "gru_scaler": {
+          "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/gru_scaler.npz",
+          "sha256": "77a3be1221be5bc9e1cda68b80a24fafe3ee2898980286376ff9e608efb7229d"
+        },
+        "mingru_scaler": {
+          "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/mingru_scaler.npz",
+          "sha256": "ba4e1e1da66e8910b5e3a0678c3de5c140aae361ff833283657ed3d5abcac245"
+        }
+      },
+      "inference_protocol_binding": {
+        "src/alpha_connectome/research_t01_sharded.py": {
+          "path": "src/alpha_connectome/research_t01_sharded.py",
+          "sha256": "04661d04472aafc1c6976e2a3ad1bc3e919f8b6053d38e96c888a36ee5e330bd"
+        },
+        "src/alpha_connectome/research_t01_refit_runner.py": {
+          "path": "src/alpha_connectome/research_t01_refit_runner.py",
+          "sha256": "ea0aacb336515531a049c9404e9a2b68fb792dd69426ba9c85d7e42095fb9037"
+        },
+        "src/alpha_connectome/research_t01_gpu.py": {
+          "path": "src/alpha_connectome/research_t01_gpu.py",
+          "sha256": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6"
+        },
+        "src/alpha_connectome/research_t01_legacy.py": {
+          "path": "src/alpha_connectome/research_t01_legacy.py",
+          "sha256": "b0318db9682c272c31ed5644b3c270fc66eee8d969ea22319ac0da242db84976"
+        },
+        "src/alpha_connectome/research_gpu_trees.py": {
+          "path": "src/alpha_connectome/research_gpu_trees.py",
+          "sha256": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7"
+        }
+      },
+      "model_binding_sha256": "a89dc1f41b03778d4c1d8b664302caafba5982d965d474e7fd5167f9d8128f9a",
+      "inference_protocol_sha256": "6b042ed14516e49009309fe93d74d26344da5b3a0fcfd11cb7d77d0177eb6908"
+    },
+    {
+      "id": "T05-ROLLING-EW",
+      "status": "ARTIFACTS_PRESENT_SCIENTIFIC_ADMISSION_HOLD",
+      "consumed_memberships": {
+        "fit": {
+          "path": "configs/research_wave2_split.json",
+          "file_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+          "keys": [
+            "memberships",
+            "fit"
+          ],
+          "count": 512,
+          "ordered_sha256": "c40f6c59441d320aa63e7b28112be53beb8f5aa89b842d051a7a517c3d672efb"
+        },
+        "tune": {
+          "path": "configs/research_wave2_split.json",
+          "file_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+          "keys": [
+            "memberships",
+            "tune"
+          ],
+          "count": 128,
+          "ordered_sha256": "b8cace419380aa6747c167ca71c4c5f443edac38a14e292f9a6a7d911c4b9e45"
+        },
+        "compare": {
+          "path": "configs/research_wave2_split.json",
+          "file_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+          "keys": [
+            "memberships",
+            "compare"
+          ],
+          "count": 256,
+          "ordered_sha256": "14651c82f903bc7a157881b9d894be55a2b93f140b982476a9dc5f48efa9ab50"
+        }
+      },
+      "artifact_binding_manifest": "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2r5_20261106/models/X1+ROLLING-EW/model.json",
+      "artifact_binding_manifest_sha256": "caba8da833b360165fd2e6cf52e331c363559f86c5239ccdac964ab4b2b88d19",
+      "prediction_receipts": {
+        "selection122": {
+          "status": "BYTES_MEMBERSHIP_FINITE_AND_GPU_RECEIPT_VERIFIED_NOT_ADMISSION",
+          "producer_receipt": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/rolling.complete.json",
+            "sha256": "128a5116b2fa5ae48e2a26915c837e4439c67e64cc47a0b015dac249624781bd"
+          },
+          "gpu_prediction": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/rolling.npy",
+            "sha256": "3d1fb054757962d3d8baa5cc6d92c9030eadcd0dde1a9029cdaabd739ca4194d"
+          },
+          "targets": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/targets.npy",
+            "sha256": "b8e27912db70aae329f922ae203fd31e08b50271602697f7099c24074ed4b9ed"
+          },
+          "mask": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/mask.npy",
+            "sha256": "fe08802389c0bc883d303e5918b732434a7e96e1f79840f95e5902a0bd8ccd1c"
+          },
+          "a16_companion_receipt": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/a16.complete.json",
+            "sha256": "558fedd3607c04b68f3ba110a0e7e2f27b510e80d2963234c69acf4806823087"
+          },
+          "membership_sha256": "8ee2e4fd93d3b040af576ccc78fc4f142f59d4af4bd71eb1757944a281355c08",
+          "shape": [
+            122,
+            20000,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "evaluation146": {
+          "status": "BYTES_MEMBERSHIP_FINITE_AND_GPU_RECEIPT_VERIFIED_NOT_ADMISSION",
+          "producer_receipt": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/rolling.complete.json",
+            "sha256": "d5393a172f422c6e45f88b25353fc3197d68c886d354d5b9989a454363e07e42"
+          },
+          "gpu_prediction": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/rolling.npy",
+            "sha256": "3fa78126f893a8f4ab5ac1143db2294e5bfe1e234e5a9074e06a0fa46a8a97f1"
+          },
+          "targets": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/targets.npy",
+            "sha256": "c63788253c664edc7b4034c1b273cf7e4688e2f30a38acbd44dee5c629ac10ea"
+          },
+          "mask": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/mask.npy",
+            "sha256": "0228694f7108397350b79842da172aeae178793d07bdca12db2002a9dd2994a3"
+          },
+          "a16_companion_receipt": {
+            "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/a16.complete.json",
+            "sha256": "0a73674667ca3e9ff021fd0a13b9b415af796b2ffb00a041fca0a33f5420329f"
+          },
+          "membership_sha256": "7e04465336a2b332757d775536b61af51fe043fa2844ba60e27373f469d3a2a7",
+          "shape": [
+            146,
+            20000,
+            2
+          ],
+          "dtype": "float32"
+        }
+      },
+      "note": "Two 300-tree CatBoost models and aligned GPU arrays exist. File existence is not scientific admission. Old producer freeze has two current source hash differences, retained in the audit; original freeze/results are immutable.",
+      "scientific_source_admission": "excluded from this proposal; no branch-gate bypass",
+      "branch_gate_evidence": {
+        "result": {
+          "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/result.json",
+          "sha256": "20f2a49ee8915d0ef91c9f5e8c383bde64d0a638165e3982a3f75e486b2c387f"
+        },
+        "selection": {
+          "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection.json",
+          "sha256": "15b04ea53fb6c3ff5ecf0335ffe027a4abb66ef7a9c6e9a1954f231e6dc266b3"
+        },
+        "selection_seal": {
+          "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection.seal.json",
+          "sha256": "6304081fde1d4a3cec1a90807779e27022779c31b3b1294d6a1a3fac95d2c42c"
+        },
+        "producer_binding": {
+          "path": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/binding.json",
+          "sha256": "0f587187035c7191e24b4339419ebeb77c3bce70a9639d07d4f2047b8f7f4fde"
+        },
+        "producer_freeze": {
+          "path": "configs/research_v2_t05_next_v1.freeze.json",
+          "sha256": "8ea01455210a1937511dbe9e3669492b67d52bd56a1d5950bc8f3d246ff70433"
+        },
+        "gate_pass": false,
+        "delta_to_A16": {
+          "wp": -1.968089164966491e-05,
+          "wp_t0": -3.936178329927431e-05,
+          "wp_t1": 0.0
+        },
+        "u512_opened": false,
+        "scaling_authorized": false,
+        "decision": "Negative Eval146 closes the T05-next branch. It does not prove absence of complementarity with MG14-R, but no sealed MG14-specific diversity admission exists. Reconsider only as a separately accepted source-set hypothesis, never a fallback after this contrast fails."
+      }
+    },
+    {
+      "id": "T06-RETRIEVAL",
+      "status": "BLOCKED_PRIMARY_GATE_FAILED_NO_ENSEMBLE_ADMISSION",
+      "consumed_memberships": {
+        "fit": {
+          "path": "configs/research_wave2_split.json",
+          "file_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+          "keys": [
+            "memberships",
+            "fit"
+          ],
+          "count": 512,
+          "ordered_sha256": "c40f6c59441d320aa63e7b28112be53beb8f5aa89b842d051a7a517c3d672efb"
+        },
+        "tune": {
+          "path": "configs/research_wave2_split.json",
+          "file_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+          "keys": [
+            "memberships",
+            "tune"
+          ],
+          "count": 128,
+          "ordered_sha256": "b8cace419380aa6747c167ca71c4c5f443edac38a14e292f9a6a7d911c4b9e45"
+        },
+        "compare": {
+          "path": "configs/research_wave2_split.json",
+          "file_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+          "keys": [
+            "memberships",
+            "compare"
+          ],
+          "count": 256,
+          "ordered_sha256": "14651c82f903bc7a157881b9d894be55a2b93f140b982476a9dc5f48efa9ab50"
+        }
+      },
+      "artifact_binding_manifest": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/models/X1+RETRIEVAL/model.json",
+      "artifact_binding_manifest_sha256": "7a5220ba25ccc07fbcfc95b9f93bddb05ba722f798604fa884ecf55469640435",
+      "prediction_receipts": {},
+      "note": "Excluded from the current three-source proposal. Reconsideration requires sealed diversity-only PASS, a separate T07 source-set decision, and aligned GPU receipts on both T07 cohorts.",
+      "branch_gate_evidence": {
+        "path": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/compare256_summary.json",
+        "sha256": "5ac2ef0e06ea4250b9f465fa85399ada5a6b8efbd49295bac1c0f38a39625901",
+        "primary_passed": false,
+        "u512_opened": false,
+        "inclusion_authorized": false,
+        "note": "Compare256 primary gate failed on t1. Any diversity-only verdict remains with the existing owner and cannot silently admit this source to T07.",
+        "primary_gate_seal_path": "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/compare256_primary_gate_seal.json",
+        "primary_gate_seal_sha256": "4f51c2298b84465ee3a7638d75b2181e980d92fc1df4bcf44b7f210144f69ef4",
+        "diversity_only_status": "not_evaluated",
+        "delta": {
+          "t0": 0.002603638863112878,
+          "t1": -0.0024575769287460414,
+          "mean": 7.30309671834184e-05
+        }
+      }
+    }
+  ],
+  "excluded_sources": {
+    "T04": "negative branch closed; no rerun and not selected for this proposal",
+    "T01_legacy_MG14": "U512 fit contamination; only new clean MG14-R allowed",
+    "T01_learned_blend": "upstream weights consume the proposed Selection122",
+    "A17_A18": "completed old-source blends, not substitutes for new T07 sources",
+    "T06-RETRIEVAL": "Primary Compare256 gate failed on t1; diversity-only gate unevaluated. No automatic inclusion.",
+    "T05_ROLLING_EW": "Negative T05-next Evaluation146 gate; no MG14-specific diversity admission. Existing arrays retained, not used by proposed T07 pair."
+  },
+  "recipe_proposal": {
+    "status": "SINGLE_CONTRAST_PROPOSAL_NOT_EXECUTABLE_FREEZE",
+    "source_order_proposal": [
+      "A16-GPU-R1",
+      "T01-MG14-R"
+    ],
+    "final_source_set": null,
+    "source_set_rule": "Exactly this two-source set is proposed. T05/T06 are excluded. Acceptance seals these exact inputs before fitting; no evaluation-driven additions, removals or replacement.",
+    "training_role": "selection122",
+    "evaluation_role": "evaluation146",
+    "formulation": "Per target minimize w^T G w - 2 b^T w + lambda*||w-u||^2 subject to w>=0 and sum(w)=1; u is uniform over frozen sources; G=P^T diag(abs(clip(y))) P/sum(abs(clip(y))); b=P^T diag(abs(clip(y))) clip(y)/sum(abs(clip(y))).",
+    "ridge": "lambda=1e-4*max(trace(G)/K,1e-12); one fixed value, no tuning",
+    "solver_proposal": "CUDA float64 equality-constrained solve for supports 1,2,3 (K=2), in that order. Reject weights below -1e-10; clamp roundoff to zero, renormalize; choose the minimum objective, exact ties lower bitmask. No CPU solve, random restart or parameter sweep.",
+    "input_processing": "Convert predictions/targets to float32, clip [-2,2] before moments; same need_prediction mask. No intercept, source scaling, learned q weights or target transforms.",
+    "moment_accumulation": "CPU float64 streaming one complete sequence at a time; moments may be prepared on CPU but all coefficient solves occur on GPU",
+    "prediction": "GPU float32, frozen source order, multiply/add in that order with TF32 disabled; clip output [-2,2]; saved float32 weights used for all evaluation",
+    "device": {
+      "fit": "cuda:0",
+      "inference": "cuda:0",
+      "cpu_fallback": false
+    },
+    "scaler": null,
+    "base_refit": false,
+    "new_folds": false,
+    "new_seeds": false,
+    "controls": [
+      "MG14-R standalone (primary matched baseline)",
+      "T01-R r3 frozen blend, MG14 alpha t0=0.70/t1=0.90 (fixed comparator, not training input)",
+      "A16-GPU-R1 (calibrated control)",
+      "uniform 50/50 average of the same pair (diagnostic control only)"
+    ],
+    "finalists": [
+      "single constrained ridge-simplex solution"
+    ],
+    "maximum_finalists": 1,
+    "proposed_finalist_count": 1,
+    "evaluation_gate_proposal": "One frozen candidate only: Evaluation146 mean WP must exceed MG14-R, the pre-existing T01-R r3 blend, A16-GPU-R1 and the fixed 50/50 average; each target delta to MG14-R and A16-GPU-R1 must be >=0. Failure stops the candidate. No post-gate retune, alternate finalist or automatic T05 admission.",
+    "paired_diagnostics": "1000 whole-sequence paired bootstrap draws, seed17, percentile95; diagnostic only, no adaptive tuning or selection",
+    "u512": "No U512 weight/source/hyperparameter selection. Only this one pre-frozen candidate may be proposed for a separate authorized U512 transaction after a successful Evaluation gate; failure never opens U512.",
+    "confirm": "closed; separate membership, exact recipe and authorization after finalist selection",
+    "implementation_status": "Metadata-only implementation exists. CUDA solver, source receipt adapter and stage execution wrapper are not implemented; no runnable T07 numerical command is proposed.",
+    "versions": "Observed stack is recorded in preparation_preflight; a final run freeze must pin exact executable code, torch/CUDA/driver, dtype, determinism and reviewed common WorkerPool enrollment.",
+    "contrast": "Replace the existing Selection122 WP-grid weighting of the exact MG14-R/A16 pair with one fixed constrained ridge-simplex objective. No new base models, source set search or hyperparameter search.",
+    "selection_barrier": "Seal source hashes, candidate recipe and float32 weights after Selection122; only then open Evaluation146 targets for scoring. Existing source result exposure is disclosed as reused development.",
+    "fixed_comparator": {
+      "selection_seal": {
+        "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/selection.freeze.json",
+        "sha256": "17ca778fa9bd1f9c7cad3a6c000fc8429f4131dbda3cccf131e1c5e29be752e8"
+      },
+      "mg14_alpha": [
+        0.7,
+        0.9
+      ],
+      "use": "fixed evaluation comparator only; no weight refit"
+    }
+  },
+  "comparison": {
+    "metric": {
+      "mask": "need_prediction",
+      "dtype": "float32",
+      "clip": [
+        -2,
+        2
+      ],
+      "weight": "abs(clipped target)",
+      "aggregation": "global pooled WP t0/t1 then mean",
+      "target_order": [
+        "t0",
+        "t1"
+      ]
+    },
+    "scorer_path": "src/alpha_connectome/metric.py",
+    "scorer_sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "control": "A16-GPU-R1",
+    "control_metric": 0.4299493412493086,
+    "control_prediction_sha256": "8272e1d74a9087091da78066b0169361a18b246803882e4d28d4318cd22148d7",
+    "control_result_path": "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/complete.json",
+    "control_result_sha256": "8d6d62dc7ce97f56a40fea4f03d0cacf4b6d89ad895bee6b5609410f26b1fde5",
+    "u512_prediction_values_opened": false,
+    "u512_control_prediction_rehashed": true,
+    "v2_table_control_unchanged": true,
+    "gpu_control_differs_from_historical_cpu_control": true,
+    "publication_rule": "Report v2 stays anchored to A16-ENS exact mean 0.429949358224216. GPU-control and MG14 matched deltas must be labeled separately. No table edits/publication authorized in this task.",
+    "matched_baseline": {
+      "id": "MG14-R standalone",
+      "role": "strong matched baseline, not report control",
+      "producer_freeze": {
+        "path": "configs/research_v2_t01_refit_v3.freeze.json",
+        "sha256": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0"
+      },
+      "u512_manifest": {
+        "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/u512.json",
+        "sha256": "3bdb8731d265b95fd461533516ddfc17ef3b0f00d36c39098fa9efe66cc2d443"
+      },
+      "u512_predictions": {
+        "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/u512.mg14.npy",
+        "sha256": "76bbfacd7cacbabcadb4486568f586a843be01ec8b5a726f416ba971513d4809"
+      },
+      "u512_result": {
+        "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/u512.result.json",
+        "sha256": "9666ee1c815f3177146df034741917660c1132e2b4aa5e4aae70f9b09a5034ec"
+      },
+      "u512_metric": {
+        "wp_t0": 0.439656481745071,
+        "wp_t1": 0.4541670681850253,
+        "wp": 0.44691177496504814,
+        "rows": 10189312,
+        "undefined_targets": []
+      },
+      "platform_reference": {
+        "source": "current user instruction; platform not independently accessed",
+        "score": 0.65211,
+        "runtime": "40:27",
+        "id": "1BHRA142",
+        "check": "PASS",
+        "score_status": "PASS"
+      },
+      "selection_rule": "Designated by the user before this contrast, never selected from U512."
+    },
+    "report_control": {
+      "id": "A16-ENS: A14 + A11L-LIN",
+      "document": "docs/model_results_v2.md",
+      "mean": 0.429949358224216,
+      "unchanged": true
+    },
+    "u512_targets_and_mask": {
+      "targets": {
+        "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/u512.targets.npy",
+        "sha256": "abfc1bc6c871f5e206644630d8182ab850a8902b1ad48fb41f13a952137b8778"
+      },
+      "mask": {
+        "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/u512.mask.npy",
+        "sha256": "653808b72f48d308a6c924cbc90c9e8d4902bddef20f4381b9d1fc72a5b58457"
+      },
+      "verification_scope": "SHA bytes only; U512 prediction/target/mask values not evaluated"
+    }
+  },
+  "static_bindings": {
+    "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/freeze.snapshot.json": "3dbc6ddd41c0d65da532c4bbd76d6beeb30b199bdbc13a212b6fedca1a74d1b7",
+    "configs/research_v2_t01_refit_v2.freeze.json": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+    "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2r5_20261106/models/X1+ROLLING-EW/model.json": "caba8da833b360165fd2e6cf52e331c363559f86c5239ccdac964ab4b2b88d19",
+    "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/models/X1+RETRIEVAL/model.json": "7a5220ba25ccc07fbcfc95b9f93bddb05ba722f798604fa884ecf55469640435",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt": "4484ec0855cb56ca57b71439b5cd19d1c2dd4804333823dd53a543be81067fec",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E1.pt": "7db57b2f0e8722cd4fff93b730e00fe27311d051cb45e9fe32472179c2f6d83b",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E2.pt": "2237b709a9d572b9648e4b92156fff356a061767f790fc73e8a696eda5e698a4",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E3.pt": "90bca92c1634227d031173db359eb36e48fece51ddf8c8694e3ac6d2f85cd327",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E4.pt": "a986d7ead6eea369c8c2f61eb61b7da2ab3e4237eb665e5560486bba56c55f69",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz": "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee",
+    "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/complete.json": "94d914518cd1aa2d087ba4bb2b8e4670de418421207db3663a67d1372e1c51fe",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t0.cbm": "090445bc90a79a7777a1142011dc13bfd01a2814ae587439c1993d75e98c7eaa",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t1.cbm": "c6f5edf6483e8ffd6f92ed3b7837c71b90e1e862ae840dce283bb51a636ba93f",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/complete.json": "657911bcfde734dec77331aa1eb05896e83b8c9ec4fc99c62ac7a936497d772e",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t0.txt": "33b299bdd70db4b5eac6ef616a2178433b69513bff0b9f8a35bccae9f519784d",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t1.txt": "dddf020f366d4ac0b686f827d917d80ee7571e1ff8a7f8755ecf1feb450d6c38",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/LIN.npz": "58d947f838b501669f1aaf8de5a956d86d2c01a1a507ec54169043ad605b164d",
+    "artifacts/runs/residual_ensemble_a14r11_20261104/meta_selection/leaders.json": "8c9e214131a18fe8a617c9d79b0753ae92b2ffb52a9b3531703221ac2e8f169d",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/complete.json": "86befc4987e74f7af53ccc862b97b98e825108ed85764301ee71686d77869677",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/binding.json": "7548f477f20d3484103af8c2c4d6ccac8031894cdf76dbe15eaadb63b03b4913",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/scaler_X1.npz": "652b529e4afdc68706d7e76c05c2089c6f8577e42efdb7c87fb5c187c099e9b6",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/complete.json": "c0ab1a7e2c1541d3d4d706d9f0a83bb9d0cd9f1ba34e34b7eb228cf84ddf47a2",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/attempts/attempt_01/epoch_03.pt": "0b267e50d47160b7cbba5d4ad6b8b1d1427e7e919bed41fff28a718031ddfac3",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/complete.json": "e398fd9f629aaeecfe180b76a3442084d15d5ea521095cd0da964c2f07a9268a",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t0.txt": "8e57c2f215eae60ffe645abb2d17a2480cd25d4193b8480a87515e3b2c52df76",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t1.txt": "11ebc7a7496fa4fc583562e13255001674f5b83a2f7c56e3e9a70c9610a866e9",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/complete.json": "c11e2ebcc8a0d58e928dd6fa701074f6c6eabac621ced6e18ed3af653587e19c",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t0.txt": "19e488306bc3508b1517d54c8735fe2cd2a6373847581fea8a813999219796ad",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t1.txt": "9986c84bf9765df010d273426dad1916a6b22049aaa0cab1173128a9d83ece25",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/complete.json": "f30e6273f0e76d1455121b875283e6bb21532862a3d2a76fba8ff905309190f0",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t0.txt": "b05e2b07d5f65f7c89b5d3b415ea05d3bd04c87200bc57a82ae37749d3af9152",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t1.txt": "01a918fd6d1ca3048a09c1611aa950b1349ebab6a031dacb8cdbe4670ae9d284",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/complete.json": "f7df329ad638bf9ad9feb16c7867691eba12165d27d59c73737b0f7dca60eb97",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t0.txt": "dc62104a5fb70d8710b6f8f2b13fbb1b1e760af87492af6f6b08a78146c69eaa",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t1.txt": "c65761cd4b279ce6b424d37332ce150e991f2698dbaa516c00faa474d895e427",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/final/full/LIN.npz": "cb002b333f1d8a2c8476ee66f585a7bb52825ddc09a87913e410e0da7bd6ad02",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/final/full/pair_complete.json": "b49e71a77c7b0333b97fabd492058028baf05b1d814e36552e572d9efcfbb7d8",
+    "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/meta/selection.json": "5a09490c96553beb100d8ee9541bcbf549731db43f895b45533ffbdd1472d1bb",
+    "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2r5_20261106/models/X1+ROLLING-EW/catboost_t0.cbm": "0dae12c32e04b0e2e039441d8fb380b83b84fbbf7d122c01e899c6439317ada5",
+    "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2r5_20261106/models/X1+ROLLING-EW/catboost_t1.cbm": "d56580e61c7eb1e4b598d78c5bfcfb182e6478a103c07c5973f86094b1a56fbb",
+    "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/models/X1+RETRIEVAL/t0.cbm": "cbed46f096b205f3ade1658ce42dc2286cf633a0bf905f4ba9b23769b6a932e3",
+    "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/models/X1+RETRIEVAL/t1.cbm": "310c26ad351433f23b90b384380df652a4a69c918bee369de18a4a2994512c4a",
+    "src/alpha_connectome/research_t07.py": "12138b7164bbfa4cc63af7d6a6a23efb6d54bcbacaa27eae186b4bd3acedef11",
+    "scripts/prepare_t07.py": "b865eaa141789a19f9c804f381a4d36a34d2755a0939f122757068bf42ff4bf9",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "docs/data_contract.md": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+    "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/complete.json": "8d6d62dc7ce97f56a40fea4f03d0cacf4b6d89ad895bee6b5609410f26b1fde5",
+    "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/metrics.json": "6d816cf39defc9a7001dfb2387c786702b22715765c87c07a7cae29b94d105ec",
+    "configs/research_v2_stage_admission_v1.json": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+    "configs/research_v2_stage_admission_v1.review.json": "217598a8329dc0c59911c3563ae8176c15d6faa2e8b22034b32e85a5afc95c0b",
+    "src/alpha_connectome/research_parallel.py": "527a8ca7e68392b3e9a31a6122187103054344c12ac46e94304964bf7e6173b4",
+    "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/compare256_summary.json": "5ac2ef0e06ea4250b9f465fa85399ada5a6b8efbd49295bac1c0f38a39625901",
+    "artifacts/runs/research_v2/T06/t06_prefix_retrieval_catboost_gpu_v1_20261106/compare256_primary_gate_seal.json": "4f51c2298b84465ee3a7638d75b2181e980d92fc1df4bcf44b7f210144f69ef4",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/a16.npy": "497cb64f82c5763df6ef944ed3821d1ffc212b45fe41021c227573575310cd20",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/targets.npy": "b8e27912db70aae329f922ae203fd31e08b50271602697f7099c24074ed4b9ed",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/mask.npy": "fe08802389c0bc883d303e5918b732434a7e96e1f79840f95e5902a0bd8ccd1c",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/a16.complete.json": "558fedd3607c04b68f3ba110a0e7e2f27b510e80d2963234c69acf4806823087",
+    "configs/research_v2_t05_next_v1.freeze.json": "8ea01455210a1937511dbe9e3669492b67d52bd56a1d5950bc8f3d246ff70433",
+    "configs/research_v2_t05_next_v1.authorization.json": "fca1bd1c62196d6f77f4a2304cd013c6b2dc2db64112c5d63813503eb6eb70b9",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/binding.json": "0f587187035c7191e24b4339419ebeb77c3bce70a9639d07d4f2047b8f7f4fde",
+    "configs/research_v2_t01_refit_v3.freeze.json": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0",
+    "configs/research_v2_t01_refit_v3.post_t168.review.json": "2c3c1f3656ad28af5ad977a2c6e7cdb883f6e4d4930854aebc459786d60d1cb0",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/t168_fit_runner.source.txt": "33a3ca39cc909d161e7636ec2ceccd40e9c22a3f019bdbe5c27db84fb4b7d3ad",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/t168.complete.json": "fb66870a5aa2cc8784e85922d01ace35fb5246910c7b6033cd92bc1bc0684237",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/neural_fit.verified.json": "8f9f0d2c2291bed88b39bf69367bd7582a2a73b48b8b63f1293b5b0a5376a910",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/stages/scalers.complete.json": "ce1204ee58a98fbddb1fa8e7278d17f3881992463bcc3ce1086f6d3c0a1cc05d",
+    "artifacts/runs/research_v2/T01/refit_v2/t168/frozen_features.json": "55e56e852de6f819f6814e19f077a5ceed144045aaff331b46078ebecb01e148",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/gru_scaler.npz": "77a3be1221be5bc9e1cda68b80a24fafe3ee2898980286376ff9e608efb7229d",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/mingru_scaler.npz": "ba4e1e1da66e8910b5e3a0678c3de5c140aae361ff833283657ed3d5abcac245",
+    "src/alpha_connectome/research_t01_sharded.py": "04661d04472aafc1c6976e2a3ad1bc3e919f8b6053d38e96c888a36ee5e330bd",
+    "src/alpha_connectome/research_t01_refit_runner.py": "ea0aacb336515531a049c9404e9a2b68fb792dd69426ba9c85d7e42095fb9037",
+    "src/alpha_connectome/research_t01_gpu.py": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6",
+    "src/alpha_connectome/research_t01_legacy.py": "b0318db9682c272c31ed5644b3c270fc66eee8d969ea22319ac0da242db84976",
+    "src/alpha_connectome/research_gpu_trees.py": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.json": "a32990242070d7dc20641ac9ddf8606dfb58969d4ed5c49c6f7555103678846a",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.a16.npy": "497cb64f82c5763df6ef944ed3821d1ffc212b45fe41021c227573575310cd20",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.targets.npy": "b8e27912db70aae329f922ae203fd31e08b50271602697f7099c24074ed4b9ed",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.mask.npy": "fe08802389c0bc883d303e5918b732434a7e96e1f79840f95e5902a0bd8ccd1c",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/stages/selection_predict.complete.json": "fa8b52f59425bcdd9e977baac870646b13cbbe1107c8c85433fe25fd6b4ffa60",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/selection_predict.authorization.json": "d4970e338283a82d3b55fd09b95b51441e29d0b6ded42fc2d37aece64eedbab2",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/selection_predict.preflight.json": "5ae8dd08277001db602c1cb10721facae78a42c5cf402f146096727cc12c2cf2",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.json": "bfb5a97e3ccd17461d6caced3814e4ba3681c38c5b9430086f83d606bd67480e",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.a16.npy": "12b31671d1580df790a29e97d39a34e20f9c7663c7c63c69706b37f7211a9e7a",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.targets.npy": "c63788253c664edc7b4034c1b273cf7e4688e2f30a38acbd44dee5c629ac10ea",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.mask.npy": "0228694f7108397350b79842da172aeae178793d07bdca12db2002a9dd2994a3",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/stages/evaluation_predict.complete.json": "0b35f30e32f01ee49877080c08740590833969130a1ef859092c14bf23b0d981",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/evaluation_predict.authorization.json": "7f596df11630f71deae43d96399f99f7ffc9b11510f35a6cae46f5dffdff3529",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/evaluation_predict.preflight.json": "e24fe617f962c7c55adac504f7e1ce4835be6dd858fc2d8f0c89ac808b502aca",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/selection122.mg14.npy": "0cfbe56f5c69532ef473d436dc53c0bee54784687e21b107a46f7b2dea2d18c5",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/evaluation146.mg14.npy": "7c9ca5e164ca07ea7aeda187ee65ffe393f357e0d03c4761f1ad2d10bbfa7a0a",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/rolling.complete.json": "128a5116b2fa5ae48e2a26915c837e4439c67e64cc47a0b015dac249624781bd",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection122/rolling.npy": "3d1fb054757962d3d8baa5cc6d92c9030eadcd0dde1a9029cdaabd739ca4194d",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/rolling.complete.json": "d5393a172f422c6e45f88b25353fc3197d68c886d354d5b9989a454363e07e42",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/rolling.npy": "3fa78126f893a8f4ab5ac1143db2294e5bfe1e234e5a9074e06a0fa46a8a97f1",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/targets.npy": "c63788253c664edc7b4034c1b273cf7e4688e2f30a38acbd44dee5c629ac10ea",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/mask.npy": "0228694f7108397350b79842da172aeae178793d07bdca12db2002a9dd2994a3",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/evaluation146/a16.complete.json": "0a73674667ca3e9ff021fd0a13b9b415af796b2ffb00a041fca0a33f5420329f",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/result.json": "20f2a49ee8915d0ef91c9f5e8c383bde64d0a638165e3982a3f75e486b2c387f",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection.json": "15b04ea53fb6c3ff5ecf0335ffe027a4abb66ef7a9c6e9a1954f231e6dc266b3",
+    "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108/selection.seal.json": "6304081fde1d4a3cec1a90807779e27022779c31b3b1294d6a1a3fac95d2c42c",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/selection.freeze.json": "17ca778fa9bd1f9c7cad3a6c000fc8429f4131dbda3cccf131e1c5e29be752e8",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/u512.json": "3bdb8731d265b95fd461533516ddfc17ef3b0f00d36c39098fa9efe66cc2d443",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/u512.mg14.npy": "76bbfacd7cacbabcadb4486568f586a843be01ec8b5a726f416ba971513d4809",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/u512.result.json": "9666ee1c815f3177146df034741917660c1132e2b4aa5e4aae70f9b09a5034ec",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/u512.targets.npy": "abfc1bc6c871f5e206644630d8182ab850a8902b1ad48fb41f13a952137b8778",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/predictions/u512.mask.npy": "653808b72f48d308a6c924cbc90c9e8d4902bddef20f4381b9d1fc72a5b58457",
+    "src/alpha_connectome/research_t05_next.py": "e68f9d858fcb3bab1d1a6459c2c6f489e0ee79a5703e70c5c6922af6fd6fd34e",
+    "src/alpha_connectome/research_t05_gpu.py": "f5895bd9d3e37688b138eb88944df0044e73227eb2e14ed9c00c3e97f3dbe0f9",
+    "tests/test_research_t07.py": "259b502bb817d2cd62798b492683768521b17b47230db597d28ec0ddb8fa7ae1",
+    "tests/test_metric.py": "5b3d6a8f557d45dc79905288d5fd49b149de1c2e91839e615a729c686aef8fe0",
+    "tests/test_research_stage_requests.py": "ac39c6e255914a295650b2429567f0ebd01323bfc9ab23e800a754d965209863",
+    "tests/test_research_parallel.py": "0b5ef234b1ce83bc905d75a83ad2522e7c68a7cb3502b5f785e53282cc3bfbc9",
+    "tests/test_research_queue_v3.py": "51407ee375b9757517794825d28a08e126ff0236836a6a4a5f1659a08334083a",
+    "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/ledger.jsonl": "728ddcc2d015d393b6c35b6436fcf7dd0bbfcc0d70d5652102d1ca07eeb9f3d3"
+  },
+  "admission_audit": {
+    "as_of": "2026-11-10T00:39:24.741419+11:00",
+    "existing_pool": "src/alpha_connectome/research_parallel.py:WorkerPool",
+    "existing_queue": "src/alpha_connectome/research_queue_v3.py:plan_admissions",
+    "policy": "configs/research_v2_stage_admission_v1.json",
+    "policy_sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+    "review": "configs/research_v2_stage_admission_v1.review.json",
+    "review_sha256": "217598a8329dc0c59911c3563ae8176c15d6faa2e8b22034b32e85a5afc95c0b",
+    "shared_registry": "artifacts/coordination/research_v2_queue_v3",
+    "resource_contract_verdict": "HOLD_FOR_T07_ENROLLMENT_AND_CURRENT_IMPLEMENTATION_REVIEW",
+    "resource_admission_enabled": true,
+    "global_dispatcher_enabled": false,
+    "t07_numerical_execution_enabled": false,
+    "observed_consumers": {
+      "T01-R": "r3 tree/neural and Selection/Evaluation GPU stages have verified closed leases; consumed as immutable producer evidence.",
+      "T05-next": "Aligned source inference receipts and closed GPU leases exist; its frozen Eval146 branch gate is negative.",
+      "T07": "Not enrolled; no numerical runner or stage permission.",
+      "T06": "Outside this preparation; no worker or artifact changes."
+    },
+    "common_atomic_admission_proven": "Current metadata/metric/T07/WorkerPool/queue test selection: 68 existing synthetic tests passed. No new numerical GPU co-run executed.",
+    "real_gpu_co_run_proven": false,
+    "live_registry_created": false,
+    "existing_registries_changed": false,
+    "numerical_resource_or_time_caps_added": false,
+    "required_t07_integration_scope": [
+      "Implement the one frozen two-source solver and stage runner using existing WorkerPool; no alternative scheduler.",
+      "Derive current-stage CPU/RAM/VRAM/disk requests from actual implementation; no future-stage reservations or new numeric time caps.",
+      "At a reviewed idle boundary, enroll T07 and reconcile the common registry policy without modifying active leases. This preparation did not mutate shared policy or registry.",
+      "Pin exact current implementation/policy/review SHA in final run freeze; obtain explicit user authorization.",
+      "At launch obtain fresh host telemetry and atomic lease; GPU unavailable means release CPU/RAM and READY, with compatible non-training backfill."
+    ],
+    "co_run_verdict": "Resource admission and release verified on synthetic telemetry; real GPU co-run and full T168 resource peaks remain unmeasured.",
+    "workplan_held_sha256": "ea0efd382b627f246a0a1f4502c394c0af901dbcf7bfb0b408924f5bcf169ff4",
+    "historically_reviewed_implementation_sha256": "e2b8f3da0be8d06b0ee8750c1c14e45ac514c67db465c792ac2c8a0c6f8b6ef4",
+    "observed_current_implementation_sha256": "527a8ca7e68392b3e9a31a6122187103054344c12ac46e94304964bf7e6173b4",
+    "current_implementation_accepted_for_t07": false,
+    "registry_policy_canonical_sha256": "425d9c0f68d8ed0aca9c91aec788d87f471c32b27dc8e4dc0b4caa29c3b6db21",
+    "registry_policy_matches_current_json": true,
+    "active_leases_at_observation": [],
+    "registry_observation_sha256": "f90e1388dcc4bbbf941535ec450b1c7ec620e04e7e8d3e83b855d9fbaac93a79",
+    "registry_observation_is_not_static_binding": true
+  },
+  "blockers": [
+    "Exact run command for executable freeze SHA remains required. Current instruction authorized implementation/admission preparation, not a command on the resulting SHA.",
+    "U512 requires positive frozen Evaluation146 gate and a separate exact comparison transaction; Confirm/submission/Git publication remain closed."
+  ],
+  "lifecycle": {
+    "future_evidence_root": "artifacts/runs/research_v2/T07",
+    "created_evidence_directory": false,
+    "keep_in_configs_until_run_approved": true,
+    "cleanup_permission": false,
+    "producer_artifacts_modified": false,
+    "new_runner_or_test_files_created": false,
+    "pytest_scratch": ".venv/test-tmp-t07-readiness-20261110",
+    "pytest_scratch_retained": true
+  },
+  "source_freeze_requirements": {
+    "status": "ALL_SIX_ARRAYS_PRESENT_TWO_SOURCE_CONTRAST_PROPOSED",
+    "cohorts": [
+      "selection122",
+      "evaluation146"
+    ],
+    "missing_prediction_receipts": {},
+    "per_source": {
+      "A16-GPU-R1": "Both raw r3 arrays and GPU stage chain verified; calibrated A16 binding retained.",
+      "T01-MG14-R": "Both raw r3 arrays, 16 tree models, 52 epoch hashes and GPU leases verified; exactly seven checkpoints used by inference.",
+      "T05-ROLLING-EW": "Both arrays verified; excluded by scientific admission HOLD, not missing files."
+    },
+    "common_receipts": "Sources[].prediction_receipts are the canonical intake records; targets/masks are byte-identical across T01 and T05. Existing full receipt validation passed for the four proposed input arrays.",
+    "remaining": "Accept exact two-source recipe, implement/review numerical runner and receipt adaptation, enroll T07 in common WorkerPool, bind fresh stage preflight and explicit run authorization.",
+    "decision_order": "Selection122 fit only after exact source/recipe acceptance; seal weights before Evaluation146; U512 remains separately closed."
+  },
+  "updated_local": "2026-11-10T00:39:24.741419+11:00",
+  "preparation_preflight": {
+    "status": "HOST_TELEMETRY_OBSERVED_NOT_STAGE_ADMISSION",
+    "observed_utc": "2026-11-09T13:33:55.423284+00:00",
+    "observed_local": "2026-11-10T00:33:55.423284+11:00",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5080",
+      "uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+      "driver": "576.88",
+      "total_bytes": 17094934528,
+      "free_bytes": 15679356928
+    },
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 56369651712,
+    "disk_free_bytes": 37057318912,
+    "logical_cpus": 20,
+    "host_visibility_confirmed": true,
+    "foreign_compute_processes_observed": [],
+    "telemetry_scope": "Read-only host system_snapshot plus nvidia-smi. Initial sandbox CIM probe failed; approved host escalation succeeded. No CUDA allocation/model work, no lease acquired or registry write.",
+    "versions": {
+      "python": "3.12.10",
+      "numpy": "2.5.4",
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8 (producer preflight)",
+      "cudnn": 91900,
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10"
+    },
+    "version_evidence": "Installed distribution metadata plus pinned producer GPU preflights; current CUDA/cuDNN runtime not initialized in this read-only task.",
+    "stage_plan_proposal": [
+      {
+        "id": "selection_moments",
+        "kind": "CPU data preparation only",
+        "input": "Selection122 raw sources/targets/mask, one complete sequence at a time",
+        "output": "fixed weighted moments; no coefficient solve"
+      },
+      {
+        "id": "selection_solve_seal",
+        "kind": "GPU fit",
+        "input": "sealed Selection122 moments",
+        "output": "one two-target ridge-simplex solution and immutable float32 weight seal"
+      },
+      {
+        "id": "evaluation_apply",
+        "kind": "GPU inference",
+        "input": "Two Evaluation146 raw source arrays and weights already sealed on Selection122; no source inference rerun",
+        "output": "one candidate and predeclared fixed comparators; no model refit"
+      },
+      {
+        "id": "evaluation_score_seal",
+        "kind": "CPU scoring",
+        "input": "sealed Evaluation146 predictions, targets/mask",
+        "output": "canonical scorer, fixed gate and descriptive paired CI; no adaptation"
+      }
+    ],
+    "resources": "Stream whole sequences; raw two-source input+targets+mask maximum per Eval sequence 500000 bytes before scratch. Requests must cover Python/CUDA context and measured implementation overhead; this is an I/O lower bound, not a reservation.",
+    "limits_added": false,
+    "numerical_run_preflight_pass": false,
+    "fresh_atomic_admission_required": true
+  },
+  "readiness_audit": {
+    "date_local": "2026-11-10T00:39:24.741419+11:00",
+    "prior_draft_sha256": "ff602aa28486f083b14d4235d766b38884b1d10264cf511c8ea40ac74db9a044",
+    "audit_scope": "Read-only repository artifacts plus host telemetry; no fit, scientific inference, score, external dataset or platform access.",
+    "six_source_prediction_arrays": {
+      "present": 6,
+      "sha_match": 6,
+      "float32_full_sequence_headers": 6,
+      "finite_prediction_arrays": 6
+    },
+    "mask_pattern": {
+      "selection122": {
+        "processed": 2440000,
+        "scored": 2427922
+      },
+      "evaluation146": {
+        "processed": 2920000,
+        "scored": 2905546
+      },
+      "rule": "Exactly rows 0..98 false, rows 99..19999 true per sequence; bool dtype"
+    },
+    "cross_producer": "A16 predictions, targets and masks are byte-identical between T01 r3 and T05-next on both cohorts.",
+    "scorer": {
+      "path": "src/alpha_connectome/metric.py",
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5"
+    },
+    "mg14_gpu_chain": {
+      "tree_model_hashes": 16,
+      "epoch_checkpoint_hashes": 52,
+      "inference_checkpoints": 7,
+      "all_fit_and_prediction_gpu_leases_closed": true,
+      "ledger_events_verified": 228,
+      "ledger": {
+        "path": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/ledger.jsonl",
+        "sha256": "728ddcc2d015d393b6c35b6436fcf7dd0bbfcc0d70d5652102d1ca07eeb9f3d3"
+      },
+      "source_transfer": {
+        "path": "configs/research_v2_t01_refit_v3.post_t168.review.json",
+        "sha256": "2c3c1f3656ad28af5ad977a2c6e7cdb883f6e4d4930854aebc459786d60d1cb0"
+      }
+    },
+    "source_drift": [
+      {
+        "path": "src/alpha_connectome/research_t01_sharded.py",
+        "old": "33a3ca39cc909d161e7636ec2ceccd40e9c22a3f019bdbe5c27db84fb4b7d3ad",
+        "current": "04661d04472aafc1c6976e2a3ad1bc3e919f8b6053d38e96c888a36ee5e330bd",
+        "resolution": "Verified post_t168 review, old source snapshot, current SHA and stage authorization references."
+      },
+      {
+        "path": "src/alpha_connectome/research_parallel.py",
+        "old": "e2b8f3da0be8d06b0ee8750c1c14e45ac514c67db465c792ac2c8a0c6f8b6ef4",
+        "current": "527a8ca7e68392b3e9a31a6122187103054344c12ac46e94304964bf7e6173b4",
+        "resolution": "Observed current bytes only. Old T07 static observation refreshed explicitly; historical policy/review not rewritten. T07 enrollment/current implementation review remain HOLD."
+      },
+      {
+        "path": "src/alpha_connectome/research_t01_refit_runner.py",
+        "t05_freeze": "dbf6287b67287ddf85c12d1b8bd1aba110071a57f974cbc1f5632972005b8da9",
+        "current": "ea0aacb336515531a049c9404e9a2b68fb792dd69426ba9c85d7e42095fb9037",
+        "resolution": "Current SHA is pinned by T01 r3. T05 original replay is not certified under changed dependencies; T05 is excluded. Proposed A16 comes from clean T01 r3 chain."
+      }
+    ],
+    "u512": "Exact ordered membership unchanged; existing MG14/A16/target/mask byte hashes verified, no array values scored or used for selection.",
+    "not_checked": [
+      "target finite/range values beyond sealed hashes and headers",
+      "new numerical solver/inference/runtime behavior (absent)",
+      "independent holdout generalization",
+      "new CPU/GPU parity or platform validation"
+    ],
+    "historical_metrics": "Read from immutable producer summaries only; no metric recomputation.",
+    "commands_run": [
+      {
+        "command": "Get-Content and rg over router, roles, contract, T07/T01/T05 configs, producer source, receipts and canonical docs",
+        "result": "read-only context/entrypoint/caller review completed"
+      },
+      {
+        "command": "Inline .venv/Scripts/python.exe -B audits using hashlib, JSON and NPY mmap",
+        "result": "six predictions SHA/header/finite checks, exact memberships, mask pattern, source SHA and GPU ledger/lease chain passed; differences recorded explicitly"
+      },
+      {
+        "command": "python - via WindowsApps alias",
+        "exit_code": 1,
+        "result": "Python alias unavailable; all subsequent Python commands used repository .venv"
+      },
+      {
+        "command": "system_snapshot in sandbox",
+        "exit_code": 1,
+        "result": "CIM host visibility probe failed; not a successful preflight"
+      },
+      {
+        "command": "system_snapshot and nvidia-smi under read-only host escalation",
+        "exit_code": 0,
+        "result": "GPU/VRAM/RAM/disk telemetry recorded; no GPU fit or lease acquired"
+      },
+      {
+        "command": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp .venv/test-tmp-t07-readiness-20261110 tests/test_research_t07.py tests/test_metric.py tests/test_research_stage_requests.py tests/test_research_parallel.py tests/test_research_queue_v3.py",
+        "exit_code": 0,
+        "result": "68 passed in 1.71s"
+      },
+      {
+        "command": ".venv/Scripts/python.exe -B scripts/prepare_t07.py",
+        "exit_code": 0,
+        "result": "PREPARATION_VERIFIED_EXECUTION_BLOCKED; 117 static bindings, exact 122/146/512 cohorts"
+      },
+      {
+        "command": "SHA comparison for shared workplan and both result tables; rg imports/callers",
+        "exit_code": 0,
+        "result": "shared documents unchanged; metadata-only entrypoint and existing callers accounted for"
+      }
+    ]
+  },
+  "preparation_reviews": {
+    "method": "Sequential experiment-manager, leakage/reproducibility, then validation passes by this session; no independent subagent claim.",
+    "leakage_reproducibility": {
+      "role": "agents/leakage_reproducibility_reviewer.md",
+      "preparation_verdict": "PASS_WITH_RISKS",
+      "execution_verdict": "HOLD",
+      "checks": [
+        "Exact ordered cohorts, masks and scorer match; no declared source fit/meta/tune overlap.",
+        "Raw MG14-R and A16 only as training sources; old T01 learned blend is comparator-only.",
+        "MG14 source-transfer and GPU lease chain verified.",
+        "Negative T05 gate retained; no automatic re-admission.",
+        "Known Evaluation exposure and reused U512 explicitly disclosed."
+      ],
+      "risks": [
+        "New blend selection on reused development can overfit; no independent confirmation claim.",
+        "Changing optimizer may not improve WP; proposed objective is weighted squared error with fixed ridge, not direct WP maximization.",
+        "Proposal needs numerical implementation and actual shared admission before run."
+      ]
+    },
+    "validation": {
+      "role": "agents/validation_reviewer.md",
+      "preparation_verdict": "PASS_WITH_RISKS",
+      "execution_verdict": "HOLD",
+      "achieved_level": "L0 plus 68 focused existing synthetic checks; agent-pack L1-L5 and scientific quality not claimed",
+      "command": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp .venv/test-tmp-t07-readiness-20261110 tests/test_research_t07.py tests/test_metric.py tests/test_research_stage_requests.py tests/test_research_parallel.py tests/test_research_queue_v3.py",
+      "exit_code": 0,
+      "passed": 68,
+      "seconds": 1.71,
+      "metadata_inspection_after_edit": {
+        "command": ".venv/Scripts/python.exe -B scripts/prepare_t07.py",
+        "exit_code": 0,
+        "status": "PREPARATION_VERIFIED_EXECUTION_BLOCKED",
+        "static_bindings_verified": 117,
+        "scope": "Metadata/static-byte binding only; no numerical runtime/quality claim. This inspector reports no prediction values opened for its own invocation; the separate readiness audit checked finite predictions and mask values."
+      },
+      "no_new_quality_claim": true,
+      "integration_check": {
+        "entrypoint": "scripts/prepare_t07.py -> alpha_connectome.research_t07.main -> inspect_draft",
+        "callers_reviewed": [
+          "tests/test_research_t07.py",
+          "docs/working_plans/post_a16_parallel_research_20261106.md"
+        ],
+        "shared_docs_unchanged_by_sha": true,
+        "production_code_unchanged": true,
+        "future_evidence_directory_absent": true
+      }
+    }
+  },
+  "freeze_preparation": {
+    "status": "SPECIFICATION_COMPLETE_EXECUTABLE_FREEZE_BLOCKED",
+    "scientific_proposal_sha256": "ee6213c4837130190420a133afa7e5c993ac239f10542aa82079ffb020d7855e",
+    "hash_definition": "canonical JSON sort_keys=true,separators=(comma,colon),ensure_ascii=true over cohorts,recipe_proposal,comparison,source_bindings for proposed sources only",
+    "not_a_run_freeze": true,
+    "final_freeze_requirements": [
+      "accepted exact source set and recipe",
+      "reviewed numerical code and normalized producer bindings",
+      "current common WorkerPool policy/review/enrollment",
+      "actual installed GPU backend/determinism and stage request",
+      "explicit user command for resulting freeze SHA"
+    ],
+    "next_step": "Implement and review this specified two-source runner and shared admission under a dedicated preparation scope; then request authorization only for the resulting executable freeze, initially Selection122/Evaluation146. No numerical run is permitted now."
+  },
+  "execution_preparation": {
+    "as_of_local": "2026-11-10T08:55:12.568351+11:00",
+    "prior_draft_sha256": "387d3a856c3deb2d25236b9f5312155103990f944d199dfc1c66e74c20882c89",
+    "scope": "Current user continuation: implement exactly MG14-R + A16 ridge-simplex, executable freeze/reviews/preflight; exact SHA run command still required by AGENTS.md.",
+    "historical_sections": "Earlier task_spec/readiness/preparation_reviews remain the historical metadata audit. This section supersedes their implementation/admission blockers only; scientific recipe_proposal is unchanged.",
+    "mode": [
+      "patch",
+      "validation"
+    ],
+    "primary_role": "agents/experiment_manager.md",
+    "review_method": "Sequential leakage/reproducibility then validation passes; no independent subagent claim.",
+    "source_set": [
+      "A16-GPU-R1",
+      "T01-MG14-R"
+    ],
+    "new_files_rationale": {
+      "scripts/run_t07.py": "Numerical stage CLI absent from metadata-only prepare_t07.py.",
+      "src/alpha_connectome/research_t07_runner.py": "One CUDA solver, immutable stage barriers and existing WorkerPool adapter; source inference/scorer/bootstrap reused.",
+      "tests/test_research_t07_runner.py": "Focused authority, statistics, seal/recovery, resource-transition and synthetic GPU pipeline tests.",
+      "configs/research_v2_stage_admission_v2.json": "Immutable successor resource policy; original policy and all 17 worker profiles preserved.",
+      "configs/research_v2_stage_admission_v2.review.json": "Executable resource admission binding, not scientific permission.",
+      "configs/research_v2_t07_blend_v1.freeze.json": "Single canonical executable scientific contract and embedded reviews.",
+      "configs/research_v2_t07_blend_v1.preflight.r2.json": "Final-source actual host/CUDA/synthetic preflight; original preflight retained as historical preparation."
+    },
+    "shared_registry": "artifacts/coordination/research_v2_queue_v3",
+    "current_policy": "configs/research_v2_stage_admission_v2.json",
+    "policy_transition": "Append-only idle transition completed; no active leases evicted.",
+    "commands": [
+      {
+        "command": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp .venv/test-tmp-t07-final-review-20261110 tests/test_research_t07_runner.py tests/test_research_t07.py tests/test_metric.py tests/test_research_stage_requests.py tests/test_research_parallel.py tests/test_research_queue_v3.py",
+        "exit_code": 0,
+        "passed": 102,
+        "seconds": 8.33
+      },
+      {
+        "command": "pytest.main(tests/test_research_t07_runner.py) under actual T07_preflight lease with T07_SYNTHETIC_CUDA_LEASE",
+        "exit_code": 0,
+        "passed": 35,
+        "seconds": 0.67,
+        "gpu_pipeline": "Selection moments -> CUDA solve/seal -> CUDA apply -> pooled WP and paired bootstrap on artificial sequences only"
+      },
+      {
+        "command": ".venv/Scripts/python.exe -B scripts/run_t07.py reconcile-admission",
+        "exit_code": 0,
+        "result": "RECONCILED_IDLE"
+      },
+      {
+        "command": ".venv/Scripts/python.exe -B scripts/run_t07.py preflight",
+        "exit_code": 0,
+        "result": "PASS; final-source CUDA backend and six analytic/arithmetic checks; lease closed"
+      }
+    ],
+    "freeze_path": "configs/research_v2_t07_blend_v1.freeze.json",
+    "first_stage": "selection_moments",
+    "initial_run_scope": [
+      "selection_moments",
+      "selection_solve_seal",
+      "evaluation_apply",
+      "evaluation_score_seal"
+    ],
+    "budget": "open; current-stage bounded reservations only, no added hard time limits",
+    "run_permission": "MISSING_EXACT_FROZEN_SHA_COMMAND",
+    "u512": "separate exact transaction after positive Evaluation; no selection on U512",
+    "validation": "L0 plus focused synthetic tests and actual CUDA synthetic pipeline; no scientific result",
+    "artifacts": "Run directory not created; producer artifacts and unrelated changes preserved; pytest scratch retained; no cleanup/publication.",
+    "next_step": "Authorize concrete frozen SHA and Selection122 -> Evaluation146 only after final inspect/reviews."
+  }
+}

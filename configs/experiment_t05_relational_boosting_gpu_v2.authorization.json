@@ -1,0 +1,36 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_authorization_v2",
+  "status": "authorized",
+  "authorized_local": "2026-11-06T17:25:17+11:00",
+  "experiment_id": "T05-relational-multihorizon-catboost-gpu-v2",
+  "freeze": "configs/experiment_t05_relational_boosting_gpu_v2.freeze.json",
+  "freeze_sha256": "04ef43d310c48474227485261c253f955c2b13bbb9213752fabbb9525a40f6bd",
+  "user_command": "разрешаю",
+  "authorization_context": "User replied immediately to the stated single final authorization requirement for the GPU-only T05 freeze/run and requested no per-stage confirmations.",
+  "permissions": {
+    "data_read": true,
+    "fit": true,
+    "compare_prediction": true,
+    "u512_scoring": true,
+    "docs_model_results_v2_update_after_exact_u512": true,
+    "screen_scoring": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "resources": {
+    "cpu_threads": 2,
+    "ram_bytes_cap": 51539607552,
+    "gpu_index": 0,
+    "gpu_required_for_fit_and_research_prediction": true,
+    "gpu_min_free_vram_bytes": 11811160064,
+    "minimum_free_disk_after_scratch_bytes": 64424509440
+  },
+  "output_root": "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T05/t05_relational_catboost_gpu_v2_20261106",
+  "execution": {
+    "one_layout_per_process": true,
+    "release_gpu_after_each_layout": true,
+    "u512_finalists": 1,
+    "post_u512_retune": false
+  }
+}

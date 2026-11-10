@@ -1,0 +1,9 @@
+{
+  "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/test_research_q_gate_v2.py::test_open_reader_passes_explicit_closed_non_base_permissions -q",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_ms": 1919,
+  "stdout": ".                                                                        [100%]\n1 passed in 0.08s",
+  "stderr": ""
+}
+

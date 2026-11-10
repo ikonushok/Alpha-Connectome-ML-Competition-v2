@@ -1,0 +1,15 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v6",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "a9996ff81d8cc445bc595ae6e7e029439882c82b54530179a0e1e2a920948cc9",
+  "evidence": {
+    "training_u512_overlap": 0,
+    "membership_unchanged": true,
+    "recipe_unchanged": true,
+    "r4_result_sha256": "9ecd74220498af8e9f9a61337913eb2a84fdaea00df5ce7287d3719b6f6c5d28",
+    "r4_freeze_sha256": "7a1408100464f31cd1c61f50328ccf41bf70bda4b82391afa31c4033282c8d2e",
+    "r4_authorization_sha256": "cab1d20e124dcedca54c5211e74a5ee2ec64990698c3c723e678d142ab2d9a15",
+    "rescore_permission": false,
+    "risk": "publication and stage marker remain pending separate r6 authorization"
+  }
+}

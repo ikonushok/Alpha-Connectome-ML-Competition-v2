@@ -1,0 +1,121 @@
+{
+  "schema": "catboost_specialists_a11c_a12c_freeze_v4",
+  "status": "frozen_pending_independent_reviews_and_authorization",
+  "config_sha256": "c202a155b010eaf82b25aa26840fa4aece66287d69168cacaac1493dec977fc7",
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "training_u512_overlap": 0,
+  "ancestor_bindings": {
+    "complete_marker": "74e31930ac837ec3f123ee72ccbb35a7fc9a92eaf0f7ead2d906bd1ae9fe3846",
+    "scaler": "86befc4987e74f7af53ccc862b97b98e825108ed85764301ee71686d77869677",
+    "global_fit": "c0ab1a7e2c1541d3d4d706d9f0a83bb9d0cd9f1ba34e34b7eb228cf84ddf47a2",
+    "meta_predictions": "7bc70ddd5bc6e9e8a68c5e8a2c308569d814deb6b7b7ecb0271edcab01a81427",
+    "noe_meta_predictions": "78770a447a0b3435961f98696af93bf6aa54eef770f3e875c7042a669fa6359d",
+    "noe_oof": "c1de30071bda7d94ec7f75e2aaeb9046769ca61fcde851ac17b6037e7fa9b9d6",
+    "noe_final": "9c27428c42c57ad2ca3e6e5fe4ff61ea53ff830fddbb836b27fc06d92db4a54f"
+  },
+  "source_sha256": {
+    "configs/experiment_catboost_specialists_v1.toml": "c202a155b010eaf82b25aa26840fa4aece66287d69168cacaac1493dec977fc7",
+    "artifacts/runs/global_scale_specialists_residual_20261101/split.json": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+    "artifacts/runs/global_scale_specialists_residual_20261101/folds.json": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+    "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "configs/universal_compare_u512.json": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "docs/data_contract.md": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+    "docs/working_plans/scale_specialists_followup_20261102.md": "36ac7b564a8bc6f7666b0e4d2946d8da187987229de64bd86a86984a876e859e",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_x1_specialists.py": "ff25f778cf49f9f5f005d7a94a3b1688bc310fa0589d7b8ee9678ec9da916fcd",
+    "src/alpha_connectome/research_residual.py": "608fc07d1dd758d1c622120a63a00770d3fc93b351cf027202225365eca35e51",
+    "src/alpha_connectome/research_shared.py": "ae35d83c6872161a779b050b2d3283cbd874313ccfb0c72af6ce0d70582d6bf4",
+    "src/alpha_connectome/research_parallel.py": "c918b5e648b0b2bb0e22b8789c99456a2f251ec42ebc1afb6ca248025c4500fe",
+    "src/alpha_connectome/research_scale_experiment.py": "f192354ccf8939327276a5a5e16beb56ffe8b0f448d9e66146c38926630f17a0",
+    "src/alpha_connectome/research_gru.py": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+    "src/alpha_connectome/native_gru.cpp": "c2d2a01c445eabef193dd7c297c8fe9fcc12488eef591345f5884996b83abb4a",
+    "scripts/prepare_catboost_specialists.py": "67ae811722c5bcb47802ee03efec3bbe42d1a943a17ba67138ccdced06ba1063",
+    "src/alpha_connectome/research_catboost_specialists.py": "da052136a18968294af56c98c15dc1dc9576f1a9b2d13d7151c579d9826b579b",
+    "configs/parallel_workers_v1.json": "86d396d5ef950d55749dc1ac5e0f7257324bc7294ec602a4fbd183da380d9c14"
+  },
+  "counts": {
+    "G": {
+      "sequences": 6144,
+      "s4_rows": 30567933
+    },
+    "E1": {
+      "sequences": 771,
+      "s4_rows": 3835919
+    },
+    "E2": {
+      "sequences": 719,
+      "s4_rows": 3577206
+    },
+    "E3": {
+      "sequences": 2008,
+      "s4_rows": 9990305
+    },
+    "E4": {
+      "sequences": 2646,
+      "s4_rows": 13164503
+    }
+  },
+  "layout_estimates": {
+    "G": {
+      "rows": 30567933,
+      "feature_count": 448,
+      "mmap_file_bytes": 54777735936,
+      "vector_file_bytes": 489086928,
+      "quantized_one_byte_payload_bytes": 13694433984,
+      "full_copy_reservation_scenario_bytes": 128033960080,
+      "retained_scratch_scenario_bytes": 82655690832,
+      "mmap_file_bytes_are_peak_ram": false,
+      "peak_ram_status": "pending full-scale measurement"
+    },
+    "E1": {
+      "rows": 3835919,
+      "feature_count": 448,
+      "mmap_file_bytes": 6873966848,
+      "vector_file_bytes": 61374704,
+      "quantized_one_byte_payload_bytes": 1718491712,
+      "full_copy_reservation_scenario_bytes": 19822767408,
+      "retained_scratch_scenario_bytes": 10372324976,
+      "mmap_file_bytes_are_peak_ram": false,
+      "peak_ram_status": "pending full-scale measurement"
+    },
+    "E2": {
+      "rows": 3577206,
+      "feature_count": 448,
+      "mmap_file_bytes": 6410353152,
+      "vector_file_bytes": 57235296,
+      "quantized_one_byte_payload_bytes": 1602588288,
+      "full_copy_reservation_scenario_bytes": 18775497184,
+      "retained_scratch_scenario_bytes": 9672765024,
+      "mmap_file_bytes_are_peak_ram": false,
+      "peak_ram_status": "pending full-scale measurement"
+    },
+    "E3": {
+      "rows": 9990305,
+      "feature_count": 448,
+      "mmap_file_bytes": 17902626560,
+      "vector_file_bytes": 159844880,
+      "quantized_one_byte_payload_bytes": 4475656640,
+      "full_copy_reservation_scenario_bytes": 44735721936,
+      "retained_scratch_scenario_bytes": 27013784720,
+      "mmap_file_bytes_are_peak_ram": false,
+      "peak_ram_status": "pending full-scale measurement"
+    },
+    "E4": {
+      "rows": 13164503,
+      "feature_count": 448,
+      "mmap_file_bytes": 23590789376,
+      "vector_file_bytes": 210632048,
+      "quantized_one_byte_payload_bytes": 5897697344,
+      "full_copy_reservation_scenario_bytes": 57584875440,
+      "retained_scratch_scenario_bytes": 35596816112,
+      "mmap_file_bytes_are_peak_ram": false,
+      "peak_ram_status": "pending full-scale measurement"
+    }
+  },
+  "run_permission": false
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "5a1fa74306f657ab47404543bf3d84a7e69ac143f57111ca24b1c99d460b4af2",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {"command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r9 tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py", "exit_code": 0, "result": "14 passed"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze-resources", "exit_code": 0, "result": "resource r9 frozen"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py migrate-resources", "exit_code": 0, "result": "own journal sequence 388; cumulative expenses preserved"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze", "exit_code": 0, "result": "scientific continuation r9 frozen without raw read"}
+  ],
+  "achieved_level": "fold0 OOF committed; remaining fit and U512 pending",
+  "risks": ["historical foreign policy contents not archived", "resource admission still subject to host telemetry"]
+}

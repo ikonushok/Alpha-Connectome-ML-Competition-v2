@@ -1,0 +1,57 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_preflight_v2",
+  "status": "PASS_WITH_RISKS",
+  "recorded_local": "2026-11-06T17:23:28+11:00",
+  "external_data_read": false,
+  "fit_started": false,
+  "recipe": {
+    "config": "configs/experiment_t05_relational_boosting_gpu_v2.toml",
+    "config_sha256": "c582c7b7b81ccd4aca21aac4ff9ce3fe93bacd29ee701e228b63eb39b9df8438",
+    "training_device": "GPU:0",
+    "research_inference_device": "GPU:0",
+    "cpu_fallback": false,
+    "catboost_version": "1.2.10",
+    "fixed_iterations": 300,
+    "seed": 17
+  },
+  "split": {
+    "candidate_sha256": "7b26ac9d0af04cce97cec82d94137c3396814474b053dec981fbcb11297560b4",
+    "source_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+    "aggregate_membership_sha256": "6b1de4988c52fd8e4c83047836b68607f8695b3b3558f47070bd50669897fdaa",
+    "fit": {"count": 512, "ordered_sha256": "c40f6c59441d320aa63e7b28112be53beb8f5aa89b842d051a7a517c3d672efb"},
+    "tune": {"count": 128, "ordered_sha256": "b8cace419380aa6747c167ca71c4c5f443edac38a14e292f9a6a7d911c4b9e45"},
+    "compare": {"count": 256, "ordered_sha256": "14651c82f903bc7a157881b9d894be55a2b93f140b982476a9dc5f48efa9ab50"},
+    "u512_overlap": {"fit": 0, "tune": 0, "compare": 0}
+  },
+  "u512": {
+    "config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control_metrics_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "control_predictions_sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b"
+  },
+  "synthetic_validation": {
+    "tests": "24 passed in 0.97s",
+    "gpu_probe": "PASS",
+    "max_feature_count": 640,
+    "tree_count": 300,
+    "prediction_rows": 257,
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "driver": "576.88",
+    "vram_total_bytes": 17094934528,
+    "vram_free_before_bytes": 15432941568
+  },
+  "live_resources": {
+    "logical_cpu": 20,
+    "cpu_load_pct": 20.1,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 41984327680,
+    "disk_free_bytes": 129045508096,
+    "gpu_used_mib": 1171,
+    "gpu_utilization_pct": 1
+  },
+  "risks": [
+    "CatBoost GPU reductions are not bitwise deterministic",
+    "the synthetic probe does not establish full-scale peak RAM, VRAM, disk, or wall time",
+    "fresh telemetry remains mandatory immediately before each fit and prediction stage"
+  ]
+}

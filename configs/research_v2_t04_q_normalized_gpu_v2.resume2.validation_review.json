@@ -1,0 +1,28 @@
+{
+  "schema": "research_v2_t04_gpu_resume2_validation_review_v1",
+  "status": "PASS_WITH_RISKS",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.resume2.freeze.json",
+  "freeze_sha256": "c8e07e875a3179793f70b3c8ed1901110bec6e804c7822864c2542c4c887d117",
+  "evidence": {
+    "payload_hash_valid": true,
+    "pre_meta_inventory_sha256": "acca69492de431ed7590badcf479381c7c33f32982da291d1db0084968a96970",
+    "focused_bug_status": "FIX_PROVEN",
+    "unit_command": ".venv\\Scripts\\python.exe -m pytest tests\\test_research_q_normalized.py -q",
+    "unit_result": "19 passed in 12.03s",
+    "cuda_probe": "Torch 2.11.0+cu128; CUDA true; NVIDIA GeForce RTX 5080"
+  },
+  "permissions": {
+    "run_permission": false,
+    "fit_permission": false,
+    "meta_prediction_permission": false,
+    "u512_permission": false,
+    "commit_push_permission": false
+  },
+  "missing_evidence": [
+    "separate resume2 authorization",
+    "completed Meta predictions and metrics",
+    "separate exact-U512 freeze and authorization",
+    "exact-U512 result and table update"
+  ],
+  "verdict_note": "The amendment is internally valid but does not authorize execution or establish a model-quality result."
+}

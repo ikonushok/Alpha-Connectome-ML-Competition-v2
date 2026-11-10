@@ -1,0 +1,23 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "e9a5b242e24cafe904d20799a17972d14c52cf444451fc3fef6f4770933d00e5",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "whole-sequence 4-fold ordered Meta2048 and A00 SHA reuse",
+    "exact U512 binding with zero Base/Meta overlap",
+    "float32 z120 labels/weights and training-only normalization",
+    "training-only CatBoost borders per fold and full/NOE variant",
+    "border reuse restricted to two targets of one training part",
+    "A10C-NOE exact zero columns 118:120",
+    "fixed CatBoost 1.2.10 CPU/300-tree/seed17 recipe",
+    "authoritative v1 mirror journal-link validation"
+  ],
+  "risks": [
+    "first real Pool RSS remains unmeasured",
+    "U512 is reused development comparison",
+    "later external admissions are checked cooperatively and never evicted"
+  ],
+  "data_opened": false,
+  "fit_or_scoring_run": false
+}

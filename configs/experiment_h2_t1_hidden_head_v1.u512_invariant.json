@@ -1,0 +1,38 @@
+{
+  "schema": "h2_exact_u512_common_control_invariant_v1",
+  "status": "frozen_project_invariant_execution_closed",
+  "recorded_utc": "2026-11-09T05:52:00Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "user_instruction": "U512 ВСЕГДА остаётся общей контрольной выборкой !!!! это запрещено менять",
+  "invariant": {
+    "membership": "exact ordered U512",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "sequence_count": 512,
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "role": "The permanent common comparison/control membership for the project and H2.",
+    "replace_membership": false,
+    "redefine_membership": false,
+    "alternative_common_control_membership": false,
+    "allowed_interpretation": "H2 may be evaluated on exact U512 only after a separate authorization and remains development/reused. Any future additional confirmation set is supplementary and can never replace, rename, rebase or alter exact U512 as the common project control membership."
+  },
+  "universal_manifest": {
+    "path": "configs/universal_compare_u512.json",
+    "sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "bytes": 12037
+  },
+  "recipe_binding": {
+    "path": "configs/experiment_h2_t1_hidden_head_v1.freeze.json",
+    "sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+    "payload_sha256": "de1fff32867894b9ba37e77a77c65370fc62f9a6efc784ad0591197cbbcbb5f6",
+    "modified": false
+  },
+  "permissions": {
+    "model_fit": false,
+    "U512_read_or_score": false,
+    "alternative_evaluation_membership": false,
+    "results_table_edit": false,
+    "git_publish": false
+  },
+  "payload_sha256": "411158b00d4e54889d95dca1d71af73e0f17b0ae96a20dac594ab70034023154"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "research_v2_t01_refit_validation_review_v2",
+  "verdict": "HOLD",
+  "achieved_level": "L1 control calibration",
+  "validated": [
+    "CUDA tree unit tests",
+    "full A16 CUDA synthetic execution",
+    "exact U512 A16-GPU-R1 control metric and prediction SHA"
+  ],
+  "not_run": [
+    "T01-R fit",
+    "Selection122",
+    "Evaluation146",
+    "T01-R exact U512 scoring"
+  ]
+}

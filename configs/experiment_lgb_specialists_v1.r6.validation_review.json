@@ -1,0 +1,28 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "5d9b91034107f93450c4559e82db283d8effabb64fffeb99b7336d68c7b271a5",
+  "evidence": {
+    "scope": "r6 authorization readiness for A11L OOF/final/native",
+    "achieved_level": "focused regression evidence; no downstream score or quality claim",
+    "commands": [
+      "real OOF run: KeyError weight_decay before checkpoint",
+      "targeted mapping test: 1 passed",
+      "combined relevant suite: 18 passed",
+      "py_compile: passed",
+      "git diff --check: passed",
+      "freeze r6: exit 0"
+    ],
+    "observed": [
+      "optimizer mapping now contains exactly learning_rate/betas/epsilon/weight_decay/amsgrad/foreach/fused",
+      "numeric weight decay remains 0.0001 and bias remains no-decay in make_optimizer",
+      "base and Meta completed artifacts remain immutable"
+    ],
+    "missing_checks": [
+      "real OOF red-to-green",
+      "final/native runtime evidence",
+      "U512 scoring/publication"
+    ],
+    "residual_risk": "tests validate configuration shape but not completed residual training or predictions"
+  }
+}

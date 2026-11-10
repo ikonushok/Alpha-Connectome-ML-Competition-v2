@@ -1,0 +1,17 @@
+{
+  "schema": "research_v2_e10_s17_base6144_fit_authorization_v1",
+  "execution_freeze_sha256": "506b2fa525f8f0497c1ce65da95aa2683b58be016bbcd6ad24d275bc4e5407f4",
+  "user_command": "го, запускай Fit E10_s17/Base6144 по freeze 506b2fa5 на 10 эпох, без скоринга",
+  "recorded_utc": "2026-11-08T08:29:38.455174+00:00",
+  "permissions": {
+    "fit": true,
+    "fit_scaler": true,
+    "fit_source_read": true,
+    "evaluation146": false,
+    "u512": false,
+    "submission": false
+  },
+  "launch_telemetry": {
+    "existing_gpu_processes_reported": 17
+  }
+}

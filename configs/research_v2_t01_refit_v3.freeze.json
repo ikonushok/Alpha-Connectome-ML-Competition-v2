@@ -1,0 +1,1044 @@
+{
+  "schema": "research_v2_t01_refit_v3_sharded_v1",
+  "status": "FROZEN_AWAITING_RUN_PERMISSION",
+  "created_utc": "2026-11-09T03:55:12.266660+00:00",
+  "name": "T01-R r3, T168-S8",
+  "parent_freeze": "configs/research_v2_t01_refit_v2.freeze.json",
+  "parent_freeze_sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "fit_membership_sha256": "4b559313398673c72537f946b6601fb700d3b914bcfd5ba70608caacde66a220",
+  "shard_bounds": [
+    [
+      0,
+      1060
+    ],
+    [
+      1060,
+      2121
+    ],
+    [
+      2121,
+      3181
+    ],
+    [
+      3181,
+      4242
+    ],
+    [
+      4242,
+      5303
+    ],
+    [
+      5303,
+      6363
+    ],
+    [
+      6363,
+      7424
+    ],
+    [
+      7424,
+      8485
+    ]
+  ],
+  "shards": [
+    {
+      "id": 0,
+      "sequence_count": 1060,
+      "scored_rows": 21095060,
+      "ordered_membership_sha256": "080d0f70bba9e7e712483061ad313575b3cbd1a47bfea86e8e5802858dea5603"
+    },
+    {
+      "id": 1,
+      "sequence_count": 1061,
+      "scored_rows": 21114961,
+      "ordered_membership_sha256": "189e1c3a9a7fef59eadd6091c2cfa548cfcec07223a08eb1851ceca31d853f4e"
+    },
+    {
+      "id": 2,
+      "sequence_count": 1060,
+      "scored_rows": 21095060,
+      "ordered_membership_sha256": "66fe5399392b009aed61f30a7ac456bd47e9fd5841fcdb85eff49547fe17b921"
+    },
+    {
+      "id": 3,
+      "sequence_count": 1061,
+      "scored_rows": 21114961,
+      "ordered_membership_sha256": "eb1dcbf946288212273983c0b1663bf7a0dbfabbb329498cd0a00613e5899bcb"
+    },
+    {
+      "id": 4,
+      "sequence_count": 1061,
+      "scored_rows": 21114961,
+      "ordered_membership_sha256": "04bd54496da9c1610ca848915571aafa294dbe694c2cc5c50a9a14f7ecef8fa7"
+    },
+    {
+      "id": 5,
+      "sequence_count": 1060,
+      "scored_rows": 21095060,
+      "ordered_membership_sha256": "fd557d87c0e4a272282e80c897aa790fa9a73a8b9577d776914c86eb2f4b9fbb"
+    },
+    {
+      "id": 6,
+      "sequence_count": 1061,
+      "scored_rows": 21114961,
+      "ordered_membership_sha256": "931a3dd2062535c714380b9b8de2e8515cd835fc6829d0ff096cf97467719192"
+    },
+    {
+      "id": 7,
+      "sequence_count": 1061,
+      "scored_rows": 21114961,
+      "ordered_membership_sha256": "85160f724f827bbafc721dfa096ef4513ee4ccacf5f096444e0fa4e88b233aaa"
+    }
+  ],
+  "partition": "Half-open contiguous intervals floor(i*8485/8), applied to the exact cache order. Never split a sequence.",
+  "fit_params": {
+    "objective": "regression",
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "max_depth": 8,
+    "min_data_in_leaf": 100,
+    "max_bin": 63,
+    "bagging_fraction": 1.0,
+    "bagging_freq": 0,
+    "feature_fraction": 1.0,
+    "device_type": "gpu",
+    "num_threads": 4,
+    "seed": 17,
+    "data_random_seed": 17,
+    "feature_fraction_seed": 17,
+    "bagging_seed": 17,
+    "verbosity": 1,
+    "gpu_platform_id": 0,
+    "gpu_device_id": 0,
+    "gpu_use_dp": true
+  },
+  "trees_per_shard_target": 300,
+  "weighting": "abs(sealed clipped float32 target), normalize within shard/target by float64 arithmetic mean, then cast to float32",
+  "fit_cache": "Consume sealed Fit8485 cache read-only; all T168 selector/scaler and causal transforms inherited from r2.",
+  "fit_cache_x_sha256": "30ace6380a7902248b9c81756f769aa7241114903e27fe839576f1a8b90cf514",
+  "fit_cache_y_sha256": "a66a26af65de8231feb27662176785ab3ce06d3e2c86b0ff12abbc84983a707e",
+  "inference": "Existing Torch CUDA LightGBM evaluator; 2048-row batches; add 8 shard predictions in order, float64 equal mean then float32, clip as the parent MG14 DAG leaf.",
+  "downstream": "Original r2 Fit8192 scaler, neural stages, Selection122 grid/tie-break and Evaluation146 gate, with the sharded T168 leaf. Retain caches until explicitly authorized cleanup.",
+  "u512_gate": "Only after Evaluation146: positive mean and nonnegative t0/t1 versus A16, then separate U512 authorization; frozen Selection122 alphas only.",
+  "comparison_binding": {
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control": "A16-GPU-R1",
+    "control_exact_mean": 0.4299493412493086,
+    "control_prediction_sha256": "8272e1d74a9087091da78066b0169361a18b246803882e4d28d4318cd22148d7",
+    "control_metric_artifact_sha256": "6d816cf39defc9a7001dfb2387c786702b22715765c87c07a7cae29b94d105ec",
+    "same_scorer_mask_dtype_clip": true,
+    "status": "frozen_exact_gpu_control",
+    "superseded_cpu_control_reference": {
+      "name": "A16-ENS",
+      "mean": 0.429949358224216,
+      "reason": "CUDA GRU replay is deterministic but not numerically identical to the old CPU C++ kernel"
+    },
+    "control_exact_t0": 0.4219284464613096,
+    "control_exact_t1": 0.4379702360373076,
+    "calibration_result": "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/complete.json",
+    "calibration_result_sha256": "8d6d62dc7ce97f56a40fea4f03d0cacf4b6d89ad895bee6b5609410f26b1fde5",
+    "calibration_freeze_sha256": "3dbc6ddd41c0d65da532c4bbd76d6beeb30b199bdbc13a212b6fedca1a74d1b7",
+    "calibration_authorization_sha256": "74b7dca6fd5f46afeefdf1f99c7e1fc5c9aa454190b00e82154282bc25faa6c1",
+    "prediction_path": "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/predictions.npy",
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "development_reused": true,
+    "metric": "GlobalWeightedPearson, exact order, need_prediction, float32 clip [-2,2], per-target abs(clipped target) weights",
+    "table_control_scope": "A16-GPU-R1 calibrated CUDA replay; table publication requires explicit reviewed binding to the canonical control"
+  },
+  "development_control_sha256": {
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt": "4484ec0855cb56ca57b71439b5cd19d1c2dd4804333823dd53a543be81067fec",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E1.pt": "7db57b2f0e8722cd4fff93b730e00fe27311d051cb45e9fe32472179c2f6d83b",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E2.pt": "2237b709a9d572b9648e4b92156fff356a061767f790fc73e8a696eda5e698a4",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E3.pt": "90bca92c1634227d031173db359eb36e48fece51ddf8c8694e3ac6d2f85cd327",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E4.pt": "a986d7ead6eea369c8c2f61eb61b7da2ab3e4237eb665e5560486bba56c55f69",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz": "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee",
+    "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/complete.json": "94d914518cd1aa2d087ba4bb2b8e4670de418421207db3663a67d1372e1c51fe",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t0.cbm": "090445bc90a79a7777a1142011dc13bfd01a2814ae587439c1993d75e98c7eaa",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t1.cbm": "c6f5edf6483e8ffd6f92ed3b7837c71b90e1e862ae840dce283bb51a636ba93f",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/complete.json": "657911bcfde734dec77331aa1eb05896e83b8c9ec4fc99c62ac7a936497d772e",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t0.txt": "33b299bdd70db4b5eac6ef616a2178433b69513bff0b9f8a35bccae9f519784d",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t1.txt": "dddf020f366d4ac0b686f827d917d80ee7571e1ff8a7f8755ecf1feb450d6c38",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/LIN.npz": "58d947f838b501669f1aaf8de5a956d86d2c01a1a507ec54169043ad605b164d",
+    "artifacts/runs/residual_ensemble_a14r11_20261104/meta_selection/leaders.json": "8c9e214131a18fe8a617c9d79b0753ae92b2ffb52a9b3531703221ac2e8f169d",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/complete.json": "86befc4987e74f7af53ccc862b97b98e825108ed85764301ee71686d77869677",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/binding.json": "7548f477f20d3484103af8c2c4d6ccac8031894cdf76dbe15eaadb63b03b4913",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/scaler_X1.npz": "652b529e4afdc68706d7e76c05c2089c6f8577e42efdb7c87fb5c187c099e9b6",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/complete.json": "c0ab1a7e2c1541d3d4d706d9f0a83bb9d0cd9f1ba34e34b7eb228cf84ddf47a2",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/attempts/attempt_01/epoch_03.pt": "0b267e50d47160b7cbba5d4ad6b8b1d1427e7e919bed41fff28a718031ddfac3",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/complete.json": "e398fd9f629aaeecfe180b76a3442084d15d5ea521095cd0da964c2f07a9268a",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t0.txt": "8e57c2f215eae60ffe645abb2d17a2480cd25d4193b8480a87515e3b2c52df76",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t1.txt": "11ebc7a7496fa4fc583562e13255001674f5b83a2f7c56e3e9a70c9610a866e9",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/complete.json": "c11e2ebcc8a0d58e928dd6fa701074f6c6eabac621ced6e18ed3af653587e19c",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t0.txt": "19e488306bc3508b1517d54c8735fe2cd2a6373847581fea8a813999219796ad",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t1.txt": "9986c84bf9765df010d273426dad1916a6b22049aaa0cab1173128a9d83ece25",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/complete.json": "f30e6273f0e76d1455121b875283e6bb21532862a3d2a76fba8ff905309190f0",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t0.txt": "b05e2b07d5f65f7c89b5d3b415ea05d3bd04c87200bc57a82ae37749d3af9152",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t1.txt": "01a918fd6d1ca3048a09c1611aa950b1349ebab6a031dacb8cdbe4670ae9d284",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/complete.json": "f7df329ad638bf9ad9feb16c7867691eba12165d27d59c73737b0f7dca60eb97",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t0.txt": "dc62104a5fb70d8710b6f8f2b13fbb1b1e760af87492af6f6b08a78146c69eaa",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t1.txt": "c65761cd4b279ce6b424d37332ce150e991f2698dbaa516c00faa474d895e427",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/final/full/LIN.npz": "cb002b333f1d8a2c8476ee66f585a7bb52825ddc09a87913e410e0da7bd6ad02",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/final/full/pair_complete.json": "b49e71a77c7b0333b97fabd492058028baf05b1d814e36552e572d9efcfbb7d8",
+    "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/meta/selection.json": "5a09490c96553beb100d8ee9541bcbf549731db43f895b45533ffbdd1472d1bb"
+  },
+  "device_policy": {
+    "training": "CUDA only; no CPU fit or fallback",
+    "research_inference": "CUDA only; no CPU model inference or fallback",
+    "cpu_allowed": "feature construction, I/O, orchestration, scoring, tests and evidence",
+    "device_index": 0,
+    "device_name": "NVIDIA GeForce RTX 5080",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "neural_dtype": "float32",
+    "tree_input_dtype": {
+      "lightgbm": "float64",
+      "catboost": "float32"
+    },
+    "tree_accumulator_dtype": "float64",
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cpu_fallback": false
+  },
+  "t168_gpu_runtime": {
+    "path": ".venv/t01-lightgbm-gpu-4.7.0/runtime/lightgbm/bin/lib_lightgbm.dll",
+    "sha256": "baed948a265e947e7628c689fa7f4544d5676a6a12d7d909fbabd1c73bdb1cf7",
+    "version": "4.7.0",
+    "source_commit": "8f7036f03627054d5a54a6f965b13f4b9ff2cb63",
+    "backend": "OpenCL",
+    "platform_id": 0,
+    "device_id": 0,
+    "probe_sha256": "71a22fc8766cd0a91d2048301ee892a9fcc9e86aada80530ddb8565e0aab9cc3"
+  },
+  "policy": "configs/research_v2_stage_admission_v1.json",
+  "workers": {
+    "t168_prepare": "T01_R_t168_prepare",
+    "t168_fit": "T01_R_t168_fit",
+    "sealing": "T01_R_sealing",
+    "neural_cache": "T01_R_neural_cache",
+    "scalers": "T01_R_scalers",
+    "neural_fit": "T01_R_neural_fit",
+    "prediction": "T01_R_prediction",
+    "learned_blend": "T01_R_learned_blend",
+    "diagnostics": "T01_R_diagnostics"
+  },
+  "stages": [
+    {
+      "id": "t168_s00_t0",
+      "request": "t168_fit",
+      "shard": 0,
+      "target": 0
+    },
+    {
+      "id": "t168_s00_t1",
+      "request": "t168_fit",
+      "shard": 0,
+      "target": 1
+    },
+    {
+      "id": "t168_s01_t0",
+      "request": "t168_fit",
+      "shard": 1,
+      "target": 0
+    },
+    {
+      "id": "t168_s01_t1",
+      "request": "t168_fit",
+      "shard": 1,
+      "target": 1
+    },
+    {
+      "id": "t168_s02_t0",
+      "request": "t168_fit",
+      "shard": 2,
+      "target": 0
+    },
+    {
+      "id": "t168_s02_t1",
+      "request": "t168_fit",
+      "shard": 2,
+      "target": 1
+    },
+    {
+      "id": "t168_s03_t0",
+      "request": "t168_fit",
+      "shard": 3,
+      "target": 0
+    },
+    {
+      "id": "t168_s03_t1",
+      "request": "t168_fit",
+      "shard": 3,
+      "target": 1
+    },
+    {
+      "id": "t168_s04_t0",
+      "request": "t168_fit",
+      "shard": 4,
+      "target": 0
+    },
+    {
+      "id": "t168_s04_t1",
+      "request": "t168_fit",
+      "shard": 4,
+      "target": 1
+    },
+    {
+      "id": "t168_s05_t0",
+      "request": "t168_fit",
+      "shard": 5,
+      "target": 0
+    },
+    {
+      "id": "t168_s05_t1",
+      "request": "t168_fit",
+      "shard": 5,
+      "target": 1
+    },
+    {
+      "id": "t168_s06_t0",
+      "request": "t168_fit",
+      "shard": 6,
+      "target": 0
+    },
+    {
+      "id": "t168_s06_t1",
+      "request": "t168_fit",
+      "shard": 6,
+      "target": 1
+    },
+    {
+      "id": "t168_s07_t0",
+      "request": "t168_fit",
+      "shard": 7,
+      "target": 0
+    },
+    {
+      "id": "t168_s07_t1",
+      "request": "t168_fit",
+      "shard": 7,
+      "target": 1
+    },
+    {
+      "id": "neural_cache",
+      "request": "neural_cache"
+    },
+    {
+      "id": "scalers",
+      "request": "scalers"
+    },
+    {
+      "id": "gru_order1_s17_e01",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 1,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e02",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 2,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e03",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 3,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e04",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 4,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e05",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 5,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e06",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 6,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e07",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 7,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e08",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 8,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e09",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 9,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e10",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 10,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e01",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 1,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e02",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 2,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e03",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 3,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e04",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 4,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e05",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 5,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e06",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 6,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e07",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 7,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e08",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 8,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e09",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 9,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s19_e10",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 10,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e01",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 1,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e02",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 2,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e03",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 3,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e04",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 4,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e05",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 5,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e06",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 6,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e07",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 7,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e08",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 8,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e09",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 9,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s17_e10",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s17",
+      "seed": 17,
+      "epoch": 10,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e01",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 1,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e02",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 2,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e03",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 3,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e04",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 4,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e05",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 5,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e06",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 6,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e07",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 7,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e08",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 8,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e09",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 9,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "gru_order2_s19_e10",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order2_s19",
+      "seed": 19,
+      "epoch": 10,
+      "order_seed": 2026102402,
+      "chunk": 512,
+      "learning_rate": 0.0003,
+      "continuation": false
+    },
+    {
+      "id": "mingru_s17_e01",
+      "request": "neural_fit",
+      "family": "mingru",
+      "folder": "mingru",
+      "seed": 17,
+      "epoch": 1,
+      "order_seed": 0,
+      "chunk": 1024,
+      "learning_rate": 0.001,
+      "continuation": false
+    },
+    {
+      "id": "mingru_s17_e02",
+      "request": "neural_fit",
+      "family": "mingru",
+      "folder": "mingru",
+      "seed": 17,
+      "epoch": 2,
+      "order_seed": 0,
+      "chunk": 1024,
+      "learning_rate": 0.001,
+      "continuation": false
+    },
+    {
+      "id": "mingru_s17_e03",
+      "request": "neural_fit",
+      "family": "mingru",
+      "folder": "mingru",
+      "seed": 17,
+      "epoch": 3,
+      "order_seed": 0,
+      "chunk": 1024,
+      "learning_rate": 0.001,
+      "continuation": false
+    },
+    {
+      "id": "mingru_s17_e04",
+      "request": "neural_fit",
+      "family": "mingru",
+      "folder": "mingru",
+      "seed": 17,
+      "epoch": 4,
+      "order_seed": 0,
+      "chunk": 1024,
+      "learning_rate": 0.001,
+      "continuation": false
+    },
+    {
+      "id": "mingru_s17_e05",
+      "request": "neural_fit",
+      "family": "mingru",
+      "folder": "mingru",
+      "seed": 17,
+      "epoch": 5,
+      "order_seed": 0,
+      "chunk": 1024,
+      "learning_rate": 0.001,
+      "continuation": false
+    },
+    {
+      "id": "mingru_s17_e06",
+      "request": "neural_fit",
+      "family": "mingru",
+      "folder": "mingru",
+      "seed": 17,
+      "epoch": 6,
+      "order_seed": 0,
+      "chunk": 1024,
+      "learning_rate": 0.001,
+      "continuation": false
+    },
+    {
+      "id": "mingru_s17_e07",
+      "request": "neural_fit",
+      "family": "mingru",
+      "folder": "mingru",
+      "seed": 17,
+      "epoch": 7,
+      "order_seed": 0,
+      "chunk": 1024,
+      "learning_rate": 0.001,
+      "continuation": false
+    },
+    {
+      "id": "mingru_s17_e08",
+      "request": "neural_fit",
+      "family": "mingru",
+      "folder": "mingru",
+      "seed": 17,
+      "epoch": 8,
+      "order_seed": 0,
+      "chunk": 1024,
+      "learning_rate": 0.001,
+      "continuation": false
+    },
+    {
+      "id": "gru_order1_s17_e11",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 11,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0001,
+      "continuation": true
+    },
+    {
+      "id": "gru_order1_s17_e12",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s17",
+      "seed": 17,
+      "epoch": 12,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0001,
+      "continuation": true
+    },
+    {
+      "id": "gru_order1_s19_e11",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 11,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0001,
+      "continuation": true
+    },
+    {
+      "id": "gru_order1_s19_e12",
+      "request": "neural_fit",
+      "family": "gru",
+      "folder": "gru_order1_s19",
+      "seed": 19,
+      "epoch": 12,
+      "order_seed": 2026102401,
+      "chunk": 512,
+      "learning_rate": 0.0001,
+      "continuation": true
+    },
+    {
+      "id": "selection_predict",
+      "request": "prediction",
+      "role": "selection122"
+    },
+    {
+      "id": "selection_fit",
+      "request": "learned_blend",
+      "role": "selection122"
+    },
+    {
+      "id": "evaluation_predict",
+      "request": "prediction",
+      "role": "evaluation146"
+    },
+    {
+      "id": "evaluation_apply",
+      "request": "learned_blend",
+      "role": "evaluation146"
+    },
+    {
+      "id": "diagnostics",
+      "request": "diagnostics"
+    },
+    {
+      "id": "u512",
+      "request": "prediction",
+      "role": "u512"
+    }
+  ],
+  "t168_stage_request": {
+    "cpu_threads": 4,
+    "ram_bytes": 17179869184,
+    "vram_bytes": 8589934592,
+    "disk_bytes": 1073741824
+  },
+  "shared_registry": "artifacts/coordination/research_v2_queue_v3",
+  "opencl_resource_estimate": {
+    "largest_shard_scored_rows": 21114961,
+    "feature_buffer_bytes": 3547313448,
+    "estimated_gpu_bytes": 5182815100,
+    "basis": "168 bytes/row maximum feature pack; five 4-byte padded gradient/Hessian/index buffers; 128 MiB histograms; 1 GiB driver/workspace headroom. Estimate, not measured peak."
+  },
+  "permissions": {
+    "train": false,
+    "external_data": false,
+    "u512": false,
+    "publish": false
+  },
+  "sha256": {
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research_t01_legacy.py": "b0318db9682c272c31ed5644b3c270fc66eee8d969ea22319ac0da242db84976",
+    "src/alpha_connectome/research_t01_refit_runner.py": "ea0aacb336515531a049c9404e9a2b68fb792dd69426ba9c85d7e42095fb9037",
+    "src/alpha_connectome/research_gpu_trees.py": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7",
+    "src/alpha_connectome/research_t01_gpu.py": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6",
+    "src/alpha_connectome/research_gru.py": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+    "src/alpha_connectome/research_shared.py": "ae35d83c6872161a779b050b2d3283cbd874313ccfb0c72af6ce0d70582d6bf4",
+    "src/alpha_connectome/research_x1_specialists.py": "ff25f778cf49f9f5f005d7a94a3b1688bc310fa0589d7b8ee9678ec9da916fcd",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_scale_resources.py": "980a7dcf89546be4e28827f4e2adbb0ca06840e5162364275223e445339c20e3",
+    "src/alpha_connectome/research_residual.py": "608fc07d1dd758d1c622120a63a00770d3fc93b351cf027202225365eca35e51",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_parallel.py": "527a8ca7e68392b3e9a31a6122187103054344c12ac46e94304964bf7e6173b4",
+    "scripts/run_t01_refit.py": "9e575b85b7156826ca4cf61c58718b3b9d19e42e303d8dedf8fad21d197f0077",
+    "configs/research_v2_t01_refit_v2.freeze.json": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+    "configs/research_v2_t01_refit_v1.split.candidate.json": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+    "configs/universal_compare_u512.json": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "configs/research_v2_stage_admission_v1.json": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+    "artifacts/runs/research_v2/T01/refit_v2/t168/ready.json": "1e90292b0b8642a60245833e8caec41fd301cb32a898940f4b4f6ceb92ff0a93",
+    "artifacts/runs/research_v2/T01/refit_v2/t168/frozen_features.json": "55e56e852de6f819f6814e19f077a5ceed144045aaff331b46078ebecb01e148",
+    "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/predictions.npy": "8272e1d74a9087091da78066b0169361a18b246803882e4d28d4318cd22148d7",
+    "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/metrics.json": "6d816cf39defc9a7001dfb2387c786702b22715765c87c07a7cae29b94d105ec",
+    "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/complete.json": "8d6d62dc7ce97f56a40fea4f03d0cacf4b6d89ad895bee6b5609410f26b1fde5",
+    ".venv/t01-lightgbm-gpu-4.7.0/runtime/lightgbm/bin/lib_lightgbm.dll": "baed948a265e947e7628c689fa7f4544d5676a6a12d7d909fbabd1c73bdb1cf7",
+    "src/alpha_connectome/research_t01_sharded.py": "33a3ca39cc909d161e7636ec2ceccd40e9c22a3f019bdbe5c27db84fb4b7d3ad",
+    "artifacts/runs/research_v2/T01/refit_v2/stages/t168_prepare.complete.json": "c15f890b952fa631281bc9e9e2ad8ef3a906b25a09d625002e7052faae3ce296"
+  }
+}

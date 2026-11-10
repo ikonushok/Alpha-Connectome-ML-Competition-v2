@@ -1,0 +1,65 @@
+{
+  "title": "Valid CatBoost checkpoints rejected after reload",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-06",
+  "mode": "reproduce-only",
+  "original_report": "After four completed CatBoost GPU fits, T04 stopped before Meta with ValueError: T04 loaded model differs.",
+  "discovery_scope": [
+    "src/alpha_connectome/research_q_normalized.py::_load_models",
+    "four saved T04 CatBoost GPU checkpoints",
+    "tests/test_research_q_normalized.py"
+  ],
+  "candidates": [],
+  "expected": "A saved 300-tree model with the exact 112 FEATURE_NAMES loads successfully.",
+  "actual": "The loader rejected all valid models because CatBoost reported n_features_in_=0 after load_model().",
+  "environment": "Windows 11, Python 3.12.10, CatBoost 1.2.10, RTX 5080",
+  "reproduction": "A focused GPU test trains a two-tree CatBoost model with the canonical 112 feature names, saves it, and loads it through the production _load_models path.",
+  "failure_signal": "ValueError: T04 loaded model differs at research_q_normalized.py:1207.",
+  "root_cause": "CatBoostRegressor.n_features_in_ is zero after load_model() in CatBoost 1.2.10 even though feature_names_ preserves all 112 canonical names.",
+  "fix_summary": "Replaced the n_features_in_ count check with an exact ordered comparison of feature_names_ to FEATURE_NAMES; retained the exact tree-count and SHA checks.",
+  "why_causal": "The rejected condition was the only failing branch; the replacement validates the actual serialized feature contract and all four real checkpoints then load successfully.",
+  "reproduction_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_q_normalized.py",
+      "line": 266,
+      "summary": "Gate-1-approved saved-model reload regression test."
+    }
+  ],
+  "fix_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/src/alpha_connectome/research_q_normalized.py",
+      "line": 1205,
+      "summary": "Gate-2-approved canonical feature-name validation."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Focused regression",
+      "status": "passed",
+      "detail": "Same command changed from exit 1 to exit 0."
+    },
+    {
+      "name": "T04 suite",
+      "status": "passed",
+      "detail": "16 passed in 11.43s."
+    },
+    {
+      "name": "Real checkpoints",
+      "status": "passed",
+      "detail": "All four saved models load as 300 trees with 112 canonical feature names."
+    }
+  ],
+  "reproduce": [
+    ".venv\\Scripts\\python.exe -m pytest tests\\test_research_q_normalized.py -q -k saved_model_reload"
+  ],
+  "limitations": [
+    "The test covers CatBoost 1.2.10 CBM reload semantics and the T04 112-feature contract."
+  ],
+  "residual_risks": [
+    "The interrupted attempt requires a new SHA-bound continuation amendment before Meta; the fix alone does not authorize continuation."
+  ],
+  "notes": [
+    "No model weights, split, seed, target, metric, or prediction were changed.",
+    "No repeat fit is required."
+  ]
+}

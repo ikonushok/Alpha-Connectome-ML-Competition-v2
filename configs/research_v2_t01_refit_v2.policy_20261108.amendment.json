@@ -1,0 +1,50 @@
+{
+  "schema": "research_v2_t01_refit_policy_amendment_v1",
+  "created_utc": "2026-11-08T04:46:40.887463+00:00",
+  "kind": "immutable_docs_and_permission_scope_adoption_no_scientific_or_source_change",
+  "freeze": "configs/research_v2_t01_refit_v2.freeze.json",
+  "freeze_sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "canonical_plan": "docs/working_plans/post_a16_parallel_research_20261106.md",
+  "canonical_plan_sha256": "31b4a2c9c7bcd13ca4d6d17e1a52ef5cb79e8caf37bf7ba2648068b02e00ac6d",
+  "plan_previous_revision_sha256": "a26c8ef457d5debf0df0a8a578d49eb3498b4564e05b7127240d9d9ccf0be7bd",
+  "freeze_has_direct_plan_sha_binding": false,
+  "result_destination": "docs/model_results_v2.md",
+  "changes": [
+    "Adopt the accepted 2026-11-08 workplan and GPU-only, non-monopoly stage policy.",
+    "Record the current user instruction as authorization for the unchanged r2 scientific recipe through Selection122 and Evaluation146, subject to technical gates.",
+    "Keep U512 prediction/scoring outside this continuation until separate exact admission by the active transaction owner.",
+    "T07 is the only shared-doc publisher; T01 owns only its source/config/evidence."
+  ],
+  "unchanged": [
+    "freeze bytes and split order",
+    "architectures, seeds, epochs, optimizer, checkpoint rule",
+    "A16-GPU-R1 exact control and comparison binding",
+    "4 GiB disk guard previously authorized"
+  ],
+  "permissions_not_added": [
+    "Confirm",
+    "submission",
+    "Git publication",
+    "extra seeds/epochs/models/splits",
+    "CPU model fit or research inference",
+    "foreign process termination or foreign registry mutation"
+  ],
+  "review": "artifacts/runs/research_v2/T01/refit_v2_20261108.leakage_review.json",
+  "admission_effect": "NONE: this amendment is not a scientific or resource PASS",
+  "source_sha256": {
+    "configs/research_v2_t01_refit_v2.freeze.json": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+    "configs/research_v2_t01_refit_v1.split.candidate.json": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+    "docs/working_plans/post_a16_parallel_research_20261106.md": "31b4a2c9c7bcd13ca4d6d17e1a52ef5cb79e8caf37bf7ba2648068b02e00ac6d",
+    "AGENTS.md": "393ce87317e97943a98a6461b1c8b10bcc6ffbf49b358d9ffcf3ddbefc1c3c8d",
+    "docs/data_contract.md": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+    "docs/model_results_v2.md": "7a4b40c6f00389b0a4d54e146754af20409558e4276b9f21cb48cdda2b1f31ce",
+    "configs/universal_compare_u512.json": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "scripts/run_t01_refit.py": "b88472db65d11e6fdea4d79d396b98465e80c18c1d997d311f897ce753c1810e",
+    "src/alpha_connectome/research_t01_legacy.py": "8bb5cdf9ab1b200ecb8f89999a4f0c90cf6adab2fff0946eb1de5b7538f60b81",
+    "src/alpha_connectome/research_t01_refit_runner.py": "31fb77f95dfdeeed9249399a48d45076bca44b4e10365fd02081c5d213b0d611",
+    "src/alpha_connectome/research_gpu_trees.py": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7",
+    "src/alpha_connectome/research_t01_gpu.py": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6",
+    "tests/test_research_gpu_trees.py": "caf1456c287541de62825229a57d1f37a541513b878216498d215a78224b8278"
+  }
+}

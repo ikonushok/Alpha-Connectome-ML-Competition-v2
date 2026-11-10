@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-11-03T00:16:01.274659+00:00",
+  "execution_enabled": true,
+  "external_data_opened": false,
+  "files_sha256": {
+    "configs/experiment_finetune_resources_v1.json": "fc73208328051aa3ef0bdcaa49c36aabe3a3f56ff3afe32966995b75944955d3",
+    "configs/parallel_queue_v2.json": "8cdeded430a99566956bbeced99af490b57672a22d4f647d99c9cd0e8fed8fff",
+    "configs/parallel_workers_v1.json": "26c64e3619ed8de2f4c5ade8fb719dc45673f00ba48744411e7bdc7891591fad",
+    "scripts/supervise_finetune.py": "b13de438b0cd3ea65d3fb09784d76b06ba9d18af7a94490137cdfc5c92809f65",
+    "src/alpha_connectome/research_finetune.py": "7b80c00783335c368403a83d8c4961948e315e9b39a6ddf75c10dc355852c0b9",
+    "src/alpha_connectome/research_finetune_resources.py": "246695e07d6502afca9e6e14beb3732b8e963d8234fe6f0a512c56bb8c17d93b",
+    "src/alpha_connectome/research_parallel.py": "23f568d161afcba5feabdbc71a2a501291fbb1e64e874a0309d1eadcdcf0d8f0",
+    "src/alpha_connectome/research_queue_resources.py": "bd5645b348ec1058ff9471180fcc78f6aef4a7c00c3807735f109832fa491b22",
+    "tests/test_research_finetune_resources.py": "bdab74a6377e45a4c8c313b31d804309160ad8f476522904a0c5ee8ae0875e2b"
+  },
+  "fit_or_scoring_run": false,
+  "lock_order": [
+    "artifacts/coordination/parallel_workers_v1/admission.lock",
+    "artifacts/coordination/parallel_queue_v2/admission.lock",
+    "artifacts/coordination/finetune_a02/admission.lock"
+  ],
+  "payload_sha256": "e1ffbdd7309869169b5e1e4a4e67acba9a1bdd09f5aa5907149ae136211b0ce6",
+  "real_transfer_performed": false,
+  "schema": "finetune_a02_resources_freeze_v1",
+  "status": "validated",
+  "tests": {
+    "command": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition-v2\\.venv\\Scripts\\python.exe -m pytest tests/test_research_finetune_resources.py -q --basetemp .pytest_tmp_a02_resource_freeze",
+    "exit_code": 0,
+    "output": "....................                                                     [100%]\n20 passed in 4.85s",
+    "tests_passed": 20
+  }
+}

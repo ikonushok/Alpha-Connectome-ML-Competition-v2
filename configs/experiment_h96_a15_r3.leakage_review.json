@@ -1,0 +1,183 @@
+{
+  "schema": "h96_a15_r3_leakage_reproducibility_review_v1",
+  "created_utc": "2026-11-03T23:44:15.6902701Z",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "65b2cb8b539f930a9e3be7ed375a5f13539fcfc028f7089dde6d0af1563690bb",
+  "freeze_payload_sha256": "e3f30faa5c823b7d72e88637100c182504b4a7411f0edcb575cd168d642651c6",
+  "reviewer_independence": {
+    "independent_from_a15_r3_implementation_owner": true,
+    "scope": "leakage and reproducibility review only",
+    "production_code_changed_by_reviewer": false,
+    "tests_changed_by_reviewer": false,
+    "protocol_freeze_or_resource_policy_changed_by_reviewer": false,
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false,
+    "run_authorization_issued": false
+  },
+  "r3_delta_and_isolation": {
+    "status": "pass_static_and_synthetic",
+    "scientific_recipe_changed_from_r2": false,
+    "scientific_memberships_changed_from_r2": false,
+    "config_changes": "experiment identity, worker/resource paths and evidence directory only",
+    "implementation_delta": "optimizer pre-hook calls admission.check() and explicitly returns None",
+    "runner_delta": "a15r3 protocol selection and distinct r3 paths",
+    "test_delta": "optimizer pre-hook return regression and r3 isolation coverage",
+    "r2_evidence_directory": "artifacts/runs/h96_a15_20261104",
+    "r2_partial_weight_files": 0,
+    "r2_complete_markers": 0,
+    "r2_partial_files_present": [
+      "authorization.json",
+      "protocol.json",
+      "resource_policy.json",
+      "stage_preparation.json",
+      "epoch_selection/preprocessing.json",
+      "epoch_selection/preprocessing.npz"
+    ],
+    "r3_evidence_directory": "artifacts/runs/h96_a15_r3_20261104",
+    "r3_evidence_exists_at_review": false,
+    "r3_authorization_exists_at_review": false,
+    "r2_artifacts_reused_by_r3": false
+  },
+  "evidence": {
+    "freeze_integrity": {
+      "file_sha256_matches_reviewed_freeze": true,
+      "canonical_payload_sha256_valid": true,
+      "schema": "h96_a15_r3_scientific_freeze_v1",
+      "scientific_path_count": 28,
+      "all_frozen_source_hashes_match_current_files": true,
+      "implementation_sha256": "c9850f2bed58e8dd9d648d7ffed2c1f0aeca680f6b7e5dd17dab36b401d9c56b",
+      "runner_sha256": "a8b635c726c56df7739bc76b8f6b2e2868f31cb98fb649ba76a2d3092cdae893",
+      "tests_sha256": "21480faf5b194701c0b225de3cf74ca451b55737b6a33de37a7f2de32739be57",
+      "config_sha256": "dfe369a52cb4dd0c4b2e6a0fb7650393c851c2cf3ee098215edaa37685a2e1ad"
+    },
+    "memberships_folds_and_comparison": {
+      "base_sequences": 6144,
+      "meta_sequences": 2048,
+      "screen_sequences": 256,
+      "fold_sizes": [512, 512, 512, 512],
+      "epoch_fit_sequences": 4917,
+      "epoch_validation_sequences": 1227,
+      "epoch_fit_sha256": "58b502d0e909c114a0477856e5182b1dc01432b678c98fbe4384601d90cdaf6e",
+      "epoch_validation_sha256": "5a35d6970be174b095e269fabff6ef23514af514452a9edd6d25d90efb70a3b4",
+      "epoch_fit_validation_overlap": 0,
+      "training_ancestor_u512_overlap": 0,
+      "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "development_reused": true,
+      "independent_holdout_claim": false
+    },
+    "preprocessing_and_stage_separation": {
+      "epoch_selection_preprocessing_fit_only_on_epoch_fit": true,
+      "epoch_validation_targets_used_for_preprocessing": false,
+      "fresh_refit_uses_full_base_preprocessing": true,
+      "selection_weights_or_optimizer_reused_in_refit": false,
+      "base_models_see_meta": false,
+      "meta_or_u512_participates_in_epoch_selection": false,
+      "status": "pass_static_contract"
+    },
+    "selection_and_resume_provenance": {
+      "candidate_epochs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "validation_metrics_bind_checkpoint_record_parity_membership_and_moments": true,
+      "pooled_score_reproduced_from_whole_sequence_moments": true,
+      "selection_recomputed_deterministically_on_resume": true,
+      "changed_selection_file_rejected": true,
+      "selected_epoch_range_checked_before_refit": true,
+      "refit_epoch_records_fit_and_complete_bind_selection_sha256": true,
+      "status": "pass_frozen_r2_contract_unchanged_in_r3"
+    },
+    "optimizer_admission_hook": {
+      "pre_hook_calls_admission_check": true,
+      "pre_hook_return_value": null,
+      "telemetry_dict_is_not_returned_to_torch_optimizer": true,
+      "selection_optimizer_uses_hook": true,
+      "fresh_refit_optimizer_uses_hook": true,
+      "regression_test_present": true,
+      "status": "pass_static_and_synthetic"
+    },
+    "causal_state_metric_and_routing_contracts": {
+      "seq_ix_is_feature": false,
+      "canonical_feature_count": 112,
+      "complete_sequence_rows": 20000,
+      "warmup_rows": "0..98 update state and are not scored",
+      "state_reset_at_sequence_boundary": true,
+      "scale_route": "frozen Base-only gate over causal raw112 prefix rows0..98; predicted route outside Base",
+      "specialist_transition": "all four specialists warm on rows0..98; only selected specialist advances afterwards",
+      "metric": "float32 clip[-2,2], abs(clipped target), pooled Global WP per target; no sequence-WP averaging",
+      "native_only_production_recurrence": true,
+      "status": "pass_static_contract"
+    },
+    "permissions_and_resources": {
+      "config_data_access_permission": false,
+      "config_run_permission": false,
+      "config_u512_permission": false,
+      "config_screen_permission": false,
+      "config_confirm_permission": false,
+      "config_independent_confirm_permission": false,
+      "config_submission_permission": false,
+      "active_resource_policy_sha256": "6bcd18f8f0985a1e29ba2bbddf57d4f9b8eed889459c7c1601d15650bb3d6cd2",
+      "active_resource_policy_canonical_sha256": "1da133908f79a21565ba6058bfaffd6c519b5ffb515bf3005e599b28e98698d9",
+      "active_policy_structurally_valid": true,
+      "active_policy_worker_id": "h96_a15_r3",
+      "active_policy_embedded_run_permission": false,
+      "pending_policy_execution_enabled": false,
+      "pending_policy_embedded_run_permission": false,
+      "review_grants_run_permission": false
+    },
+    "synthetic_checks": {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r3-leakage tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "39 passed in 7.91s",
+      "real_data_opened": false,
+      "real_fit_or_scoring_run": false
+    }
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol a15r3",
+      "exit_code": 0,
+      "result": "membership/fold/U512/native bindings inspected; training-U512 overlap=0; data_opened=false; r3 evidence absent"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py status --protocol a15r3",
+      "exit_code": 0,
+      "result": "freeze present and exact SHA; authorization/evidence absent; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <verify r3 freeze, source hashes, protocol isolation and r2 artifact inventory>",
+      "exit_code": 0,
+      "result": "all 28 frozen sources match; r3 paths are distinct; r2 contains no .pt weights and no complete.json"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <construct WorkerPool from r3 active policy>",
+      "exit_code": 0,
+      "result": "policy structurally valid; sole worker h96_a15_r3; embedded run permission false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r3-leakage tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "39 passed in 7.91s"
+    }
+  ],
+  "risks": [
+    "No raw data, r3 preprocessing, A15 training, trained-checkpoint parity, Meta generation or U512 scoring was run; this review establishes only frozen pre-run and synthetic integrity.",
+    "The fixed optimizer pre-hook return contract is covered synthetically, but the real CUDA optimizer-step path has not yet been rerun.",
+    "A single EpochVal split and 14 inspected epochs create selection multiplicity; paired one-SE reduces but does not eliminate selection bias.",
+    "The selected epoch is assumed to transfer from an 80% EpochFit training size to a fresh 100% Base refit; this remains an explicit heuristic.",
+    "The active resource policy is mutable and outside the scientific freeze; its embedded run permission was false at review time.",
+    "The failed r2 attempt wrote preprocessing artifacts, but no model weights or completed epochs; r3 isolation prevents their reuse."
+  ],
+  "missing_evidence": [
+    "independent validation review bound to the same r3 freeze",
+    "separate explicit r3 run authorization after both reviews permit it",
+    "real r3 EpochFit preprocessing, 14-epoch candidate ledgers and full-Base refits",
+    "native parity for every ranked and final trained checkpoint",
+    "actual pooled Meta and exact-U512 metrics",
+    "actual interrupted-run recovery and runtime resource-accounting evidence"
+  ],
+  "next_step": {
+    "status": "recommendation_not_authorized_by_this_review",
+    "action": "complete the independent validation review bound to r3; only after a separate explicit run command may the parent create r3 authorization and start preparation/base stages",
+    "goal": "preserve review, authorization and execution separation after the r2 fail-closed attempt"
+  },
+  "authorization_effect": "PASS_WITH_RISKS does not itself authorize data access, fit, scoring or any run stage."
+}

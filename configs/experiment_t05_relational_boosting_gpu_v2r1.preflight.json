@@ -1,0 +1,70 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_preflight_v2",
+  "status": "PASS_WITH_RISKS",
+  "recorded_local": "2026-11-06T17:38:28+11:00",
+  "external_data_read": false,
+  "fit_started": false,
+  "recipe": {
+    "experiment_id": "T05-relational-multihorizon-catboost-gpu-v2r1",
+    "config": "configs/experiment_t05_relational_boosting_gpu_v2.toml",
+    "config_sha256": "0b38e9f018bc708db7d1631210276924464bf328220090dbb38f4f4dfe0909d6",
+    "training_device": "GPU:0",
+    "research_inference_device": "GPU:0",
+    "cpu_fallback": false,
+    "catboost_version": "1.2.10",
+    "fixed_iterations": 300,
+    "seed": 17
+  },
+  "split": {
+    "candidate_sha256": "7b26ac9d0af04cce97cec82d94137c3396814474b053dec981fbcb11297560b4",
+    "source_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+    "aggregate_membership_sha256": "6b1de4988c52fd8e4c83047836b68607f8695b3b3558f47070bd50669897fdaa",
+    "fit_count": 512,
+    "fit_membership_sha256": "c40f6c59441d320aa63e7b28112be53beb8f5aa89b842d051a7a517c3d672efb",
+    "tune_count": 128,
+    "tune_membership_sha256": "b8cace419380aa6747c167ca71c4c5f443edac38a14e292f9a6a7d911c4b9e45",
+    "compare_count": 256,
+    "compare_membership_sha256": "14651c82f903bc7a157881b9d894be55a2b93f140b982476a9dc5f48efa9ab50",
+    "u512_overlap_fit_tune_compare": 0
+  },
+  "u512": {
+    "config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control_metrics_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "control_predictions_sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b"
+  },
+  "synthetic_validation": {
+    "tests": "24 passed in 0.92s",
+    "gpu_probe": "PASS",
+    "max_feature_count": 640,
+    "tree_count": 300,
+    "prediction_rows": 257,
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "driver": "576.88",
+    "vram_total_bytes": 17094934528,
+    "vram_free_before_bytes": 15437135872
+  },
+  "live_resources": {
+    "logical_cpu": 20,
+    "cpu_load_pct": 30.0,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 21667213312,
+    "commit_available_bytes": 23424942080,
+    "disk_free_bytes": 129005518848,
+    "gpu_used_mib": 663,
+    "gpu_free_mib": 15135,
+    "gpu_utilization_pct": 1
+  },
+  "superseded_gpu_attempt": {
+    "output_root": "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2_20261106",
+    "status": "audit_only_invalidated_binding",
+    "completed_layouts": ["RAW"],
+    "eligible_for_compare_or_u512": false,
+    "reason": "code and config changed after freeze; RAW-DIFF produced no model manifest"
+  },
+  "risks": [
+    "CatBoost GPU reductions are not bitwise deterministic",
+    "available RAM is above the frozen stage floor but full-scale peak remains unproven",
+    "fresh telemetry is mandatory immediately before each fit and prediction stage"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "h2_t1_hidden_head_implementation_freeze_v1",
+  "status": "implementation_frozen_execution_closed",
+  "revision": 3,
+  "created_utc": "2026-11-09T06:01:35.8980874Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "recipe_payload_sha256": "de1fff32867894b9ba37e77a77c65370fc62f9a6efc784ad0591197cbbcbb5f6",
+  "route_acceptance_sha256": "9b15ff3dd4b699e6bddebc7cf47b4f5c7358bdc17ad8d5acadefd4515fa650f2",
+  "route_acceptance_payload_sha256": "70c2910f36104e133288368b46a61518d77755f47a64c9e74e1d897bbb73ca2f",
+  "u512_invariant_sha256": "88503d9f685ce00ef058b06a849568beee296d881c715b1ba1f6d14c19c9c895",
+  "u512_invariant_payload_sha256": "411158b00d4e54889d95dca1d71af73e0f17b0ae96a20dac594ab70034023154",
+  "source_amendment_sha256": "7ac257847a002c974ea1a6a9444f7e2cb0445662a5e59393149f2bb8c0ec86e6",
+  "supersedes": {
+    "path": "configs/experiment_h2_t1_hidden_head_v1.implementation.r2.freeze.json",
+    "sha256": "d0f21f07fffe439352b694f936f4aade46933ab908bbb1fd84bbb3c187577a06",
+    "reason": "R3 admits one exact test-only source hash through a narrow frozen amendment. No runtime, cache, membership, scorer, model or scientific parameter changed."
+  },
+  "source_drift_policy": {
+    "allowlist_count": 1,
+    "allowlist_path": "tests/test_research_joint_hidden_meta_head.py",
+    "classification": "test-only; not imported by the H2 runner or fit graph",
+    "all_other_recipe_bindings_must_match": true,
+    "runtime_or_scientific_overrides": 0,
+    "U512_membership_changed": false
+  },
+  "fit_contract": {
+    "target": 1,
+    "fit_count": 1,
+    "ridge_lambda": 0.001,
+    "predictors": 195,
+    "device": "cuda:0",
+    "t0": "bitwise frozen FAST passthrough; no t0 fit or artifact",
+    "input": "Exact Meta2048 H1/r4 target-axis-1 sufficient moments",
+    "evaluation": "closed; exact ordered U512 remains permanent common membership"
+  },
+  "gate_order": [
+    "recipe plus exact one-file test-only source amendment",
+    "route, U512 invariant and R3 implementation",
+    "fresh preflight plus exact leakage and validation reviews",
+    "fit-only authorization",
+    "live CUDA/cache audit",
+    "exactly one t1 solve and stop before evaluation"
+  ],
+  "authorization_contract": {
+    "schema": "h2_t1_hidden_head_fit_authorization_v1",
+    "stage": "fit_t1_only",
+    "attempt": 1,
+    "preflight_max_age_seconds": 3600,
+    "required_review_status": "PASS_WITH_RISKS_FOR_EXACT_FIT",
+    "inherit_prior_authorization": false
+  },
+  "validation_before_r3_seal": {
+    "drift_inventory": "Exactly one of 247 recipe bindings changed; test-only file.",
+    "changed_test": "1 passed for test_u512_gate_keeps_045_and_paired_fast_conditions_independent",
+    "H2_suite_before_amendment": "9 passed",
+    "missing_after_seal": "Repeat H2 suite and inspect, then create R3-bound preflight/reviews/authorization."
+  },
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "external_data_read": false,
+    "Meta_feature_generation": false,
+    "Meta_score": false,
+    "research_inference": false,
+    "U512_read_or_score": false,
+    "Screen": false,
+    "Confirm": false,
+    "submission": false,
+    "results_table_edit": false,
+    "git_publish": false
+  },
+  "files": {
+    "configs/experiment_h2_t1_hidden_head_v1.freeze.json": {
+      "sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+      "bytes": 84171
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.route_acceptance.json": {
+      "sha256": "9b15ff3dd4b699e6bddebc7cf47b4f5c7358bdc17ad8d5acadefd4515fa650f2",
+      "bytes": 2407
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.u512_invariant.json": {
+      "sha256": "88503d9f685ce00ef058b06a849568beee296d881c715b1ba1f6d14c19c9c895",
+      "bytes": 1852
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.source_amendment.json": {
+      "sha256": "7ac257847a002c974ea1a6a9444f7e2cb0445662a5e59393149f2bb8c0ec86e6",
+      "bytes": 2039
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.implementation.r2.freeze.json": {
+      "sha256": "d0f21f07fffe439352b694f936f4aade46933ab908bbb1fd84bbb3c187577a06",
+      "bytes": 6171
+    },
+    "src/alpha_connectome/research_h2_t1_hidden_head.py": {
+      "sha256": "cf465fc5ae8764d31366cb80da77d9d2d46345eab5e4547b006622531d4e3230",
+      "bytes": 28060
+    },
+    "scripts/run_h2_t1_hidden_head.py": {
+      "sha256": "2277b016409905db81db38e2e5a61ff073bccbbea393397abf411edc8d4da95f",
+      "bytes": 1754
+    },
+    "tests/test_research_h2_t1_hidden_head.py": {
+      "sha256": "97cedc0238a984d99861f286d0a270bddd4436298c5ce82d18e04724fb67e0dc",
+      "bytes": 6372
+    },
+    "src/alpha_connectome/research_joint_hidden_meta_head.py": {
+      "sha256": "4f2e6821d7e07977e1a03b28490e497960e54a72fd162332e37ddd4ff460d425",
+      "bytes": 32313
+    },
+    "src/alpha_connectome/research.py": {
+      "sha256": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+      "bytes": 22187
+    },
+    "src/alpha_connectome/research_scale_io.py": {
+      "sha256": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
+      "bytes": 18620
+    },
+    "src/alpha_connectome/metric.py": {
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+      "bytes": 4443
+    }
+  },
+  "payload_sha256": "3c8027242a075d160762fbaf36777cdf6931bba8905a63e548938277a4d21b26"
+}

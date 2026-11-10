@@ -1,0 +1,40 @@
+{
+  "schema": "x1_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "evidence": {
+    "freeze_sha256": "d8647cabe85821a4270b2361b5e491e63aa7bee1a535181cc331e00a7e4b7cf8",
+    "focused_tests": "32 passed in 8.91s",
+    "regression": [
+      "test_base_native_parity_uses_cpu_reference_after_cuda_fit red-to-green",
+      "test_residual_config_translates_frozen_optimizer_schema red-to-green"
+    ],
+    "real_checkpoint_cpu_parity": {
+      "status": "passed",
+      "max_output_abs_error": 8.434057e-06,
+      "max_state_abs_error": 4.470348e-06,
+      "native_library_sha256": "0e87278a7f1a2937b075569e4edec0c6997c506c4775d5446e9716ad6d3f7de7"
+    },
+    "policy_registered": true,
+    "native_x1_abi_declared": true,
+    "scientific_quality_validated": false,
+    "data_opened": true,
+    "fit_run": true,
+    "fit_scope": "A09 Base G/E1-E4 exact epochs 1-3; A09 full/noE Meta predictions complete; no residual optimizer step ran",
+    "resume_a09_base_safe": true,
+    "resume_condition": "checkpoint SHA and unfinished attempt identity remain unchanged; resume performs parity/finalization without refit",
+    "base_stage_sha256": "d4fc56837ca6a423dae8c9d67ed027cc4670a2e133b05f1189457b842c26d49d",
+    "meta_stage_sha256": "a54ff0d6f14c92264776c3ac949ddef3b3ce8393be7c3a7aa956f3059af85a6e",
+    "residual_adapter": {
+      "status": "passed",
+      "scientific_recipe_changed": false,
+      "weight_decay": 0.0001,
+      "canonical_h96_match": true,
+      "source_sha256": "d0af19e638627399d2d11a9ac246c630300246966e8e0d318857a6ec942daead",
+      "test_sha256": "96de40ff9c061d02f03a9a583034038a253565d1f6415884f55b8907a41e55ae"
+    },
+    "resume_a09_oof_safe": true,
+    "resume_a09_oof_condition": "fold0 membership SHA remains de59e0405f11c589b47734e1d287f4458083b61704063a997362f9e122fefdb9; models remain empty; result/complete markers remain absent",
+    "broader_suite_green": false,
+    "broader_suite_risk": "3 errors and 3 failures remain in unrelated A00R/A02/A04/CIM tests"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "research_v2_e10_s17_base6144_execution_v1",
+  "status": "fit_implementation_verified_awaiting_user",
+  "scientific_freeze_sha256": "9a75f6cb9412a4ad30c6df980a27d0b2b11ede57e05d1afd6d56b957d9d48eeb",
+  "permissions": {
+    "fit": false,
+    "fit_scaler": false,
+    "fit_source_read": false,
+    "evaluation146": false,
+    "u512": false,
+    "submission": false
+  },
+  "entrypoint": "scripts/run_e10_s17_base6144.py",
+  "fit": {
+    "reader": "research_scale_compare.ExactReader restricted to ordered Base6144",
+    "data_admission": "After separate Fit authorization: source path/config hash, byte size, Parquet footer, schema, counts, and exact row-group mapping",
+    "cache": "One 16-sequence batch in memory; no unpacked dataset cache",
+    "raw_batch_bytes": 145920000,
+    "epoch_output": "Durable checkpoints for traceability. Select epoch-010.pt only. No automatic resume or restart",
+    "evidence_directory": "artifacts/runs/research_v2/T01/e10_s17_base6144",
+    "cpu_thread_environment": {
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "windows_dll_import": "Load LightGBM before PyArrow and Torch for preflight and Fit",
+    "authorization_schema": "research_v2_e10_s17_base6144_fit_authorization_v1",
+    "authorization_binding": "Separate user command recorded against the exact SHA256 of this file; Fit and Fit preprocessing only"
+  },
+  "evaluation146": {
+    "status": "comparison fixed by scientific freeze; separate scoring implementation and authorization required",
+    "candidate_inference": "LegacyGRU seed 17, fixed epoch 10, normalize_inputs with the persisted Fit-only scaler, full ordered sequence from zero state on frozen CUDA, float32 clipped [-2,2]",
+    "g_inference": "Frozen ResearchGRU G.pt with its original x0 scaler on the same CUDA backend",
+    "a16_inference": "Archived same-membership control and A16CudaPredictor with the exact artifacts from the pinned GPU calibration; GPU equivalence on Evaluation146 remains to be checked",
+    "u512": "No entrypoint; separate gate after a win over both controls on Evaluation146"
+  },
+  "preflight_snapshot": {
+    "backend": {
+      "device": "cuda:0",
+      "name": "NVIDIA GeForce RTX 5080",
+      "compute_capability": [
+        12,
+        0
+      ],
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "cudnn": 91900,
+      "numpy": "2.5.4",
+      "pyarrow": "18.1.0",
+      "python": "3.12.10",
+      "driver": "576.88",
+      "cublas_workspace_config": ":4096:8",
+      "deterministic_algorithms": true,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false,
+      "tf32": false,
+      "amp": false
+    },
+    "resources": {
+      "unix": 1794125583.3287725,
+      "cpu_logical": 20,
+      "cpu_percent": null,
+      "ram_total_bytes": 68043718656,
+      "ram_available_bytes": 56231444480,
+      "disk_total_bytes": 1023142785024,
+      "disk_free_bytes": 18910818304,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5080",
+        "vram_free_bytes": 15589179392,
+        "vram_total_bytes": 17094475776
+      },
+      "warnings": []
+    },
+    "gpu_processes": {
+      "reported_count": 17,
+      "use": "telemetry only"
+    }
+  },
+  "checks": {
+    "pytest": "9 passed: tests/test_research_e10_s17.py tests/test_research_t01_legacy.py",
+    "synthetic_parquet": "Whole-row order and mask, frozen sequence capability and aligned batch starts",
+    "synthetic_cuda": "20,000 rows, 40 chunks; float32 legacy scaling; forward parity, reset, detached state and warmup exclusion; no optimizer step",
+    "real_fit_or_scoring": "not run",
+    "real_source_parquet_opened": false
+  },
+  "sources_sha256": {
+    "scripts/run_e10_s17_base6144.py": "5ec0db64fdf6203af113c6da0141cd2e9726f4d62b1c5c08b553e61bb4171611",
+    "tests/test_research_e10_s17.py": "aec2936cb09f9d29afe6dd82c27d09370cd7a491cb228f474202dc3045b57d4c",
+    "tests/test_research_t01_legacy.py": "c5e6cc49f28d14c002f28674336bf93ae9df5d97a0aeb3d58662ebb43c1af328",
+    "tests/conftest.py": "2edb17e119d200b53220a4942d62312e17473f51267de8309703640b26c3c4ff",
+    "pyproject.toml": "85a6bca33c25c254041491f80cbb6c1f54b62faf673fa6df82ec75ef81b1e87e",
+    "src/alpha_connectome/research_e10_s17.py": "0c24e4b06b826e9a8952fc459020589b26f1ba3e3fd97d973bb259460febc28c",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_scale_compare.py": "d5d7b2ba565f20279117d69054af9c2a0e5eb4753935ca98563905327333e415",
+    "src/alpha_connectome/research_scale_io.py": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_gru.py": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+    "src/alpha_connectome/research_gpu_trees.py": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7",
+    "src/alpha_connectome/research_x1_specialists.py": "ff25f778cf49f9f5f005d7a94a3b1688bc310fa0589d7b8ee9678ec9da916fcd",
+    "src/alpha_connectome/research_shared.py": "ae35d83c6872161a779b050b2d3283cbd874313ccfb0c72af6ce0d70582d6bf4",
+    "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/freeze.snapshot.json": "3dbc6ddd41c0d65da532c4bbd76d6beeb30b199bdbc13a212b6fedca1a74d1b7"
+  },
+  "payload_sha256": "bb743392c0ad84f0e15bb0ac650863e67c0794189e2b72e970229abaecf1944d"
+}

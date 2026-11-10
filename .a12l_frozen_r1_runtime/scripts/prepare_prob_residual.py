@@ -1,0 +1,49 @@
+"""Inspect, freeze, authorize and execute A05P PROB one durable fit per process."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+for variable in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
+    os.environ[variable] = "4"
+
+import lightgbm  # noqa: F401,E402
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("inspect", "freeze", "authorize", "prepare",
+                                           "run-next-oof", "run-next-final", "run-benchmark",
+                                           "publish", "close", "status"))
+    args = parser.parse_args(argv)
+    from alpha_connectome import research_prob_residual as prob
+    actions = {"inspect": prob.inspect_protocol, "freeze": prob.freeze,
+               "authorize": prob.authorize, "prepare": prob.prepare,
+               "run-next-oof": prob.run_next_oof, "run-next-final": prob.run_next_final,
+               "run-benchmark": prob.run_benchmark, "publish": prob.publish,
+               "close": prob.close_evidence, "status": prob.status}
+    result = actions[args.action]()
+    if args.action == "inspect":
+        result = {"status": "inspected", "recipe_sha256": result["scientific_files_sha256"][
+                  "configs/experiment_prob_residual_v1.toml"],
+                  "membership_sha256": canonical(result["memberships"]),
+                  "folds_sha256": canonical(result["folds"]),
+                  "comparison_membership_sha256": result["comparison"]["membership_sha256"],
+                  "data_opened": result["data_opened"], "run_permission": result["run_permission"]}
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False, default=str))
+
+
+def canonical(value):
+    import hashlib
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+
+
+if __name__ == "__main__":
+    main()

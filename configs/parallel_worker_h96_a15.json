@@ -1,0 +1,85 @@
+{
+  "schema": "parallel_workers_v1",
+  "execution_enabled": true,
+  "enforce_time_budgets": false,
+  "block_foreign_python": false,
+  "time_budget_role": "planning and cumulative reporting only; no CPU/GPU/wall timeouts for scientific completion",
+  "validation_status": "passed_a15_r2_preflight_and_synthetic_gru_h96_37",
+  "validation_evidence": {
+    "created_utc": "2026-11-03T23:12:26.7691952Z",
+    "scope": "resource registration, actual host preflight and synthetic contracts only",
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r2-shared tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+    "tests_passed": 37,
+    "exit_code": 0,
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "driver": "576.88",
+    "gpu_total_mib": 16303,
+    "gpu_used_mib": 1628,
+    "gpu_free_mib": 14262,
+    "gpu_utilization_percent": 19,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 39748202496,
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 115139072000,
+    "torch": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "foreign_gpu_processes_observed": true,
+    "foreign_processes_are_telemetry_only": true,
+    "raw_data_opened": false,
+    "fit_run": false,
+    "scientific_model_quality_validated": false
+  },
+  "authorization": {
+    "worker": "h96_a15",
+    "scope": ["A15", "A15-NOE", "Base-only epoch selection 1..14", "fresh full-Base refit"],
+    "resource_registration_only": true,
+    "run_permission": false,
+    "screen_permission": false,
+    "confirm_permission": false,
+    "independent_confirm_permission": false,
+    "submission_permission": false
+  },
+  "registry_directory": "artifacts/coordination/h96_a15_parallel_worker",
+  "limits": {
+    "max_workers": 1,
+    "max_gpu_workers": 1,
+    "max_cpu_threads": 4,
+    "max_ram_bytes": 12884901888,
+    "max_vram_bytes": 6442450944,
+    "max_owned_disk_bytes": 42949672960,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368,
+    "health_poll_seconds": 5,
+    "lock_timeout_seconds": 10
+  },
+  "cumulative_budget": {
+    "expected_gpu_seconds": 93600,
+    "expected_cpu_seconds": 219600,
+    "expected_wall_seconds": 190800,
+    "max_gpu_seconds": 187200,
+    "max_cpu_seconds": 450000,
+    "max_wall_seconds": 381600,
+    "reserve_gpu_seconds": 46800,
+    "reserve_cpu_seconds": 109800,
+    "protected_completion_cpu_seconds": 21600
+  },
+  "workers": {
+    "h96_a15": {
+      "allowed_experiments": ["A15", "A15-NOE"],
+      "cpu_threads": 4,
+      "max_ram_bytes": 12884901888,
+      "max_vram_bytes": 6442450944,
+      "max_disk_bytes": 34359738368,
+      "output_directory": "artifacts/runs/h96_a15_20261104",
+      "stages": {
+        "preparation": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 3600, "expected_wall_seconds": 3600, "max_gpu_seconds": 0, "max_cpu_seconds": 10800, "max_wall_seconds": 7200, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 1800, "protected_completion_cpu_seconds": 3600},
+        "base": {"expected_gpu_seconds": 72000, "expected_cpu_seconds": 162000, "expected_wall_seconds": 144000, "max_gpu_seconds": 144000, "max_cpu_seconds": 331200, "max_wall_seconds": 288000, "reserve_gpu_seconds": 36000, "reserve_cpu_seconds": 81000, "protected_completion_cpu_seconds": 3600},
+        "meta": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 7200, "expected_wall_seconds": 7200, "max_gpu_seconds": 0, "max_cpu_seconds": 14400, "max_wall_seconds": 14400, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 3600, "protected_completion_cpu_seconds": 3600},
+        "oof": {"expected_gpu_seconds": 14400, "expected_cpu_seconds": 28800, "expected_wall_seconds": 21600, "max_gpu_seconds": 28800, "max_cpu_seconds": 57600, "max_wall_seconds": 43200, "reserve_gpu_seconds": 7200, "reserve_cpu_seconds": 14400, "protected_completion_cpu_seconds": 3600},
+        "final": {"expected_gpu_seconds": 3600, "expected_cpu_seconds": 7200, "expected_wall_seconds": 7200, "max_gpu_seconds": 7200, "max_cpu_seconds": 14400, "max_wall_seconds": 14400, "reserve_gpu_seconds": 1800, "reserve_cpu_seconds": 3600, "protected_completion_cpu_seconds": 3600},
+        "benchmark": {"expected_gpu_seconds": 3600, "expected_cpu_seconds": 10800, "expected_wall_seconds": 7200, "max_gpu_seconds": 7200, "max_cpu_seconds": 21600, "max_wall_seconds": 14400, "reserve_gpu_seconds": 1800, "reserve_cpu_seconds": 5400, "protected_completion_cpu_seconds": 3600}
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "research_v2_t04_q_normalized_leakage_review_v1",
+  "task_id": "T04",
+  "review_scope": "preparation-only review of census design, matched raw-y control, predicted/soft-q inference, draft split/comparison binding and fail-closed execution gate",
+  "verdict": "HOLD",
+  "preparation_assessment": "PASS_WITH_RISKS",
+  "execution_status": "CLOSED_NEGATIVE_T02_GATE",
+  "created_utc": "2026-11-06T04:36:25.4288278Z",
+  "freeze_candidate_path": "configs/research_v2_t04_q_normalized_v1.freeze.candidate.json",
+  "freeze_candidate_sha256": "67321ccd9df63626d1b80b6199246da8bd91da707d5ee2891dbde46a7750d45b",
+  "checks": {
+    "fit512_tune128_evaluation2048_are_exact_ordered_whole_sequences": true,
+    "fit_tune_evaluation_roles_are_disjoint": true,
+    "all_internal_memberships_have_zero_u512_overlap": true,
+    "u512_membership_sha256_is_exact": true,
+    "u512_scoring_is_owned_only_by_external_coordinator": true,
+    "seq_ix_is_not_a_feature_or_time": true,
+    "raw112_feature_order_is_canonical": true,
+    "raw_y_control_and_q_normalized_candidate_share_rows_features_weights_learner_and_hyperparameters": true,
+    "only_training_label_and_reconstruction_differ_in_primary_contrast": true,
+    "candidate_training_label_is_raw_y_divided_by_true_q": true,
+    "training_weights_are_exact_abs_clipped_y_without_renormalization": true,
+    "census_uses_fit_only_scored_rows_and_raw_y_divided_by_true_q": true,
+    "ordinal_recipe_requires_separate_post_census_freeze": true,
+    "tune_route_uses_whole_sequence_t03_oof_predicted_q": true,
+    "primary_evaluation_route_uses_sealed_t03_hard_predicted_q": true,
+    "soft_ablation_uses_the_same_causal_t03_posterior": true,
+    "oracle_q_is_diagnostic_only": true,
+    "official_global_weighted_pearson_contract_is_bound": true,
+    "t03_positive_seal_is_verified": true,
+    "t02_final_seal_is_verified_and_escalation_is_false": true,
+    "candidate_freeze_cannot_authorize_data_fit_meta_or_u512": true,
+    "preparation_cap_is_two_cpu_threads_four_gib_ram_and_zero_gpu": true,
+    "task_commands_did_not_open_external_dataset": true,
+    "task_owned_cache_cleanup_is_manifested": true
+  },
+  "dependencies": {
+    "T02": {
+      "status": "fail",
+      "best_predicted_variant": "predicted_shrink_025",
+      "best_predicted_delta_wp": -0.0013528881220058464,
+      "max_oracle_gap_wp": 0.00011848759765153982,
+      "oracle_gap_threshold_wp": 0.001,
+      "escalate_to_t04": false,
+      "result_sha256": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608"
+    },
+    "T03": {
+      "status": "pass",
+      "result_sha256": "f910ce1d49b992d9eb166e9da02e03d213ce4a034222c5ccb471378cfdcff9d9",
+      "gate_model_sha256": "dc6c221751f37a09535a87095cd2758437ae16073afdf6eb04e83753fa48ecd6",
+      "meta_routes_sha256": "8528413080c512cde1bb673bd99564ff8f6189b8c850c9b68c8a969fff363260"
+    }
+  },
+  "reviewed_evidence": {
+    "implementation_sha256": "c139344aed7fb9cfea24dab128bb5f55ca806dd36e5add707b250929de4c2109",
+    "cli_sha256": "361331a2ca03bc10c2b56cdc271d509f4c374baff60e6cb40734fe7c0042e376",
+    "tests_sha256": "6eb55cf78f3f70f0e54452520e7ea443f33cb5cadd67cb8507c185e94203b31a",
+    "config_sha256": "7d8c4550261b920b8903c442873203bb32281c2d647343fb1a2a9dca64ec581d",
+    "split_sha256": "84882f4b7be29b8259c13a86618b5f8b61c830723c79c0fbb1142652458449d1",
+    "preflight_sha256": "e5a5de7e4b3bd3cf3ded6d939dfe50e7247b46bb0d520c70f7b37eb5381eb432",
+    "freeze_payload_sha256": "f635294074c6343cc28104c026e42fee9c458b62135102002769a8d53c9e8117"
+  },
+  "risks_and_missing_evidence": [
+    "T02 is a sealed negative prerequisite, so the agreed DAG closes T04 execution. Reopening it would require an explicit new experiment or override, not this preparation task.",
+    "The lattice-index census has only synthetic evidence; exact support and ordinal viability remain unknown until separately authorized Fit-only data access.",
+    "T03 Meta2048 is reused development evidence, not an independent holdout.",
+    "No LightGBM fit, raw-y matched comparison, soft-q end-to-end inference, Meta prediction or U512 score was run.",
+    "The two-thread/four-GiB fit request is a draft projection; actual peak RAM and runtime are unproven.",
+    "The U512 control artifact/metric/SHA must be frozen by the separate coordinator if a future finalist is ever admitted."
+  ],
+  "review_does_not_grant_permission": true
+}

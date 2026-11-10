@@ -1,0 +1,53 @@
+{
+  "schema": "catboost_specialists_a12c_parallel_amendment_v5",
+  "status": "authorized",
+  "created_local": "2026-11-05T16:10:00+11:00",
+  "user_commands": [
+    "возобнови работу"
+  ],
+  "scope": "resource admission only for resuming A12C_base from its SHA-bound complete spool after CatBoost Pool.save reached the former 32 GiB Job cap; scientific recipe, data and seed are unchanged",
+  "allowed_stages": ["A12C_base", "A12C_meta", "A12C_oof", "A12C_final", "A12C_native", "A12C_u512"],
+  "exclusive_stages": ["A12C_base"],
+  "parallel_stages": ["A12C_meta", "A12C_oof", "A12C_final", "A12C_native", "A12C_u512"],
+  "scientific_freeze": {
+    "path": "configs/experiment_catboost_specialists_v1.r7.freeze.json",
+    "sha256": "95c83d9cb5dfb13117381d8c0e69830bedd0d7b74fbb190a05adbda395f80452"
+  },
+  "base_policy_sha256": "bd802f9e23af725ab514774053bc30666883560ad52696af29b40ff337fa7e01",
+  "exclusive_base_overrides": {
+    "worker_id": "cat_a11_a12",
+    "max_ram_bytes": 42949672960,
+    "max_disk_bytes": 73014444032
+  },
+  "exclusive_base_limits": {
+    "minimum_available_ram_bytes": 4294967296,
+    "minimum_free_disk_bytes": 30064771072
+  },
+  "derived_limits": {
+    "max_workers": 2,
+    "max_gpu_workers": 2,
+    "max_cpu_threads": 20,
+    "max_vram_bytes": 12884901888,
+    "minimum_free_vram_bytes": 2147483648
+  },
+  "worker_overrides": {
+    "worker_id": "cat_a11_a12",
+    "max_ram_bytes": 8589934592,
+    "max_vram_bytes": 4294967296,
+    "max_disk_bytes": 12884901888
+  },
+  "runtime_sources": {
+    "src/alpha_connectome/research_catboost_specialists.py": "f48384b0621d54cf35175ff4e9d33bdd32a0f67c76575d4fef554cf8c8c332de",
+    "src/alpha_connectome/research_parallel.py": "c918b5e648b0b2bb0e22b8789c99456a2f251ec42ebc1afb6ca248025c4500fe",
+    "scripts/prepare_catboost_specialists.py": "67ae811722c5bcb47802ee03efec3bbe42d1a943a17ba67138ccdced06ba1063",
+    "scripts/run_a12c_parallel_amended.py": "1fb30a4e39cad7d78b2bd25f5d15d0f268a22f21907f2b3fbb90a6fb9928f6c6"
+  },
+  "constraints": {
+    "do_not_stop_or_signal_existing_processes": true,
+    "preserve_base_policy_identity_for_live_peers": true,
+    "technical_amendment_is_not_new_fit_permission": true,
+    "scientific_protocol_unchanged": true,
+    "reuse_complete_spool_without_rematerialization": true,
+    "screen_confirm_submission_permission": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "38c3beb908afa18ab510994a813599404a88662f36cea3013da9ab348a8e2a3e",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r4 tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py",
+      "exit_code": 0,
+      "result": "12 passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c import lightgbm,catboost; from alpha_connectome.research_scale_compare import ExactReader",
+      "exit_code": 0,
+      "result": "import-order-ok"
+    }
+  ],
+  "technical_repair": "CLI imports LightGBM before CatBoost; r3 failed before data rows or fit",
+  "achieved_level": "L1 pre-fit with real Windows import-order evidence",
+  "risks": ["real CatBoost fit, RSS, final replay and U512 score pending"]
+}

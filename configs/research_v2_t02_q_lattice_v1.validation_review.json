@@ -1,0 +1,67 @@
+{
+  "schema": "research_v2_t02_q_lattice_validation_review_v1",
+  "task_id": "T02",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 synthetic implementation plus static exact-freeze evidence",
+  "scientific_result_level": "L0; no external-data T02 result has run",
+  "freeze_path": "configs/research_v2_t02_q_lattice_v1.freeze.json",
+  "freeze_sha256": "7ca57fd3df4d3bc0c472e1b8f51649bd19ca89ce6d732cc211c57f1bbda07d12",
+  "created_utc": "2026-11-06T02:30:50.4283541Z",
+  "validated_claims": {
+    "current_control_semantically_reconciled_to_a16": true,
+    "exact_meta2048_u512_memberships_and_zero_overlap_verified": true,
+    "both_saved_a16_prediction_arrays_match_frozen_sha_shape_dtype": true,
+    "hard_snap_and_three_value_shrink_family_are_deterministic_float32_outputs": true,
+    "alpha_tie_break_is_deterministic_and_ignores_oracle_metrics": true,
+    "pooled_metric_accumulation_matches_canonical_scorer": true,
+    "paired_interval_is_deterministic_whole_sequence_bootstrap": true,
+    "selection_authorization_fails_closed_and_cannot_open_u512": true,
+    "evaluation_authorization_requires_post_selection_freeze": true,
+    "static_inspection_does_not_resolve_or_open_external_data": true,
+    "resource_caps_reject_more_than_four_cpu_or_eight_gib_ram": true,
+    "output_and_scratch_paths_do_not_exist": true,
+    "run_permission_is_false": true
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -c live_resource_snapshot('synthetic_tests', selection_request)",
+      "exit_code": 0,
+      "result": "1 CPU, 2 GiB request admitted; CPU load 17.79%, available RAM 35.30 GiB, free disk 115.24 GiB, GPU not requested"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m py_compile src/alpha_connectome/research_t02_q_lattice.py scripts/prepare_t02_q_lattice.py tests/test_research_t02_q_lattice.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_t02_q_lattice.py -q -k 'not frozen_candidate_inspection'",
+      "exit_code": 0,
+      "result": "10 passed, 1 deselected"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_t02_q_lattice.py inspect --freeze configs/research_v2_t02_q_lattice_v1.freeze.json",
+      "exit_code": 0,
+      "result": "candidate_metadata_pass; Meta2048; U512; current A16 exact metric and SHA; no data read or scoring"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_t02_q_lattice.py tests/test_metric.py tests/test_research_scale.py -q",
+      "exit_code": 0,
+      "result": "23 passed in 0.59s"
+    }
+  ],
+  "evidence_sha256": {
+    "configs/research_v2_t02_q_lattice_v1.freeze.json": "7ca57fd3df4d3bc0c472e1b8f51649bd19ca89ce6d732cc211c57f1bbda07d12",
+    "configs/research_v2_t02_q_lattice_v1.toml": "644039cc3cef8b87a829431860118208537373483b64e5a41a375f579d1fa8e5",
+    "src/alpha_connectome/research_t02_q_lattice.py": "3f0b6d06660ceeee12240fe746dd122f31cd580eaacb29b700649651264476fa",
+    "scripts/prepare_t02_q_lattice.py": "670bb2314dfc4bb84c8babf9ad15fe1261984fa9b36e54afde97a814bc302f68",
+    "tests/test_research_t02_q_lattice.py": "d68d24cf86dabd7e2cd688d1449493706b75d38111457620253c317687dae33f"
+  },
+  "missing_checks": [
+    "No Meta2048 transformed-prediction scoring, selected alpha or T02 route/clipping result exists.",
+    "No post-selection evaluation freeze exists.",
+    "No U512 T02 scoring, paired delta, oracle ceiling or escalation decision exists.",
+    "Screen, Confirm, platform, submission, commit and push were intentionally not run.",
+    "A fresh live preflight is still mandatory immediately before every authorized scoring and sealing stage."
+  ],
+  "review_does_not_grant_permission": true
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "h2_t1_hidden_head_u512_validation_review_v1",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "stage": "exact_u512_development_evaluation",
+  "protocol_sha256": "37d26070269dc3fec940a06d8dd3f81e73f1210222bf576c2950088cf490788f",
+  "implementation_sha256": "d1dca87d5244c3673ef584993e5e0e1c517f9264b364d90b8afc6b8fc88d6b0c",
+  "preflight_sha256": "76fcafa06815cd9492e07b9ed4727847b9c961ca3e7a39ee8b020cc44db30fa0",
+  "membership": "exact ordered U512",
+  "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "run_allowed": true,
+  "U512_read_or_score": true,
+  "verdict": "PASS_WITH_RISKS_FOR_ONE_EXACT_DEVELOPMENT_SCORE",
+  "evidence": [
+    "H2 fit model SHA and execution chain verified",
+    "U512 protocol and implementation payloads and source bindings verified",
+    "14 targeted H2 fit/evaluation tests passed",
+    "CLI inspect passed with runtime permissions closed",
+    "fresh GPU/RAM/disk preflight status PASS"
+  ],
+  "claim_limit": "This review authorizes one frozen evaluation stage only. It does not predict score, gate outcome, generalization, release readiness or platform parity.",
+  "post_run_required": [
+    "verify ledger hash chain",
+    "verify candidate/control metrics and row counts",
+    "verify E10, FAST and t0 bitwise identities",
+    "report DEVELOPMENT_PASS or STOP without retune",
+    "keep docs/model_results.md unchanged"
+  ],
+  "payload_sha256": "8889670efc3be079a6eabd804327ec622489dd4a49d2b389f36ce980b064dbed"
+}

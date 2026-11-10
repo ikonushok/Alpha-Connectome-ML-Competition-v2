@@ -1,0 +1,36 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_authorization_v2",
+  "status": "authorized",
+  "authorized_local": "2026-11-06T18:25:00+11:00",
+  "experiment_id": "T05-relational-multihorizon-catboost-gpu-v2r2",
+  "freeze_sha256": "175fbc5e5017e5b44583cfd4c62515dbd98bab4f07cae7167fed6728ed9a9f11",
+  "user_command": "да",
+  "authorization_context": "Explicit approval of receipt-only resume support, refreeze and continuation.",
+  "permissions": {
+    "data_read": true,
+    "fit": true,
+    "compare_prediction": true,
+    "u512_scoring": true,
+    "docs_model_results_v2_update_after_exact_u512": true,
+    "screen_scoring": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "resources": {
+    "cpu_threads": 2,
+    "ram_bytes_cap": 42949672960,
+    "gpu_index": 0,
+    "gpu_required_for_fit_and_research_prediction": true,
+    "gpu_min_free_vram_bytes": 11811160064
+  },
+  "output_root": "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2r2_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T05/t05_relational_catboost_gpu_v2r2_20261106",
+  "execution": {
+    "clean_r4_refit": true,
+    "prior_models_reused": false,
+    "receipt_only_retry": true,
+    "one_layout_per_process": true,
+    "u512_finalists": 1,
+    "post_u512_retune": false
+  }
+}

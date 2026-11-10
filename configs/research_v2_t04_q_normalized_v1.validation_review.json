@@ -1,0 +1,86 @@
+{
+  "schema": "research_v2_t04_q_normalized_validation_review_v1",
+  "task_id": "T04",
+  "verdict": "PASS_WITH_RISKS",
+  "execution_status": "CLOSED_NEGATIVE_T02_GATE",
+  "achieved_level": "L1 synthetic preparation evidence",
+  "scientific_result_level": "L0; no T04 data read, fit, prediction or score",
+  "created_utc": "2026-11-06T04:36:25.4288278Z",
+  "freeze_candidate_path": "configs/research_v2_t04_q_normalized_v1.freeze.candidate.json",
+  "freeze_candidate_sha256": "67321ccd9df63626d1b80b6199246da8bd91da707d5ee2891dbde46a7750d45b",
+  "validated_claims": {
+    "raw_y_divided_by_true_q_round_trip_reconstructs_the_clipped_metric_target": true,
+    "official_training_weights_are_abs_clipped_y_without_renormalization": true,
+    "hard_predicted_q_controls_reconstruction": true,
+    "soft_q_is_a_posterior_average_of_four_clipped_predicted_q_reconstructions": true,
+    "streaming_lattice_census_reports_integer_support_and_defers_ordinal_freeze": true,
+    "custom_tune_metric_scores_reconstructed_predictions_in_raw_metric_space": true,
+    "split_counts_disjointness_class_distribution_and_zero_u512_overlap_are_statically_verified": true,
+    "resource_projection_includes_four_prediction_variants": true,
+    "draft_resources_are_capped_at_two_cpu_threads_four_gib_ram_and_zero_gpu": true,
+    "candidate_freeze_is_deterministic_and_non_authorizing": true,
+    "t03_dependency_is_sealed_pass": true,
+    "t02_dependency_is_sealed_fail_and_closes_execution": true,
+    "external_data_read_run_permission_and_u512_scoring_are_false": true,
+    "task_owned_generated_cache_was_removed_by_exact_manifest": true
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -m py_compile src/alpha_connectome/research_q_normalized.py scripts/prepare_q_normalized.py tests/test_research_q_normalized.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "OMP/BLAS thread cap 2; .venv/Scripts/python.exe -m pytest tests/test_research_q_normalized.py -q",
+      "exit_code": 0,
+      "result": "11 passed in 0.36s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_q_normalized.py inspect",
+      "exit_code": 0,
+      "result": "candidate_closed_negative_dependency; T02.gate_negative; T03 pass; external_data_read=false; run_permission=false"
+    },
+    {
+      "command": "deterministic split/freeze builder equality plus JSON/TOML parse",
+      "exit_code": 0,
+      "result": "pass; freeze payload f635294074c6343cc28104c026e42fee9c458b62135102002769a8d53c9e8117"
+    },
+    {
+      "command": "kernel32/shutil/nvidia-smi telemetry with PowerShell disk and direct nvidia-smi fallback",
+      "exit_code": 0,
+      "result": "telemetry captured before patch/validation and after cleanup; GPU observed but not requested or leased"
+    },
+    {
+      "command": "exact-path non-recursive cleanup of T04 pyc files after zero-consumer checks",
+      "exit_code": 0,
+      "result": "all seven generated cache instances across two validation passes removed; no T04 cache remains"
+    }
+  ],
+  "resource_and_cleanup_evidence": {
+    "preflight_path": "configs/research_v2_t04_q_normalized_v1.preflight.json",
+    "preflight_sha256": "e5a5de7e4b3bd3cf3ded6d939dfe50e7247b46bb0d520c70f7b37eb5381eb432",
+    "cim_status": "unavailable; kernel32 and direct alternatives succeeded",
+    "gpu_lease_acquired": false,
+    "t04_scratch_created": false,
+    "durable_evidence_deleted": false,
+    "shared_cache_deleted": false
+  },
+  "evidence_sha256": {
+    "configs/research_v2_t04_q_normalized_v1.toml": "7d8c4550261b920b8903c442873203bb32281c2d647343fb1a2a9dca64ec581d",
+    "configs/research_v2_t04_q_normalized_v1.split.candidate.json": "84882f4b7be29b8259c13a86618b5f8b61c830723c79c0fbb1142652458449d1",
+    "configs/research_v2_t04_q_normalized_v1.preflight.json": "e5a5de7e4b3bd3cf3ded6d939dfe50e7247b46bb0d520c70f7b37eb5381eb432",
+    "configs/research_v2_t04_q_normalized_v1.freeze.candidate.json": "67321ccd9df63626d1b80b6199246da8bd91da707d5ee2891dbde46a7750d45b",
+    "src/alpha_connectome/research_q_normalized.py": "c139344aed7fb9cfea24dab128bb5f55ca806dd36e5add707b250929de4c2109",
+    "scripts/prepare_q_normalized.py": "361331a2ca03bc10c2b56cdc271d509f4c374baff60e6cb40734fe7c0042e376",
+    "tests/test_research_q_normalized.py": "6eb55cf78f3f70f0e54452520e7ea443f33cb5cadd67cb8507c185e94203b31a"
+  },
+  "missing_checks": [
+    "No external dataset or actual lattice-index census was read.",
+    "No LightGBM fit, scaler/preprocessing fit, Meta2048 prediction or matched Global WP result exists.",
+    "No actual peak-RAM or runtime measurement exists for the future two-thread/four-GiB tree pilot.",
+    "No T04 U512/Screen/Confirm/platform/submission action was authorized or run.",
+    "No ordinal head or shared GRU recipe is frozen; each requires its own positive gate and authorization."
+  ],
+  "residual_risk": "Preparation is internally consistent, but scientific viability is unknown and the agreed T02 prerequisite currently rejects execution.",
+  "review_does_not_grant_permission": true
+}

@@ -1,0 +1,8 @@
+{
+  "status": "FIX_PROVEN",
+  "reason": "The isolated F03 runner import reproduced WinError 1114 before the fix, passed after the DLL bootstrap fix, and the broader related suite passed.",
+  "same_command": true,
+  "full_suite": "14 passed in 8.18s",
+  "before": {"command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_f03_runtime_benchmark.py::test_runner_bootstraps_torch_before_pyarrow_dlls -q", "exit_code": 1, "timed_out": false, "duration_ms": 3983, "stderr": "OSError: [WinError 1114] Error loading torch\\lib\\c10.dll or one of its dependencies; 1 failed in 2.63s"},
+  "after": {"command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_f03_runtime_benchmark.py::test_runner_bootstraps_torch_before_pyarrow_dlls -q", "exit_code": 0, "timed_out": false, "duration_ms": 9242, "stdout": "1 passed in 7.52s"}
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "shared_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L0",
+  "scope": "static config/code/freeze consistency only",
+  "claims_supported": [
+    "exact recipe and numerical budget are specified",
+    "U512 comparison binding and exact saved control are present",
+    "30 focused shared/policy tests passed after three runtime regressions were fixed",
+    "current A01/A06/A07 durable checkpoint memberships and file hashes were verified",
+    "no train.parquet access occurred during inspection"
+  ],
+  "missing_evidence": [
+    "A07 resumed lease telemetry and remaining fits",
+    "final A06/A07 fit, exact U512 metric, cost and publication evidence"
+  ]
+}

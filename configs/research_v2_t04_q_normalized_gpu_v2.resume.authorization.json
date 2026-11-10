@@ -1,0 +1,43 @@
+{
+  "schema": "research_v2_t04_gpu_resume_authorization_v1",
+  "status": "authorized",
+  "created_local": "2026-11-06 Asia/Sakhalin",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.resume.freeze.json",
+  "freeze_sha256": "a75dd9f304a6e226568f33b488c97ae99b5a1eb21912683a99dde3ac1b237163",
+  "user_command": "\u0434\u0430",
+  "run_permission": true,
+  "data_access_permission": true,
+  "fit_permission": false,
+  "meta_prediction_permission": true,
+  "u512_permission": false,
+  "screen_permission": false,
+  "confirm_permission": false,
+  "submission_permission": false,
+  "commit_push_permission": false,
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "base_meta_membership_sha256": "d7873335b8cfd8237b9fc6605d9624705ba5bd070f20cd05673644c945123335",
+  "external_data_opened_during_freeze": false,
+  "resources": {
+    "cpu_threads": 2,
+    "ram_bytes_cap": 21474836480,
+    "gpu_requested": true,
+    "gpu_index": 0,
+    "gpu_min_free_vram_bytes": 11811160064
+  },
+  "output_root": "artifacts/runs/research_v2/T04/q_normalized_catboost_gpu_v2_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T04/q_normalized_catboost_gpu_v2_20261106"
+}

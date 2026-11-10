@@ -1,0 +1,42 @@
+{
+  "schema": "a14_scale_blend_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "346ca12ac55af85994206eadc177b2d1980615588e084c82127e418ed69c7226",
+  "scope": "Independent static leakage and reproducibility review of R7; no external data, Meta target read, scoring or U512 prediction access.",
+  "evidence": {
+    "source_bindings_verified": "41/41 SHA and byte size matches",
+    "scientific_recipe_unchanged_from_r6": true,
+    "meta_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+    "nested_whole_sequence_folds": "4 x 512; 2048 unique; exact Meta2048 set",
+    "route_manifest": "predicted prefix-only; exact Meta2048 order; 2048 bound route files",
+    "route_counts_by_fold": [
+      [63, 61, 173, 215],
+      [63, 63, 168, 218],
+      [63, 63, 169, 217],
+      [64, 59, 168, 221]
+    ],
+    "u512_overlap": {
+      "base6144": 0,
+      "meta2048": 0,
+      "screen256": 0
+    },
+    "scorer": "canonical pooled Global WP; need_prediction; float32; clip[-2,2]; abs(clipped target)",
+    "run_permission": false,
+    "external_train_parquet_read": false,
+    "meta_target_read": false,
+    "meta_scoring": false,
+    "u512_closed": true,
+    "new_fit_closed": true,
+    "synthetic_static_tests": "9 passed"
+  },
+  "limitations": [
+    "A current R7 resource preflight and a separate exact post-freeze authorization are still required before any Meta-stage source open.",
+    "Exact float32 control replay and the conditional acceptance gate have not been executed.",
+    "Meta evidence remains exploratory because residual learner training sets overlap across source OOF folds.",
+    "This review validates static contracts and provenance only; it does not establish a scientific result or independent-holdout claim."
+  ],
+  "data_scoring_executed": false,
+  "reviewer": "independent leakage_prefreeze agent",
+  "created_utc": "2026-11-05T02:22:34Z"
+}

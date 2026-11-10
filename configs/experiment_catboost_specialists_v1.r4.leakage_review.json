@@ -1,0 +1,12 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v4",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "7a1408100464f31cd1c61f50328ccf41bf70bda4b82391afa31c4033282c8d2e",
+  "evidence": {
+    "training_u512_overlap": 0,
+    "membership_unchanged": true,
+    "recipe_unchanged": true,
+    "concurrent_override_is_operational_only": true,
+    "risk": "A11C and A12L share one physical GPU; fail closed on RAM, VRAM or disk floor violation"
+  }
+}

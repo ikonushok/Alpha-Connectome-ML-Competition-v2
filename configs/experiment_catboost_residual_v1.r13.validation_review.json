@@ -1,0 +1,16 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "86cf0e872c142e462c29737e12361498c1ef1bfaef2720155a2a1916e7ccad09",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py run-final", "exit_code": 1, "result": "first final target failed CatBoost bad allocation under 28 GiB cap; no final checkpoint"},
+    {"command": "Get-CimInstance Win32_OperatingSystem", "exit_code": 0, "result": "47.82 GiB free of 63.37 GiB total before revision"},
+    {"command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r13 tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py", "exit_code": 0, "result": "15 passed"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze-resources", "exit_code": 0, "result": "36 GiB resource policy r12 validated and frozen"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py migrate-resources", "exit_code": 0, "result": "closed registry migrated to new policy at journal sequence 1299"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze", "exit_code": 0, "result": "scientific continuation r13 frozen"}
+  ],
+  "achieved_level": "complete four-fold OOF; 36 GiB final continuation ready; final and U512 pending",
+  "risks": ["actual final memory requirement not yet known"]
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "alpha-connectome.f01-preflight.v1",
+  "status": "PASS",
+  "created_utc": "2026-11-09T11:20:06.424513+00:00",
+  "recipe": {
+    "path": "configs/experiment_f01_a16_transfer_v1.recipe.freeze.json",
+    "sha256": "c0e95c552b29e3b1eeba0d994d96d04e259ea7df295f973fb8b7b26de4272215",
+    "payload_sha256": "b890046406022c34b28182e8919693278f67ef71b282b60f271735d1694dcb60"
+  },
+  "inspection": {
+    "status": "PASS",
+    "base_sequences": 9920,
+    "meta_sequences": 2048,
+    "u512_sequences": 512,
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "verified_file_bindings": 94,
+    "execution_permissions": "closed"
+  },
+  "health": {
+    "gpu_available": true,
+    "gpu_uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "gpu_total_bytes": 17094934528,
+    "gpu_free_bytes": 14686355456,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 57825243136,
+    "disk_free_bytes": 41629888512,
+    "foreign_processes": [],
+    "telemetry_warnings": [
+      {
+        "pid": 1856,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11532,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11696,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 12576,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 16896,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 17844,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 9992,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 19392,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 21344,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 8972,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 7736,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 21944,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 22748,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10808,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10908,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 15592,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10112,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 29100,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 25136,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11940,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      }
+    ],
+    "driver_model": "WDDM",
+    "process_inventory_backend": "Windows Tool Help API",
+    "probe_ancestor_pids": [
+      9012,
+      28560
+    ]
+  },
+  "historical_lower_bound": {
+    "ledger_path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/ledger.jsonl",
+    "ledger_sha256": "eb78f5bf32146a663d2d960f95101dc9edbc8ffdf0fcd08322c242dbd68040cc",
+    "observed_peak_ram_bytes": 10835070976,
+    "observed_run_disk_bytes": 1320632360,
+    "observed_gpu_total_bytes": 17094934528
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "pyarrow": "18.1.0",
+    "torch": "2.11.0+cu128",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0"
+  },
+  "fit_admissible": true,
+  "hold_reasons": [],
+  "note": "Foreign processes are telemetry only; no process was stopped.",
+  "payload_sha256": "ce438d85934ecf080826596f386c4d3103f9e42d5194127d0d6689856b08bac7"
+}

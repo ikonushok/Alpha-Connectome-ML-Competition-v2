@@ -1,0 +1,43 @@
+{
+  "schema": "research_v2_t02_publication_leakage_review_v1",
+  "task_id": "T02",
+  "review_scope": "verify-only transition from removed docs/research_report_v2.md to canonical docs/model_results_v2.md",
+  "verdict": "PASS_WITH_RISKS",
+  "execution_status": "PUBLICATION_BOUND_NO_NEW_EXPERIMENT",
+  "created_utc": "2026-11-06T03:07:43.8830891Z",
+  "checks": {
+    "original_base_freeze_is_unchanged": true,
+    "original_evaluation_freeze_is_unchanged": true,
+    "sealed_evaluation_result_and_completion_are_unchanged": true,
+    "existing_t04_dependency_verifier_reused_for_immutable_t02_evidence": true,
+    "all_five_variant_metrics_and_moments_are_sha_verified": true,
+    "exact_u512_membership_and_a16_control_are_revalidated": true,
+    "model_results_v2_contains_exactly_one_results_table": true,
+    "model_results_v2_contains_exactly_one_control_t02_and_t04_row": true,
+    "t02_row_is_derived_from_sealed_result_not_hand_entered_constants": true,
+    "t04_closure_is_derived_from_false_escalation_gate": true,
+    "future_unrelated_document_rows_do_not_invalidate_t02_semantic_binding": true,
+    "external_dataset_is_never_resolved_or_opened": true,
+    "no_fit_meta_u512_screen_confirm_or_submission_action_is_permitted": true,
+    "publication_revision_changes_no_recipe_membership_prediction_or_metric": true
+  },
+  "evidence_sha256": {
+    "publication_freeze": "641f26c36020502d0b1964875426c3eb0582844dae56c91d84180841520cd05e",
+    "original_base_freeze": "7ca57fd3df4d3bc0c472e1b8f51649bd19ca89ce6d732cc211c57f1bbda07d12",
+    "original_evaluation_freeze": "abef4b1b7439e96f33c2344606fc3f980f5684f1deed5fbbcad3f2b574b0d084",
+    "evaluation_result": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+    "evaluation_complete": "26825d256b6c2dd58da07aa60c628c62d46a8633712f158feb717491b080eab6",
+    "model_results_v2_at_transition": "4471906edc6d79bd7e039da36da11073bfc3e3e846833a4d1f6039d0be88c6e5",
+    "publication_module": "d7970d8b224a33fcfe0fc7c24ff79778c09dea4ece72fae362bb76f3d8c945ea",
+    "publication_cli": "57c55d42a6411649acfd8e8f9a897153c2d9cad45b47ccf71efeff88290c94e3",
+    "publication_tests": "88423f73e264627935e5be70370983cbd2406dc541d9d785f911a026913ac389",
+    "reused_t04_binding_source": "c564cf34b9fb57a7fba7d0d45f99869d1cce2baa71304782bf32429a5041de4d"
+  },
+  "risks_and_limits": [
+    "The publication verifier reuses the private T04 _t02_binding helper; its exact source SHA is frozen to make that coupling explicit.",
+    "The legacy prepare_t02_q_lattice verify-evaluation action still expects the removed research_report_v2 path; this revision supersedes only post-publication verification and does not rewrite historical provenance.",
+    "U512 remains a reused development benchmark, not an independent holdout.",
+    "Only CONTROL, T02, T04 and membership semantics are immutable; unrelated future rows may legitimately change the document SHA."
+  ],
+  "review_does_not_grant_permission": true
+}

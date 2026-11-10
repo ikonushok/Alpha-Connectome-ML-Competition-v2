@@ -1,0 +1,46 @@
+{
+  "schema": "research_v2_t03_q_gate_preflight_v1",
+  "task_id": "T03",
+  "status": "pass_for_freeze_candidate_only",
+  "captured_utc_start": "2026-11-06T01:32:51.964429+00:00",
+  "captured_utc_end": "2026-11-06T01:32:53.442030+00:00",
+  "freeze_path": "configs/research_v2_t03_q_gate_v2.freeze.json",
+  "freeze_sha256": "07ccfef34bb5914b790282d8e4efb57b841cfb02a158f2a382562346c82cc3dd",
+  "host": {
+    "logical_cpu": 20,
+    "cpu_load_percent_range": [21.53392330383481, 34.31372549019608],
+    "ram_total_bytes": 68043718656,
+    "minimum_observed_ram_available_bytes": 44543721472,
+    "minimum_observed_disk_free_bytes": 132642299904,
+    "gpu": {
+      "available": true,
+      "uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+      "total_bytes": 17094934528,
+      "minimum_observed_free_bytes": 14673772544,
+      "requested_by_t03": false
+    }
+  },
+  "stage_requests_checked": {
+    "build_prefix_features": {"cpu_threads": 2, "ram_bytes": 4294967296, "disk_bytes": 536870912, "fits": true},
+    "fit_cross_fitted_gate": {"cpu_threads": 2, "ram_bytes": 6442450944, "disk_bytes": 536870912, "fits": true},
+    "downstream_misroute_diagnostic": {"cpu_threads": 2, "ram_bytes": 4294967296, "disk_bytes": 1073741824, "fits": true},
+    "seal": {"cpu_threads": 1, "ram_bytes": 1073741824, "disk_bytes": 67108864, "fits": true},
+    "cleanup": {"cpu_threads": 1, "ram_bytes": 1073741824, "disk_bytes": 0, "fits": true}
+  },
+  "concurrency": {
+    "foreign_python_or_confirmed_compute_processes": [],
+    "wddm_unconfirmed_gpu_client_warnings": 22,
+    "warnings_are_telemetry_only": true,
+    "gpu_lease_created": false,
+    "future_stage_resources_reserved": false,
+    "process_thread_cap": 2,
+    "leaves_capacity_for": ["A12C", "sibling research task"]
+  },
+  "permissions": {
+    "data_opened": false,
+    "fit_started": false,
+    "meta_predictions_generated": false,
+    "execution_admission": false,
+    "fresh_preflight_required_at_authorized_launch": true
+  }
+}

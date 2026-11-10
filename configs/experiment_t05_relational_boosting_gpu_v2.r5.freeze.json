@@ -1,0 +1,101 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_freeze_v2",
+  "status": "frozen",
+  "revision": "v2r3-features-data-r5",
+  "frozen_local": "2026-11-06T19:12:03+11:00",
+  "experiment_id": "T05-relational-multihorizon-catboost-gpu-v2r3",
+  "task_id": "T05",
+  "config_sha256": "c2764a0e81ca346944ad63c55791f4ab6518ad169552d1f895aa4be5555df1cc",
+  "split_sha256": "7b26ac9d0af04cce97cec82d94137c3396814474b053dec981fbcb11297560b4",
+  "split": {
+    "aggregate_membership_sha256": "6b1de4988c52fd8e4c83047836b68607f8695b3b3558f47070bd50669897fdaa",
+    "fit_count": 512,
+    "fit_membership_sha256": "c40f6c59441d320aa63e7b28112be53beb8f5aa89b842d051a7a517c3d672efb",
+    "tune_count": 128,
+    "tune_membership_sha256": "b8cace419380aa6747c167ca71c4c5f443edac38a14e292f9a6a7d911c4b9e45",
+    "compare_count": 256,
+    "compare_membership_sha256": "14651c82f903bc7a157881b9d894be55a2b93f140b982476a9dc5f48efa9ab50",
+    "whole_sequences": true,
+    "roles_disjoint": true
+  },
+  "recipe": {
+    "family": "CatBoostRegressor 1.2.10",
+    "task_type": "GPU",
+    "devices": "0",
+    "models": 20,
+    "layouts": ["RAW", "RAW-DIFF", "RAW-DIFF-EMA16", "X1", "X1+REL-LINEAR", "X1+REL-NONLINEAR", "X1+LAGS", "X1+ROLLING-EW", "X1+STATE-A", "X1+PREFIX"],
+    "iterations": 300,
+    "learning_rate": 0.05,
+    "depth": 8,
+    "random_seed": 17,
+    "checkpoint": "fixed iteration300; Tune diagnostic only",
+    "fit_weight": "abs(clip(y,-2,2)) divided by Fit mean per target",
+    "input_memory": "CatBoost FeaturesData over float32 memmap; values and order unchanged",
+    "target_lifecycle": "save and release t0 before constructing t1 Pool",
+    "cpu_fit_or_research_prediction": false,
+    "gpu_reductions_bitwise_deterministic": false
+  },
+  "selection": {
+    "control": "X1",
+    "cohort": "Compare256",
+    "primary_gate": "mean delta > 0 and each target delta >= -0.001",
+    "fallback": "highest mean delta; tie lower error correlation then frozen order",
+    "finalist_limit": 1,
+    "u512_regardless_of_gate_sign": true,
+    "post_u512_retune": false
+  },
+  "u512": {
+    "config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "sequence_count": 512,
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "overlap_fit_tune_compare": 0,
+    "control_id": "A16-ENS",
+    "control_metrics_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "control_predictions_sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+    "control_wp_t0": 0.42192935003564674,
+    "control_wp_t1": 0.4379693664127852,
+    "control_wp_mean": 0.429949358224216,
+    "development_reused": true,
+    "publication": "docs/model_results_v2.md#Зарегистрированные-направления-и-результаты"
+  },
+  "resources": {
+    "cpu_threads": 2,
+    "ram_bytes_cap": 42949672960,
+    "gpu_index": 0,
+    "gpu_min_free_vram_bytes": 11811160064,
+    "minimum_available_ram_before_materialization_bytes": 15111094272,
+    "minimum_available_ram_before_gpu_fit_bytes": 8668643328,
+    "minimum_available_ram_before_gpu_prediction_bytes": 8589934592,
+    "minimum_free_disk_after_scratch_bytes": 64424509440,
+    "one_layout_per_process": true,
+    "receipt_only_retry": true
+  },
+  "code_sha256": {
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_t05_gpu.py": "2511054d5b189a7dffa287b3d399a5c5b829df1ac97acb81ed8737475cbb2fba",
+    "src/alpha_connectome/research_t05_runner.py": "22118383a8951f0816f3278d3111a50e0adff2016cabd7e3a029ed2a8b09f2ae",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "scripts/run_t05_relational_boosting_gpu.py": "d66da2425a1b35b0eb9f99b41587bd4da340c28878172e26819b9b798d9d03a6"
+  },
+  "reviews": {
+    "preflight": "PASS_WITH_RISKS",
+    "preflight_sha256": "84ea3baf9c05517fdaa2afb67be08ed57d060bf81e5c3d4f484a37c26ffdfc8c",
+    "leakage": "PASS_WITH_RISKS",
+    "leakage_sha256": "7b9b73510dd0885cf369583673a126ee5d248880cc9b269c8d0f7852e74a4afc",
+    "validation": "PASS_WITH_RISKS",
+    "validation_sha256": "87307acb61bb94673cc4a3b064c0702899c7ad06dd47f7275ec7d66d7b846933",
+    "targeted_tests": "24 passed",
+    "features_data_pool_smoke": "PASS",
+    "synthetic_gpu_probe": "PASS"
+  },
+  "change_control": {
+    "approved_user_command": "разрешаю",
+    "scientific_recipe_changed": false,
+    "split_or_u512_binding_changed": false,
+    "prior_models_reused": false
+  },
+  "permissions": {"data_read": false, "fit": false, "compare_prediction": false, "u512_scoring": false, "submission": false}
+}

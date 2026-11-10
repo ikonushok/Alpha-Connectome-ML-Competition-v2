@@ -1,0 +1,138 @@
+{
+  "schema": "research_v2_t02_selective_nonzero_evaluation_freeze_v2",
+  "task_id": "T02-selective-nonzero-u512-v1",
+  "status": "frozen_exact_u512_pending_authorization",
+  "created_utc": "2026-11-06T04:00:55.440469+00:00",
+  "authority": {
+    "user_commands": [
+      "так сделай T02-v на U512",
+      "почему ты запускаешь на 1 cpu? ведь это же не валидация - нам предикт можно сделать и быстрее"
+    ],
+    "posthoc_meta_gate_override": true,
+    "one_selected_nonzero_policy_only": true,
+    "technical_retry_after_fix": true
+  },
+  "technical_revision": {
+    "previous_evaluation_freeze": "configs/research_v2_t02_selective_nonzero_u512_v1.evaluation.freeze.json",
+    "previous_evaluation_freeze_sha256": "6d42a38b01398eb3d538c984c4cf0c176b1beab4d9cd7f8d8f411f1ae3f55c3a",
+    "previous_failure_path": "artifacts/runs/research_v2/T02/selective_nonzero_u512_v1/evaluation/failure.json",
+    "previous_failure_sha256": "17b6583e884600669582e7b75b07977bc2d03c1ebda1d84bc36b677ef162174e",
+    "bug_report_path": "reports/bug-reproducer/t02-selective-spawn-report.md",
+    "bug_report_sha256": "420996952b4f4ca9b3fbbfef5a840da5fcb4aefcffcb27828232af5d3a18eb39",
+    "fix": "research_scale_compare residual imports moved from module scope to call sites; recipe, policy, membership and scorer unchanged"
+  },
+  "selection": {
+    "result_path": "artifacts/runs/research_v2/T02/selective_nonzero_u512_v1/selection/result.json",
+    "result_sha256": "812d662e03102c3bcd412134233ce5962ce3940cf601d212ccbc28fc829a0e8f",
+    "complete_sha256": "5793a6524262cdf5cc7c2acf9acf4c78cb4218c0c812bbc3656dbb87d3c2bb6d",
+    "policy_q1_q4": [
+      0.25,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meta_wp": 0.4401191417434741,
+    "meta_delta_wp": -5.576896979109236e-06,
+    "posthoc_forced_nonzero": true
+  },
+  "comparison_binding": {
+    "membership": "exact ordered U512",
+    "membership_path": "configs/universal_compare_u512.json",
+    "membership_file_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "sequence_count": 512,
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "control_name": "A16-ENS: A14 + A11L-LIN",
+    "control_metrics_path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+    "control_metrics_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "control_predictions_path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/predictions.npy",
+    "control_predictions_sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+    "raw_u512_moments_path": "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/raw/moments.npz",
+    "raw_u512_moments_sha256": "4a43c4068d42576c2206f61217e6ddbdacb0097891e1d3e0e6eae2e7a7cca1ce",
+    "wp_t0": 0.42192935003564674,
+    "wp_t1": 0.4379693664127852,
+    "wp": 0.429949358224216,
+    "mask": "need_prediction",
+    "scorer": "src/alpha_connectome/metric.py:GlobalWeightedPearson",
+    "dtype": "float32",
+    "clip": [
+      -2.0,
+      2.0
+    ],
+    "weight": "abs(clipped target), separately t0/t1",
+    "development_reused": true,
+    "independent_holdout_claim": false
+  },
+  "routing": {
+    "gate_model_path": "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz",
+    "gate_model_sha256": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+    "labels_path": "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+    "labels_sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "causal_prefix": "rows 0..98 only"
+  },
+  "data_binding": {
+    "source_binding": {
+      "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+      "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+      "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+      "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+      "bytes": 29240219011,
+      "row_groups": 10607,
+      "rows": 212140000,
+      "path_config": "configs/paths.local.toml",
+      "dataset": "train.parquet",
+      "contract": "docs/data_contract.md",
+      "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+    },
+    "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+    "train_path_lexical_only": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+    "external_data_opened_during_freeze": false
+  },
+  "recipe": {
+    "worker_processes": 4,
+    "per_worker_arrow_threads": 1,
+    "prediction_transform": "float32 shrink-to-q-lattice using selected alpha for predicted route",
+    "write_candidate_predictions": true,
+    "score_candidate_and_raw_in_same source pass": true,
+    "paired_interval": "1000 whole-sequence replicates, seed17",
+    "fallback": null
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "ram_bytes": 8589934592,
+    "disk_bytes": 268435456,
+    "gpu_requested": false
+  },
+  "permissions": {
+    "run_permission": false,
+    "data_access_permission": false,
+    "u512_scoring_permission": false,
+    "meta_gate_override_permission": false,
+    "fit_permission": false,
+    "screen_permission": false,
+    "confirm_permission": false,
+    "submission_permission": false,
+    "commit_push_permission": false
+  },
+  "source_files_sha256": {
+    "configs/research_v2_t02_selective_nonzero_u512_v1.toml": "9a0c1158809cf5606e2f601bf4e6e5b419ed050c58fd2dfd4ce36ce9c1512757",
+    "src/alpha_connectome/research_t02_selective_nonzero.py": "6409ead7e5b0f1bfa3db618d87fd313de4df7726c8a48c1168195b71b4667580",
+    "scripts/run_t02_selective_nonzero.py": "81a6a61f233dc0c8ea17589de1a33c20f3cfc615ec00fba386ffbe3f6a68b157",
+    "tests/test_research_t02_selective_nonzero.py": "1c6d7176d7c203885b09766ac016a17d209c89778fc017ce8c22117b2c676dfd",
+    "src/alpha_connectome/research_t02_selective.py": "0d44c82e023fd34e6d1d8f435dd8eb644a76e15287f52d42206e44c65e3bcdfa",
+    "src/alpha_connectome/research_t02_q_lattice.py": "3f0b6d06660ceeee12240fe746dd122f31cd580eaacb29b700649651264476fa",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research_scale_compare.py": "d5d7b2ba565f20279117d69054af9c2a0e5eb4753935ca98563905327333e415",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_scale_resources.py": "980a7dcf89546be4e28827f4e2adbb0ca06840e5162364275223e445339c20e3",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818"
+  },
+  "output": {
+    "path": "artifacts/runs/research_v2/T02/selective_nonzero_u512_v1/evaluation_r2",
+    "must_be_absent_before_run": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "x1_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "evidence": {
+    "freeze_sha256": "d8647cabe85821a4270b2361b5e491e63aa7bee1a535181cc331e00a7e4b7cf8",
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_research_x1_specialists.py tests/test_research_gru.py tests/test_research_h96.py -q",
+    "tests_passed": 32,
+    "training_u512_overlap": 0,
+    "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+    "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+    "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "seq_ix_feature": false,
+    "s4_loss_only": true,
+    "predicted_route_outside_base": true,
+    "data_opened": true,
+    "fit_run": true,
+    "fit_scope": "A09 Base G/E1-E4 exact epochs 1-3; A09 full/noE Meta predictions complete; no residual optimizer step ran",
+    "checkpoint_sha256": "de122847108579b12e7b686e86aea64d69563edc34c8038cd7939e48fca00845",
+    "resume_repeats_fit": false,
+    "recovery_scope": "native parity and durable finalization of the unchanged checkpoint",
+    "base_stage_sha256": "d4fc56837ca6a423dae8c9d67ed027cc4670a2e133b05f1189457b842c26d49d",
+    "meta_stage_sha256": "a54ff0d6f14c92264776c3ac949ddef3b3ce8393be7c3a7aa956f3059af85a6e",
+    "residual_adapter_scientific_recipe_changed": false,
+    "residual_adapter_weight_decay": 0.0001,
+    "residual_adapter_matches_canonical_h96": true,
+    "residual_fit_started": false,
+    "oof_recover_membership_sha256": "de59e0405f11c589b47734e1d287f4458083b61704063a997362f9e122fefdb9",
+    "oof_result_exists": false,
+    "safe_resume_a09_oof": true,
+    "broader_suite_green": false,
+    "broader_suite_risk": "3 errors and 3 failures remain in unrelated A00R/A02/A04/CIM tests"
+  }
+}

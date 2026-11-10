@@ -1,0 +1,57 @@
+{
+  "schema": "h96_a15_r4_source_transfer_validation_correction_v1",
+  "status": "recorded_post_start_evidence_correction",
+  "created_utc": "2026-11-05T03:34:49.9412779Z",
+  "scope": "Correct only the pytest command recorded in the immutable A15-r4 source-transfer validation review; no scientific recipe, source, artifact, authorization or execution permission is changed.",
+  "bindings": {
+    "source_transfer_freeze_sha256": "d2f7e55cde3d9415ab3271210892f5b63efe8d8f1f3fbfbc61b6597129189e79",
+    "original_validation_review_sha256": "7a3d1a4cd633f321530f5e9a9c23c4a3f30bb7d236b54955509d574f5bc0f441",
+    "leakage_review_sha256": "77b103ec067eff7b80e2da1efc3662b23e90c757609a8a6b0a6e74765e9b370e",
+    "source_transfer_authorization_sha256": "da1c646d15cf6591b486f4c06be3a87804b7dd78928b32f4838ac5f96b4253bb"
+  },
+  "source_sha256": {
+    "src/alpha_connectome/research_h96.py": "bc78dd6b543e4dcafbaae953d599306961ce70dd13ec0f147275bf254db06331",
+    "src/alpha_connectome/research_gru.py": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+    "src/alpha_connectome/research_neural.py": "291dbb3d090a0abd65682c42cc436c7b9c0670911755099f9e0e754a309d9cf4"
+  },
+  "test_sha256": {
+    "tests/test_research_h96.py": "7ed879728cb2577f4155c5767636cb69d277b88cebe7d2a51a84ed16191f7b66",
+    "tests/test_research_gru.py": "5777f047e7600895658319607d53f952a8e470d334cf38b2d951ac56508f291c",
+    "tests/test_research_neural.py": "1e10cc221850b1f0d09fe6210a2e7512281381a96ebfad79b41a3419a12ad342"
+  },
+  "reproduction": {
+    "classification": "REPRODUCED",
+    "root_cause": "The original review recorded the descriptive placeholder 'not-a15-r3-and-known-unrelated-selectors' as a literal pytest -k expression. It matches no collected test and therefore deselects all tests.",
+    "recorded_command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r4-transfer tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py -k not-a15-r3-and-known-unrelated-selectors",
+    "observed_exit_code": 1,
+    "observed_result": "44 deselected in 3.23s"
+  },
+  "corrected_validation": {
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r4-transfer-corrected tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py -k \"not (test_a15_r3_isolated_attempt_keeps_scientific_recipe or test_inspect_binds_original_5plus2_and_exact_u512_without_data or test_a08_plan_has_five_base_sixteen_oof_and_four_final_fits or test_a15_freezes_base_only_epoch_selection_without_execution or test_a15_paired_one_se_prefers_earliest_eligible or test_pending_resource_registration_is_exact_and_not_fit_permission or test_native_contract_is_versioned_and_part_of_scientific_freeze_inputs)\"",
+    "exit_code": 0,
+    "result": "37 passed, 7 deselected in 7.90s",
+    "excluded_tests": [
+      "test_a15_r3_isolated_attempt_keeps_scientific_recipe",
+      "test_inspect_binds_original_5plus2_and_exact_u512_without_data",
+      "test_a08_plan_has_five_base_sixteen_oof_and_four_final_fits",
+      "test_a15_freezes_base_only_epoch_selection_without_execution",
+      "test_a15_paired_one_se_prefers_earliest_eligible",
+      "test_pending_resource_registration_is_exact_and_not_fit_permission",
+      "test_native_contract_is_versioned_and_part_of_scientific_freeze_inputs"
+    ]
+  },
+  "broader_check": {
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r4-transfer-all-current tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+    "exit_code": 1,
+    "result": "37 passed, 7 failed in 8.84s",
+    "failure_group": "The same seven deliberately excluded legacy/native-binding selector tests fail with A08 repeatable H96 seed17 parity binding changed. No full-suite green claim is made."
+  },
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 focused continuation validation",
+  "limitations": [
+    "This correction was created after A15-r4 had already produced E1 selection artifacts through epoch 9; it is not represented as pre-run evidence.",
+    "The original validation review and authorization remain immutable and are not rewritten by this correction.",
+    "The seven excluded tests remain failing and require a separate approved bug workflow if they are to be changed.",
+    "No data read, fit, scoring, process launch or execution permission was performed or granted by this correction."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "alpha_connectome_t05_authorization_v1",
+  "status": "authorized",
+  "experiment_id": "T05-relational-multihorizon-lgb-v1",
+  "authorized_local": "2026-11-06 Asia/Sakhalin",
+  "user_command": "го на все - мне нужен конечный результат этого исследования, а не постоянное подтверждение каждого шага",
+  "freeze": "configs/experiment_t05_relational_boosting_v1.freeze.json",
+  "freeze_sha256": "c3cd15156fd0dfe836197bd0819edaab200ab1a88f4044041533a4ba4dc47c2d",
+  "preflight": "configs/experiment_t05_relational_boosting_v1.fit.preflight.json",
+  "preflight_sha256": "e70979a1b587f472b0367b7f74fa302dfd89506e325409aeebe0cec6bee9c472",
+  "leakage_review": "configs/experiment_t05_relational_boosting_v1.final.leakage_review.json",
+  "leakage_review_sha256": "7aaf86ee358c5386cf481e88d2c7f952e4e99aa69f4cce21d27767ec7fd8dd13",
+  "validation_review": "configs/experiment_t05_relational_boosting_v1.final.validation_review.json",
+  "validation_review_sha256": "43decad07164987c8b159d1e6e143e664310633446c55f0b9e7dd73482a628d3",
+  "scope": "T05 external train read, all frozen controls/ablations, Tune selection and Compare256 evaluation. No U512 in this authorization file.",
+  "permissions": {
+    "artifact_read": true,
+    "data_read": true,
+    "fit": true,
+    "meta_prediction": true,
+    "u512_scoring": false,
+    "submission": false,
+    "commit_or_push": false,
+    "cleanup_task_owned_scratch": true
+  },
+  "conditional_followup": {
+    "one_u512_finalist_authorized_by_user": true,
+    "may_be_materialized_without_another_confirmation": true,
+    "requires_internal_gate_pass_and_new_exact_finalist_authorization": true,
+    "post_u512_recipe_changes": false
+  },
+  "resources": {
+    "cpu_threads": 4,
+    "cpu_threads_cap": 6,
+    "ram_bytes_cap": 12884901888,
+    "gpu_or_vram": 0,
+    "io_writer_slots": 1,
+    "one_layout_at_a_time": true
+  },
+  "output_root": "artifacts/runs/research_v2/T05/t05_relational_boosting_v1_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T05/t05_relational_boosting_v1_20261106",
+  "foreign_process_policy": "telemetry only; never stop, reprioritize or evict",
+  "technical_failure_policy": "retry only the same frozen stage after cause isolation; no recipe/seed/data expansion"
+}

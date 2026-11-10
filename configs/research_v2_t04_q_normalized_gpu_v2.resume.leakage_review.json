@@ -1,0 +1,22 @@
+{
+  "schema": "research_v2_t04_gpu_resume_leakage_review_v1",
+  "status": "complete",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.resume.freeze.json",
+  "freeze_sha256": "a75dd9f304a6e226568f33b488c97ae99b5a1eb21912683a99dde3ac1b237163",
+  "checks": {
+    "fit_reuse": "PASS: exact four GPU model SHA and fit_result SHA are frozen; repeat fit is forbidden",
+    "recipe_change": "PASS: no target, feature, weight, split, seed, tree count, metric or routing change",
+    "code_change": "PASS: only the invalid post-load n_features_in_ assertion changed to exact ordered FEATURE_NAMES equality",
+    "meta_exposure": "PASS: failure occurred before Meta prediction allocation; zero Meta rows were consumed",
+    "memberships": "PASS: original disjoint Fit512/Tune128/Meta2048 and zero U512 overlap are inherited unchanged",
+    "device_policy": "PASS: continuation contains GPU research inference only and fit_permission=false",
+    "output_lifecycle": "PASS: exact pre-Meta inventory and empty owned scratch are frozen"
+  },
+  "residual_risks": [
+    "Full Meta2048 GPU inference remains unobserved until separately authorized.",
+    "CatBoost GPU and torch CUDA inference are not claimed bitwise deterministic across different runtime versions."
+  ],
+  "run_permission": false,
+  "required_next_action": "separate user authorization bound to resume freeze SHA a75dd9f304a6e226568f33b488c97ae99b5a1eb21912683a99dde3ac1b237163"
+}

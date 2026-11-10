@@ -1,0 +1,64 @@
+{
+  "schema": "h2_t1_hidden_head_u512_preflight_v1",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "stage": "exact_u512_development_evaluation",
+  "status": "PASS",
+  "observed_utc": "2026-11-09T06:22:51.814964+00:00",
+  "protocol_sha256": "37d26070269dc3fec940a06d8dd3f81e73f1210222bf576c2950088cf490788f",
+  "implementation_sha256": "d1dca87d5244c3673ef584993e5e0e1c517f9264b364d90b8afc6b8fc88d6b0c",
+  "backend": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "device_name": "NVIDIA GeForce RTX 5080",
+    "compute_capability": [
+      12,
+      0
+    ]
+  },
+  "resources": {
+    "gpu_free_bytes": 15589179392,
+    "gpu_total_bytes": 17094475776,
+    "ram_available_bytes": 1490718720,
+    "ram_total_bytes": 68043718656,
+    "disk_free_bytes": 51274592256,
+    "disk_total_bytes": 1023142785024
+  },
+  "process_telemetry": [
+    "1856, [Insufficient Permissions], [N/A]",
+    "11532, [Insufficient Permissions], [N/A]",
+    "11696, [Insufficient Permissions], [N/A]",
+    "12576, [Insufficient Permissions], [N/A]",
+    "16896, [Insufficient Permissions], [N/A]",
+    "17844, [Insufficient Permissions], [N/A]",
+    "9992, [Insufficient Permissions], [N/A]",
+    "19392, [Insufficient Permissions], [N/A]",
+    "21344, [Insufficient Permissions], [N/A]",
+    "8972, [Insufficient Permissions], [N/A]",
+    "7736, [Insufficient Permissions], [N/A]",
+    "21944, [Insufficient Permissions], [N/A]",
+    "22748, [Insufficient Permissions], [N/A]",
+    "10808, [Insufficient Permissions], [N/A]",
+    "10908, [Insufficient Permissions], [N/A]",
+    "15592, [Insufficient Permissions], [N/A]",
+    "10112, [Insufficient Permissions], [N/A]",
+    "29100, [Insufficient Permissions], [N/A]",
+    "25136, [Insufficient Permissions], [N/A]",
+    "28920, [Insufficient Permissions], [N/A]",
+    "27404, C:\\Users\\Ilya\\AppData\\Local\\Programs\\Python\\Python312\\python.exe, [N/A]"
+  ],
+  "foreign_process_policy": "telemetry only; not a launch blocker",
+  "numeric_limits": "not set by user",
+  "checks": {
+    "cuda_available": true,
+    "backend_exact": true,
+    "output_absent": true,
+    "fit_model_sha256": "07f19ad4b4be93bc05274fe2b4b229d01c4fb43c552c72c008030ecf0de29377",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "source_closure": "protocol and implementation bindings verified; ExactReader verifies frozen source binding when authorized evaluation opens"
+  },
+  "permissions_granted": false,
+  "payload_sha256": "6d9a44619d2b5ccd9eabd114766fd3c4f6fcd9f3714645ef2e01d1c2e94600bf"
+}

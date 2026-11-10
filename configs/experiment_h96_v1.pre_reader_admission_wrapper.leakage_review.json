@@ -1,0 +1,64 @@
+{
+  "schema": "h96_a08_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_utc": "2026-11-03T04:28:58.1725715Z",
+  "freeze_sha256": "234671b98d2d0c58e54ecbc6bbc77d33ce596db00d0688404d146397faafa6d2",
+  "freeze_payload_sha256": "d1117696cf77fbe68dae705b2ff39a82ef2bd3d5a96219964f7f44695bd20cbc",
+  "reviewer_independence": {
+    "role": "leakage_reproducibility_reviewer",
+    "implemented_a08_fix": false,
+    "owns_a08_fit_or_scoring": false,
+    "modified_production_or_policy": false,
+    "review_artifact_only": true
+  },
+  "authorization_regression": {
+    "status": "FIX_PROVEN",
+    "research_h96_sha256": "6bc669864301d8ad5f7371d533aee6e117db7c19e4bb7720372318d0a05da680",
+    "test_research_h96_sha256": "7db948f0db782a09522c6440ec4b76782c04b82885e5225e19f75d49a86510c7",
+    "evidence_path": "reports/bug-reproducer/bug-reproducer-evidence.json",
+    "evidence_sha256": "b625cc66b5bd8a63a07975ca3f0237797c419acf9736f3ee95fb2ec58341b105",
+    "focused_red_then_green": true,
+    "broader_check": "14 passed in 5.74s",
+    "resolved_contract": [
+      "authorization emits confirm_permission=false",
+      "authorization binds canonical ordered Base/Meta membership SHA",
+      "verify_authorization enforces both fields before BaseMetaReader"
+    ]
+  },
+  "checks": {
+    "freeze_integrity": "verify_freeze accepted the current source/config/artifact hashes; current source and test SHA match the new freeze",
+    "split": "exact original whole-sequence Base6144/Meta2048/Screen256 membership SHA e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+    "folds": "four ordered non-overlapping Meta folds of 512 sequences; folds SHA 30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+    "comparison": "exact ordered U512 membership SHA f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d; training ancestor overlap is zero",
+    "feature_and_target_boundaries": "seq_ix is membership only; X0 uses canonical raw112; residual target is clipped target minus clipped G96; no future target or scoring mask is an input feature",
+    "scaler": "frozen original Base-only X0 scaler is reused without refit and is SHA-bound in the freeze",
+    "routing": "frozen Base-only scale gate uses causal raw112 prefix rows 0..98 outside Base; working path uses predicted scale",
+    "state": "all 20000 rows are processed in order; rows 0..98 warm G96 and all four specialists; only the predicted specialist advances afterward; state resets per seq_ix",
+    "meta": "G96/E1-E4 are fixed before Meta; residual OOF uses four whole-sequence folds with 1536 train and 512 holdout sequences",
+    "noe": "A08-NOE preserves the same route and G prediction while forcing only selected-E channels to exact float32 zero",
+    "metric": "need_prediction mask, float32 clipping to [-2,2], abs(clipped target) weights and pooled Global WP are fixed for Meta and U512",
+    "native": "versioned common C++ GRU library/build/source/wrapper and repeatable H96 seed17 parity evidence are SHA-bound; inspect status passed_repeatable_H96_factory_gate",
+    "permissions": "Screen, independent Confirm and submission remain false; final and exact U512 are mandatory even after a negative Meta diagnostic",
+    "resource_isolation": "dedicated h96_a08 worker policy is execution-enabled and restricts experiments to A08/A08-NOE; its resource override changes leases and limits only, not the frozen scientific recipe"
+  },
+  "resource_policy": {
+    "path": "configs/parallel_worker_h96_a08.json",
+    "observed_sha256": "d3e988fd474e3e5b8e27514ebfd28ae332bffcc079955d313b2b9e92f02bf7ab",
+    "worker_id": "h96_a08",
+    "execution_enabled": true,
+    "scientific_fit_permission": false,
+    "atomic_stage_lease_still_required": true
+  },
+  "observed_execution": {
+    "data_opened": false,
+    "fit_run": false,
+    "u512_scored": false,
+    "evidence_directory_exists": false
+  },
+  "risks": [
+    "This pre-fit review validates static contracts and synthetic tests only; it does not prove real-data training, stage-to-stage runtime parity, metrics or model quality.",
+    "U512 is an explicitly reused development benchmark and cannot support an independent holdout claim.",
+    "The dedicated worker policy is mutable operational state outside the scientific freeze; every stage must still recheck authorization, admission and atomic lease identity.",
+    "The reused Base scaler and scale gate are accepted through frozen file SHA and original provenance; this review did not reopen raw data to refit or independently recompute them."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v10",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "1be5704048189979882994c37848557c9b57e5f8702727c4442ff3331c7847ee",
+  "evidence": {
+    "training_u512_overlap": 0,
+    "membership_unchanged": true,
+    "recipe_change_scope": "CPU performance-only: thread_count 8 to 4 and dev_score_calc_obj_block_size 250000",
+    "seed_unchanged": true,
+    "quantization_unchanged": true,
+    "loss_tree_structure_and_iterations_unchanged": true,
+    "synthetic_exact_equivalence": "same tree leaf counts, leaf values and predictions on one quantized 4096x448 weighted RMSE fixture",
+    "a11c_result_sha256": "9ecd74220498af8e9f9a61337913eb2a84fdaea00df5ce7287d3719b6f6c5d28",
+    "rescore_permission": false,
+    "risk": "full-scale A12C under the 32 GiB process-tree cap remains the decisive memory-feasibility check"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "a130800dbbf9ba376c589dfe894b5c408e42eb844f0ecbbf198857cbfe4f7f12",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {"command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r10 tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py", "exit_code": 0, "result": "14 passed"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze-resources", "exit_code": 0, "result": "resource r10 frozen with exact A02 r13 freeze SHA"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze", "exit_code": 0, "result": "scientific continuation r10 frozen without raw read"}
+  ],
+  "achieved_level": "fold0-2 OOF committed; fold3 and U512 pending",
+  "risks": ["active A02 may deny A10C admission under aggregate limits"]
+}

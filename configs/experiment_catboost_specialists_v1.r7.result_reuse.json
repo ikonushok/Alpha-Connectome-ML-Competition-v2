@@ -1,0 +1,31 @@
+{
+  "schema": "catboost_specialists_a11c_u512_result_reuse_v1",
+  "status": "authorized_for_publication_only",
+  "branch": "A11C",
+  "result": {
+    "path": "artifacts/runs/catboost_specialists_a11c_a12c_20261103/A11C/benchmark/result.json",
+    "sha256": "9ecd74220498af8e9f9a61337913eb2a84fdaea00df5ce7287d3719b6f6c5d28",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+  },
+  "origin": {
+    "freeze_path": "configs/experiment_catboost_specialists_v1.r4.freeze.json",
+    "freeze_sha256": "7a1408100464f31cd1c61f50328ccf41bf70bda4b82391afa31c4033282c8d2e",
+    "authorization_path": "configs/experiment_catboost_specialists_v1.r4.authorization.json",
+    "authorization_sha256": "cab1d20e124dcedca54c5211e74a5ee2ec64990698c3c723e678d142ab2d9a15"
+  },
+  "variant_metrics_sha256": {
+    "A11C": "fec537f3c6249affa01efeaf0e7766beb87f92ee48d7d3fc518595d753062ae3",
+    "A11C-LIN": "ab38d1a0c5096d9ba6e32a0c95462ecfe816a428de2b11b14dbacdd85207acf5",
+    "A11C-NOE": "3f8bd146c0601ff0cc00dcc6fec14a8b1e29d6ec32ce3e6ceddbe03f06d0db3b",
+    "A11C-NOE-LIN": "66241e0a3ca504293bfbd869c49a63470de3f27f73fc2c4a83b2f9b686b91eb6"
+  },
+  "permissions": {
+    "publication": true,
+    "stage_marker": true,
+    "rescore": false,
+    "screen": false,
+    "confirm": false,
+    "submission": false
+  },
+  "scientific_protocol_unchanged": true
+}

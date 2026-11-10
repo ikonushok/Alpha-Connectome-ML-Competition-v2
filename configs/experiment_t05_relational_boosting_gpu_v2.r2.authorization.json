@@ -1,0 +1,41 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_authorization_v2",
+  "status": "authorized",
+  "authorized_local": "2026-11-06T17:37:13+11:00",
+  "experiment_id": "T05-relational-multihorizon-catboost-gpu-v2",
+  "freeze": "configs/experiment_t05_relational_boosting_gpu_v2.r2.freeze.json",
+  "freeze_sha256": "73975d131a1506d378f2e211d0fff3e9beb88964add756debcb8234e545c429f",
+  "user_command": "да",
+  "authorization_context": "Explicit approval of the proposed split RAM gates, r2 refreeze and continuation after the reproducible pre-fit READY stop.",
+  "permissions": {
+    "data_read": true,
+    "fit": true,
+    "compare_prediction": true,
+    "u512_scoring": true,
+    "docs_model_results_v2_update_after_exact_u512": true,
+    "screen_scoring": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "resources": {
+    "cpu_threads": 2,
+    "ram_bytes_cap": 51539607552,
+    "gpu_index": 0,
+    "gpu_required_for_fit_and_research_prediction": true,
+    "gpu_min_free_vram_bytes": 11811160064,
+    "minimum_available_ram_before_materialization_bytes": 15111094272,
+    "minimum_available_ram_before_gpu_fit_bytes": 8668643328,
+    "minimum_available_ram_before_gpu_prediction_bytes": 8589934592,
+    "minimum_free_disk_after_scratch_bytes": 64424509440
+  },
+  "output_root": "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2_r2_20261106",
+  "scratch_root": "artifacts/scratch/research_v2/T05/t05_relational_catboost_gpu_v2_r2_20261106",
+  "execution": {
+    "refit_all_layouts_under_r2": true,
+    "reuse_r1_models": false,
+    "one_layout_per_process": true,
+    "release_gpu_after_each_layout": true,
+    "u512_finalists": 1,
+    "post_u512_retune": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "FIX_PROVEN",
+  "reason": "The static protocol test reproduced the missing GPU replay-control binding, then the same test and the related suite passed after separating replay and table controls.",
+  "same_command": true,
+  "full_suite": "18 passed in 8.43s",
+  "before": {"command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_f03_u512.py::test_gpu_replay_control_is_distinct_from_historical_table_control -q", "exit_code": 1, "timed_out": false, "duration_ms": 5072, "stderr": "KeyError: replay_control; 1 failed in 3.35s"},
+  "after": {"command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_f03_u512.py::test_gpu_replay_control_is_distinct_from_historical_table_control -q", "exit_code": 0, "timed_out": false, "duration_ms": 5078, "stdout": "1 passed in 3.37s"}
+}

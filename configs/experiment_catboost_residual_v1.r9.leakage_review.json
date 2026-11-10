@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "5a1fa74306f657ab47404543bf3d84a7e69ac143f57111ca24b1c99d460b4af2",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r8 ledger prefix and fold0 commit preserved",
+    "v1/v2 journals were closed with zero active leases and their exact policy SHA values were bound in the resource freeze",
+    "foreign journal hash-chain and mirror checks remain enforced; no foreign state changed",
+    "whole-sequence folds, A00 reuse, CatBoost 300-tree recipe, training-only bins and U512 membership unchanged"
+  ],
+  "risks": ["foreign policy contents are unavailable at the bound historical SHA", "U512 is reused development comparison"],
+  "scientific_recipe_changed": false
+}

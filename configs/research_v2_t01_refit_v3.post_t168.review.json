@@ -1,0 +1,51 @@
+{
+  "schema": "research_v2_t01_refit_v3_post_t168_review_v1",
+  "verdict": "PASS",
+  "created_utc": "2026-11-09T04:55:56.890432+00:00",
+  "scope": "Review source-only transition from verified T168 weights to neural stages, and prepare an exact two-file retirement plan.",
+  "freeze_sha256": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0",
+  "forest_seal_sha256": "fb66870a5aa2cc8784e85922d01ace35fb5246910c7b6033cd92bc1bc0684237",
+  "source_transfer": {
+    "path": "src/alpha_connectome/research_t01_sharded.py",
+    "previous_sha256": "33a3ca39cc909d161e7636ec2ceccd40e9c22a3f019bdbe5c27db84fb4b7d3ad",
+    "current_sha256": "04661d04472aafc1c6976e2a3ad1bc3e919f8b6053d38e96c888a36ee5e330bd",
+    "previous_snapshot": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/t168_fit_runner.source.txt"
+  },
+  "retirement_plan": {
+    "status": "AWAITING_EXPLICIT_DELETION_PERMISSION",
+    "files": {
+      "artifacts/runs/research_v2/T01/refit_v2/t168/x.npy": {
+        "sha256": "30ace6380a7902248b9c81756f769aa7241114903e27fe839576f1a8b90cf514",
+        "allocated_bytes": 113473910048,
+        "bytes": 113473910048,
+        "mtime_ns": 1794115803025919700
+      },
+      "artifacts/runs/research_v2/T01/refit_v2/t168/y.npy": {
+        "sha256": "a66a26af65de8231feb27662176785ab3ce06d3e2c86b0ff12abbc84983a707e",
+        "allocated_bytes": 1350880008,
+        "bytes": 1350880008,
+        "mtime_ns": 1794115803238590700
+      }
+    },
+    "cache_hash_check": "artifacts/runs/research_v2/T01/refit_v2/r3_sharded/dispatch/t168_cache.sha256_check.json",
+    "cache_hash_check_sha256": "72e513a9c91b28a751c9b6b1185aed50b64978fa25ea55c990f9445ef97411e4",
+    "preserve": [
+      "ready.json",
+      "frozen_features.json",
+      "all 16 trained models, stage receipts and ledger"
+    ],
+    "recheck_before_deletion": [
+      "shared T01 lease closed and no other live consumer",
+      "resolve both exact files within the workspace",
+      "match sealed file stat and single allocation link",
+      "bind user authorization and record results"
+    ]
+  },
+  "review_checks": {
+    "leakage": "Exact Fit8485/Fit8192/U512 membership and sealed A16 control retain the original freeze.",
+    "validation": "Sixteen stage receipts and model SHA hashes match the completed forest. Full raw cache hashes match the sealed manifest. 53 existing tests passed."
+  },
+  "run_permission": false,
+  "cleanup_permission": false,
+  "next_stage": "neural_cache"
+}

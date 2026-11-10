@@ -1,0 +1,23 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "6c730f53e046f309c95aa0a9b380078a8a02a840248dbe8f47a9c7d30ba770c8",
+  "evidence": {
+    "scope": "r16 operational continuation of A11L_benchmark from 40/512 only",
+    "scientific_binding": [
+      "all scientific bindings equal r15; training_u512_overlap is 0",
+      "exact ordered U512 and A14-ENS BLEND-RAW control are unchanged"
+    ],
+    "resource_amendment": [
+      "only A11L benchmark disk reservation changes from 8 to 6 GiB",
+      "existing A11L owned files use 1.54 GiB and the full-size prediction files are already preallocated",
+      "CPU 4, Job RAM 4 GiB, local RAM floor 4 GiB and VRAM 0 are unchanged",
+      "shared policy, A11C and H96 are not modified or interrupted"
+    ],
+    "missing_evidence": [
+      "real r16 completion and publication",
+      "U512 is reused development comparison, not an independent holdout"
+    ],
+    "residual_risk": "remaining JSON/moments writes must stay within the 6 GiB worker cap; current evidence leaves more than 4 GiB headroom"
+  }
+}

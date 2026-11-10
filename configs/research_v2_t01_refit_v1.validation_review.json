@@ -1,0 +1,17 @@
+{
+  "schema": "research_v2_t01_refit_validation_review_v1",
+  "verdict": "HOLD",
+  "achieved_level": "L0",
+  "validated": [
+    "deterministic memberships and hashes",
+    "recipe inventory and comparison binding",
+    "implementation source bound into freeze"
+  ],
+  "not_run": [
+    "fit",
+    "prediction",
+    "Selection/Evaluation/U512 scoring"
+  ],
+  "runtime_status": "HOLD_RESOURCE_ADMISSION",
+  "runtime_note": "authorized T168 selector/scaler Fit8485 reads occurred in the interrupted attempt, but no model fit; current free disk is below T168 cache plus the user-authorized 4 GiB guard"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "alpha-connectome.f01-transfer-authorization.v1",
+  "status": "authorized",
+  "run_permission": true,
+  "data_access_permission": true,
+  "meta_generation_permission": true,
+  "meta_selection_permission": true,
+  "scoring_permission": false,
+  "u512_permission": false,
+  "submission_permission": false,
+  "recipe_file_sha256": "c0e95c552b29e3b1eeba0d994d96d04e259ea7df295f973fb8b7b26de4272215",
+  "recipe_payload_sha256": "b890046406022c34b28182e8919693278f67ef71b282b60f271735d1694dcb60",
+  "preflight_file_sha256": "7efc915cdc4efbe3606db00704560a96858ab369fc68e90e471e5763fe05f4f0",
+  "memberships_sha256": "4140a71ce45d2e965b9cdb01da64fb83fcf00ee79dca88292286f64fef9adb48",
+  "source_map_sha256": "dc31a065c6e00805ad6bd10b771ce2b8f9a1a467edf10f0013e8098385edbfe8",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "valid_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\valid.parquet",
+  "user_command": "го — запустить F01 Fit/Meta для payload b8900464…4dcb60; U512 остаётся закрыт до отдельного подтверждения после Meta freeze",
+  "authorized_utc": "2026-11-09T11:24:32.7570030Z"
+}

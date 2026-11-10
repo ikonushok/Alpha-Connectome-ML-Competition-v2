@@ -1,0 +1,21 @@
+{
+  "schema": "alpha_connectome_t05_final_validation_review_v1",
+  "role": "agents/validation_reviewer.md",
+  "reviewed_local": "2026-11-06 Asia/Sakhalin",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 synthetic and static pre-run evidence",
+  "claim": "The exact T05 split/recipe/comparison/resource protocol is frozen and eligible for the separately bound run authorization. This is not a model-result claim.",
+  "commands": {
+    "t05_tests": "16 passed",
+    "shared_lgb_subset": "5 passed, 4 deselected",
+    "py_compile": "exit 0",
+    "candidate_binding_check": "12 bindings, zero mismatches"
+  },
+  "missing_before_result_claim": [
+    "real fit and measured peak resources",
+    "Tune-selected tree counts",
+    "Compare256 matched metrics and diversity",
+    "conditional finalist U512 result or a sealed negative gate"
+  ],
+  "run_permission_granted_by_review": false
+}

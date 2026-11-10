@@ -1,0 +1,49 @@
+{
+  "schema": "lgb_specialists_a11l_benchmark_authorization_v10",
+  "freeze_sha256": "3f53bf1fb70f5ff475ed823c7224f76411050f2c138b0961dcd40c30c4516909",
+  "user_command": "да",
+  "prior_scope_command": "запусти еще несколько задач, укажи их в docs/model_results.md",
+  "resource_split_user_command": "да",
+  "recipes": [
+    "A11L"
+  ],
+  "deferred_recipes": [
+    "A12L"
+  ],
+  "stages": [
+    "A11L_benchmark"
+  ],
+  "deferred_stages": [],
+  "split_accepted": true,
+  "recipe_accepted": true,
+  "budget_accepted": true,
+  "data_access_permission": true,
+  "run_permission": true,
+  "comparison_permission": true,
+  "u512_scoring_permission": true,
+  "docs_model_results_update_permission": true,
+  "screen_permission": false,
+  "confirm_permission": false,
+  "submission_permission": false,
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "review": {
+    "leakage_reproducibility": "PASS_WITH_RISKS",
+    "validation": "PASS_WITH_RISKS"
+  }
+}

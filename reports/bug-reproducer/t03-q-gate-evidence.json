@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "FIX_PROVEN",
+  "reason": "The same reproducer changed from failing to passing and broader checks passed.",
+  "reproduction": "confirmed",
+  "full_suite": "passed",
+  "same_command": true,
+  "before": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/test_research_q_gate_v2.py::test_open_reader_passes_explicit_closed_non_base_permissions -q",
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 2474,
+    "stdout": "FAILED tests/test_research_q_gate_v2.py::test_open_reader_passes_explicit_closed_non_base_permissions - PermissionError: non-Base/Meta roles must be explicitly closed\n1 failed in 1.08s",
+    "stderr": ""
+  },
+  "after": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/test_research_q_gate_v2.py::test_open_reader_passes_explicit_closed_non_base_permissions -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 1919,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.08s",
+    "stderr": ""
+  }
+}
+

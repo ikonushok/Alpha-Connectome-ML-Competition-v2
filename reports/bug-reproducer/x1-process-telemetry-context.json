@@ -1,0 +1,64 @@
+{
+  "title": "Lingering exited Python process aborted resource telemetry",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-04",
+  "mode": "prove-fix",
+  "original_report": "A09S OOF stopped after six saved heads because a short-lived Python PID remained enumerated while OpenProcess was already unavailable.",
+  "discovery_scope": [
+    "src/alpha_connectome/research_parallel.py:system_snapshot",
+    "tests/test_research_parallel.py system snapshot race coverage",
+    "A09S OOF failure traceback"
+  ],
+  "candidates": [],
+  "expected": "A bounded telemetry retry tolerates a terminating foreign process that remains briefly enumerated, while persistent loss of details for a still-listed process remains a hard error.",
+  "actual": "The single retry exhausted while the terminating PID still appeared in two inventory snapshots, aborting an otherwise healthy OOF stage.",
+  "environment": "Windows, repository .venv, pytest",
+  "reproduction": "A focused unit test keeps PID 3004 in the first three inventories, makes detail collection fail, and removes the PID on the fourth inventory.",
+  "failure_signal": "The real system_snapshot path raised OSError before reaching the fourth inventory, matching the admitted OOF failure.",
+  "root_cause": "The process-enumeration/detail race handler allowed only one detail retry, shorter than the observed Windows process-list linger interval.",
+  "fix_summary": "Replaced the single retry with at most three inventory/detail retries; disappeared PIDs are skipped and still-listed persistent failures continue to raise.",
+  "why_causal": "The bounded loop spans the observed linger window without weakening the hard visibility failure for a process that remains listed.",
+  "reproduction_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_parallel.py",
+      "line": 123,
+      "summary": "Lingering exited-process regression approved at Gate 1."
+    }
+  ],
+  "fix_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/src/alpha_connectome/research_parallel.py",
+      "line": 308,
+      "summary": "Bounded process inventory/detail retry approved at Gate 2."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Focused snapshot regression",
+      "status": "passed",
+      "detail": "Same command changed from one failure to two passes."
+    },
+    {
+      "name": "Parallel and X1 modules",
+      "status": "passed",
+      "detail": "33 passed in 8.72s."
+    },
+    {
+      "name": "Execution bindings",
+      "status": "passed",
+      "detail": "require_execution_gates returned BINDINGS_OK."
+    }
+  ],
+  "reproduce": [
+    ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_parallel.py -k system_snapshot -q"
+  ],
+  "limitations": [
+    "The test deterministically models the observed Windows timing; it does not claim all OS telemetry failures are transient."
+  ],
+  "residual_risks": [
+    "A PID that remains listed and inaccessible beyond the bounded retries still aborts by design to preserve owned-worker safety."
+  ],
+  "notes": [
+    "Six completed A09S OOF heads were retained and the stage resumed from saved artifacts."
+  ]
+}

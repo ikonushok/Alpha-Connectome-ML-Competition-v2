@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_specialists_validation_review_v6",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "a9996ff81d8cc445bc595ae6e7e029439882c82b54530179a0e1e2a920948cc9",
+  "evidence": {
+    "focused_tests": "3 passed in 3.41s",
+    "reuse_tamper_test": "exact reuse accepted; changed A11C metrics rejected",
+    "publisher_suite_before_r6": "21 passed in 17.31s",
+    "research_catboost_specialists_sha256": "7bb627b9dfb0fe5b186323036d3b9f208bb22416e788a3aa9fdad6fb67cc7463",
+    "tests_test_research_catboost_specialists_sha256": "ea2677404a84664c62ecdde88e18b5ba0584c87b340f9e3db665977d1d7da9cf",
+    "result_reuse_sha256": "d03a240f0519b4e27a34d535b30a79bc26ee467cd6c5440c90cbecb4c22a1ebb",
+    "risk": "authorization-dependent full suite case must be rerun after explicit r6 run gate"
+  }
+}

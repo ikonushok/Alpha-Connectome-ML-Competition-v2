@@ -1,0 +1,17 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v11",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "bf466b9021bea4f8a72c499e9212e6709e9b780c5debcb4d55367f8913e588b2",
+  "evidence": {
+    "training_u512_overlap": 0,
+    "membership_unchanged": true,
+    "recipe_change_scope": "none; runtime-only mmap lifetime correction after quantization",
+    "seed_unchanged": true,
+    "quantization_unchanged": true,
+    "loss_tree_structure_and_iterations_unchanged": true,
+    "runtime_fix": "close feature and weight mmap after quantize; retain label mmap until model.fit completes",
+    "a11c_result_sha256": "9ecd74220498af8e9f9a61337913eb2a84fdaea00df5ce7287d3719b6f6c5d28",
+    "rescore_permission": false,
+    "risk": "full-scale A12C remains the decisive memory-feasibility and native-stability check"
+  }
+}

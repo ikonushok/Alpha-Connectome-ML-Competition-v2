@@ -1,0 +1,27 @@
+{
+  "schema": "research_v2_t04_gpu_u512_validation_review_v1",
+  "status": "PASS_WITH_RISKS",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.u512.freeze.json",
+  "freeze_sha256": "c56e415e5548476783dd5ccb3ceb1e1f15da0dbe6a85b4353076cfe2fd612867",
+  "payload_sha256": "d042c516597bcd96b1852312efe1ecb6543a4214e42e5fa028d3671d02c1f51a",
+  "payload_hash_valid": true,
+  "meta_evidence_status": "complete_and_verified_25_files",
+  "meta_gate_status": "fail",
+  "override_allows_separate_u512_freeze": true,
+  "exact_u512_binding_valid": true,
+  "a16_control_binding_valid": true,
+  "output_absent_at_freeze": true,
+  "permissions": {
+    "run_permission": false,
+    "u512_permission": false,
+    "fit_permission": false,
+    "screen_permission": false,
+    "commit_push_permission": false
+  },
+  "missing_evidence": [
+    "separate exact-U512 authorization",
+    "completed exact-U512 metrics and artifact manifest",
+    "atomic T04 table publication"
+  ],
+  "verdict_note": "Freeze is internally valid and comparable, but it does not authorize scoring."
+}

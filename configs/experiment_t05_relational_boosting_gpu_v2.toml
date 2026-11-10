@@ -1,0 +1,133 @@
+[experiment]
+id = "T05-relational-multihorizon-catboost-gpu-v2r5"
+task_id = "T05"
+status = "gpu_recipe_prepared_not_authorized"
+canonical_plan = "docs/working_plans/post_a16_parallel_research_20261106.md"
+task_spec = "configs/research_v2_t00_t06.spec.json#T05"
+supersedes_non_compliant_freeze = "configs/experiment_t05_relational_boosting_v1.freeze.json"
+supersedes_invalidated_gpu_freeze = "configs/experiment_t05_relational_boosting_gpu_v2.freeze.json"
+supersedes_resource_admission_freeze = "configs/experiment_t05_relational_boosting_gpu_v2.r3.freeze.json"
+supersedes_resumable_freeze = "configs/experiment_t05_relational_boosting_gpu_v2.r4.freeze.json"
+supersedes_features_data_freeze = "configs/experiment_t05_relational_boosting_gpu_v2.r5.freeze.json"
+supersedes_features_data_list_freeze = "configs/experiment_t05_relational_boosting_gpu_v2.r6.freeze.json"
+non_goals = ["CPU model fit", "CPU research inference", "automatic CPU fallback", "HPO", "second seed", "combined feature blocks", "Screen", "Confirm", "submission"]
+
+[split]
+candidate = "configs/experiment_t05_relational_boosting_v1.split.candidate.json"
+fit_source = "configs/research_wave2_split.json#memberships.fit"
+fit_sequences = 512
+tune_source = "configs/research_wave2_split.json#memberships.tune"
+tune_sequences = 128
+compare_source = "configs/research_wave2_split.json#memberships.compare"
+compare_sequences = 256
+whole_sequences = true
+u512_membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+u512_overlap_fit_tune_compare = 0
+
+[features]
+layouts = ["RAW", "RAW-DIFF", "RAW-DIFF-EMA16", "X1", "X1+REL-LINEAR", "X1+REL-NONLINEAR", "X1+LAGS", "X1+ROLLING-EW", "X1+STATE-A", "X1+PREFIX"]
+controls = ["RAW", "RAW-DIFF", "RAW-DIFF-EMA16", "X1"]
+candidates = ["X1+REL-LINEAR", "X1+REL-NONLINEAR", "X1+LAGS", "X1+ROLLING-EW", "X1+STATE-A", "X1+PREFIX"]
+dtype = "float32"
+causality = "current and past rows of the same sequence only; all 20000 rows update state"
+state_reset = "at each seq_ix boundary"
+ablation_rule = "each candidate differs from X1 by exactly one frozen block"
+
+[targets]
+order = ["t0", "t1"]
+dtype = "float32"
+clip = [-2.0, 2.0]
+fit_weight = "abs(clipped target) divided by Fit mean separately per target"
+mask_train = "need_prediction"
+
+[catboost]
+family = "catboost"
+version = "1.2.10"
+models = "one independent regressor per target and layout; twenty total"
+task_type = "GPU"
+devices = "0"
+loss_function = "RMSE"
+eval_metric = "RMSE"
+iterations = 300
+learning_rate = 0.05
+depth = 8
+grow_policy = "SymmetricTree"
+l2_leaf_reg = 3.0
+boosting_type = "Plain"
+bootstrap_type = "No"
+rsm = 1.0
+random_strength = 0.0
+border_count = 63
+feature_border_type = "GreedyLogSum"
+nan_mode = "Forbidden"
+leaf_estimation_method = "Gradient"
+leaf_estimation_iterations = 1
+leaf_estimation_backtracking = "No"
+boost_from_average = true
+has_time = true
+random_seed = 17
+thread_count = 2
+gpu_ram_part = 0.75
+allow_writing_files = false
+use_best_model = false
+checkpoint_policy = "fixed iteration300 for every target/layout; Tune is post-fit diagnostic only"
+training_dtype = "float32 input; CatBoost GPU internal quantization"
+determinism = "single seed and deterministic row order; CatBoost GPU reductions are not bitwise deterministic"
+cpu_fallback = false
+
+[inference]
+research_backend = "CatBoost predict task_type=GPU on device 0"
+prediction_batch_rows = 65536
+cpu_inference = "forbidden for Tune, Compare256 and U512; reserved for separately frozen submission timing/parity"
+
+[gates]
+control = "X1"
+primary = "Compare256 mean delta versus X1 > 0 and both target deltas >= -0.001"
+diversity_only = "mean delta >= -0.001, both target deltas >= -0.003 and mean weighted error correlation versus X1 < 0.98"
+ranking = "primary pass first; otherwise highest Compare256 mean delta; ties lower mean error correlation then frozen candidate order"
+finalist_limit = 1
+u512 = "one exact U512 finalist regardless of internal gate sign, preregistered before Compare256"
+
+[resources]
+cpu_threads = 2
+cpu_threads_cap = 2
+ram_bytes_cap = 42949672960
+gpu_required = true
+gpu_index = 0
+gpu_min_free_vram_bytes = 11811160064
+gpu_ram_part = 0.75
+writer_slots = 1
+one_layout_at_a_time = true
+max_scratch_feature_spool_bytes = 32605798400
+max_estimated_quantized_gpu_bytes = 6521159680
+minimum_available_ram_before_materialization_bytes = 15111094272
+minimum_available_ram_before_gpu_fit_bytes = 8668643328
+minimum_available_ram_before_gpu_prediction_bytes = 8589934592
+minimum_free_disk_after_scratch_bytes = 64424509440
+release = "one layout per process; delete only exact task-owned spools after durable model manifest; process exit releases GPU lease"
+
+[comparison]
+u512_config = "configs/universal_compare_u512.json"
+u512_membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+control_id = "A16-ENS"
+control_artifact = "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json"
+control_artifact_sha256 = "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521"
+control_wp_t0 = 0.42192935003564674
+control_wp_t1 = 0.4379693664127852
+control_wp_mean = 0.429949358224216
+development_reused = true
+publication = "docs/model_results_v2.md#Зарегистрированные-направления-и-результаты"
+
+[artifacts]
+output_root = "artifacts/runs/research_v2/T05/t05_relational_catboost_gpu_v2r5_20261106"
+scratch_root = "artifacts/scratch/research_v2/T05/t05_relational_catboost_gpu_v2r5_20261106"
+legacy_cpu_audit = "artifacts/runs/research_v2/T05/t05_relational_boosting_v1_20261106/device_policy_stop_audit.json"
+
+[execution]
+data_read = false
+fit = false
+compare_prediction = false
+u512_scoring = false
+submission = false
+run_permission = false
+required_before_run = ["exact GPU recipe freeze", "PASS leakage review", "PASS synthetic validation", "PASS GPU backend probe", "fresh GPU/VRAM/RAM/disk preflight", "separate user authorization bound to final freeze SHA"]

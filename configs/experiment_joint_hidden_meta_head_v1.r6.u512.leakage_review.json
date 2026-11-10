@@ -1,0 +1,22 @@
+{
+  "schema": "joint_hidden_meta_head_u512_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "5955c416bfba58d2c15bd52e12a8479861584c43bfd71404623d15628de98625",
+  "checked": {
+    "immutable_exact_ordered_u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "whole_sequences": true,
+    "meta_u512_overlap": 0,
+    "base_u512_overlap": 0,
+    "e10_fit_u512_overlap": 0,
+    "frozen_final_model_before_u512": true,
+    "new_fit_permitted": false,
+    "canonical_mask_metric_dtype_clipping": true,
+    "gpu_research_inference_required": true,
+    "same_fast_and_a16_controls_bound_by_sha": true
+  },
+  "risks": [
+    "U512 is reused development evaluation, not an independent holdout.",
+    "The final JH01 fit is a user-authorized post-hoc override after the frozen Meta gate STOP."
+  ],
+  "next_action": "Run exactly one SHA-bound U512 GPU inference/scoring transaction; perform no selection or refit after observing it."
+}

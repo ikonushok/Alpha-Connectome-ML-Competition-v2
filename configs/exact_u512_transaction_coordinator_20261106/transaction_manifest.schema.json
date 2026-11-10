@@ -1,0 +1,923 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:alpha-connectome:exact-u512-transaction-manifest:v1",
+  "title": "Alpha Connectome exact-U512 transaction manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "transaction_id",
+    "created_local",
+    "status",
+    "execution_enabled",
+    "coordinator_path",
+    "scope",
+    "permissions",
+    "membership",
+    "control_binding",
+    "comparison_binding",
+    "finalist_set",
+    "gates",
+    "authorization",
+    "resources",
+    "publication",
+    "cleanup",
+    "readiness"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "alpha_connectome_exact_u512_transaction_manifest_v1"
+    },
+    "transaction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_local": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "preparation_blocked",
+        "ready_awaiting_user_authorization",
+        "authorized_not_started",
+        "running",
+        "validated",
+        "published",
+        "failed_technical"
+      ]
+    },
+    "execution_enabled": {
+      "type": "boolean"
+    },
+    "coordinator_path": {
+      "const": "configs/exact_u512_transaction_coordinator_20261106"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "single_exact_u512_transaction",
+        "max_finalists",
+        "fit_allowed",
+        "post_observation_tuning_allowed",
+        "post_observation_replacement_allowed",
+        "u512_development_reused",
+        "independent_holdout_claim"
+      ],
+      "properties": {
+        "single_exact_u512_transaction": {"const": true},
+        "max_finalists": {"const": 3},
+        "fit_allowed": {"const": false},
+        "post_observation_tuning_allowed": {"const": false},
+        "post_observation_replacement_allowed": {"const": false},
+        "u512_development_reused": {"const": true},
+        "independent_holdout_claim": {"const": false}
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "external_dataset_read",
+        "fit",
+        "meta_generation",
+        "u512_scoring",
+        "result_publication",
+        "commit",
+        "push"
+      ],
+      "properties": {
+        "external_dataset_read": {"type": "boolean"},
+        "fit": {"const": false},
+        "meta_generation": {"const": false},
+        "u512_scoring": {"type": "boolean"},
+        "result_publication": {"type": "boolean"},
+        "commit": {"const": false},
+        "push": {"const": false}
+      }
+    },
+    "membership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "file_sha256",
+        "ordered_membership_sha256",
+        "sequence_count",
+        "processed_rows",
+        "scored_rows",
+        "unique_seq_ix_count",
+        "development_reused",
+        "independent_holdout_claim"
+      ],
+      "properties": {
+        "path": {"const": "configs/universal_compare_u512.json"},
+        "file_sha256": {"$ref": "#/$defs/sha256"},
+        "ordered_membership_sha256": {
+          "const": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+        },
+        "sequence_count": {"const": 512},
+        "processed_rows": {"const": 10240000},
+        "scored_rows": {"const": 10189312},
+        "unique_seq_ix_count": {"const": 512},
+        "development_reused": {"const": true},
+        "independent_holdout_claim": {"const": false}
+      }
+    },
+    "control_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "allowed_decisions",
+        "selected_control",
+        "t00_atomic_reconciliation",
+        "observed_evidence",
+        "blocker"
+      ],
+      "properties": {
+        "status": {
+          "enum": ["blocked_t00_atomic_reconciliation", "reconciled_frozen"]
+        },
+        "allowed_decisions": {
+          "const": ["promote_A18_ENS", "retain_A16_ENS_explicitly"]
+        },
+        "selected_control": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/selectedControl"}
+          ]
+        },
+        "t00_atomic_reconciliation": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/pathSha"}
+          ]
+        },
+        "observed_evidence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/pathSha"},
+          "uniqueItems": true
+        },
+        "blocker": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "comparison_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "membership_sha256",
+        "scorer",
+        "mask",
+        "dtype",
+        "clipping",
+        "weight",
+        "aggregation",
+        "warmup_and_state",
+        "data_contract",
+        "inference_protocol",
+        "identical_across_control_and_finalists"
+      ],
+      "properties": {
+        "status": {"enum": ["observed_not_frozen", "frozen"]},
+        "membership_sha256": {
+          "const": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+        },
+        "scorer": {
+          "allOf": [
+            {"$ref": "#/$defs/pathSha"},
+            {
+              "properties": {
+                "path": {"const": "src/alpha_connectome/metric.py"},
+                "sha256": {
+                  "const": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5"
+                }
+              }
+            }
+          ]
+        },
+        "mask": {"const": "need_prediction"},
+        "dtype": {"const": "float32"},
+        "clipping": {"const": [-2, 2]},
+        "weight": {"const": "abs(clipped target) separately for t0 and t1"},
+        "aggregation": {
+          "const": "global pooled weighted Pearson separately for t0/t1; arithmetic mean of two; never average sequence WP"
+        },
+        "warmup_and_state": {
+          "const": "all 20000 rows update state; rows 0..98 warm up and are unscored; reset at seq_ix boundary; current and past rows only"
+        },
+        "data_contract": {
+          "allOf": [
+            {"$ref": "#/$defs/pathSha"},
+            {
+              "properties": {
+                "path": {"const": "docs/data_contract.md"},
+                "sha256": {
+                  "const": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+                }
+              }
+            }
+          ]
+        },
+        "inference_protocol": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/pathSha"}
+          ]
+        },
+        "identical_across_control_and_finalists": {"type": "boolean"}
+      }
+    },
+    "finalist_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frozen",
+        "frozen_before_any_u512_observation",
+        "u512_observed",
+        "set_sha256",
+        "items"
+      ],
+      "properties": {
+        "frozen": {"type": "boolean"},
+        "frozen_before_any_u512_observation": {"type": "boolean"},
+        "u512_observed": {"type": "boolean"},
+        "set_sha256": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/finalist"}
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "G00_exact_membership",
+        "G01_T00_current_control",
+        "G02_finalist_set_freeze",
+        "G03_independent_selection",
+        "G04_u512_disjointness",
+        "G05_comparison_binding",
+        "G06_artifact_freeze",
+        "G07_live_stage_preflight",
+        "G08_user_transaction_authorization",
+        "G09_atomic_publication"
+      ],
+      "properties": {
+        "G00_exact_membership": {"$ref": "#/$defs/gate"},
+        "G01_T00_current_control": {"$ref": "#/$defs/gate"},
+        "G02_finalist_set_freeze": {"$ref": "#/$defs/gate"},
+        "G03_independent_selection": {"$ref": "#/$defs/gate"},
+        "G04_u512_disjointness": {"$ref": "#/$defs/gate"},
+        "G05_comparison_binding": {"$ref": "#/$defs/gate"},
+        "G06_artifact_freeze": {"$ref": "#/$defs/gate"},
+        "G07_live_stage_preflight": {"$ref": "#/$defs/gate"},
+        "G08_user_transaction_authorization": {"$ref": "#/$defs/gate"},
+        "G09_atomic_publication": {"$ref": "#/$defs/gate"}
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "granted",
+        "user_command",
+        "received_local",
+        "frozen_manifest_sha256",
+        "authorized_scope"
+      ],
+      "properties": {
+        "granted": {"type": "boolean"},
+        "user_command": {"type": ["string", "null"]},
+        "received_local": {"type": ["string", "null"]},
+        "frozen_manifest_sha256": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        },
+        "authorized_scope": {"type": ["string", "null"]}
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "current_lease", "scoring_preflight"],
+      "properties": {
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "work_conserving",
+            "stage_only_lease",
+            "no_future_reservations",
+            "no_gpu_during_cpu_io_stage",
+            "foreign_processes_telemetry_only",
+            "release_after_durable_checkpoint",
+            "disk_checked_before_after_stage_and_cleanup"
+          ],
+          "properties": {
+            "work_conserving": {"const": true},
+            "stage_only_lease": {"const": true},
+            "no_future_reservations": {"const": true},
+            "no_gpu_during_cpu_io_stage": {"const": true},
+            "foreign_processes_telemetry_only": {"const": true},
+            "release_after_durable_checkpoint": {"const": true},
+            "disk_checked_before_after_stage_and_cleanup": {"const": true}
+          }
+        },
+        "current_lease": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/resourceLease"}
+          ]
+        },
+        "scoring_preflight": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/scoringPreflight"}
+          ]
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "results_visible",
+        "targets_frozen",
+        "targets",
+        "logical_atomicity",
+        "preimage_guard",
+        "rollback_on_partial_failure",
+        "publish_only_after_validated_transaction"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "blocked_until_validated_transaction",
+            "prepared_not_visible",
+            "published"
+          ]
+        },
+        "results_visible": {"type": "boolean"},
+        "targets_frozen": {"type": "boolean"},
+        "targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/publicationTarget"}
+        },
+        "logical_atomicity": {"const": "all_or_nothing"},
+        "preimage_guard": {"const": true},
+        "rollback_on_partial_failure": {"const": true},
+        "publish_only_after_validated_transaction": {"const": true}
+      }
+    },
+    "cleanup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scratch_root",
+        "scratch_created",
+        "task_owned_only",
+        "manifest_required",
+        "zero_consumers_required",
+        "no_globs",
+        "no_symlink_or_reparse_escape",
+        "protected_durable_evidence",
+        "status",
+        "deleted_paths"
+      ],
+      "properties": {
+        "scratch_root": {"type": "string", "minLength": 1},
+        "scratch_created": {"type": "boolean"},
+        "task_owned_only": {"const": true},
+        "manifest_required": {"const": true},
+        "zero_consumers_required": {"const": true},
+        "no_globs": {"const": true},
+        "no_symlink_or_reparse_escape": {"const": true},
+        "protected_durable_evidence": {"const": true},
+        "status": {"enum": ["not_required", "pending", "complete"]},
+        "deleted_paths": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "achieved_level", "observations", "missing_evidence"],
+      "properties": {
+        "verdict": {"enum": ["HOLD", "PASS_WITH_RISKS", "PASS"]},
+        "achieved_level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
+        "observations": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/observation"}
+        },
+        "missing_evidence": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pathSha": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence", "note"],
+      "properties": {
+        "status": {"enum": ["pass", "pass_static", "waiting", "blocked"]},
+        "evidence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/pathSha"}
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "selectedControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "decision",
+        "artifact",
+        "metrics",
+        "predictions_sha256",
+        "moments_sha256",
+        "t00_checkpoint",
+        "decision_record"
+      ],
+      "properties": {
+        "id": {"enum": ["A18-ENS", "A16-ENS"]},
+        "decision": {"enum": ["promote_A18_ENS", "retain_A16_ENS_explicitly"]},
+        "artifact": {"$ref": "#/$defs/pathSha"},
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256", "wp_t0", "wp_t1", "wp_mean"],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "wp_t0": {"type": "number"},
+            "wp_t1": {"type": "number"},
+            "wp_mean": {"type": "number"}
+          }
+        },
+        "predictions_sha256": {"$ref": "#/$defs/sha256"},
+        "moments_sha256": {"$ref": "#/$defs/sha256"},
+        "t00_checkpoint": {"$ref": "#/$defs/pathSha"},
+        "decision_record": {"$ref": "#/$defs/pathSha"}
+      }
+    },
+    "membershipIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "file_sha256", "ordered_seq_ix_sha256", "sequence_count"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "file_sha256": {"$ref": "#/$defs/sha256"},
+        "ordered_seq_ix_sha256": {"$ref": "#/$defs/sha256"},
+        "sequence_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "finalist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "selection_gate",
+        "memberships",
+        "u512_disjointness",
+        "artifacts",
+        "binding",
+        "leakage_review",
+        "validation_review"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "selection_gate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "independent",
+            "passed",
+            "completed_before_u512",
+            "evidence"
+          ],
+          "properties": {
+            "independent": {"const": true},
+            "passed": {"const": true},
+            "completed_before_u512": {"const": true},
+            "evidence": {"$ref": "#/$defs/pathSha"}
+          }
+        },
+        "memberships": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fit", "meta", "tune"],
+          "properties": {
+            "fit": {"$ref": "#/$defs/membershipIdentity"},
+            "meta": {"$ref": "#/$defs/membershipIdentity"},
+            "tune": {
+              "oneOf": [
+                {"type": "null"},
+                {"$ref": "#/$defs/membershipIdentity"}
+              ]
+            }
+          }
+        },
+        "u512_disjointness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "audit",
+            "fit_overlap_count",
+            "meta_overlap_count",
+            "tune_overlap_count",
+            "union_overlap_count",
+            "review_verdict"
+          ],
+          "properties": {
+            "audit": {"$ref": "#/$defs/pathSha"},
+            "fit_overlap_count": {"const": 0},
+            "meta_overlap_count": {"const": 0},
+            "tune_overlap_count": {"const": 0},
+            "union_overlap_count": {"const": 0},
+            "review_verdict": {"const": "PASS"}
+          }
+        },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "frozen_before_u512",
+            "manifest",
+            "model_artifacts"
+          ],
+          "properties": {
+            "frozen_before_u512": {"const": true},
+            "manifest": {"$ref": "#/$defs/pathSha"},
+            "model_artifacts": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/pathSha"}
+            }
+          }
+        },
+        "binding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "membership_sha256",
+            "scorer_sha256",
+            "mask",
+            "dtype",
+            "clipping",
+            "inference_protocol",
+            "identical_to_transaction"
+          ],
+          "properties": {
+            "membership_sha256": {
+              "const": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+            },
+            "scorer_sha256": {
+              "const": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5"
+            },
+            "mask": {"const": "need_prediction"},
+            "dtype": {"const": "float32"},
+            "clipping": {"const": [-2, 2]},
+            "inference_protocol": {"$ref": "#/$defs/pathSha"},
+            "identical_to_transaction": {"const": true}
+          }
+        },
+        "leakage_review": {
+          "$ref": "#/$defs/reviewEvidence"
+        },
+        "validation_review": {
+          "$ref": "#/$defs/reviewEvidence"
+        }
+      }
+    },
+    "reviewEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "verdict"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "verdict": {"const": "PASS"}
+      }
+    },
+    "resourceLease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "cpu_cores",
+        "ram_bytes",
+        "gpu_ids",
+        "vram_bytes",
+        "acquired_local"
+      ],
+      "properties": {
+        "stage": {"const": "u512_scoring"},
+        "cpu_cores": {"type": "integer", "minimum": 1},
+        "ram_bytes": {"type": "integer", "minimum": 1},
+        "gpu_ids": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "vram_bytes": {"type": "integer", "minimum": 0},
+        "acquired_local": {"type": "string", "minLength": 1}
+      }
+    },
+    "scoringPreflight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt",
+        "live_cpu",
+        "live_ram",
+        "live_gpu",
+        "live_vram",
+        "free_disk_bytes",
+        "stage_request_fits"
+      ],
+      "properties": {
+        "receipt": {"$ref": "#/$defs/pathSha"},
+        "live_cpu": {"const": true},
+        "live_ram": {"const": true},
+        "live_gpu": {"const": true},
+        "live_vram": {"const": true},
+        "free_disk_bytes": {"type": "integer", "minimum": 0},
+        "stage_request_fits": {"const": true}
+      }
+    },
+    "publicationTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "preimage_sha256", "postimage_sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "preimage_sha256": {"$ref": "#/$defs/sha256"},
+        "postimage_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_path", "source_sha256", "finding"],
+      "properties": {
+        "source_path": {"type": "string", "minLength": 1},
+        "source_sha256": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        },
+        "finding": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "authorized_not_started",
+              "running",
+              "validated",
+              "published"
+            ]
+          }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "control_binding": {
+            "properties": {
+              "status": {"const": "reconciled_frozen"},
+              "selected_control": {"$ref": "#/$defs/selectedControl"},
+              "t00_atomic_reconciliation": {"$ref": "#/$defs/pathSha"}
+            }
+          },
+          "comparison_binding": {
+            "properties": {
+              "status": {"const": "frozen"},
+              "inference_protocol": {"$ref": "#/$defs/pathSha"},
+              "identical_across_control_and_finalists": {"const": true}
+            }
+          },
+          "finalist_set": {
+            "properties": {
+              "frozen": {"const": true},
+              "frozen_before_any_u512_observation": {"const": true},
+              "set_sha256": {"$ref": "#/$defs/sha256"},
+              "items": {"minItems": 1, "maxItems": 3}
+            }
+          },
+          "authorization": {
+            "properties": {
+              "granted": {"const": true},
+              "user_command": {"type": "string", "minLength": 1},
+              "received_local": {"type": "string", "minLength": 1},
+              "frozen_manifest_sha256": {"$ref": "#/$defs/sha256"},
+              "authorized_scope": {"type": "string", "minLength": 1}
+            }
+          },
+          "publication": {
+            "properties": {
+              "targets_frozen": {"const": true},
+              "targets": {"minItems": 1}
+            }
+          },
+          "gates": {
+            "properties": {
+              "G00_exact_membership": {"properties": {"status": {"const": "pass"}}},
+              "G01_T00_current_control": {"properties": {"status": {"const": "pass"}}},
+              "G02_finalist_set_freeze": {"properties": {"status": {"const": "pass"}}},
+              "G03_independent_selection": {"properties": {"status": {"const": "pass"}}},
+              "G04_u512_disjointness": {"properties": {"status": {"const": "pass"}}},
+              "G05_comparison_binding": {"properties": {"status": {"const": "pass"}}},
+              "G06_artifact_freeze": {"properties": {"status": {"const": "pass"}}},
+              "G07_live_stage_preflight": {"properties": {"status": {"const": "pass"}}},
+              "G08_user_transaction_authorization": {"properties": {"status": {"const": "pass"}}},
+              "G09_atomic_publication": {"properties": {"status": {"const": "pass"}}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": ["authorized_not_started", "running"]
+          }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "execution_enabled": {"const": true},
+          "permissions": {
+            "properties": {
+              "external_dataset_read": {"const": true},
+              "u512_scoring": {"const": true}
+            }
+          },
+          "resources": {
+            "properties": {
+              "scoring_preflight": {"$ref": "#/$defs/scoringPreflight"}
+            }
+          },
+          "publication": {
+            "properties": {
+              "status": {"const": "prepared_not_visible"},
+              "results_visible": {"const": false}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"status": {"const": "authorized_not_started"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "finalist_set": {
+            "properties": {"u512_observed": {"const": false}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"status": {"const": "running"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "resources": {
+            "properties": {
+              "current_lease": {"$ref": "#/$defs/resourceLease"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {"enum": ["validated", "published"]}
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "execution_enabled": {"const": false},
+          "finalist_set": {
+            "properties": {"u512_observed": {"const": true}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": ["preparation_blocked", "ready_awaiting_user_authorization"]
+          }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "execution_enabled": {"const": false},
+          "permissions": {
+            "properties": {
+              "external_dataset_read": {"const": false},
+              "u512_scoring": {"const": false},
+              "result_publication": {"const": false}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "publication": {
+            "properties": {"status": {"const": "published"}},
+            "required": ["status"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "publication": {
+            "properties": {
+              "results_visible": {"const": true},
+              "targets_frozen": {"const": true},
+              "targets": {"minItems": 1}
+            }
+          },
+          "status": {"const": "published"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "finalist_set": {
+            "properties": {"u512_observed": {"const": true}},
+            "required": ["u512_observed"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "finalist_set": {
+            "properties": {
+              "frozen": {"const": true},
+              "frozen_before_any_u512_observation": {"const": true},
+              "set_sha256": {"$ref": "#/$defs/sha256"},
+              "items": {"minItems": 1, "maxItems": 3}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
+

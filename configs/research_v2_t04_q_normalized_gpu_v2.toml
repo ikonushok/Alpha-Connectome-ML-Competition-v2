@@ -1,0 +1,147 @@
+[experiment]
+id = "T04-q-normalized-catboost-gpu-v2"
+task_id = "T04"
+status = "gpu_recipe_prepared_not_authorized"
+canonical_plan = "docs/working_plans/post_a16_parallel_research_20261106.md"
+task_spec = "configs/research_v2_t00_t06.spec.json#T04"
+non_goals = ["CPU fit", "CPU research inference", "automatic CPU fallback", "four independent experts", "oracle-q working result", "HPO", "second seed", "Screen", "Confirm", "submission"]
+
+[dependencies]
+t02 = "sealed negative T02 gate explicitly overridden by the user request for a T04 U512 table result"
+t03 = "sealed historical T03 q_gate_v2_r2 artifact; no refit in T04, all new routing inference runs via torch CUDA"
+
+[split]
+candidate = "configs/research_v2_t04_q_normalized_v1.split.candidate.json"
+fit_source = "configs/research_wave2_split.json#memberships.fit"
+fit_sequences = 512
+tune_source = "configs/research_wave2_split.json#memberships.tune"
+tune_sequences = 128
+evaluation_source = "configs/research_v2_t03_q_gate_v2.split.json#evaluation_seq_ix"
+evaluation_sequences = 2048
+selection = "none; all four matched models use the fixed 300-tree checkpoint"
+tune_role = "post-fit diagnostic only; never selects tree count or recipe"
+evaluation = "exact ordered T03 Meta2048 after all four fixed checkpoints are sealed"
+u512 = "separate exact transaction after completed Fit/Tune/Meta evidence"
+u512_membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+u512_overlap_fit_tune_evaluation = 0
+
+[features]
+layout = "RAW112"
+count = 112
+dtype = "float32"
+order = "src/alpha_connectome/features.py:FEATURE_NAMES"
+learned_preprocessing = "CatBoost feature borders; fit only on Fit512"
+causality = "current row only; all 20000 rows are read and state resets per seq_ix"
+
+[targets]
+order = ["t0", "t1"]
+dtype = "float32"
+control = "raw float32 y"
+candidate = "raw float32 y/q_true"
+fit_weight = "abs(clip(float32 y,-2,2)); no renormalization"
+mask_train = "need_prediction"
+
+[census]
+scope = "Fit-only whole sequences"
+normalization = "raw float32 y/q_true computed in float64 for census"
+mask = "need_prediction"
+integer_tolerance = 0.0001
+outputs = ["per-target integer-index histogram", "min/max and unique support", "per-q counts", "off-lattice count", "maximum integer residual", "outside-metric-clip count"]
+ordinal_gate = "off-lattice count must be zero; observed support requires a separate ordinal recipe"
+ordinal_recipe_frozen = false
+
+[routing]
+fit_q = "frozen true q label"
+tune_q = "T03 whole-sequence Base OOF hard predicted q"
+evaluation_q = "T03 sealed Meta2048 hard predicted q"
+soft_q = "posterior from the same sealed T03 causal prefix gate; diagnostic only"
+oracle_q = "diagnostic only; never selects a working result"
+q_values = [0.12543313205242157, 0.24132972955703735, 0.4685360789299011, 0.6568676829338074]
+
+[inference]
+primary = "clip(q_hat_hard*z_hat,-2,2)"
+soft_ablation = "posterior mean of clip(q_k*z_hat,-2,2) over causal q posterior"
+control = "clip(y_hat_raw,-2,2)"
+oracle = "clip(q_true*z_hat,-2,2); diagnostic only"
+warmup_predictions = "zero on rows 0..98"
+research_backend = "CatBoost predict task_type=GPU on device 0"
+routing_backend = "sealed T03 softmax artifact executed with torch float64 on cuda:0"
+cpu_inference = "forbidden for research evaluation; reserved for separately frozen final submission runtime/parity"
+
+[catboost]
+family = "catboost"
+version = "1.2.10"
+models = "one independent regressor per target and formulation; four total"
+task_type = "GPU"
+devices = "0"
+loss_function = "RMSE"
+eval_metric = "RMSE"
+iterations = 300
+learning_rate = 0.05
+depth = 8
+grow_policy = "SymmetricTree"
+l2_leaf_reg = 3.0
+boosting_type = "Plain"
+bootstrap_type = "No"
+rsm = 1.0
+random_strength = 0.0
+border_count = 63
+feature_border_type = "GreedyLogSum"
+nan_mode = "Forbidden"
+leaf_estimation_method = "Gradient"
+leaf_estimation_iterations = 1
+leaf_estimation_backtracking = "No"
+boost_from_average = true
+has_time = true
+random_seed = 17
+thread_count = 2
+gpu_ram_part = 0.8
+allow_writing_files = false
+use_best_model = false
+checkpoint_policy = "fixed iteration300; no Tune checkpoint selection"
+training_dtype = "float32 input; CatBoost GPU internal quantization"
+determinism = "single frozen seed and deterministic data order; CatBoost GPU floating reductions are not bitwise deterministic"
+cpu_fallback = false
+
+[gates]
+primary = "Meta2048 predicted-q mean Global WP delta versus matched raw-y control > 0"
+target_floor = "each target delta >= -0.001"
+u512_override = "one exact U512 transaction after technical completion regardless of Meta sign, per explicit user request"
+working_result = "predicted q only"
+
+[resources]
+cpu_threads = 2
+cpu_threads_cap = 2
+ram_bytes_cap = 21474836480
+gpu_required = true
+gpu_index = 0
+gpu_min_free_vram_bytes = 11811160064
+gpu_ram_part = 0.8
+fit_tune_scored_rows = 12736640
+scratch_feature_spool_bytes = 5706014720
+estimated_quantized_bytes = 1925779968
+durable_prediction_bytes = 1310720000
+minimum_free_disk_bytes = 16106127360
+writer_slots = 1
+release = "delete only exact T04-owned raw feature spools after all four GPU checkpoints and Tune diagnostics are durable"
+
+[u512_comparison]
+status = "planned_separate_transaction"
+membership_config = "configs/universal_compare_u512.json"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+overlap_fit_tune_evaluation = 0
+control = "freeze current accepted A16 exact-U512 control artifact, metric and SHA before scoring"
+scorer = "src/alpha_connectome/metric.py:GlobalWeightedPearson"
+mask = "need_prediction AND is_scored"
+inference_backend = "CatBoost GPU predict on device 0"
+coordinator = "separate U512 freeze/authorization; no post-U512 selection"
+
+[execution]
+data_read = false
+fit = false
+meta_prediction = false
+u512_scoring = false
+screen_scoring = false
+submission = false
+run_permission = false
+required_before_run = ["exact split and GPU recipe freeze", "PASS leakage review", "PASS GPU backend probe", "fresh GPU/VRAM/RAM/disk preflight", "separate exact user authorization bound to freeze SHA"]

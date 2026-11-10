@@ -1,0 +1,19 @@
+{
+  "schema": "catboost_cpu_bridge_freeze_v1",
+  "status": "validated",
+  "created_utc": "2026-11-02T09:31:42.410470+00:00",
+  "execution_enabled": true,
+  "files_sha256": {
+    "configs/experiment_catboost_resources_v1.json": "69a03baafe4dc0c487622124ddf5e53e333cd227a8179fb3825b176cae540a89",
+    "src/alpha_connectome/research_catboost_resources.py": "1d0b6f71dd25d752b5f777e663fa750b3ca4d97577df0988544a5d388a4ed05a",
+    "tests/test_research_catboost_resources.py": "de4981c785cc5a9ef83df8e134ed54f036ff69e1979eefb29b7d16b14696e4c6"
+  },
+  "command": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition-v2\\.venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_resource_freeze tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py",
+  "exit_code": 0,
+  "tests_passed": 11,
+  "existing_journals_read_only": true,
+  "foreign_processes_modified": false,
+  "data_opened": false,
+  "fit_or_scoring_run": false,
+  "payload_sha256": "3cf355908c2f64134d0b80568ff57871baedbf234c1ef0a43d33bf3cc1820a82"
+}

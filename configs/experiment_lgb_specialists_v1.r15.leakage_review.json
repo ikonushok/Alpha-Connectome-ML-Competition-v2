@@ -1,0 +1,30 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "1fcb3c701d5d0fc5690acedd7c72bd437bdb71a8469489ef3c0a6f8492d1eb35",
+  "evidence": {
+    "scope": "r15 operational continuation of A11L_benchmark from 40/512; A12L and all fit stages excluded",
+    "scientific_binding": [
+      "memberships, folds, labels, control, completed fit markers and inference protocol equal r14",
+      "training_u512_overlap remains 0 and exact ordered U512 SHA remains f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "models, weights, scalers, route, scorer, mask, clipping and dtype are unchanged"
+    ],
+    "resource_amendment": [
+      "only the derived A11L benchmark pool lowers minimum available RAM from 8 to 4 GiB",
+      "A11L Job cap remains 4 GiB, CPU remains 4, disk remains 8 GiB and VRAM remains 0",
+      "the shared policy file and the live A11C cached 8 GiB floor are unchanged",
+      "current A11C and H96 processes are not interrupted or modified"
+    ],
+    "validation": [
+      "r14-to-r15 freeze delta contains only the local RAM-floor field and revision bindings",
+      "r14 targeted suite passed 22 tests and the resource request logic remains fail-closed to A11L_benchmark",
+      "progress next_index remains 40; prior A11L benchmark peak was 2.51 GiB"
+    ],
+    "missing_evidence": [
+      "completed real r15 lease and remaining 472 U512 sequences",
+      "completed metrics, publication and stage marker",
+      "U512 is reused development comparison, not an independent holdout"
+    ],
+    "residual_risk": "the local 4 GiB free-RAM floor is less conservative than the shared 8 GiB default; the 4 GiB Job cap bounds A11L but full completion remains unproven"
+  }
+}

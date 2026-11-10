@@ -1,0 +1,25 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "0eb1f8412b5845956a7ba86337b0b796fceb2f3879250a212b8ac5fc919e8966",
+  "evidence": {
+    "scope": "r14 readiness for parallel 4-CPU, 4-GiB A11L_benchmark continuation only",
+    "achieved_level": "project-specific contract and concurrent-admission evidence; no completed U512 quality claim",
+    "commands": [
+      "pytest research_lgb_specialists plus research_gru: 22 passed in 9.94s",
+      "r13-to-r14 freeze delta reviewed: only RAM request and revision bindings changed",
+      "r14 freeze SHA verified as 0eb1f8412b5845956a7ba86337b0b796fceb2f3879250a212b8ac5fc919e8966"
+    ],
+    "bindings": [
+      "source SHA 8bb6c469a3d971e718b0a38e4bc9d02d6163ea4b73b511329dfcf06e127df863",
+      "config SHA f68628f35c4e25ba6d752f3e03a59bb1437764c44e608c1a2562ff1250a5b9aa",
+      "progress next_index 40; prior measured benchmark peak 2.51 GiB"
+    ],
+    "missing_checks": [
+      "real lease records 4 CPU and 4 GiB cap while A11C remains active",
+      "completed exact U512 rows, metrics and paired comparison",
+      "atomic replacement of the two A11L placeholders in docs/model_results.md"
+    ],
+    "residual_risk": "tests and measured prior peak support the 4 GiB cap but do not prove full real-host completion or final ranking"
+  }
+}

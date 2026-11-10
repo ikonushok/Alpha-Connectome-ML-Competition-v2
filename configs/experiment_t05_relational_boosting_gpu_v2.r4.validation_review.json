@@ -1,0 +1,10 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_validation_review_v2_r4",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-06T18:24:37+11:00",
+  "achieved_level": "L1_STATIC_PLUS_SYNTHETIC_GPU_AND_TWO_FULL_LAYOUTS",
+  "tests": "24 passed",
+  "gpu_probe": "PASS",
+  "resume_contract": "unknown/model files block retry; receipt-only failed attempt is retained and retry receipts are append-only",
+  "not_yet_proven": ["R4 all-layout fit", "Compare256", "exact U512 and documentation update"]
+}

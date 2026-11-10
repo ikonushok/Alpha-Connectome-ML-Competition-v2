@@ -1,0 +1,713 @@
+{
+  "schema": "alpha-connectome.f03-runtime-preflight.v2",
+  "status": "PASS",
+  "created_utc": "2026-11-09T23:26:57.786649+00:00",
+  "recipe": {
+    "path": "configs/experiment_f03_fixed_half_v2.benchmark.freeze.json",
+    "sha256": "14d06494d8a01e6f6aeaf69bc038d38a26f732f4344700e38db71752e03c32b1",
+    "payload_sha256": "250b44c422c2a1721590d5d24bb2d08a8aabed8656819d127888940273717d7c"
+  },
+  "inspection": {
+    "status": "PASS",
+    "recipe": {
+      "schema": "alpha-connectome.f03-runtime-benchmark-freeze.v2",
+      "status": "FROZEN_AWAITING_SEPARATE_RUN_PERMISSION",
+      "experiment_id": "F03-FIXED-HALF-RUNTIME",
+      "created_utc": "2026-11-09T23:26:49.298696+00:00",
+      "run_permission": false,
+      "data_access_permission": false,
+      "benchmark_permission": false,
+      "scoring_permission": false,
+      "u512_permission": false,
+      "submission_permission": false,
+      "task_spec": {
+        "goal": "Measure warm CUDA inference time and memory for the exact dual-G/E F03 graph on eight complete route-balanced Meta sequences.",
+        "non_goals": "No fit, targets, metric, U512, coefficient search, submission or platform-runtime claim.",
+        "user_authority": "2026-11-10: user approved the import-order fix and V2 freeze preparation after the V1 runner failed before data access; V2 still requires a separate SHA-bound run command.",
+        "primary_role": "agents/experiment_manager.md",
+        "reviewer": "agents/leakage_reproducibility_reviewer.md"
+      },
+      "f03_recipe": {
+        "path": "configs/experiment_f03_fixed_half_v1.recipe.freeze.json",
+        "file_sha256": "14a4cbbf10e98598cf51d92844fa17603149fa156ff312584cbb8eb50f06cf1c",
+        "payload_sha256": "5c1813f6ebb4f330a8dfd8d07f56070c0bdfa04ea99fc16eaa1aa36eeff18149"
+      },
+      "benchmark_membership": {
+        "seq_ix": [
+          993993910,
+          2046495240,
+          1285324546,
+          1151367676,
+          1955578519,
+          1030408850,
+          1453138048,
+          1914485983
+        ],
+        "meta_positions": [
+          2,
+          25,
+          3,
+          51,
+          1,
+          6,
+          0,
+          4
+        ],
+        "expected_routes": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "membership_sha256": "76378e656fee0b6a8f7e4aee6e98c6e0eda9a3674e9cbf4d087f47402bdff8b3",
+        "source_role": "train",
+        "selection": "first two sequences of each predicted prefix route in frozen Meta order",
+        "processed_rows": 160000
+      },
+      "data_source": {
+        "resolved_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+        "bytes": 29240219011,
+        "rows": 212140000,
+        "row_groups": 10607,
+        "sequence_length": 20000,
+        "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+        "body_hash": "not_computed",
+        "row_groups_by_seq": {
+          "993993910": 4845,
+          "2046495240": 10068,
+          "1285324546": 6257,
+          "1151367676": 5599,
+          "1955578519": 9596,
+          "1030408850": 5022,
+          "1453138048": 7095,
+          "1914485983": 9385
+        },
+        "columns": [
+          "seq_ix",
+          "step_in_seq",
+          "need_prediction",
+          "FEATURE_NAMES"
+        ],
+        "targets_read": false,
+        "is_scored_read": false
+      },
+      "parent_weights": {
+        "control": {
+          "a14_weights": [
+            [
+              0.0,
+              0.699999988079071,
+              0.30000001192092896
+            ],
+            [
+              0.10000000149011612,
+              0.6000000238418579,
+              0.30000001192092896
+            ]
+          ],
+          "a16_a11l_weights": [
+            0.5400000214576721,
+            0.47999998927116394
+          ],
+          "a14_scores": [
+            0.43181548457415936,
+            0.4317238463713856
+          ],
+          "a16_scores": [
+            0.4408986895214864,
+            0.43935074775490945
+          ]
+        },
+        "f02_joint": [
+          [
+            0.0,
+            0.3869999945163727,
+            0.0430000014603138,
+            0.5699999928474426
+          ],
+          [
+            0.0,
+            0.3840000331401825,
+            0.09600000828504562,
+            0.5199999809265137
+          ]
+        ],
+        "fixed_half": [
+          0.5,
+          0.5
+        ]
+      },
+      "new_ge": {
+        "G": {
+          "path": "artifacts/runs/f01_a16_transfer_20261109/G.pt",
+          "sha256": "f0b643974ca0b820167b2d02541d604f0d08a91466b9df02888bb68af205cd92",
+          "bytes": 722795
+        },
+        "E1": {
+          "path": "artifacts/runs/f01_a16_transfer_20261109/E1.pt",
+          "sha256": "b4ea41923a9551b7235beed8848ab71415d81e41326db9e98fb627dfef38048b",
+          "bytes": 722795
+        },
+        "E2": {
+          "path": "artifacts/runs/f01_a16_transfer_20261109/E2.pt",
+          "sha256": "e1bbf0a605897a1951c6c34ca40636c1a46b21ad1fc8bd0d20d1d8918d05dc7c",
+          "bytes": 722795
+        },
+        "E3": {
+          "path": "artifacts/runs/f01_a16_transfer_20261109/E3.pt",
+          "sha256": "0dd8bb9e35cb70c8cbb24b2e428743b20e7fe3a2f71a0eeb59f47e4246f6a04d",
+          "bytes": 722795
+        },
+        "E4": {
+          "path": "artifacts/runs/f01_a16_transfer_20261109/E4.pt",
+          "sha256": "c00b11c344dfd9de821ec4ef39ae2589a3a70036d56536485dbeae4088b57e4e",
+          "bytes": 722795
+        },
+        "scaler": {
+          "path": "artifacts/runs/f01_a16_transfer_20261109/scaler.npz",
+          "sha256": "c6ae9f8a9e588b1a162de532cba21ff7af6c29146bac575c5e402a6f78827dcf",
+          "bytes": 1662
+        }
+      },
+      "measurement_protocol": {
+        "raw_cache": "preload exact feature-only sequences before model construction",
+        "warmup": "one untimed prediction on the first sequence",
+        "measured": "one prediction per frozen sequence in order; CUDA synchronize around each call",
+        "outputs": "save control, F02 and fixed-half float32 predictions after timed inference",
+        "timing": "perf_counter wall seconds; model loading, warmup and measured inference reported separately",
+        "memory": "torch CUDA allocated/reserved peaks plus transaction process peak working set"
+      },
+      "comparison_scope": {
+        "purpose": "runtime and memory only",
+        "targets": false,
+        "scoring": false,
+        "quality_selection": false,
+        "u512": false,
+        "submission": false
+      },
+      "evidence": {
+        "root": "artifacts/runs/f03_fixed_half_runtime_v2_20261110",
+        "atomic": true,
+        "required": [
+          "authorization",
+          "protocol",
+          "runtime",
+          "input",
+          "predictions",
+          "benchmark",
+          "completion",
+          "ledger",
+          "manifest",
+          "resource telemetry"
+        ]
+      },
+      "bindings": {
+        "f03_recipe": {
+          "path": "configs/experiment_f03_fixed_half_v1.recipe.freeze.json",
+          "sha256": "14a4cbbf10e98598cf51d92844fa17603149fa156ff312584cbb8eb50f06cf1c",
+          "bytes": 11615
+        },
+        "f01_recipe": {
+          "path": "configs/experiment_f01_a16_transfer_v1.recipe.freeze.json",
+          "sha256": "c0e95c552b29e3b1eeba0d994d96d04e259ea7df295f973fb8b7b26de4272215",
+          "bytes": 34541
+        },
+        "f02_recipe": {
+          "path": "configs/experiment_f02_joint_a16_v1.recipe.freeze.json",
+          "sha256": "afc1ed610b4a1a3a414fd6401c0389e72be1fa906d6e1fec5a4d3376e192d776",
+          "bytes": 12682
+        },
+        "f01_manifest": {
+          "path": "artifacts/runs/f01_a16_transfer_20261109/artifact_manifest.json",
+          "sha256": "d51a298ef6449f4a3f7b501c9bdde57e8d02dde2afc6db85e653006eeb53354d",
+          "bytes": 611099
+        },
+        "f02_manifest": {
+          "path": "artifacts/runs/f02_joint_a16_20261110/artifact_manifest.json",
+          "sha256": "ebe756d339b8874dd7552db1aa90fa2c11d07af9a1c84781670aa1f70920684c",
+          "bytes": 2817
+        },
+        "split": {
+          "path": "configs/experiment_f01_a16_alldata_v1.split.freeze.json",
+          "sha256": "543f26ebc106a666b1d360d550277afa1d8355a77c8cc070424c6a952ead7272",
+          "bytes": 222156
+        },
+        "reader": {
+          "path": "configs/experiment_f01_a16_alldata_v1.reader.freeze.json",
+          "sha256": "029aa2338fca386521d622f4b097e4585971b7b578434aefef7ea3ba2e96b1c5",
+          "bytes": 625224
+        },
+        "implementation": {
+          "path": "src/alpha_connectome/f03_runtime_benchmark.py",
+          "sha256": "921203402df374e3e75293e9c4b014947bab62c4b6c1c764318dcc4f4f1f3620",
+          "bytes": 23251
+        },
+        "f03_implementation": {
+          "path": "src/alpha_connectome/f03_fixed_half.py",
+          "sha256": "19fb347ff867146abe889bab0f3025742a92b1bf3dcd424e45454accec69c154",
+          "bytes": 5545
+        },
+        "a16_cuda_runtime": {
+          "path": "src/alpha_connectome/research_t01_gpu.py",
+          "sha256": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6",
+          "bytes": 12585
+        },
+        "cuda_trees": {
+          "path": "src/alpha_connectome/research_gpu_trees.py",
+          "sha256": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7",
+          "bytes": 10886
+        },
+        "prepare_cli": {
+          "path": "scripts/prepare_f03_runtime_benchmark.py",
+          "sha256": "d139bf28f4e595ea760e7fad49cd1258b32cda62bf82daf34c7b5f80b08ab624",
+          "bytes": 11886
+        },
+        "run_cli": {
+          "path": "scripts/run_f03_runtime_benchmark.py",
+          "sha256": "49e0e5cf8c4eaa6ed9eefda0002d04c946c6cd4c095ace076bd0b9432a819cee",
+          "bytes": 1395
+        },
+        "tests": {
+          "path": "tests/test_f03_runtime_benchmark.py",
+          "sha256": "771b32ff7d764bf03f3882db4c05dea514b46d856f4323a1c20deab385e3cf35",
+          "bytes": 2255
+        },
+        "plan": {
+          "path": "docs/working_plans/f03_runtime_benchmark_20261110.md",
+          "sha256": "75a9cb0fbbd22c5bc322ba6f218f4f38e7689afcdac6af22d3415db73084ae4d",
+          "bytes": 2096
+        },
+        "policy": {
+          "path": "AGENTS.md",
+          "sha256": "393ce87317e97943a98a6461b1c8b10bcc6ffbf49b358d9ffcf3ddbefc1c3c8d",
+          "bytes": 20306
+        },
+        "data_contract": {
+          "path": "docs/data_contract.md",
+          "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+          "bytes": 4042
+        },
+        "runtime_000": {
+          "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz",
+          "sha256": "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee",
+          "bytes": 1662
+        },
+        "runtime_001": {
+          "path": "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/LIN.npz",
+          "sha256": "58d947f838b501669f1aaf8de5a956d86d2c01a1a507ec54169043ad605b164d",
+          "bytes": 1146
+        },
+        "runtime_002": {
+          "path": "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz",
+          "sha256": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+          "bytes": 11794
+        },
+        "runtime_003": {
+          "path": "artifacts/runs/global_scale_specialists_residual_20261101/gate/protocol.json",
+          "sha256": "84e643a9070bfdff435adbbc85ce126e8ecf29f43c0c3ba682d1c424ee65a4d4",
+          "bytes": 16229
+        },
+        "runtime_004": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/complete.json",
+          "sha256": "1302ca1f8eae979e9cfc2c77a66e6408cd6674512d46d2672237d58218c3b37c",
+          "bytes": 497
+        },
+        "runtime_005": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/complete.json",
+          "sha256": "e398fd9f629aaeecfe180b76a3442084d15d5ea521095cd0da964c2f07a9268a",
+          "bytes": 352
+        },
+        "runtime_006": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t0.json",
+          "sha256": "a378771186197f6a5cb91d7d010fd9f19f7df99a6dcd79308901790c285f134b",
+          "bytes": 240
+        },
+        "runtime_007": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t0.txt",
+          "sha256": "8e57c2f215eae60ffe645abb2d17a2480cd25d4193b8480a87515e3b2c52df76",
+          "bytes": 1131453
+        },
+        "runtime_008": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t1.json",
+          "sha256": "d6bdf8f31ed145a4cc2cbf9473f284f95e58d0d0bdc68a0692652c80e2b4c4ae",
+          "bytes": 240
+        },
+        "runtime_009": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t1.txt",
+          "sha256": "11ebc7a7496fa4fc583562e13255001674f5b83a2f7c56e3e9a70c9610a866e9",
+          "bytes": 1131520
+        },
+        "runtime_010": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/complete.json",
+          "sha256": "c11e2ebcc8a0d58e928dd6fa701074f6c6eabac621ced6e18ed3af653587e19c",
+          "bytes": 352
+        },
+        "runtime_011": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t0.json",
+          "sha256": "791eb4af5e184c08ecc0ef2fd1f6347a496c582f93b76a6e337fefb53da7f324",
+          "bytes": 240
+        },
+        "runtime_012": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t0.txt",
+          "sha256": "19e488306bc3508b1517d54c8735fe2cd2a6373847581fea8a813999219796ad",
+          "bytes": 1131936
+        },
+        "runtime_013": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t1.json",
+          "sha256": "2859b3594d29140a6527c50b6da8921ff6e33f5d1efa5f31ec8f44ade95b42df",
+          "bytes": 240
+        },
+        "runtime_014": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t1.txt",
+          "sha256": "9986c84bf9765df010d273426dad1916a6b22049aaa0cab1173128a9d83ece25",
+          "bytes": 1131628
+        },
+        "runtime_015": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/complete.json",
+          "sha256": "f30e6273f0e76d1455121b875283e6bb21532862a3d2a76fba8ff905309190f0",
+          "bytes": 352
+        },
+        "runtime_016": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t0.json",
+          "sha256": "73f829523d12c70892f3f82e8700b6c43d644f02782bc783ae74e2202ea176a7",
+          "bytes": 240
+        },
+        "runtime_017": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t0.txt",
+          "sha256": "b05e2b07d5f65f7c89b5d3b415ea05d3bd04c87200bc57a82ae37749d3af9152",
+          "bytes": 1147382
+        },
+        "runtime_018": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t1.json",
+          "sha256": "db2130c27cec48b6e3b10340a4ee790534e0e5a81cdee994ce051948af93c2b6",
+          "bytes": 240
+        },
+        "runtime_019": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t1.txt",
+          "sha256": "01a918fd6d1ca3048a09c1611aa950b1349ebab6a031dacb8cdbe4670ae9d284",
+          "bytes": 1146878
+        },
+        "runtime_020": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/complete.json",
+          "sha256": "f7df329ad638bf9ad9feb16c7867691eba12165d27d59c73737b0f7dca60eb97",
+          "bytes": 352
+        },
+        "runtime_021": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t0.json",
+          "sha256": "fb22a5609a7bcde463d035361fceda0cbc64e40dbb0cadc5f920375f536b4711",
+          "bytes": 240
+        },
+        "runtime_022": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t0.txt",
+          "sha256": "dc62104a5fb70d8710b6f8f2b13fbb1b1e760af87492af6f6b08a78146c69eaa",
+          "bytes": 1147409
+        },
+        "runtime_023": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t1.json",
+          "sha256": "96b82db35424d92157a8c9b113d9da8e2398d72a1088e9f109c7350f39158291",
+          "bytes": 240
+        },
+        "runtime_024": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t1.txt",
+          "sha256": "c65761cd4b279ce6b424d37332ce150e991f2698dbaa516c00faa474d895e427",
+          "bytes": 1148557
+        },
+        "runtime_025": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/final/full/LIN.npz",
+          "sha256": "cb002b333f1d8a2c8476ee66f585a7bb52825ddc09a87913e410e0da7bd6ad02",
+          "bytes": 1146
+        },
+        "runtime_026": {
+          "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/final/full/pair_complete.json",
+          "sha256": "b49e71a77c7b0333b97fabd492058028baf05b1d814e36552e572d9efcfbb7d8",
+          "bytes": 642
+        },
+        "runtime_027": {
+          "path": "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/borders.tsv",
+          "sha256": "e1e74859140601a8b4d1992c509f95a4c9a9b06ccd90488e4a298e7eb086e953",
+          "bytes": 117910
+        },
+        "runtime_028": {
+          "path": "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/fit.json",
+          "sha256": "18d1c8642cb824c30036b22fb7a7e44413c297b4f96f7cc52b5b8cd6f59e1703",
+          "bytes": 32939
+        },
+        "runtime_029": {
+          "path": "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t0.cbm",
+          "sha256": "090445bc90a79a7777a1142011dc13bfd01a2814ae587439c1993d75e98c7eaa",
+          "bytes": 344792
+        },
+        "runtime_030": {
+          "path": "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t0.json",
+          "sha256": "07d6be92f788568547326b8c86296ab6e160434715ac8b5440a92f6fa5839f38",
+          "bytes": 456
+        },
+        "runtime_031": {
+          "path": "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t1.cbm",
+          "sha256": "c6f5edf6483e8ffd6f92ed3b7837c71b90e1e862ae840dce283bb51a636ba93f",
+          "bytes": 344768
+        },
+        "runtime_032": {
+          "path": "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t1.json",
+          "sha256": "d7260a797676802c9075023cf8b4d5f566f5d9c527f718ea9542fe660b4274ca",
+          "bytes": 456
+        },
+        "runtime_033": {
+          "path": "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/complete.json",
+          "sha256": "94d914518cd1aa2d087ba4bb2b8e4670de418421207db3663a67d1372e1c51fe",
+          "bytes": 59144
+        },
+        "runtime_034": {
+          "path": "artifacts/runs/residual_ensemble_a14r11_20261104/meta_selection/leaders.json",
+          "sha256": "8c9e214131a18fe8a617c9d79b0753ae92b2ffb52a9b3531703221ac2e8f169d",
+          "bytes": 1500
+        },
+        "runtime_035": {
+          "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/meta/selection.json",
+          "sha256": "5a09490c96553beb100d8ee9541bcbf549731db43f895b45533ffbdd1472d1bb",
+          "bytes": 1053
+        },
+        "runtime_036": {
+          "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/fit.json",
+          "sha256": "033cc562b8d1a859f94f1564dfcd9d40a345f275cceb8d304fa8148828ecdc2b",
+          "bytes": 32690
+        },
+        "runtime_037": {
+          "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t0.json",
+          "sha256": "9bed2ae4f0540f70b332cc845d9b0f84f2e549fe2a25a1c82f440d7c5ea5a53b",
+          "bytes": 339
+        },
+        "runtime_038": {
+          "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t0.txt",
+          "sha256": "33b299bdd70db4b5eac6ef616a2178433b69513bff0b9f8a35bccae9f519784d",
+          "bytes": 1133142
+        },
+        "runtime_039": {
+          "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t1.json",
+          "sha256": "350d2c268be56be8beeec0f716bb653d0a94104ce123262783c839d5ba642d35",
+          "bytes": 340
+        },
+        "runtime_040": {
+          "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t1.txt",
+          "sha256": "dddf020f366d4ac0b686f827d917d80ee7571e1ff8a7f8755ecf1feb450d6c38",
+          "bytes": 1132509
+        },
+        "runtime_041": {
+          "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/complete.json",
+          "sha256": "657911bcfde734dec77331aa1eb05896e83b8c9ec4fc99c62ac7a936497d772e",
+          "bytes": 45842
+        },
+        "runtime_042": {
+          "path": "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/attempts/attempt_01/attempt.json",
+          "sha256": "9f534bcc3c9708c354a09bf690261e766436b739a8f36cad4d8c201aec3aabdc",
+          "bytes": 252
+        },
+        "runtime_043": {
+          "path": "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/attempts/attempt_01/epoch_03.pt",
+          "sha256": "0b267e50d47160b7cbba5d4ad6b8b1d1427e7e919bed41fff28a718031ddfac3",
+          "bytes": 1498603
+        },
+        "runtime_044": {
+          "path": "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/attempts/attempt_01/parity.json",
+          "sha256": "1906551019195211bdde4965610f114f186ea6a852cea964f0a40fd66980c6ab",
+          "bytes": 5240
+        },
+        "runtime_045": {
+          "path": "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/attempts/attempt_01/record.json",
+          "sha256": "d932c4025c992053edf525e9028ebbbeb35971759ebf7f56cc9677431ec717f6",
+          "bytes": 2992
+        },
+        "runtime_046": {
+          "path": "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/complete.json",
+          "sha256": "c0ab1a7e2c1541d3d4d706d9f0a83bb9d0cd9f1ba34e34b7eb228cf84ddf47a2",
+          "bytes": 558
+        },
+        "runtime_047": {
+          "path": "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/binding.json",
+          "sha256": "7548f477f20d3484103af8c2c4d6ccac8031894cdf76dbe15eaadb63b03b4913",
+          "bytes": 405
+        },
+        "runtime_048": {
+          "path": "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/complete.json",
+          "sha256": "86befc4987e74f7af53ccc862b97b98e825108ed85764301ee71686d77869677",
+          "bytes": 228
+        },
+        "runtime_049": {
+          "path": "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/scaler_X1.npz",
+          "sha256": "652b529e4afdc68706d7e76c05c2089c6f8577e42efdb7c87fb5c187c099e9b6",
+          "bytes": 5172
+        }
+      },
+      "payload_sha256": "250b44c422c2a1721590d5d24bb2d08a8aabed8656819d127888940273717d7c"
+    },
+    "run_permission": false,
+    "u512_permission": false
+  },
+  "health": {
+    "gpu_available": true,
+    "gpu_uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "gpu_total_bytes": 17094934528,
+    "gpu_free_bytes": 15685648384,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 58283659264,
+    "disk_free_bytes": 36462161920,
+    "foreign_processes": [],
+    "telemetry_warnings": [
+      {
+        "pid": 1856,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11532,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11696,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 12576,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 16896,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 17844,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 9992,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 19392,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 21344,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 8972,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 7736,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 21944,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 22748,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10808,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10908,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 15592,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10112,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 29100,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 25136,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": null,
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      }
+    ],
+    "driver_model": "WDDM",
+    "process_inventory_backend": "Windows Tool Help API",
+    "probe_ancestor_pids": [
+      13372,
+      29408
+    ]
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "pyarrow": "18.1.0",
+    "torch": "2.11.0+cu128",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0"
+  },
+  "benchmark_admissible": true,
+  "hold_reasons": [],
+  "data_path_accessed": false,
+  "note": "Foreign processes are telemetry only; no process was stopped.",
+  "payload_sha256": "40f3c48f4d01f25f79d838cda0081ad266994d3d61a9270a5f443b48914fd005"
+}

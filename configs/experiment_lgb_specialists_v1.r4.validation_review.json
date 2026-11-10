@@ -1,0 +1,25 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "2842859bc32c4266bc8d9fb989a3137d6908ffb582158d519945a8f85993004a",
+  "evidence": {
+    "review_scope": "independent read-only A11L fit-only r4",
+    "achieved_level": "L1",
+    "frozen_sources": "34 checked; 0 mismatches",
+    "policy_state_sha_match": true,
+    "active_leases": 0,
+    "dead_lease_accounted": true,
+    "e1_e2_complete_tree_counts": [300, 300],
+    "e3_spool_rows": 9990305,
+    "e3_spool_manifest_sha256": "736c78c0d5086ffc04359d277c357f8b1cc9b99280eef83c418e16b460bdb8fe",
+    "tests": "45 passed in 12.13s",
+    "exact_user_command_required": true,
+    "benchmark_publication_deferred": true,
+    "data_opened_by_review": false,
+    "fit_or_scoring_run_by_review": false,
+    "risks": [
+      "r4 resumes reviewed partial r3 base outputs",
+      "unit tests do not prove scientific quality or future U512 result"
+    ]
+  }
+}

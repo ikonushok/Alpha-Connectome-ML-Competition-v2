@@ -1,0 +1,20 @@
+{
+  "status": "FIX_PROVEN",
+  "reason": "The synthetic predictor reproduced the V2 warmup shape failure, then the same test and the broader related suite passed after transposing the A14 source tensor only at the F02 joint boundary.",
+  "same_command": true,
+  "full_suite": "15 passed in 8.29s",
+  "before": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_f03_runtime_benchmark.py::test_predict_components_converts_a14_layout_for_f02_joint -q",
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 5535,
+    "stderr": "RuntimeError: Sizes of tensors must match except in dimension 1. Expected size 3 but got size 2; 1 failed in 3.73s"
+  },
+  "after": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_f03_runtime_benchmark.py::test_predict_components_converts_a14_layout_for_f02_joint -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 5282,
+    "stdout": "1 passed in 3.58s"
+  }
+}

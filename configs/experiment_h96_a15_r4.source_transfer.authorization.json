@@ -1,0 +1,20 @@
+{
+  "schema": "h96_a15_r4_source_transfer_authorization_v1",
+  "status": "authorized",
+  "created_utc": "2026-11-05T03:15:47.351739+00:00",
+  "user_command": "Разрешаю точный K1 fix и продолжение A15 по source-transfer freeze d2f7e55c…",
+  "freeze_sha256": "d2f7e55cde3d9415ab3271210892f5b63efe8d8f1f3fbfbc61b6597129189e79",
+  "parent_authorization_sha256": "fc28cab7aeceedc839ff98e6ba83826b23c0d5c7f999a4939b64f12e47f159c6",
+  "review_sha256": {
+    "leakage": "77b103ec067eff7b80e2da1efc3662b23e90c757609a8a6b0a6e74765e9b370e",
+    "validation": "7a3d1a4cd633f321530f5e9a9c23c4a3f30bb7d236b54955509d574f5bc0f441"
+  },
+  "permissions": {
+    "continue_existing_a15_r4": true,
+    "new_recipe": false,
+    "screen": false,
+    "confirm": false,
+    "submission": false
+  },
+  "payload_sha256": "694a398f729d608a4dd54c95e42b7e70912df3a149e9a9b6f9d03a07eebf9fcd"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3d5fcf41d9492e9cda4bc7403bade97da13ba4889256444e129d78d99ceb90ca",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r4 ledger prefix and technical-failure evidence are SHA-bound",
+    "scientific CatBoost parameters, whole-sequence folds, A00 reuse and exact non-overlapping U512 are unchanged",
+    "training-only quantization and A10C-NOE zeroed E columns are unchanged",
+    "completed fold0 training spool is reopened only for exact ordered membership, layout, byte sizes and SHA-256",
+    "28 GiB process-tree cap and 48 GiB aggregate external-worker cap are resource-only limits already covered by the working plan"
+  ],
+  "risks": [
+    "first CatBoost Pool at the amended cap is not yet proven",
+    "U512 is a reused development comparison, not an independent holdout"
+  ],
+  "scientific_recipe_changed": false,
+  "new_experiment_started": false
+}

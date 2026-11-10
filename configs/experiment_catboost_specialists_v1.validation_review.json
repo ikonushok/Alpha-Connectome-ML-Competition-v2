@@ -1,0 +1,31 @@
+{
+  "schema": "catboost_specialists_validation_review_v2",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3da729f38fc1f8e80f136a313538209bd8155285b9563d59b1889b7e3c43b45d",
+  "achieved_level": "L1 implementation/synthetic only; no scientific result",
+  "evidence": {
+    "config_sha256": "c202a155b010eaf82b25aa26840fa4aece66287d69168cacaac1493dec977fc7",
+    "implementation_sha256": "95175962d09f2cd2ac314d8251a0c286b1ae823c1ff74e9d975486090afec4a3",
+    "cli_sha256": "67ae811722c5bcb47802ee03efec3bbe42d1a943a17ba67138ccdced06ba1063",
+    "test_sha256": "c79a30969cf682ce4a415f97bb16fe8c94e8190d07ea85112858326635e4d7ea",
+    "narrow_pytest": "10 passed; joint coordinator/branch suite 30 passed in 15.32s",
+    "py_compile": "passed",
+    "catboost_smoke": "production fit_pair on CatBoost 1.2.10: two targets, training-only quantization, exact 300 trees, opt-in owned quantized cleanup, save/reload and exact prediction parity passed",
+    "memory_fixture": "100000x448 F-order mmap: Pool construction showed no full private copy; quantize/save/raw-mmap release passed; full-scale extrapolation intentionally not claimed",
+    "runtime_contour": "fail-closed preparation/base/meta/oof/final/native/U512 stage runner and exact publication path implemented",
+    "inspect_probe": "exit 0; A09S complete_and_bound, worker registered, no blockers, no data opened",
+    "policy_rebind": "append-only journal sequence 15946, zero active leases",
+    "scientific_freeze_sha256": "3da729f38fc1f8e80f136a313538209bd8155285b9563d59b1889b7e3c43b45d",
+    "full_pytest": "288 passed; 2 unrelated failures and 3 unrelated errors in A01/A04/Windows CIM",
+    "data_opened": false,
+    "fit_or_scoring_run": false,
+    "docs_model_results_changed": false
+  },
+  "missing_checks": [
+    "fresh host RAM/disk admission at stage start",
+    "actual CatBoost E/G saved-model parity on scientific checkpoints",
+    "real Base/Meta/OOF/final/native/U512 execution"
+  ],
+  "residual_risk": "A09S is complete and SHA-bound, but small synthetic memory behavior does not prove full Base6144 CatBoost feasibility or quality.",
+  "run_permission": false
+}

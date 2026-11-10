@@ -1,0 +1,128 @@
+[experiment]
+id = "catboost_residual_v1"
+status = "specified_pending_freeze_review_and_admission"
+variants = ["A10C", "A10C-NOE"]
+seed = 17
+user_command = "Выполни A10C: residual CatBoost на z120/full с G/E=A00 и отдельным A10C-NOE, строго по frozen рецепту и training-only quantization."
+
+[reuse]
+base_meta_evidence = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta"
+meta_predictions_manifest = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions/manifest.json"
+base_scaler = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz"
+global_checkpoint = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt"
+specialist_checkpoints = [
+  "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E1.pt",
+  "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E2.pt",
+  "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E3.pt",
+  "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E4.pt",
+]
+gate_model = "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz"
+base_meta_manifest = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/artifact_manifest.json"
+native_gru_library = "artifacts/runs/research_20261101/W1-GRU/native/research_gru.dll"
+native_gru_build = "artifacts/runs/research_20261101/W1-GRU/native/research_gru.build.json"
+oof_linear_predictions = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/LIN.npy"
+oof_residual_predictions = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/R.npy"
+split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+refit_base_models = false
+regenerate_meta_predictions = false
+
+[residual]
+feature_count = 120
+inputs = "Base-scaled raw112 + predicted-scale one-hot4 + clipped G2 + clipped selected E2"
+full = "all z120 columns unchanged"
+no_e = "columns 118:120 are exactly float32 zero; all other columns and rows unchanged"
+targets = "clip(target_k,-2,2) - clip(G_k,-2,2)"
+weights = "abs(clip(target_k,-2,2)) / training-part mean abs clipped target_k"
+mask = "need_prediction; histories computed on all 20000 rows before row selection"
+folds = 4
+fold_train_sequences = 1536
+fold_holdout_sequences = 512
+oof_fits = 16
+final_fits = 4
+final_training = "all ordered Meta2048"
+final_formula = "clip(float32(clip(G)+float32(CatBoost correction)),-2,2)"
+
+[catboost]
+version = "1.2.10"
+task_type = "CPU"
+loss_function = "RMSE"
+eval_metric = "RMSE"
+iterations = 300
+learning_rate = 0.05
+depth = 6
+grow_policy = "SymmetricTree"
+l2_leaf_reg = 3.0
+boosting_type = "Plain"
+bootstrap_type = "No"
+rsm = 1.0
+random_strength = 0.0
+border_count = 63
+feature_border_type = "GreedyLogSum"
+nan_mode = "Forbidden"
+leaf_estimation_method = "Gradient"
+leaf_estimation_iterations = 1
+leaf_estimation_backtracking = "No"
+boost_from_average = true
+has_time = true
+random_seed = 17
+thread_count = 8
+use_best_model = false
+allow_writing_files = false
+sequence_batch_rows = 32768
+quantization = "training-only Pool.quantize; borders never cross training parts"
+layout = "readonly float32 Fortran-order npy memmap"
+checkpoint = "exactly iteration300; no eval-set, selection or early stopping"
+
+[meta_oof]
+membership = "ordered Meta2048 from frozen 5+2 split"
+coverage = "each sequence exactly once in held-out fold"
+scorer = "Global Weighted Pearson pooled across all OOF rows"
+controls = ["G", "E", "AVG", "LIN", "A00-R-STD"]
+gate_full_control = "A00 R-STD OOF on the identical Meta rows"
+gate_no_e_control = "G on the identical Meta rows; no completed learned A01 OOF exists"
+gate_mean = "candidate minus its assigned control >= 0.0005"
+gate_per_target = "candidate minus its assigned control >= -0.001 for both targets"
+negative_gate_skips_final_or_benchmark = false
+
+[comparison]
+name = "U512"
+binding_path = "configs/universal_compare_u512.json"
+ordered_membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+sequence_count = 512
+scored_rows = 10189312
+mask = "need_prediction"
+scorer = "Global Weighted Pearson; float32 inputs; clip[-2,2]; abs(clipped target); float64 pooled moments"
+primary_control = "exact saved LightGBM + GRU17, 50/50 on U512"
+parent_control_metrics = "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/control/metrics.json"
+parent_control_moments = "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/control/moments.npz"
+parent_control_predictions = "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/control/predictions.npy"
+status = "development/reused; not an independent holdout"
+paired_bootstrap_repetitions = 1000
+paired_bootstrap_seed = 17
+
+[resources]
+policy = "configs/experiment_catboost_resources_v1.json"
+worker = "residual_catboost"
+cpu_threads = 8
+max_ram_bytes = 38654705664
+max_disk_bytes = 55834574848
+minimum_available_ram_bytes = 8589934592
+minimum_free_disk_bytes = 34359738368
+gpu_workers = 0
+accounting = "process-tree CPU and owned wall/disk; retries cumulative"
+
+[execution]
+implementation_permission = true
+split_accepted_by_delegated_command = true
+recipe_accepted_by_delegated_command = true
+budget_accepted_by_delegated_command = true
+data_access_permission = true
+run_permission = true
+screen_permission = false
+independent_confirm_permission = false
+submission_permission = false
+evidence_root = "artifacts/runs/residual_catboost_a10c_20261102"
+fit_requires = "exact freeze + positive leakage/reproducibility review + validation review + live common admission"

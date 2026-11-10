@@ -1,0 +1,18 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "104f74fcc0980fa482bf95e98c66a021aa3c59d15141a938682cf26373128346",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r5 evidence and ledger prefix are SHA-bound",
+    "resource registry transition is append-only, requires a closed lease and preserves cumulative expenses",
+    "scientific CatBoost parameters, whole-sequence folds, A00 reuse and exact non-overlapping U512 are unchanged",
+    "training-only quantization, exact spool membership/SHA validation and A10C-NOE zeroed E columns are unchanged"
+  ],
+  "risks": [
+    "first CatBoost Pool at the amended cap is not yet proven",
+    "U512 is a reused development comparison, not an independent holdout"
+  ],
+  "scientific_recipe_changed": false,
+  "new_experiment_started": false
+}

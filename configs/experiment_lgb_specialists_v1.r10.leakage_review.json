@@ -1,0 +1,24 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3f53bf1fb70f5ff475ed823c7224f76411050f2c138b0961dcd40c30c4516909",
+  "evidence": {
+    "scope": "r10; exact A11L benchmark only; A12L and all fit stages excluded",
+    "memberships": [
+      "Base6144 and Meta2048 are disjoint",
+      "Base/Meta have zero overlap with exact ordered U512",
+      "U512 membership SHA is f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+    ],
+    "immutable_inputs": [
+      "all preparation/base/meta/oof/final/native marker file hashes match",
+      "current A14-ENS metrics, predictions, moments, result and complete artifacts are frozen",
+      "A14-ENS mean is 0.42198327234613653 on the same U512 membership"
+    ],
+    "runtime_contract": "existing native A11L inference, predicted scale routing, float32 clipping and global pooled WP scorer are reused without refit",
+    "missing_evidence": [
+      "A11L U512 predictions and metrics do not exist yet",
+      "U512 is a reused development comparison, not an independent holdout"
+    ],
+    "residual_risk": "runtime scoring must still prove exact row coverage, finite predictions and paired comparison against frozen A14-ENS"
+  }
+}

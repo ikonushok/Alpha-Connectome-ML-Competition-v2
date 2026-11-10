@@ -1,0 +1,9 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_leakage_review_v2_r3",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-06T17:38:00+11:00",
+  "scope": "resource-only successor; split, causal features, fixed GPU recipe, Compare256 selection and one-finalist U512 binding unchanged",
+  "u512_overlap_fit_tune_compare": 0,
+  "cpu_fit_or_research_inference": false,
+  "residual_risks": ["U512 is development/reused", "CatBoost GPU is not bitwise deterministic"]
+}

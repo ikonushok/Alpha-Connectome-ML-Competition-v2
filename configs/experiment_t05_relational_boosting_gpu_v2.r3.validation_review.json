@@ -1,0 +1,9 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_validation_review_v2_r3",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-06T17:38:00+11:00",
+  "achieved_level": "L1_STATIC_PLUS_SYNTHETIC_GPU_AND_ONE_FULL_LAYOUT",
+  "tests": "24 passed",
+  "gpu_probe": "PASS",
+  "not_yet_proven": ["r3 all-layout fit", "Compare256", "exact U512 and documentation update"]
+}

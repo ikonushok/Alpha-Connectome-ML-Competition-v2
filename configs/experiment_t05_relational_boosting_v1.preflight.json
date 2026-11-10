@@ -1,0 +1,83 @@
+{
+  "schema": "alpha_connectome_t05_preflight_v1",
+  "status": "implementation_and_synthetic_validation_pass_fit_not_admitted",
+  "captured_local": "2026-11-06T12:30:50.4728136+11:00",
+  "stage": "implementation_synthetic_validation",
+  "method": "kernel32 GlobalMemoryStatusEx/GetSystemTimes + shutil.disk_usage + nvidia-smi; CIM/Get-Counter fallbacks were unavailable",
+  "live": {
+    "logical_cpu": 20,
+    "cpu_load_pct": 36.8,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 44226904064,
+    "commit_available_bytes": 47029141504,
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 132659347456,
+    "gpu": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 5080",
+        "memory_total_mib": 16303,
+        "memory_used_mib": 1884,
+        "utilization_pct": 2
+      }
+    ],
+    "gpu_process_inventory": "visible PIDs but process names/memory returned Insufficient Permissions",
+    "foreign_processes_managed": false,
+    "foreign_processes_are_telemetry_not_veto": true
+  },
+  "current_stage_request": {
+    "cpu_threads": 1,
+    "ram_bytes_cap": 1073741824,
+    "gpu_or_vram": 0,
+    "io_writer_slots": 0,
+    "resource_lease_held_after_stage": false
+  },
+  "future_fit_policy": {
+    "admitted": false,
+    "reason": "split/recipe/control freeze and explicit run permission are incomplete",
+    "cpu_threads_candidate": 4,
+    "cpu_threads_cap_from_user": 6,
+    "ram_bytes_cap_from_user": 12884901888,
+    "gpu_or_vram": 0,
+    "io_writer_slots": 1,
+    "writer_serialization": "only while the current layout spool is written",
+    "release": "delete only the current task-owned spool after Dataset durability; release immediately",
+    "leave_capacity_for_a12c_and_sibling": true
+  },
+  "worst_layout_projection": {
+    "layout": "X1+ROLLING-EW",
+    "features": 640,
+    "fit_plus_tune_scored_rows": 12736640,
+    "scratch_spool_bytes": 32605798400,
+    "estimated_binned_ram_upper_bytes": 11004456960,
+    "free_bytes_after_projected_spool": 100053549056,
+    "frozen_minimum_free_bytes_after_spool": 75161927680,
+    "stream_state_numeric_payload_bytes": 13792,
+    "projection_limitations": [
+      "LightGBM peak must be replaced by live telemetry during an authorized pilot",
+      "Python object overhead is excluded from numeric state payload",
+      "no future-stage reservation is made"
+    ]
+  },
+  "synthetic_runtime_projection": {
+    "rows": 20000,
+    "seed": 505,
+    "environment_scope": "current Python process, one CPU thread, synthetic finite float32 raw112",
+    "X1": {
+      "features": 448,
+      "wall_seconds": 0.3496070000110194,
+      "microseconds_per_row": 17.48035000055097,
+      "output_bytes": 35840000,
+      "stream_state_numeric_payload_bytes": 1632
+    },
+    "X1+ROLLING-EW": {
+      "features": 640,
+      "wall_seconds": 1.8307662999723107,
+      "microseconds_per_row": 91.53831499861553,
+      "output_bytes": 51200000,
+      "stream_state_numeric_payload_bytes": 13792
+    },
+    "claim": "bounded state and a measured Python feature-only projection; not platform callback latency and not proof of acceptable production runtime"
+  }
+}
+

@@ -1,0 +1,24 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "aec99fcf42dbb6de8a0e539b5961f7c13443dc33c40ad467b1c60db2e3f368fb",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "whole-sequence 4-fold Meta split and immutable ordered Meta2048",
+    "A00 G/E/scaler/gate reuse by SHA without refit or Meta regeneration",
+    "exact U512 ordered membership with zero Base/Meta overlap",
+    "z120 row order, float32 labels and training-part-only weight normalization",
+    "training-only CatBoost quantization per fold and per full/NOE variant",
+    "same training-only borders reused only between the two targets of one training part",
+    "A10C-NOE exact zero columns 118:120 through copy-on-write mapping",
+    "fixed CatBoost 1.2.10 CPU recipe, 300 trees, seed17 and no eval selection",
+    "Global Weighted Pearson contract and LightGBM+GRU17 exact U512 control"
+  ],
+  "risks": [
+    "CatBoost Pool zero-copy/RSS behavior is not proven until first admitted fit",
+    "U512 is a reused development comparison, not an independent holdout",
+    "live bridge observes later v1/v2/A02 admissions cooperatively; foreign work is never stopped"
+  ],
+  "data_opened": false,
+  "fit_or_scoring_run": false
+}

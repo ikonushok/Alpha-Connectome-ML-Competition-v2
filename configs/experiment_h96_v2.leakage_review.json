@@ -1,0 +1,179 @@
+{
+  "schema": "h96_a08_v2_leakage_reproducibility_review_v1",
+  "created_utc": "2026-11-03T06:06:12.9698326Z",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "b89511356d89960f38380b40eb58f812e69c1236cfdd8471f883209fb290d624",
+  "freeze_payload_sha256": "e2fd40ca489a1bbfbde6da4ca9613a45e83e3b4a6aa2bbdaffcca6dec6e2f476",
+  "reviewer_independence": {
+    "independent_from_a08_v2_implementation_owner": true,
+    "scope": "leakage and reproducibility review only",
+    "production_code_changed_by_reviewer": false,
+    "tests_changed_by_reviewer": false,
+    "protocol_freeze_or_resource_policy_changed_by_reviewer": false,
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false,
+    "run_authorization_issued": false
+  },
+  "evidence": {
+    "freeze_integrity": {
+      "file_sha256_matches_reviewed_freeze": true,
+      "canonical_payload_sha256_valid": true,
+      "scientific_path_count": 28,
+      "scientific_path_set_matches_current_manifest_builder": true,
+      "all_frozen_source_hashes_match_current_files": true,
+      "experiment_config_sha256": "2d17363e8f5dec13ab8edae3f72d38c58c5443bc3306e7df4b92918061f952d0",
+      "research_h96_sha256": "9ce36a26332d195631203980414e13063a99c44fa0482c8a55e539d4cdd1a258",
+      "prepare_h96_sha256": "4212c4c2815b583044448bc900f561250ad614e3f1122aa1304493700561c464",
+      "test_research_h96_sha256": "821c8ad1be559192774f621ea0e7bc0ffc75e1aa96ce541d5782cad8a1672ff8"
+    },
+    "memberships_folds_and_comparison": {
+      "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+      "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+      "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "base_sequences": 6144,
+      "meta_sequences": 2048,
+      "screen_sequences": 256,
+      "fold_sizes": [512, 512, 512, 512],
+      "whole_sequence_memberships": true,
+      "pairwise_training_memberships_disjoint": true,
+      "training_ancestor_u512_overlap": 0,
+      "base_class_counts_q1_q4": [771, 719, 2008, 2646],
+      "u512_sequence_count": 512,
+      "u512_processed_rows": 10240000,
+      "u512_scored_rows": 10189312,
+      "comparison_control": "saved LightGBM + GRU17, 50/50",
+      "development_reused": true,
+      "independent_holdout_claim": false
+    },
+    "v2_scientific_delta": {
+      "base_architecture_changed": false,
+      "training_profile_changed": false,
+      "split_folds_scaler_gate_or_u512_changed": false,
+      "fit_count_changed": false,
+      "scientific_change": "checkpoint selection only: train fixed epochs 1,2,3 and select latest epoch passing the frozen native H96 parity gate",
+      "candidate_epochs": [1, 2, 3],
+      "selection_order": "latest passing: 3 then 2 then 1",
+      "selection_uses_quality_metric": false,
+      "none_pass": "BLOCK before Meta",
+      "python_fallback": false,
+      "reuse_v1_checkpoint": false,
+      "parity_steps": 20000,
+      "atol": 0.00002,
+      "rtol": 0.0002,
+      "identity_publication_and_resource_registration_changes_are_non_scientific_and_explicit": true
+    },
+    "candidate_integrity_and_resume": {
+      "separate_v2_evidence_directory": "artifacts/runs/h96_a08_v2_20261103",
+      "v1_checkpoint_direct_reuse_blocked_by_separate_directory_and_contiguous_epoch1_to_epoch3_candidate_contract": true,
+      "candidate_checkpoint_bound_to_role_epoch_ordered_train_ids_and_history_length": true,
+      "candidate_record_bound_to_checkpoint_sha256": true,
+      "checkpoint_embeds_matching_record_and_epoch": true,
+      "model_parameter_key_set_checked": true,
+      "parity_record_bound_to_epoch_and_checkpoint_sha256": true,
+      "partial_or_noncontiguous_candidate_sequence_fails_closed": true,
+      "selected_checkpoint_fit_record_native_parity_and_all_candidates_bound_by_complete_marker": true,
+      "checkpoint_byte_tamper_detected_by_synthetic_test": true,
+      "actual_interrupted_gpu_resume_tested": false
+    },
+    "native_binding": {
+      "status": "passed_repeatable_H96_factory_gate",
+      "shape": [112, 96, 2, 2],
+      "steps": 20000,
+      "parameter_sha256": "1bfe939c75248045e2d5677f3864aee064fc2c19bd75b96e8709d5a237dc2839",
+      "library_sha256": "0e87278a7f1a2937b075569e4edec0c6997c506c4775d5446e9716ad6d3f7de7",
+      "native_source_sha256": "c2d2a01c445eabef193dd7c297c8fe9fcc12488eef591345f5884996b83abb4a",
+      "python_wrapper_sha256": "9fc6c21661be760ef368e4c2541f13077214496ff5e10a4f40dacef5870822fc",
+      "parity_evidence_sha256": "4154a157638d31878fe1504ef7b4bd6974211c73bdfb81949a91bfb7a40b9731",
+      "full_chunk_warmup_reset_causal": "pass",
+      "actual_trained_v2_checkpoint_parity_available": false
+    },
+    "causal_and_stage_contracts": {
+      "seq_ix_is_feature": false,
+      "canonical_feature_count": 112,
+      "complete_rows_per_sequence": 20000,
+      "state_reset_at_sequence_boundary": true,
+      "warmup_rows": "0..98 update state and are not scored",
+      "scale_route": "frozen Base-only gate over raw112 causal prefix rows0..98; predicted route outside Base",
+      "specialist_transition": "all four E states consume rows0..98; only the predicted selected E consumes rows99..19999",
+      "base_models_see_meta": false,
+      "residual_oof": "four whole-sequence folds; each fold trains on ordered Meta minus its 512 holdout",
+      "metric": "float32 clip[-2,2], abs(clipped target), pooled Global WP per t0/t1; no sequence-WP averaging"
+    },
+    "permissions_and_resources": {
+      "config_data_access_permission": false,
+      "config_run_permission": false,
+      "config_u512_permission": false,
+      "config_screen_permission": false,
+      "config_confirm_permission": false,
+      "config_independent_confirm_permission": false,
+      "config_submission_permission": false,
+      "authorization_file_exists": false,
+      "evidence_directory_exists": false,
+      "active_resource_policy_sha256": "9dbb5483ad3b3fd97967c69c672e1e6b0e651aeaae1b89f013c19ee84afcd122",
+      "pending_resource_policy_sha256": "e69b18bd9284d84fa26f11e50da9f8db221186b56126438dfab73c5b8612c1db",
+      "active_policy_execution_enabled": true,
+      "active_policy_embedded_scope": "resource registration only",
+      "active_policy_embedded_run_permission": false,
+      "pending_policy_execution_enabled": false,
+      "resource_policy_outside_scientific_hash_binding": true,
+      "run_stage_requires_freeze_bound_reviews_authorization_and_atomic_worker_lease": true
+    }
+  },
+  "commands": [
+    {
+      "command": "Get-Content agents/context_router.md; Get-Content agents/leakage_reproducibility_reviewer.md; Get-Content AGENTS.md",
+      "exit_code": 0,
+      "result": "review scope and stop rules loaded before repository inspection"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <select v2; verify_freeze; summarize bindings>",
+      "exit_code": 0,
+      "result": "freeze and canonical payload valid; all 28 source hashes matched; data_opened=false; evidence_exists=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol v2",
+      "exit_code": 0,
+      "result": "6144/2048/256 memberships, four folds of 512, exact U512 overlap=0, pending execution disabled, frozen native binding passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <recursive TOML diff experiment_h96_v1 versus v2>",
+      "exit_code": 0,
+      "result": "scientific recipe delta limited to checkpoint compatibility policy; identity, publication labels, permissions and resource registration changes were explicit"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_h96.py -q",
+      "exit_code": 0,
+      "result": "18 passed in 8.10s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_h96.py tests/test_research_gru.py tests/test_research_neural.py -q",
+      "exit_code": 0,
+      "result": "32 passed in 8.00s"
+    },
+    {
+      "command": "Get-FileHash -Algorithm SHA256 <v2 freeze/config/source/runner/tests/resource policies>; .venv/Scripts/python.exe scripts/prepare_h96.py status --protocol v2",
+      "exit_code": 0,
+      "result": "all recorded hashes independently captured; freeze present; authorization absent; evidence absent; data_opened=false"
+    }
+  ],
+  "risks": [
+    "No raw data, A08-v2 fit, Meta generation, U512 scoring, Screen, Confirm or submission was run; this review establishes only the frozen pre-run contract and synthetic behavior.",
+    "No trained A08-v2 candidate exists, so the latest-compatible selection, all-fail BLOCK path and native parity have not been observed on a real trained checkpoint.",
+    "Interrupted GPU resume is covered structurally and by synthetic candidate tamper tests, but has not been exercised end-to-end with optimizer/CUDA state.",
+    "The reused scaler, gate and memberships are accepted through frozen hashes and loaders; they were not recomputed from raw data in this review.",
+    "The active resource policy is mutable and deliberately outside the scientific freeze. Its top-level execution flag enables lease infrastructure, not scientific execution; the embedded run permission is false and no freeze-bound authorization file exists.",
+    "The candidate checkpoint is self-describing for role/seed/epoch/train ids/history and locally hash-bound, but standalone provenance still depends on retaining the v2 evidence directory plus preparation protocol/authorization manifests.",
+    "Only the focused 32-test H96/GRU/trainer synthetic scope was run; no full-repository green claim is made."
+  ],
+  "missing_evidence": [
+    "independent validation review bound to the same freeze",
+    "freeze-bound run authorization and admitted resource preflight",
+    "real A08-v2 execution ledger, epoch candidates, selected checkpoints and stage manifests",
+    "runtime parity for every future trained H96 checkpoint",
+    "actual interrupted-run recovery evidence",
+    "actual pooled Meta and exact-U512 metrics",
+    "full repository test-suite result"
+  ],
+  "authorization_effect": "This review does not authorize data access, fit, scoring or any run stage."
+}

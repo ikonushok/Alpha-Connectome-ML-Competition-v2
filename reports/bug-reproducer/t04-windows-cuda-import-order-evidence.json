@@ -1,0 +1,26 @@
+{
+  "status": "FIX_PROVEN",
+  "reason": "The bad native import order fails deterministically; the Torch-first order and both approved CLI regression cases pass.",
+  "before": {
+    "probe": "import catboost; import torch",
+    "exit_code": 1,
+    "signal": "WinError 1114 loading torch/lib/c10.dll",
+    "regression_test": "2 failed, 16 deselected"
+  },
+  "after": {
+    "probe": "import torch; import catboost; import pyarrow",
+    "exit_code": 0,
+    "signal": "Torch 2.11.0+cu128; CUDA True; NVIDIA GeForce RTX 5080",
+    "regression_test": "2 passed, 16 deselected"
+  },
+  "broader": {
+    "command": ".venv\\Scripts\\python.exe -m pytest tests\\test_research_q_normalized.py -q",
+    "exit_code": 0,
+    "result": "18 passed in 22.61s"
+  },
+  "artifact_check": {
+    "model_shas_unchanged": true,
+    "meta_rows_consumed": 0,
+    "meta_predictions_created": false
+  }
+}

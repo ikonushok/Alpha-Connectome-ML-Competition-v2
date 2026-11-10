@@ -1,0 +1,19 @@
+{
+  "title": "T04 Windows CUDA DLL initialization depends on native import order",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-06",
+  "mode": "fix-proven",
+  "original_report": "Meta continuation stopped before its first row with WinError 1114 while importing torch/lib/c10.dll.",
+  "expected": "Both T04 GPU CLIs preload Torch and initialize CUDA before CatBoost.",
+  "actual": "Both CLIs imported CatBoost first; importing Torch afterward failed deterministically on Windows.",
+  "environment": "Windows 11, Python 3.12.10, Torch 2.11.0+cu128, CatBoost 1.2.10, NVIDIA GeForce RTX 5080",
+  "root_cause": "CatBoost loaded native DLLs before Torch; in this environment the subsequent Torch c10.dll initialization fails with WinError 1114.",
+  "fix_summary": "Preload Torch immediately before CatBoost in the GPU execution branches of both T04 CLIs.",
+  "reproduction_file": "tests/test_research_q_normalized.py:304",
+  "fix_files": [
+    "scripts/prepare_q_normalized.py:51",
+    "scripts/run_t04_u512.py:41"
+  ],
+  "scientific_contract_changed": false,
+  "refit_required": false
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "joint_hidden_meta_head_u512_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "5955c416bfba58d2c15bd52e12a8479861584c43bfd71404623d15628de98625",
+  "evidence": {
+    "targeted_tests": "10 passed in 11.66s",
+    "static_inspection": {
+      "sequences": 512,
+      "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "overlap": {
+        "meta": 0,
+        "base": 0,
+        "e10_fit": 0
+      }
+    },
+    "source_bindings_frozen": true,
+    "candidate_model_sha256": "99c85f098b3d741387f921ffd2f675ec9954b02070a162cbc4acca85bab52b67",
+    "fast_predictions_sha256": "bc44cb4ccdd28235ae8169e62902a74b9c3e3ec7187663cf72bf3b1cab119b3d",
+    "a16_control_moments_sha256": "4a43c4068d42576c2206f61217e6ddbdacb0097891e1d3e0e6eae2e7a7cca1ce"
+  },
+  "postrun_evidence": {
+    "status": "complete",
+    "result_sha256": "c2564318cc428931c3419dad054f20b61cfd9f745ea17c99a6dea79b44ceb577",
+    "prediction_sha256": "8134a79804bed1aecdd2f1a375a5fc31078f1688f849654d8a3f078bef0acf00",
+    "moments_sha256": "defa7f3f260f434430dcd9681f33ff2d39962b318a8e16794f18c61250a77296",
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "independent_moment_replay": "PASS",
+    "e10_replay_max_abs": 0.0,
+    "gate": "STOP"
+  },
+  "limitations": [
+    "The scientific result is negative against FAST and the 0.45 target.",
+    "U512 remains development/reused, not independent confirmation.",
+    "The original Meta STOP remains in force and no post-U512 refit is allowed."
+  ],
+  "next_action": "Publish the measured JH01 row in the canonical table and stop this hypothesis without refit."
+}

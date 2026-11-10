@@ -1,0 +1,61 @@
+{
+  "schema": "research_v2_t04_q_normalized_gpu_preflight_v2",
+  "status": "pass",
+  "observed_at": "2026-11-06T16:59:47.6811902+11:00",
+  "user_device_policy": "обучение проводим на gpu; на cpu только инференс и то только для сабмита чтобы посчитать время",
+  "scope": "static GPU recipe preparation and synthetic backend probes only",
+  "does_not_authorize_data_read": true,
+  "does_not_authorize_fit": true,
+  "does_not_authorize_meta": true,
+  "does_not_authorize_u512": true,
+  "cpu_threads_cap": 2,
+  "ram_bytes_cap": 21474836480,
+  "gpu_requested": true,
+  "gpu_index": 0,
+  "gpu_min_free_vram_bytes": 11811160064,
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "logical_cpu": 20,
+    "cpu_load_pct": 56.8,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 30747275264,
+    "commit_available_bytes": 32104865792,
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 103681671168
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "memory_total_bytes": 17094934528,
+    "memory_used_bytes": 1229979648,
+    "memory_free_bytes": 15431892992,
+    "utilization_gpu_pct": 1,
+    "driver_version": "576.88"
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "catboost": "1.2.10",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "input_dtype": "float32",
+    "training_task_type": "GPU",
+    "research_prediction_task_type": "GPU",
+    "devices": "0",
+    "cpu_training_fallback": false,
+    "determinism": "seed and data order frozen; CatBoost GPU floating reductions are not bitwise deterministic"
+  },
+  "backend_probes": {
+    "lightgbm_cuda": "fail: installed LightGBM 4.7.0 was built without USE_CUDA",
+    "lightgbm_opencl_gpu": "fail: installed LightGBM 4.7.0 was built without USE_GPU",
+    "catboost_gpu_fit_probe": "pass",
+    "catboost_gpu_predict_probe": "pass",
+    "exact_recipe_probe": "pass: two 300-tree fits and task_type=GPU prediction completed on synthetic RAW112-shaped input",
+    "t03_q_gate_gpu_inference": "pass: torch float64 cuda:0 probabilities match the sealed NumPy reference at rtol=atol=1e-12",
+    "matched_used_split_borders": "not required: get_borders reports target-dependent used splits, not the common border-generation recipe"
+  },
+  "catboost_gpu_fit_probe": "pass",
+  "catboost_gpu_predict_probe": "pass",
+  "foreign_processes_are_telemetry_only": true,
+  "fresh_live_preflight_required_before_every_gpu_stage": true
+}

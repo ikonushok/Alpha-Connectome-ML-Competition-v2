@@ -1,0 +1,52 @@
+{
+  "schema": "h2_t1_hidden_head_fit_validation_review_v1",
+  "status": "PASS_WITH_RISKS_FOR_EXACT_FIT",
+  "reviewed_utc": "2026-11-09T05:57:44.0803259Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "fit_scope": "one t1-only ridge",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "implementation_freeze_sha256": "d0f21f07fffe439352b694f936f4aade46933ab908bbb1fd84bbb3c187577a06",
+  "preflight_sha256": "ec02b38723efa4fef9465dfcda46f44b3977f1e17046cf0d9adb56c8aaeb6ae0",
+  "observed_evidence": {
+    "implementation_suite": {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_research_h2_t1_hidden_head.py",
+      "exit_code": 0,
+      "result": "9 passed after R2 change"
+    },
+    "inspect": {
+      "command": ".\\.venv\\Scripts\\python.exe -B scripts/run_h2_t1_hidden_head.py inspect",
+      "exit_code": 0,
+      "result": "R2 implementation frozen; target [1]; fit_count 1; exact ordered U512 SHA f9b2...02d; fit and U512 permissions false"
+    },
+    "preflight": "CUDA RTX 5080 available; 15,589,179,392 free VRAM bytes; 57,888,690,176 free RAM bytes; 51,871,752,192 free disk bytes; pinned runtime versions match.",
+    "worktree": "H2 attempt directory absent before authorization. docs/model_results.md untouched."
+  },
+  "validated_claims": [
+    "The implementation is target1-only and rejects CPU fit/inference.",
+    "Synthetic merge matches the existing two-target algebra and t0 composition preserves all bits.",
+    "The CLI has no Meta/U512 action and refuses fit before authorization.",
+    "R2 requires exact fresh preflight plus both exact reviews before cache access.",
+    "The preflight is compatible with the frozen backend and does not assign new numerical resource limits."
+  ],
+  "missing_until_execution": [
+    "real cache numerical audit",
+    "real one-fit model and numerical residual",
+    "immutable fit ledger/artifact hashes",
+    "real FAST replay and t0 parity",
+    "any H2 score or quality evidence"
+  ],
+  "achieved_level": "L0 plus narrow synthetic implementation checks; no experiment-quality level",
+  "U512_read_or_score": false,
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "Meta_score": false,
+    "U512_read_or_score": false,
+    "Screen": false,
+    "Confirm": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "verdict_scope": "Evidence is sufficient to attempt exactly one separately authorized fit. Post-fit claims require inspection of the resulting ledger and artifacts.",
+  "payload_sha256": "cc8330cc181d08b92e784b669cabb7e60eeb35b7597a5ba475efda40aef720bc"
+}

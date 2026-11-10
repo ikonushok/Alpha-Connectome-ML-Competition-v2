@@ -1,0 +1,25 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "5d9b91034107f93450c4559e82db283d8effabb64fffeb99b7336d68c7b271a5",
+  "evidence": {
+    "scope": "freeze r6; A11L fit-only through native; benchmark/A12L deferred",
+    "change": "map frozen neural.weight_decay_ndim_ge_2 to optimizer weight_decay exactly as canonical X1 residual pipeline; no numerical recipe change",
+    "red_green": [
+      "real A11L_oof failed before first checkpoint with KeyError weight_decay",
+      "targeted residual-config regression passed",
+      "research_lgb_specialists plus research_gru suites: 18 passed",
+      "py_compile and diff-check passed"
+    ],
+    "reuse": [
+      "A11L base and Meta markers exist and are SHA-validated before reuse",
+      "OOF failure occurred before first residual checkpoint",
+      "split/folds/labels/A09S/U512 bindings unchanged"
+    ],
+    "missing_evidence": [
+      "OOF/final/native not yet complete under r6",
+      "benchmark has no permission"
+    ],
+    "residual_risk": "runtime OOF must prove the optimizer mapping and downstream causal/metric evidence"
+  }
+}

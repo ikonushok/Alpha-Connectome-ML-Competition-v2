@@ -1,0 +1,39 @@
+{
+  "status": "NO_BUG_PROVEN",
+  "reason": "Both approved runtime-defect candidates were rejected: nvForest matches the LightGBM reference on an exact Compare sequence, and the saved X1 models reproduce their recorded Tune128 WP within 2e-7.",
+  "observed_run": {
+    "freeze_sha256": "e1d2b812402b1c35dd92060c4a7927434707972dbfa5ee774a52b0b4ed8d408b",
+    "compare_x1_wp": 0.02113490484382749,
+    "compare_candidate_wp": 0.019414298326621098,
+    "candidate_minus_x1": -0.0017206065172063918,
+    "gate_passed": false,
+    "u512_opened": false
+  },
+  "candidate_1": {
+    "name": "nvForest GPU inference differs from LightGBM reference",
+    "outcome": "NOT_REPRODUCED",
+    "command": ".venv\\Scripts\\python.exe -m pytest tests\\test_research_t06_gpu_parity.py -q",
+    "exit_code": 0,
+    "result": "1 passed in 12.71s",
+    "assertion": "nvForest and LightGBM predictions agree within rtol=2e-6 and atol=2e-6 on the first exact Compare256 sequence"
+  },
+  "candidate_2": {
+    "name": "saved r4 models do not reproduce the Tune-selected metrics",
+    "outcome": "NOT_REPRODUCED",
+    "command": ".venv\\Scripts\\python.exe -m pytest tests\\test_research_t06_gpu_parity.py -q",
+    "exit_code": 0,
+    "result": "2 passed in 77.88s",
+    "assertion": "streamed Tune128 WP agrees with model.json best_tune_wp within atol=2e-7"
+  },
+  "read_only_checks": {
+    "prediction_arrays_finite": true,
+    "target_distribution": {
+      "fit_mean": [-0.29571295, -0.2937882],
+      "tune_mean": [-0.29603625, -0.28559458],
+      "compare_mean": [-0.29411768, -0.29424467]
+    },
+    "interpretation": "No gross target-distribution shift or runtime parity defect was found. The low Compare score is treated as a real generalization failure of this recipe."
+  },
+  "production_changes_after_report": false,
+  "u512_status": "closed_by_negative_compare_gate"
+}

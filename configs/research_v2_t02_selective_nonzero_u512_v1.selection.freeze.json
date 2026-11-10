@@ -1,0 +1,74 @@
+{
+  "schema": "research_v2_t02_selective_nonzero_selection_freeze_v1",
+  "task_id": "T02-selective-nonzero-u512-v1",
+  "status": "frozen_meta_selection_pending_authorization",
+  "created_utc": "2026-11-06T03:45:14.239618+00:00",
+  "authority": {
+    "user_commands": [
+      "так сделай T02-v на U512",
+      "почему ты запускаешь на 1 cpu? ведь это же не валидация - нам предикт можно сделать и быстрее"
+    ],
+    "scope": "select one forced nonzero map on Meta before U512",
+    "u512_open": false
+  },
+  "inputs": {
+    "base_analysis_freeze": "configs/research_v2_t02_selective_shrink_v2.freeze.json",
+    "base_analysis_freeze_sha256": "fdc3f5efa1ad6306d61a0149aa4c7a34ed3f20dd182fac7c020fceae9d5385e5",
+    "base_analysis_result": "artifacts/runs/research_v2/T02/selective_shrink_v2/result.json",
+    "base_analysis_result_sha256": "2c0c9d413a0924c6815041d7fec943e76ad2c843730a6522e05630b46f7362a5",
+    "base_analysis_complete_sha256": "cb018009dbd03b76caf0dde06fc4e0eacb3bc8564b2c65b44c9185aa9a1262dc",
+    "membership": "exact ordered Meta2048",
+    "membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee"
+  },
+  "recipe": {
+    "alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "policy_order": "predicted q1..q4",
+    "candidate_count": 255,
+    "constraint": "at least one alpha > 0",
+    "selection": "maximum pooled Meta2048 mean Global WP",
+    "tie_break": "smaller sum(alpha), then lexicographically smaller q1..q4",
+    "true_q_influences_selection": false,
+    "posthoc_forced_nonzero": true
+  },
+  "resources": {
+    "cpu_threads": 1,
+    "ram_bytes": 1073741824,
+    "disk_bytes": 16777216,
+    "gpu_requested": false
+  },
+  "permissions": {
+    "run_permission": false,
+    "saved_meta_artifact_read_permission": false,
+    "u512_artifact_read_permission": false,
+    "external_data_read_permission": false,
+    "fit_permission": false,
+    "screen_permission": false,
+    "submission_permission": false,
+    "commit_push_permission": false
+  },
+  "source_files_sha256": {
+    "configs/research_v2_t02_selective_nonzero_u512_v1.toml": "9a0c1158809cf5606e2f601bf4e6e5b419ed050c58fd2dfd4ce36ce9c1512757",
+    "src/alpha_connectome/research_t02_selective_nonzero.py": "8ad384ebe7bdb05fbd1b06dc37f038f161291cde0025bcad362b66fa781bcd08",
+    "scripts/run_t02_selective_nonzero.py": "1545779610b292a176fadc438aaf63f2810d82ac153dee367fe6b5e026435405",
+    "tests/test_research_t02_selective_nonzero.py": "1c6d7176d7c203885b09766ac016a17d209c89778fc017ce8c22117b2c676dfd",
+    "src/alpha_connectome/research_t02_selective.py": "0d44c82e023fd34e6d1d8f435dd8eb644a76e15287f52d42206e44c65e3bcdfa",
+    "src/alpha_connectome/research_t02_q_lattice.py": "3f0b6d06660ceeee12240fe746dd122f31cd580eaacb29b700649651264476fa",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research_scale_compare.py": "ac57653c1eec203ab5dbcab919d1adcddc49c714bf5b8f891e04737c3b8aeaec",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_scale_resources.py": "980a7dcf89546be4e28827f4e2adbb0ca06840e5162364275223e445339c20e3",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818"
+  },
+  "output": {
+    "path": "artifacts/runs/research_v2/T02/selective_nonzero_u512_v1/selection",
+    "must_be_absent_before_run": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "alpha-connectome.f02-joint-a16-authorization.v1",
+  "status": "authorized",
+  "run_permission": true,
+  "data_access_permission": true,
+  "learned_blend_fit_permission": true,
+  "meta_selection_permission": true,
+  "scoring_permission": false,
+  "u512_permission": false,
+  "submission_permission": false,
+  "recipe_file_sha256": "afc1ed610b4a1a3a414fd6401c0389e72be1fa906d6e1fec5a4d3376e192d776",
+  "recipe_payload_sha256": "3573dc2399bea8a5349d262c0a764d913d687a127a0cd78056eeaa3898109071",
+  "preflight_file_sha256": "16ad73b77584ae116ee4b55fc8495e5b6057e2bcc851129d8bc98e7e5ed02147",
+  "f01_manifest_sha256": "d51a298ef6449f4a3f7b501c9bdde57e8d02dde2afc6db85e653006eeb53354d",
+  "meta_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+  "user_command": "запускай",
+  "authorized_utc": "2026-11-09T21:37:25.6929497Z"
+}

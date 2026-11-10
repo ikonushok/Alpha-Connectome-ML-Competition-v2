@@ -1,0 +1,35 @@
+{
+  "schema": "joint_hidden_meta_head_submission_override_v1",
+  "status": "authorized_posthoc_local_submission_preparation",
+  "user_command": "занеси в таблицу и готовь сабмит; почему ты остановился если Новый submit для JH01 не собран",
+  "parent_recipe": "configs/experiment_joint_hidden_meta_head_v1.r4.freeze.json",
+  "parent_recipe_sha256": "09f60a39f8b13c01e4851257054c30f0b2ace4b377827ed28ed4465734b8dba4",
+  "meta_result": "artifacts/runs/research_v2/joint_hidden_meta_head_20261109/attempt_001/result.json",
+  "meta_result_sha256": "75c5387b10eb490d615f8ac96377209363340c25ec761c956304805e0f540f81",
+  "scientific_status": "posthoc_override_after_frozen_meta_gate_stop",
+  "comparison_binding": {
+    "evaluation": "exact ordered U512",
+    "role": "immutable common control evaluation for every candidate",
+    "sequences": 512,
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "candidate_status": "not_evaluated",
+    "replacement_allowed": false
+  },
+  "permissions": {
+    "fit_final_ridge_from_saved_meta_moments": true,
+    "prepare_local_submission_package": true,
+    "build_local_submission_zip_with_legacy_finish_build": true,
+    "run_local_synthetic_and_bounded_runtime_validation": true,
+    "u512_read_or_score": false,
+    "valid_quality_score": false,
+    "platform_upload": false,
+    "docs_result_update": true,
+    "git_publication": false
+  },
+  "submission_base": "A18-E10-FAST 160/80/112",
+  "limitations": [
+    "The parent Meta gate was STOP; this override prepares an experimental submission and does not reverse that scientific decision.",
+    "The immutable common exact ordered U512 binding is preserved; JH01 has not yet been evaluated on it and therefore has no U512 claim.",
+    "Platform readiness requires a new successful platform CHECK."
+  ]
+}

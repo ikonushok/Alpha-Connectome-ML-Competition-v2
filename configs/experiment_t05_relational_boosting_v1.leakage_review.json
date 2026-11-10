@@ -1,0 +1,70 @@
+{
+  "schema": "alpha_connectome_t05_leakage_review_v1",
+  "reviewed_local": "2026-11-06 Asia/Sakhalin",
+  "role": "agents/leakage_reproducibility_reviewer.md",
+  "verdict": "HOLD",
+  "nearest_action": "Ask the user to accept or reject the exact split/recipe candidate. On acceptance, issue an immutable final freeze, repeat this review against its SHA, and request a separate fit authorization.",
+  "review_scope": "T05 implementation, static split candidate, recipe candidate, comparison binding and synthetic evidence only",
+  "checked_contracts": {
+    "seq_ix_key_only": "PASS_STATIC: the feature API accepts only float32 raw112 rows; seq_ix exists only in reader membership checks",
+    "whole_sequence_roles": "PASS_STATIC: source fit/tune/compare lists are whole-sequence IDs and pairwise disjoint",
+    "q_distribution": "PASS_ARTIFACT: fit [67,50,186,209], tune [13,21,41,53], compare [34,31,78,113]; every ID has a bound label",
+    "u512_disjointness": "PASS_STATIC: zero overlap from the two repository manifests",
+    "causal_current_and_past_only": "PASS_SYNTHETIC: every candidate passed future-row perturbation",
+    "warmup_updates_state": "PASS_SYNTHETIC: prefix, lags, EMA and rolling state ingest rows 0..98; row99 sees full prefix",
+    "state_reset": "PASS_SYNTHETIC: new stream per sequence and explicit no-reset contrast",
+    "feature_order": "PASS_STATIC: canonical FEATURE_NAMES drives raw/pair/channel indices",
+    "targets_not_features": "PASS_STATIC: targets appear only in scoring/error-diversity and LightGBM labels",
+    "fit_only_learning": "PASS_STATIC: formulas are frozen; LightGBM bins/splits use Fit, Tune references Fit bins",
+    "matched_ablations": "PASS_STATIC: each candidate adds exactly one block to X1",
+    "compare_barrier": "PASS_STATIC: Compare reader is reachable only in evaluate after fit_seal verification",
+    "metric": "PASS_STATIC: canonical GlobalWeightedPearson with float32 clip and official weights",
+    "scratch_lifecycle": "PASS_STATIC: explicit T05 child paths, known-file cleanup only, before/after disk receipt",
+    "run_gate": "PASS_STATIC: final freeze, q counts, A16 SHA, PASS review and stage authorization are required before data import"
+  },
+  "resolved_provenance": {
+    "scale_labels": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+      "file_sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+      "labels_sha256": "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695",
+      "coverage": 10607,
+      "declared_counts_equal_recount": true
+    },
+    "a16_control": {
+      "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+      "file_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+      "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "sequence_count": 512,
+      "scored_rows": 10189312,
+      "wp_mean_exact": 0.429949358224216
+    }
+  },
+  "blocking_findings": [
+    {
+      "id": "T05-FREEZE-AUTH",
+      "finding": "The complete candidate has not been explicitly accepted; no immutable final freeze, post-freeze PASS review or T05 fit authorization exists.",
+      "effect": "Runner must remain closed."
+    }
+  ],
+  "evidence": {
+    "tests/test_research_t05.py": "16 passed in 0.94s after provenance update",
+    "tests/test_research_lgb.py subset": "5 passed, 4 deselected in 1.17s (sequential rerun)",
+    "python_compile": "exit 0",
+    "candidate_cli": "candidate_valid_hold; external_data_read=false; artifact_read=false; fit_started=false",
+    "control_docs": "both docs name A16-ENS and exact mean 0.429949358224216",
+    "external_data_opened": false,
+    "artifact_opened": true,
+    "artifact_scope": [
+      "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+      "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json"
+    ],
+    "fit_or_prediction_started": false
+  },
+  "residual_risks": [
+    "Synthetic causality does not prove behavior on the real distribution.",
+    "The LightGBM peak-RAM estimate is not a measured authorized fit peak.",
+    "91.54 microseconds/row is feature-only Python projection, not final callback latency.",
+    "Private shared LightGBM helper APIs are integration-bound by tests but remain a maintenance coupling."
+  ],
+  "permissions_granted_by_review": false
+}

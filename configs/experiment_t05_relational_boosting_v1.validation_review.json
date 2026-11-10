@@ -1,0 +1,100 @@
+{
+  "schema": "alpha_connectome_t05_validation_review_v1",
+  "reviewed_local": "2026-11-06 Asia/Sakhalin",
+  "role": "agents/validation_reviewer.md",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 for the synthetic T05 feature/guard path only",
+  "experiment_gate": "HOLD",
+  "result": "T05 is implemented as a fail-closed runnable pipeline; synthetic causal contracts pass and split/control provenance is now resolved from the two explicitly authorized artifacts. No model quality, real-data fit, Meta/Compare result or U512 claim exists.",
+  "next_step": {
+    "action": "Ask the user to accept or reject the exact split/recipe candidate. Acceptance permits writing the immutable final freeze and repeating leakage review, but still does not permit fit.",
+    "purpose": "Close the scientific freeze gate before a later, separate fit authorization.",
+    "status": "recommendation_requiring_new_permission"
+  },
+  "validated_artifacts": {
+    "configs/experiment_t05_relational_boosting_v1.toml": "ad1f5349f489cb809d2eece80e6fe27c465b6f140531d5b18a150029de13be24",
+    "configs/experiment_t05_relational_boosting_v1.split.candidate.json": "7b26ac9d0af04cce97cec82d94137c3396814474b053dec981fbcb11297560b4",
+    "configs/experiment_t05_relational_boosting_v1.preflight.json": "8809a946a735af66ae6661312ee7ee353e9632c69dcc85343d1d4599e697012c",
+    "configs/experiment_t05_relational_boosting_v1.freeze.candidate.json": "78a1b95e2c51d227eddf665557413f3654222149ab1587337db3f0f1decdf92f",
+    "configs/experiment_t05_relational_boosting_v1.leakage_review.json": "bdced57287127f12451cb9a8e92ad4f833d25d52869af997f195fb2af8c2bb12",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_t05_runner.py": "22118383a8951f0816f3278d3111a50e0adff2016cabd7e3a029ed2a8b09f2ae",
+    "scripts/run_t05_relational_boosting.py": "0d9ae9dee2bbab960c18b514a67571ef928019bbcf357f66b28243e911f9e914",
+    "tests/test_research_t05.py": "ba3291d67c4908dd242dec9deec203e95701967369adddc01331802e95870bfa"
+  },
+  "claims_supported": [
+    "Four matched controls and six single-block candidates have exact deterministic feature layouts.",
+    "T05 X1 is bit-exact with the existing synthetic X1 implementation.",
+    "All candidate layouts are causal under synthetic future perturbation.",
+    "State reset, arbitrary chunk parity, prefix freeze and lag semantics pass synthetic tests.",
+    "The read-only CLI validates exact repository membership binding and zero U512 overlap without opening data/artifacts.",
+    "The authorized scale-label artifact covers all 10607 sequence IDs and yields exact q counts for every T05 role.",
+    "The authorized A16 metrics artifact matches the frozen U512 membership, row count and exact documented metric.",
+    "Fit/evaluate entrypoints require final freeze, q counts, A16 SHA, PASS leakage review and stage-specific authorization before PyArrow/data import.",
+    "Worst-layout state and scratch/RAM figures are bounded projections under explicitly stated assumptions."
+  ],
+  "commands_run": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_t05.py -q",
+      "exit_code": 0,
+      "result": "16 passed in 0.94s after provenance update"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_lgb.py -q -k \"custom_wp or exact_recipe_fit or native_runtime or bounded_reader or descriptor\"",
+      "exit_code": 0,
+      "result": "5 passed, 4 deselected in 1.17s on sequential rerun"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m py_compile src\\alpha_connectome\\research_t05.py src\\alpha_connectome\\research_t05_runner.py scripts\\run_t05_relational_boosting.py",
+      "exit_code": 0,
+      "result": "no output"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -B scripts\\run_t05_relational_boosting.py validate-candidate",
+      "exit_code": 0,
+      "result": "candidate_valid_hold; counts 512/128/256; U512 overlap 0; no data/artifact/fit"
+    },
+    {
+      "command": "synthetic 20000-row runtime projection for X1 and X1+ROLLING-EW",
+      "exit_code": 0,
+      "result": "17.48 and 91.54 microseconds/row respectively; feature-only Python measurement"
+    },
+    {
+      "command": "freeze-candidate binding check",
+      "exit_code": 0,
+      "result": "12 bindings checked, 0 mismatches"
+    },
+    {
+      "command": "read-only provenance audit of scale_labels.json and A16 u512/metrics.json",
+      "exit_code": 0,
+      "result": "scale labels SHA 78b88c...ff34d73; A16 metrics SHA b6a906...30521; exact q counts and control binding verified"
+    },
+    {
+      "command": "parallel pytest validation attempt",
+      "exit_code": 1,
+      "result": "discarded as orchestration interference: both processes shared .venv/test-tmp; the affected shared-LGB subset passed on the sequential rerun"
+    }
+  ],
+  "live_validation_resources": {
+    "logical_cpu": 20,
+    "cpu_load_pct": 22.4,
+    "ram_available_bytes": 44051095552,
+    "disk_free_bytes": 132639793152,
+    "gpu_used_mib": 1896,
+    "gpu_requested": false
+  },
+  "missing_checks": [
+    "No external dataset was opened; only the two explicitly authorized existing artifacts were read.",
+    "No final split/recipe freeze or explicit run authorization exists.",
+    "No real feature spool, LightGBM fit, Tune selection, Compare predictions, error-diversity result or measured fit peak exists.",
+    "No U512/Confirm/platform action was run.",
+    "Full repository pytest was not run; validation was intentionally targeted."
+  ],
+  "residual_risk": [
+    "The adopted wave2 pilot is unstratified until q counts are recovered.",
+    "The worst-layout RAM projection has not been verified against a real LightGBM peak.",
+    "Synthetic Python feature latency may be too high for a future platform callback without optimization or a native implementation.",
+    "The runner reuses private bounded-LightGBM helpers; their tested current signatures are an integration coupling."
+  ],
+  "permissions_granted_by_review": false
+}

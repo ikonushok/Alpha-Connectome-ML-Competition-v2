@@ -1,0 +1,102 @@
+{
+  "schema": "research_v2_t02_publication_freeze_v1",
+  "task_id": "T02",
+  "status": "frozen_verify_only",
+  "transition": {
+    "previous_canonical_path": "docs/research_report_v2.md",
+    "canonical_path": "docs/model_results_v2.md",
+    "reason": "canonical v2 results moved after T02 scoring",
+    "changes_experiment_recipe_or_result": false,
+    "permits_new_data_access_or_scoring": false
+  },
+  "publication_binding": {
+    "document_path": "docs/model_results_v2.md",
+    "table_count": 1,
+    "evaluation_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control": {
+      "name": "A16-ENS: A14 + A11L-LIN",
+      "wp_t0": 0.42192935003564674,
+      "wp_t1": 0.4379693664127852,
+      "wp": 0.429949358224216,
+      "row_prefix_cells": [
+        "CONTROL",
+        "A16-ENS: A14 + A11L-LIN",
+        "frozen Meta weights",
+        "**0,421929**",
+        "**0,437969**",
+        "**0,429949**",
+        "**0,000000**"
+      ]
+    },
+    "t02": {
+      "row": "| T02 | q-lattice snap / shrink-to-grid | Meta2048 выбрал `alpha=0,25`; exact U512 gate fail | 0,420706 | 0,436487 | **0,428596** | **−0,001353** | — | Лучший working-вариант `predicted_shrink_025`; paired 95% CI mean `[−0,001771; −0,000938]`; hard snap `0,412476`; max oracle-gap `0,000118`; `escalate_to_t04=false` |",
+      "row_sha256": "d27871a5321ab3f8b165751fe04c9684d37c95d27f820c19c237849cf28a5d6d",
+      "result_sha256": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+      "selected_alpha": 0.25,
+      "best_variant": "predicted_shrink_025",
+      "delta_wp": -0.0013528881220058464,
+      "max_oracle_gap_wp": 0.00011848759765153982,
+      "escalate_to_t04": false
+    },
+    "t04": {
+      "row": "| T04 | q-normalized / ordinal target model | T02 prerequisite gate failed | — | — | — | — | — | Закрыт без fit: T02 не дал positive delta и oracle-gap ниже порога |",
+      "row_sha256": "c057850e872fd6a1a9522de1ecd9f4275db5f4a5ddbf8493c1223aec2470b89b",
+      "closed_without_fit": true
+    }
+  },
+  "document_sha256_at_transition": "4471906edc6d79bd7e039da36da11073bfc3e3e846833a4d1f6039d0be88c6e5",
+  "evidence_binding": {
+    "status": "fail",
+    "gate_status": "fail",
+    "evaluation_freeze_path": "configs/research_v2_t02_q_lattice_v1.evaluation.freeze.json",
+    "evaluation_freeze_sha256": "abef4b1b7439e96f33c2344606fc3f980f5684f1deed5fbbcad3f2b574b0d084",
+    "result_path": "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/result.json",
+    "result_sha256": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+    "completion_sha256": "26825d256b6c2dd58da07aa60c628c62d46a8633712f158feb717491b080eab6",
+    "selected_alpha": 0.25,
+    "evaluation_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "best_predicted_variant": "predicted_shrink_025",
+    "best_predicted_delta_wp": -0.0013528881220058464,
+    "max_oracle_gap_wp": 0.00011848759765153982,
+    "oracle_gap_threshold_wp": 0.001,
+    "escalate_to_t04": false
+  },
+  "immutable_evidence_sha256": {
+    "configs/research_v2_t02_q_lattice_v1.freeze.json": "7ca57fd3df4d3bc0c472e1b8f51649bd19ca89ce6d732cc211c57f1bbda07d12",
+    "configs/research_v2_t02_q_lattice_v1.evaluation.freeze.json": "abef4b1b7439e96f33c2344606fc3f980f5684f1deed5fbbcad3f2b574b0d084",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/selection/result.json": "3c5c2b7077f583ae004daf33c961db12c2e0d40ba7a09fa24d2900c19a7b2fe5",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/result.json": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/complete.json": "26825d256b6c2dd58da07aa60c628c62d46a8633712f158feb717491b080eab6",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/preflight.json": "e756c5c95c3ca25ccaf91ddd20ed7da5c90aad81324452674eec769b452956c8",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/seal_preflight.json": "0bac89195acb714ff08487b7de9347d2c9a197fcb0780905e09358db54bedb19",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/raw/metrics.json": "5e3c842f071c4df95dc1e91331b924c37a96033e33c70cf01322f0e7f13cb133",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/raw/moments.npz": "4a43c4068d42576c2206f61217e6ddbdacb0097891e1d3e0e6eae2e7a7cca1ce",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/predicted_hard/metrics.json": "42e2db73f8b7a30249818637aad16143bc49a1a468828ee329ff1148622cedab",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/predicted_hard/moments.npz": "f5b66840ef6bac9f036faddeb4b9661b5723f23d5231f21a7730ff0118867ec7",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/predicted_shrink_025/metrics.json": "222a3ae77c905ff7ee824da48db91ce89235572f322db2e7036e522470bd67ae",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/predicted_shrink_025/moments.npz": "6eb0aa230d5a96acd06cdf81c0548a41d36d60d28b4b9fc83383cb176c9bb242",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/oracle_hard/metrics.json": "aa640ad057bccf28a9299a67eb54e8e5599780516214ea411c5a064222b3c0cc",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/oracle_hard/moments.npz": "aa5245d111443b541c431ae57ad5af970b3aa5373a6c8dcbfbbb8355c413ef9d",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/oracle_shrink_025/metrics.json": "ec84d96af1b12759aa6a49e22fcda195639072d48c16da1f9386b91d87ce8e63",
+    "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/variants/oracle_shrink_025/moments.npz": "e2d24a13a615281818b8fda8f466f49f684e725d75048fb0a3a12f20e52b339e"
+  },
+  "source_files_sha256": {
+    "src/alpha_connectome/research_t02_publication.py": "d7970d8b224a33fcfe0fc7c24ff79778c09dea4ece72fae362bb76f3d8c945ea",
+    "scripts/verify_t02_publication.py": "57c55d42a6411649acfd8e8f9a897153c2d9cad45b47ccf71efeff88290c94e3",
+    "tests/test_research_t02_publication.py": "88423f73e264627935e5be70370983cbd2406dc541d9d785f911a026913ac389",
+    "src/alpha_connectome/research_q_normalized.py": "c564cf34b9fb57a7fba7d0d45f99869d1cce2baa71304782bf32429a5041de4d"
+  },
+  "permissions": {
+    "run_permission": false,
+    "data_access_permission": false,
+    "fit_permission": false,
+    "meta_scoring_permission": false,
+    "u512_scoring_permission": false,
+    "screen_permission": false,
+    "confirm_permission": false,
+    "submission_permission": false,
+    "commit_push_permission": false
+  },
+  "created_utc": "2026-11-06T03:07:17.513699+00:00",
+  "payload_sha256": "dc5acce7c2716159760b262a2604c5a5d636eba38c8b2ef3b35fa7de66161adb"
+}

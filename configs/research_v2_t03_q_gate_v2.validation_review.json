@@ -1,0 +1,88 @@
+{
+  "schema": "research_v2_t03_q_gate_validation_review_v1",
+  "task_id": "T03",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 synthetic implementation contract only",
+  "scientific_result_level": "L0; no real data, fit, Meta prediction or WP result",
+  "freeze_path": "configs/research_v2_t03_q_gate_v2.freeze.json",
+  "freeze_sha256": "07ccfef34bb5914b790282d8e4efb57b841cfb02a158f2a382562346c82cc3dd",
+  "created_utc": "2026-11-06T01:36:15.3632150Z",
+  "validated_claims": {
+    "t03_candidate_is_statically_runnable_after_exact_authorization": true,
+    "split_and_recipe_are_sha_frozen": true,
+    "a16_comparison_binding_is_frozen": true,
+    "control_docs_match": true,
+    "prefix_feature_function_ignores_future_rows": true,
+    "whole_sequence_cross_fit_contract_is_implemented": true,
+    "fold_train_only_candidate_normalization_is_implemented": true,
+    "pooled_global_wp_routing_accumulator_is_implemented": true,
+    "authorization_fails_closed": true,
+    "source_path_membership_binding_is_checked_before_output_creation": true,
+    "official_cli_preloads_torch_before_pyarrow_for_run": true,
+    "four_frozen_specialists_load_and_run_synthetic_native_inference": true,
+    "no_t03_evidence_or_scratch_directory_was_created": true,
+    "run_permission_is_false": true,
+    "external_data_read_is_false": true,
+    "u512_scored_is_false": true
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -m py_compile src/alpha_connectome/research_q_gate_v2.py scripts/prepare_q_gate_v2.py tests/test_research_q_gate_v2.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_q_gate_v2.py inspect --freeze configs/research_v2_t03_q_gate_v2.freeze.json",
+      "exit_code": 0,
+      "result": "candidate_metadata_pass; Base6144; Meta2048; folds 4x1536; run/data/U512 closed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_q_gate_v2.py tests/test_research_scale.py -q",
+      "exit_code": 0,
+      "result": "20 passed in 0.88s"
+    },
+    {
+      "command": "preload torch; load E1-E4 frozen checkpoints/native predictors; infer 257 synthetic rows each",
+      "exit_code": 0,
+      "result": "four finite float32 arrays [257,2]"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_q_gate_v2.py run --freeze configs/research_v2_t03_q_gate_v2.freeze.json",
+      "exit_code": 1,
+      "result": "expected fail-closed: run requires --authorization; no data/evidence path opened"
+    },
+    {
+      "command": "parse four T03 JSON config/review files",
+      "exit_code": 0,
+      "result": "json_ok 4"
+    }
+  ],
+  "evidence_sha256": {
+    "configs/research_v2_t03_q_gate_v2.split.json": "5cdba30007a051623772c14479e9a4834941c66a2b2446387bfbd9dca88835cf",
+    "configs/research_v2_t03_q_gate_v2.preflight.json": "58ee01dc8cd05256327917660b1646a742adbcfa72938b36bf79be391a8c16ae",
+    "configs/research_v2_t03_q_gate_v2.leakage_review.json": "78eadcd758b6a45887631a4e5069a6850917badee3f2b8f1eccaad1252ffa2e8",
+    "src/alpha_connectome/research_q_gate_v2.py": "157ca72194592494a2a9a7d015a3698feefa843705258878bf9d7f1a2e4ca8c8",
+    "scripts/prepare_q_gate_v2.py": "1a4edbcc57d6ce8fae36218f7ec5a9403cf3a9c28f25f0945a68f4caeff560bc",
+    "tests/test_research_q_gate_v2.py": "58ad9dd01412b242cb55f3e65b0748e9cd66752cdb8fb657c714d51fcfee1faf"
+  },
+  "missing_checks": [
+    "External train.parquet was not opened.",
+    "No real Base prefix cache, cross-fitted model, final Base model or Meta routes exist.",
+    "No balanced-accuracy improvement or downstream WP impact is known.",
+    "The full 2048-sequence route-substitution path was not executed.",
+    "A fresh resource preflight is still required immediately before every authorized stage.",
+    "The full repository test suite was not run; validation is targeted to T03 and reused scale contracts.",
+    "U512, Screen, platform and submission checks were intentionally not run."
+  ],
+  "residual_risk": [
+    "Real-data feature distributions may expose optimizer convergence or resource behavior absent from synthetic tests.",
+    "The Windows PyArrow/Torch DLL ordering workaround is validated only through the official CLI and a short native smoke.",
+    "Historical saved baseline artifacts are trusted only through exact SHA/provenance inspection; their original fit was not repeated."
+  ],
+  "next_step": {
+    "action": "Obtain explicit user authorization bound to freeze SHA 07ccfef34bb5914b790282d8e4efb57b841cfb02a158f2a382562346c82cc3dd, then create the authorization file and rerun fresh preflight.",
+    "purpose": "Open only the frozen Base/Meta T03 run while keeping U512/Screen/submission closed.",
+    "status": "requires_user_decision"
+  },
+  "review_does_not_grant_permission": true
+}

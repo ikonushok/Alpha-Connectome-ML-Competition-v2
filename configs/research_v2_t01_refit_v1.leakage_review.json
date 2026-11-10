@@ -1,0 +1,14 @@
+{
+  "schema": "research_v2_t01_refit_leakage_review_v1",
+  "verdict": "HOLD",
+  "passed": [
+    "whole-sequence split",
+    "zero Fit8485/Fit8192 overlap with U512",
+    "zero Fit overlap with Selection122/Evaluation146",
+    "all learned transforms refit on Fit"
+  ],
+  "blockers": [
+    "live preflight failed: T168 projected cache plus authorized 4 GiB guard exceeds current free disk",
+    "no fit or scoring may start until resource admission passes"
+  ]
+}

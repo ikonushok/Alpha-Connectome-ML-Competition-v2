@@ -1,0 +1,495 @@
+{
+  "schema": "research_v2_t01_refit_freeze_v2",
+  "status": "FROZEN_AWAITING_RUN_PERMISSION",
+  "objective": "refit the exact selected MG14 family without U512/Selection/Evaluation overlap, then reselect T01 blend weights on Selection122 and score exact U512",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "comparison_binding": {
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control": "A16-GPU-R1",
+    "control_exact_mean": 0.4299493412493086,
+    "control_prediction_sha256": "8272e1d74a9087091da78066b0169361a18b246803882e4d28d4318cd22148d7",
+    "control_metric_artifact_sha256": "6d816cf39defc9a7001dfb2387c786702b22715765c87c07a7cae29b94d105ec",
+    "same_scorer_mask_dtype_clip": true,
+    "status": "frozen_exact_gpu_control",
+    "superseded_cpu_control_reference": {
+      "name": "A16-ENS",
+      "mean": 0.429949358224216,
+      "reason": "CUDA GRU replay is deterministic but not numerically identical to the old CPU C++ kernel"
+    },
+    "control_exact_t0": 0.4219284464613096,
+    "control_exact_t1": 0.4379702360373076,
+    "calibration_result": "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/complete.json",
+    "calibration_result_sha256": "8d6d62dc7ce97f56a40fea4f03d0cacf4b6d89ad895bee6b5609410f26b1fde5",
+    "calibration_freeze_sha256": "3dbc6ddd41c0d65da532c4bbd76d6beeb30b199bdbc13a212b6fedca1a74d1b7",
+    "calibration_authorization_sha256": "74b7dca6fd5f46afeefdf1f99c7e1fc5c9aa454190b00e82154282bc25faa6c1"
+  },
+  "learned_transforms": {
+    "gru_scaler": "refit on ordered clean gru_scaler2048 only",
+    "mingru_scaler": "refit on clean Fit8192 only",
+    "t168_selector_and_scaler": "refit on clean Fit8485 only"
+  },
+  "components": [
+    {
+      "id": "LIGHTGBM_T168_FIT8485",
+      "fit_sequences": 8485,
+      "seed": 17,
+      "features": 168,
+      "trees_per_target": [
+        300,
+        300
+      ],
+      "directory": "artifacts/runs/fit8485_gpu_fixed_full_20261021/retry_packed6_20261022/fold-01",
+      "model_files": {
+        "t0.txt": {
+          "path": "artifacts/runs/fit8485_gpu_fixed_full_20261021/retry_packed6_20261022/fold-01/model/t0.txt",
+          "sha256": "90b9306b3dd175f277ddb7c6363764b7e50f9388b0bc920b88baf1867719db08"
+        },
+        "t1.txt": {
+          "path": "artifacts/runs/fit8485_gpu_fixed_full_20261021/retry_packed6_20261022/fold-01/model/t1.txt",
+          "sha256": "522efc4bb7cd9b3e36c034eff3573eb0732693e83bd04414adfa155cbe1b64e8"
+        },
+        "model.json": {
+          "path": "artifacts/runs/fit8485_gpu_fixed_full_20261021/retry_packed6_20261022/fold-01/model/model.json",
+          "sha256": "0690ff134fbc755edf1e02de2f400ed2607438c7f3db1091b68aa28b29ca3f59"
+        }
+      },
+      "frozen_features": "artifacts/runs/fit8485_gpu_fixed_full_20261021/retry_packed6_20261022/fold-01/frozen_features.json",
+      "frozen_features_sha256": "aa88b486f841c21d1bd697ec98cab6de6c9c48a616a2ad2c174f6d268e0f4ef9",
+      "prediction": "artifacts/runs/fit8485_gpu_fixed_full_20261021/dev1060_comparison_packed6_20261022/fit8485_predictions.npy",
+      "prediction_sha256": "ebb52c34a95387f7076404ad343084eeb41fa641f05dab8dffad41d874b854f7",
+      "source_metadata": "artifacts/runs/fit8485_gpu_fixed_full_20261021/dev1060_comparison_packed6_20261022/result.json",
+      "source_metadata_sha256": "8683512da04a19ef1334e7c111c14c10f099e49c5d6b367679ed72c4d6f3a08a",
+      "training_run": "artifacts/runs/fit8485_gpu_fixed_full_20261021/retry_packed6_20261022",
+      "runtime": "compiled_forest_v1 on CPU; causal C++ T168 transforms",
+      "compiled_forest_key": "515b8d0e916294f37083c5cc01192d58d270ea7c3445ebfb004f2f45a4d39c82",
+      "archive_component": "components/00"
+    },
+    {
+      "weights": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s17/weights.bin",
+      "fit": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s17/fit_result.json",
+      "seed": 17,
+      "fit_sequences": 8192,
+      "epochs": 10,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "weights_sha256": "c25d6759fdb03a89acffe0dd09586662ae80ed1e3dab2451d5d0f978325035e8",
+      "normalization": "artifacts/runs/neural_fit2048_20261020/shared/transform.npz",
+      "normalization_sha256": "3f69b555a212881c796d33f5b7f6b3660ceb8b06c58b883c1f966ae458bffede",
+      "family": "gru",
+      "batch_orders": {
+        "path": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/batch_orders.json",
+        "sha256": "5a7541a62e9291740fc26ac39357ee4bba3d5ef1ed660858c96078b75dece7ac"
+      },
+      "predictions": {
+        "Screen256": {
+          "path": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s17/Screen256_component.npy",
+          "sha256": "4d515292f2ad77629a21758a548249dd4a8608d5d72ea9b694f3cb218d3c147c"
+        },
+        "Dev1060": {
+          "path": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s17/Dev1060_component.npy",
+          "sha256": "1cb8d72efd08d343b480e59ad5272e9c97008603553062832b4287c2c73c5541"
+        }
+      },
+      "prediction": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s17/Dev1060_component.npy",
+      "prediction_sha256": "1cb8d72efd08d343b480e59ad5272e9c97008603553062832b4287c2c73c5541",
+      "archive_component": "components/01"
+    },
+    {
+      "weights": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s19/weights.bin",
+      "fit": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s19/fit_result.json",
+      "seed": 19,
+      "fit_sequences": 8192,
+      "epochs": 10,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "weights_sha256": "625d3ed7a848ae82b526ca96de13d98b47d490b134fabebbd0134a87fd1b236d",
+      "normalization": "artifacts/runs/neural_fit2048_20261020/shared/transform.npz",
+      "normalization_sha256": "3f69b555a212881c796d33f5b7f6b3660ceb8b06c58b883c1f966ae458bffede",
+      "family": "gru",
+      "batch_orders": {
+        "path": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/batch_orders.json",
+        "sha256": "5a7541a62e9291740fc26ac39357ee4bba3d5ef1ed660858c96078b75dece7ac"
+      },
+      "predictions": {
+        "Screen256": {
+          "path": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s19/Screen256_component.npy",
+          "sha256": "c05e5b38cf42463b972cb1fa76709c91518b7f837ebb52052e416af918026654"
+        },
+        "Dev1060": {
+          "path": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s19/Dev1060_component.npy",
+          "sha256": "e094a893859edf99085763004371bdbcb354667cc340bf9fea51a49bc431748a"
+        }
+      },
+      "prediction": "artifacts/runs/g01_shuf_fit8192_reference19_20261024/s19/Dev1060_component.npy",
+      "prediction_sha256": "e094a893859edf99085763004371bdbcb354667cc340bf9fea51a49bc431748a",
+      "archive_component": "components/02"
+    },
+    {
+      "id": "MINGRU_V04_FIT8192_E8",
+      "family": "mingru",
+      "fit_sequences": 8192,
+      "seed": 17,
+      "epochs": 8,
+      "weights": "artifacts/runs/tuning_campaign_20261022/item11_control_20261023/models/mingru8192/weights.bin",
+      "weights_sha256": "55195b5c102533e5e212b5a3d8e0767e4362654b408303f61c0e598962ad397f",
+      "normalization": "artifacts/runs/tuning_campaign_20261022/item11_control_20261023/models/mingru8192/transform.npz",
+      "normalization_sha256": "4c207281fb75d5c4879b8ef3c7501f05137ccfbdeb475eae991212f7019cd8c0",
+      "prediction": "artifacts/runs/tuning_campaign_20261022/item11_control_20261023/mingru8192_predictions.npy",
+      "prediction_sha256": "6307bc5933998c969fc6a02581e6b834d3a08a41f4f87fb9a171564f766ae4f4",
+      "runtime": "cpp_neural_v1 buffer_v1 on CPU",
+      "archive_component": "components/03"
+    },
+    {
+      "family": "gru",
+      "seed": 17,
+      "fit_sequences": 8192,
+      "epoch": 12,
+      "weights": {
+        "path": "artifacts/runs/g01_s17_E10_E12_lr1e4_W01_20261024/weights.bin",
+        "bytes": 237072,
+        "sha256": "d7d6f722f6e36cf5e1824ab25674509df8d32de1c81fd2c8a5086c28189292f8"
+      },
+      "fit_receipt": {
+        "path": "artifacts/runs/g01_s17_E10_E12_lr1e4_W01_20261024/fit_result.json",
+        "bytes": 675,
+        "sha256": "47bd44c6eaaf7706268e1b57d9bbe63ee99e903a0fc7bbbd74eefe661f511f1b"
+      },
+      "protocol": {
+        "path": "artifacts/runs/g01_s17_E10_E12_lr1e4_W01_20261024/protocol.json",
+        "bytes": 22915,
+        "sha256": "d0799104cb47e83dd46eb6d602591cf143e1fe3b0690887d9e8c2633dcbec311"
+      },
+      "archive_component": "components/04",
+      "weights_sha256": "d7d6f722f6e36cf5e1824ab25674509df8d32de1c81fd2c8a5086c28189292f8"
+    },
+    {
+      "family": "gru",
+      "seed": 19,
+      "fit_sequences": 8192,
+      "epoch": 12,
+      "weights": {
+        "path": "artifacts/runs/g01_s19_E10_E12_lr1e4_H1M02_20261024/weights.bin",
+        "bytes": 237072,
+        "sha256": "47d331a07b520cff136ce3aded73bb574e2a2e5b768fdcf0c1e5e4337a2c1473"
+      },
+      "fit_receipt": {
+        "path": "artifacts/runs/g01_s19_E10_E12_lr1e4_H1M02_20261024/fit_result.json",
+        "bytes": 674,
+        "sha256": "7a4de422580f16e838a6c965788dbba2254f433780efa7ca752f74288352aa00"
+      },
+      "protocol": {
+        "path": "artifacts/runs/g01_s19_E10_E12_lr1e4_H1M02_20261024/protocol.json",
+        "bytes": 128633,
+        "sha256": "a81d75fe95887fb5371d7eee95a57e15fc98ca6e8624d979ff3f1876ff1a684f"
+      },
+      "archive_component": "components/05",
+      "weights_sha256": "47d331a07b520cff136ce3aded73bb574e2a2e5b768fdcf0c1e5e4337a2c1473"
+    },
+    {
+      "weights": "artifacts/runs/g01_shuf_order2_B02_20261024/s17/weights.bin",
+      "fit": "artifacts/runs/g01_shuf_order2_B02_20261024/s17/fit_result.json",
+      "seed": 17,
+      "fit_sequences": 8192,
+      "epochs": 10,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "weights_sha256": "657e6d9b89de9d62e69e1060d854d5f40cdc91a8546332a0417b0bd35896ed93",
+      "normalization": "artifacts/runs/neural_fit2048_20261020/shared/transform.npz",
+      "normalization_sha256": "3f69b555a212881c796d33f5b7f6b3660ceb8b06c58b883c1f966ae458bffede",
+      "family": "gru",
+      "batch_orders": {
+        "path": "artifacts/runs/g01_shuf_order2_B02_20261024/batch_orders.json",
+        "sha256": "8aa9b65d5adc8be7c3272df58514f8a4c3123b789d3f4814bc5839a76ed11983"
+      },
+      "predictions": {
+        "Screen256": {
+          "path": "artifacts/runs/g01_shuf_order2_B02_20261024/s17/Screen256_component.npy",
+          "sha256": "35b228be5bdda67b6940c63b3ecef3579d64de03758001d644b62143f0d6ec52"
+        },
+        "Dev1060": {
+          "path": "artifacts/runs/g01_shuf_order2_B02_20261024/s17/Dev1060_component.npy",
+          "sha256": "140c55d9a27a8ba075866134d182dca7a9fd1188766efb22e08a9b8ccd1900a4"
+        }
+      },
+      "archive_component": "components/06"
+    },
+    {
+      "weights": "artifacts/runs/g01_shuf_order2_B02_20261024/s19/weights.bin",
+      "fit": "artifacts/runs/g01_shuf_order2_B02_20261024/s19/fit_result.json",
+      "seed": 19,
+      "fit_sequences": 8192,
+      "epochs": 10,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "weights_sha256": "21ae0304126f324c683b6588d710a630d9d5364d13ebfda17b26df91757ef906",
+      "normalization": "artifacts/runs/neural_fit2048_20261020/shared/transform.npz",
+      "normalization_sha256": "3f69b555a212881c796d33f5b7f6b3660ceb8b06c58b883c1f966ae458bffede",
+      "family": "gru",
+      "batch_orders": {
+        "path": "artifacts/runs/g01_shuf_order2_B02_20261024/batch_orders.json",
+        "sha256": "8aa9b65d5adc8be7c3272df58514f8a4c3123b789d3f4814bc5839a76ed11983"
+      },
+      "predictions": {
+        "Screen256": {
+          "path": "artifacts/runs/g01_shuf_order2_B02_20261024/s19/Screen256_component.npy",
+          "sha256": "836c8795aac2cb5acaa044c53c03b89ff71083e10d25c56bb34397705873eff6"
+        },
+        "Dev1060": {
+          "path": "artifacts/runs/g01_shuf_order2_B02_20261024/s19/Dev1060_component.npy",
+          "sha256": "95f230edcb88bb85b8c51f3105966f1ac480ccaeba04feff0e65261ebe64f9fa"
+        }
+      },
+      "archive_component": "components/07"
+    }
+  ],
+  "refit_protocols": {
+    "gru_order1": {
+      "model": "LegacyGRU 2x64",
+      "seeds": [
+        17,
+        19
+      ],
+      "fit": "clean Fit8192",
+      "epochs": 10,
+      "batch_sequences": 16,
+      "chunk_steps": 512,
+      "optimizer": "AdamW",
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "batch_order": "PCG64(2026102401), ten permutations of 512 intact batches",
+      "checkpoint": "fixed E10"
+    },
+    "gru_order2": {
+      "model": "LegacyGRU 2x64",
+      "seeds": [
+        17,
+        19
+      ],
+      "fit": "clean Fit8192",
+      "epochs": 10,
+      "batch_sequences": 16,
+      "chunk_steps": 512,
+      "optimizer": "AdamW",
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "batch_order": "PCG64(2026102402), ten permutations of 512 intact batches",
+      "checkpoint": "fixed E10"
+    },
+    "gru_e12": {
+      "parents": "order1 E10 seeds17/19 with exact AdamW moments and RNG",
+      "epochs": [
+        11,
+        12
+      ],
+      "batch_order": "sequential original clean Fit8192 batches",
+      "learning_rate": 0.0001,
+      "only_change_from_parent": "learning rate"
+    },
+    "mingru": {
+      "model": "legacy residual minGRU width64 blocks2 identity candidate",
+      "seed": 17,
+      "fit": "clean Fit8192",
+      "epochs": 8,
+      "batch_sequences": 16,
+      "chunk_steps": 1024,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "checkpoint": "fixed E8"
+    },
+    "t168": {
+      "selector": "legacy weighted lag selector on ordered first64 clean Fit8485",
+      "scaler": "all scored rows clean Fit8485",
+      "causal_windows": "selector output",
+      "model": "LightGBM weighted pair",
+      "seed": 17,
+      "trees_per_target": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "max_depth": 8,
+      "min_data_in_leaf": 100,
+      "max_bin": 63,
+      "device_type": "gpu",
+      "gpu_use_dp": true,
+      "num_threads": 8
+    }
+  },
+  "mixing": {
+    "kind": "registered_eight_leaf_DAG_ABI6",
+    "graph": {
+      "abi": 6,
+      "leaf_order": [
+        "forest",
+        "E10_s17",
+        "E10_s19",
+        "minGRU",
+        "E12_s17",
+        "E12_s19",
+        "E10_order2_s17",
+        "E10_order2_s19"
+      ],
+      "order_pairs": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "inner_counts_by_target": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "outer_counts_by_target": [
+        [
+          0,
+          19,
+          1
+        ],
+        [
+          3,
+          13,
+          4
+        ]
+      ],
+      "late_outer_counts": [
+        5,
+        9,
+        6
+      ],
+      "t0_parent_counts": [
+        7,
+        3
+      ],
+      "round_each_stage": "clipped_float32"
+    },
+    "semantics": "For each seed mean E10 order1/order2 as clipped float32, then equal seed mean; early outer counts t0[0,19,1] t1[3,13,4] /20; original E12 pair and late outer[5,9,6]/20; final t0 early/late[7,3]/10; t1 early; sequential double additions with original clip/f32 at every mix",
+    "flattening_allowed": false
+  },
+  "blend": {
+    "alpha_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "per_target": true,
+    "selection": "Selection122 global WP",
+    "tie_break": "smaller alpha",
+    "base_order": [
+      "MG14-refit",
+      "A16"
+    ]
+  },
+  "stages": [
+    "t168_prepare_fit_score_and_release_scratch",
+    "neural_raw_cache_prepare",
+    "gru_order1_seed17_seed19_E10",
+    "gru_order2_seed17_seed19_E10",
+    "mingru_seed17_fixed_E8",
+    "gru_order1_seed17_seed19_continue_E10_to_E12_lr1e-4",
+    "sealed_predictions_selection_evaluation_u512",
+    "selection122_weight_freeze",
+    "evaluation146_confirmation",
+    "exact_u512_score_and_publish"
+  ],
+  "resource_lifecycle": {
+    "policy": "work-conserving stage leases only; live CPU/RAM/GPU/VRAM/disk before every stage",
+    "gpu_release": "immediately after each durable fit checkpoint",
+    "cleanup": "manifest-only task-owned scratch/cache with zero consumers; no globs or ancestor paths",
+    "disk_check": "before admission, after every stage, after cleanup",
+    "minimum_free_disk_after_projection_gib": 4,
+    "minimum_free_disk_authorization": "user explicitly authorized reduction from 8 GiB to 4 GiB"
+  },
+  "permissions": {
+    "implementation": true,
+    "gpu_control_calibration": true,
+    "data_read": false,
+    "fit": false,
+    "selection_scoring": false,
+    "u512_scoring": false,
+    "submission": false
+  },
+  "legacy_recipe_source_sha256": "a95e4f2e233ec0c4c26953655dd52fdf76fed1d9540a7564ee288f395a9141a9",
+  "implementation": {
+    "scientific_primitives": "src/alpha_connectome/research_t01_legacy.py",
+    "scientific_primitives_sha256": "8bb5cdf9ab1b200ecb8f89999a4f0c90cf6adab2fff0946eb1de5b7538f60b81",
+    "coordinator": "src/alpha_connectome/research_t01_refit_runner.py",
+    "coordinator_sha256": "31fb77f95dfdeeed9249399a48d45076bca44b4e10365fd02081c5d213b0d611",
+    "gpu_trees": "src/alpha_connectome/research_gpu_trees.py",
+    "gpu_trees_sha256": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7",
+    "gpu_a16": "src/alpha_connectome/research_t01_gpu.py",
+    "gpu_a16_sha256": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6",
+    "gpu_tree_test": "tests/test_research_gpu_trees.py",
+    "gpu_tree_test_sha256": "caf1456c287541de62825229a57d1f37a541513b878216498d215a78224b8278",
+    "authorization_gate": "exact r2 freeze/split SHA plus explicit data/fit/Selection/U512 permissions"
+  },
+  "split_payload_sha256": "acb16a0d38a0313177eca237cbe07ec7bd0afba18d990ad2984a57f4287512c7",
+  "supersedes_freeze_sha256": "87c2cca7b7e031acf1ec38d30e73315e558644d8e06f03459861df273292c880",
+  "device_policy": {
+    "training": "CUDA only; no CPU fit or fallback",
+    "research_inference": "CUDA only; no CPU model inference or fallback",
+    "cpu_allowed": "feature construction, I/O, orchestration, scoring, tests and evidence",
+    "device_index": 0,
+    "device_name": "NVIDIA GeForce RTX 5080",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "neural_dtype": "float32",
+    "tree_input_dtype": {
+      "lightgbm": "float64",
+      "catboost": "float32"
+    },
+    "tree_accumulator_dtype": "float64",
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cpu_fallback": false
+  },
+  "research_inference": {
+    "MG14-R_neural": "torch CUDA",
+    "MG14-R_T168": "torch CUDA evaluator from LightGBM dump_model",
+    "A16_GRU": "torch CUDA from immutable checkpoints",
+    "A16_scale_gate": "torch CUDA float64 logits",
+    "A16_LightGBM": "torch CUDA evaluator from LightGBM dump_model",
+    "A16_CatBoost": "torch CUDA evaluator from CatBoost JSON model description",
+    "A16_linear_and_blends": "torch CUDA float32",
+    "production_runtime_claim": false
+  },
+  "payload_sha256": "ca2199f5ccad2c828eecc3210059ea1e6b27df8096edf4a7e2642c24d86e9f35"
+}

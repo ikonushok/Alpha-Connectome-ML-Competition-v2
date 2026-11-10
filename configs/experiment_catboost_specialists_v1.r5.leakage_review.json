@@ -1,0 +1,13 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v5",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "0d4124fc76dfb91b0644cfb230cbd2e632f558c9c12bff3da5f60a76a2600011",
+  "evidence": {
+    "training_u512_overlap": 0,
+    "membership_unchanged": true,
+    "recipe_unchanged": true,
+    "existing_u512_result_reused_without_rescore": true,
+    "publisher_fix_changes_no_predictions_or_metrics": true,
+    "risk": "publication and stage marker remain pending r5 authorization"
+  }
+}

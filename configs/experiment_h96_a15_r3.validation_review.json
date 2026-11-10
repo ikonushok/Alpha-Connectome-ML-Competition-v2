@@ -1,0 +1,152 @@
+{
+  "schema": "h96_a15_r3_validation_review_v1",
+  "created_utc": "2026-11-03T23:42:30.5719635Z",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1_synthetic_optimizer_hook_regression_plus_L0_frozen_bindings",
+  "scope": "independent validation of immutable A15-r3 technical revision; no data access, fit, scoring or authorization",
+  "freeze_sha256": "65b2cb8b539f930a9e3be7ed375a5f13539fcfc028f7089dde6d0af1563690bb",
+  "freeze_payload_sha256": "e3f30faa5c823b7d72e88637100c182504b4a7411f0edcb575cd168d642651c6",
+  "reviewer_independence": {
+    "independent_from_a15_r3_implementation_owner": true,
+    "production_code_or_frozen_inputs_changed": false,
+    "only_review_artifact_written": "configs/experiment_h96_a15_r3.validation_review.json",
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false,
+    "authorization_issued": false
+  },
+  "evidence": {
+    "freeze": {
+      "schema": "h96_a15_r3_scientific_freeze_v1",
+      "source_hash_count": 28,
+      "all_frozen_source_hashes_match": true,
+      "config_sha256": "dfe369a52cb4dd0c4b2e6a0fb7650393c851c2cf3ee098215edaa37685a2e1ad",
+      "implementation_sha256": "c9850f2bed58e8dd9d648d7ffed2c1f0aeca680f6b7e5dd17dab36b401d9c56b",
+      "runner_sha256": "a8b635c726c56df7739bc76b8f6b2e2868f31cb98fb649ba76a2d3092cdae893",
+      "tests_sha256": "21480faf5b194701c0b225de3cf74ca451b55737b6a33de37a7f2de32739be57"
+    },
+    "technical_delta_r2_to_r3": {
+      "scientific_recipe_unexpected_diff_count": 0,
+      "allowed_identity_path_changes": [
+        "experiment.id",
+        "experiment.evidence",
+        "experiment.user_command",
+        "experiment.status",
+        "resources.worker_id",
+        "resources.active_policy",
+        "resources.pending_policy",
+        "resources.existing_generic_pool"
+      ],
+      "code_change": "optimizer pre-hook calls admission.check() and explicitly returns None",
+      "regression_test": "test_a15_optimizer_hook_checks_lease_and_returns_none",
+      "regression_test_confirms_telemetry_not_returned": true,
+      "r2_completed_epoch_checkpoints": 0,
+      "r2_complete_markers": 0,
+      "r2_base_selection_file_count": 0,
+      "r2_preprocessing_only_before_failure": true
+    },
+    "r3_isolation": {
+      "experiment_id": "h96_a15_r3",
+      "worker_id": "h96_a15_r3",
+      "freeze": "configs/experiment_h96_a15_r3.freeze.json",
+      "authorization": "configs/experiment_h96_a15_r3.authorization.json",
+      "active_policy": "configs/parallel_worker_h96_a15_r3.json",
+      "pending_policy": "configs/parallel_worker_h96_a15_r3.pending.json",
+      "evidence": "artifacts/runs/h96_a15_r3_20261104",
+      "coordination": "artifacts/coordination/h96_a15_r3_parallel_worker",
+      "evidence_exists": false,
+      "authorization_exists": false
+    },
+    "synthetic_tests": {
+      "command_scope": "tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+      "isolated_basetemp": ".venv/test-tmp-a15-r3-validation",
+      "passed": 39,
+      "failed": 0,
+      "covered": [
+        "optimizer hook check plus None return",
+        "explicit a15r3 CLI and isolated attempt identity",
+        "EpochFit/EpochVal and checkpoint-selection contracts",
+        "candidate validation provenance and tamper rejection",
+        "selection to final-refit binding",
+        "generic native GRU and neural trainer contracts"
+      ]
+    },
+    "backward_compatibility": {
+      "a08_v1_inspect_passed": true,
+      "a08_v2_inspect_passed": true,
+      "membership_folds_u512_bindings_unchanged": true
+    },
+    "preflight": {
+      "active_policy_sha256": "6bcd18f8f0985a1e29ba2bbddf57d4f9b8eed889459c7c1601d15650bb3d6cd2",
+      "validation_status": "passed_a15_r3_preflight_and_optimizer_hook_regression_39",
+      "embedded_run_permission": false,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "gpu_free_mib_observed": 14272,
+      "ram_available_bytes_observed": 42613657600,
+      "disk_free_bytes_observed": 115115307008,
+      "configured_minimums_satisfied": true
+    },
+    "permissions": {
+      "config_data_access_permission": false,
+      "config_run_permission": false,
+      "config_u512_permission": false,
+      "config_screen_permission": false,
+      "config_confirm_permission": false,
+      "config_submission_permission": false,
+      "review_grants_run_permission": false
+    }
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -c <select a15r3; verify_freeze; verify 28 source hashes and isolated paths>",
+      "exit_code": 0,
+      "result": "freeze/payload valid; 28 hashes matched; r3 evidence absent; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r3-validation tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "39 passed in 8.58s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol a15r3",
+      "exit_code": 0,
+      "result": "isolated r3 identity/policy/evidence paths; overlap=0; native binding passed; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol v1; inspect --protocol v2",
+      "exit_code": 0,
+      "result": "historical protocols still inspect successfully"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <structural TOML comparison r2 versus r3 excluding explicit identity/path fields>",
+      "exit_code": 0,
+      "result": "zero unexpected scientific recipe differences"
+    },
+    {
+      "command": "Get-ChildItem artifacts/runs/h96_a15_20261104/base_selection -Recurse",
+      "exit_code": 0,
+      "result": "G96 directory exists but contains zero files, zero epoch checkpoints and zero complete markers"
+    },
+    {
+      "command": "nvidia-smi; Windows GlobalMemoryStatusEx; shutil.disk_usage",
+      "exit_code": 0,
+      "result": "current GPU/VRAM/RAM/disk telemetry exceeds configured minimums"
+    }
+  ],
+  "risks": [
+    "The regression proves hook semantics synthetically, but no A15-r3 optimizer step on real data or completed epoch exists yet.",
+    "No actual candidate grid, validation moments, selected checkpoint, full-Base refit, Meta/U512 result or model-quality evidence exists.",
+    "Per-epoch crash recovery remains untested end-to-end; partial checkpoint/JSON writes fail closed.",
+    "The active resource policy enables lease infrastructure but embeds run_permission=false and is outside the frozen scientific source set.",
+    "Only the focused 39-test scope was independently run; no full-repository green claim is made."
+  ],
+  "missing_evidence": [
+    "independent leakage/reproducibility review for this exact r3 freeze",
+    "separate r3 freeze-bound authorization",
+    "real first optimizer step and completed epoch",
+    "real selection/refit/native-parity evidence",
+    "Meta OOF/final and exact-U512 metrics",
+    "Screen, Confirm, full valid and submission evidence"
+  ],
+  "authorization_effect": "This review does not authorize data access, fit, scoring, evidence creation or any run stage."
+}

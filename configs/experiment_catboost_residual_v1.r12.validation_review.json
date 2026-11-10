@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "01eb11165f260c5b00165a84f82f6db772350ad31c1a1316871fdb5aba87c944",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py run-oof", "exit_code": 0, "result": "complete OOF result; 40757248 scored rows, A10C and A10C-NOE gates pass"},
+    {"command": "git diff -- src/alpha_connectome/research_residual.py", "exit_code": 0, "result": "only neural training gradient clipping calls changed"},
+    {"command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r12 tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py", "exit_code": 0, "result": "15 passed"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze", "exit_code": 0, "result": "scientific continuation r12 frozen"}
+  ],
+  "achieved_level": "complete four-fold OOF; final fit and U512 pending",
+  "risks": ["final fit memory and U512 metrics remain unmeasured"]
+}

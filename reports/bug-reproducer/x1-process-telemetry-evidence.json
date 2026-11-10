@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "FIX_PROVEN",
+  "reason": "The same focused lingering-process snapshot test changed from failing to passing, while the complete parallel and X1 test modules passed.",
+  "reproduction": "confirmed",
+  "full_suite": "passed",
+  "same_command": true,
+  "before": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_parallel.py -k system_snapshot -q",
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 3100,
+    "stdout": "1 failed, 1 passed, 18 deselected in 1.44s; OSError: process telemetry unavailable: 3004",
+    "stderr": ""
+  },
+  "after": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_parallel.py -k system_snapshot -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 1500,
+    "stdout": "2 passed, 18 deselected in 0.06s",
+    "stderr": ""
+  },
+  "broader_check": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_parallel.py tests\\test_research_x1_specialists.py -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 10900,
+    "stdout": "33 passed in 8.72s",
+    "stderr": ""
+  }
+}

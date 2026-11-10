@@ -1,0 +1,30 @@
+{
+  "schema": "research_v2_t04_q_normalized_gpu_validation_review_v2",
+  "status": "complete",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "static and synthetic GPU readiness only; no scientific result",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.freeze.json",
+  "freeze_sha256": "d9c986ec3b2df737f353d356c0a72d0e2a313cff576c3f238e14253cf420eea2",
+  "evidence": [
+    "15 passed in 4.31s for tests/test_research_q_normalized.py",
+    "CatBoost 1.2.10 exact-recipe synthetic GPU fit completed two fixed 300-tree models",
+    "CatBoost task_type=GPU prediction returned finite outputs",
+    "torch 2.11.0+cu128 float64 cuda:0 T03 softmax matches the sealed NumPy reference at rtol=atol=1e-12",
+    "freeze payload SHA recomputation matched 8ff755766e4afae3b59d3ce76d64d0d83768682145a225e57a77d70100fda8d0",
+    "live preflight observed RTX 5080 with 14,717 MiB free VRAM, 30,747,275,264 bytes available RAM and 103,681,671,168 bytes free disk"
+  ],
+  "claims_supported": [
+    "the prepared recipe fails closed on CPU training and CPU research model inference",
+    "the split and exact U512 comparison binding are statically consistent",
+    "the installed CatBoost and torch runtimes can execute the frozen GPU backends"
+  ],
+  "claims_not_supported": [
+    "full Fit512/Tune128 completion",
+    "Meta2048 metric or gate",
+    "exact U512 metric or delta",
+    "filled T04 table row",
+    "submission runtime or platform readiness"
+  ],
+  "run_permission": false,
+  "required_next_action": "obtain a separate exact user command authorizing data read, four CatBoost-GPU fits and Meta2048 for freeze SHA d9c986ec3b2df737f353d356c0a72d0e2a313cff576c3f238e14253cf420eea2"
+}

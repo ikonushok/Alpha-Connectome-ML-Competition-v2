@@ -1,0 +1,20 @@
+{
+  "schema": "research_v2_t02_selective_shrink_authorization_v1",
+  "task_id": "T02-selective-shrink-v2",
+  "freeze_sha256": "fdc3f5efa1ad6306d61a0149aa4c7a34ed3f20dd182fac7c020fceae9d5385e5",
+  "user_command": "го",
+  "authorized_scope": "analyze sealed Meta2048 sufficient moments using the frozen cross-fitted 256-policy recipe",
+  "split_accepted": true,
+  "recipe_accepted": true,
+  "budget_accepted": true,
+  "run_permission": true,
+  "saved_artifact_read_permission": true,
+  "external_data_read_permission": false,
+  "fit_permission": false,
+  "new_prediction_inference_permission": false,
+  "u512_scoring_permission": false,
+  "screen_permission": false,
+  "submission_permission": false,
+  "commit_push_permission": false,
+  "created_utc": "2026-11-06T03:27:00+00:00"
+}

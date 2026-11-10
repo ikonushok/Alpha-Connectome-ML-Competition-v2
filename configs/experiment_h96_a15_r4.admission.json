@@ -1,0 +1,93 @@
+{
+  "schema": "h96_a15_r4_host_preflight_v1",
+  "status": "passed_ready_for_separate_authorization",
+  "captured_utc": "2026-11-04T11:07:30.9213610Z",
+  "experiment_id": "h96_a15_r4",
+  "recipe": "A15",
+  "worker_id": "h96_a15_r4",
+  "freeze_sha256": "6dd6e5b05d9ecdcd41b118244b380759f16aae5fd5cd4d71788cb4393b9ce025",
+  "review_sha256": {
+    "leakage": "8451e0d0ab8f830da329070cf176377cc488741ce0e4bd30911a5c1e504744a8",
+    "validation": "5ae7958474a6f0333a26e4d7a78e3abadd3da83f99b3139dfce17a45fc5409a3"
+  },
+  "resource_policy": {
+    "path": "configs/parallel_worker_h96_a15_r4.json",
+    "sha256": "eec1d12b4a76259e8c3cf952960fc60583ba8383afb1974d879cfe17ffc39325",
+    "requested_cpu_threads": 4,
+    "max_worker_ram_bytes": 12884901888,
+    "max_worker_vram_bytes": 6442450944,
+    "max_owned_disk_bytes": 42949672960,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368
+  },
+  "host": {
+    "logical_processors": 20,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 42915946496,
+    "disk_path": "C:",
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 101357649920,
+    "gpu": {
+      "index": 0,
+      "uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+      "name": "NVIDIA GeForce RTX 5080",
+      "driver_version": "576.88",
+      "memory_total_mib": 16303,
+      "memory_used_mib": 1223,
+      "memory_free_mib": 14667,
+      "utilization_percent": 0,
+      "temperature_c": 40
+    }
+  },
+  "foreign_gpu_processes": {
+    "count": 21,
+    "pids": [
+      984,
+      6292,
+      11240,
+      2800,
+      12184,
+      12220,
+      12920,
+      14756,
+      11584,
+      17196,
+      17040,
+      19136,
+      19204,
+      4332,
+      19852,
+      20652,
+      19832,
+      14308,
+      5472,
+      31164,
+      43576
+    ],
+    "process_name_and_per_process_memory": "unavailable_insufficient_permissions",
+    "role": "telemetry_only_not_a_blocker"
+  },
+  "checks": {
+    "cpu_capacity": "pass",
+    "ram_capacity_with_host_floor": "pass",
+    "vram_capacity_with_free_floor": "pass",
+    "disk_capacity_with_free_floor": "pass",
+    "freeze_and_reviews_bound": "pass"
+  },
+  "decision": {
+    "host_preflight": "pass",
+    "resource_lease_acquired": false,
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false,
+    "execution_started": false
+  },
+  "collection_notes": {
+    "ram_and_disk_method": "Python standard library Windows GlobalMemoryStatusEx and shutil.disk_usage after sandbox denied CIM access",
+    "gpu_method": "nvidia-smi",
+    "psutil_available": false
+  },
+  "user_command": "го следующий шаг",
+  "user_command_context": "actual A15-r4 host resource preflight only; separate run authorization remains required"
+}

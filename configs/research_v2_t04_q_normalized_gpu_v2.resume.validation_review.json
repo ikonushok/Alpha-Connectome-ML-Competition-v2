@@ -1,0 +1,21 @@
+{
+  "schema": "research_v2_t04_gpu_resume_validation_review_v1",
+  "status": "complete",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "proven loader fix plus static continuation readiness; no Meta/U512 result",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.resume.freeze.json",
+  "freeze_sha256": "a75dd9f304a6e226568f33b488c97ae99b5a1eb21912683a99dde3ac1b237163",
+  "evidence": [
+    "focused saved-model reload test changed from exit 1 to exit 0",
+    "full T04 test file: 16 passed in 11.74s",
+    "all four real checkpoints load as 300 trees with 112 canonical feature names",
+    "fit_result SHA c895832af70011974cd7c630c6237714064657ea59edfcdbadca0246e22c8f00",
+    "resume freeze payload SHA recomputed successfully"
+  ],
+  "claims_not_supported": [
+    "Meta2048 completion or metric",
+    "exact U512 completion or metric",
+    "filled T04 table row"
+  ],
+  "run_permission": false
+}

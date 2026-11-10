@@ -1,0 +1,23 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_leakage_review_v2_r2",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-06T17:35:48+11:00",
+  "change_scope": "resource admission thresholds only",
+  "unchanged_contracts": {
+    "split_memberships": true,
+    "whole_sequence_disjointness": true,
+    "causal_features_and_state_reset": true,
+    "fit_only_learning": true,
+    "fixed_300_tree_gpu_recipe": true,
+    "compare_selection_rule": true,
+    "single_exact_u512_finalist": true,
+    "u512_overlap": 0,
+    "a16_control_binding": true,
+    "cpu_fit_or_research_inference": false
+  },
+  "residual_risks": [
+    "U512 remains development/reused",
+    "CatBoost GPU artifacts are not bitwise reproducible",
+    "full-scale source checks run only after authorized data open"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "fe180bb5452730393317ccb3f389668998d83e3eeb22db8f1e469ef4dc8abb1d",
+  "evidence": {
+    "frozen_sources": "53/53 SHA match",
+    "training_u512_overlap": 0,
+    "a09s_ancestor": "complete_and_bound",
+    "a11l_ancestor": "complete_and_bound",
+    "causal_routing": "predicted scale from prefix 0-98",
+    "tests": "52 passed in 5.37s",
+    "residual_risks": [
+      "U512 reused development",
+      "runtime/native evidence pending",
+      "fresh resource admission required"
+    ]
+  }
+}

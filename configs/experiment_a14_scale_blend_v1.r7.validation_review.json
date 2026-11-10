@@ -1,0 +1,32 @@
+{
+  "schema": "a14_scale_blend_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "346ca12ac55af85994206eadc177b2d1980615588e084c82127e418ed69c7226",
+  "achieved_level": "L0",
+  "scope": "Independent static validation and provenance review of the R7 conditional A14 implementation and freeze; no Meta target read, fit, prediction generation, scoring, U512 access or publication write.",
+  "evidence": {
+    "source_bindings_verified": "41/41 SHA and byte size matches",
+    "supersedes_exact_r6_freeze": true,
+    "scientific_recipe_unchanged_from_r6": true,
+    "comparison_binding_unchanged_from_r6": true,
+    "meta_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+    "exact_meta_sequences_inspected": 2048,
+    "runtime_closure_complete_for_observed_graph": true,
+    "u512_absent_from_source_bindings": true,
+    "synthetic_static_tests": "9 passed",
+    "authorization_absent": true,
+    "evidence_directory_absent": true,
+    "run_fit_u512_screen_confirm_submission_and_model_results_permissions_closed": true
+  },
+  "limitations": [
+    "A current admissible R7 preflight receipt is still required before a later exact authorization.",
+    "The independent R7 leakage/reproducibility review was not part of this validation role and must bind the same freeze SHA.",
+    "Exact float32 control replay and the frozen Meta acceptance gate were not executed.",
+    "Section 15 publication transaction remains unopened until K1 has an accepted Meta result and all other section 15.5 prerequisites are satisfied.",
+    "Any future Meta result is development evidence, not an independent holdout claim."
+  ],
+  "data_scoring_executed": false,
+  "reviewer": "independent validation_prefreeze agent",
+  "created_utc": "2026-11-05T02:22:44.6871012Z"
+}

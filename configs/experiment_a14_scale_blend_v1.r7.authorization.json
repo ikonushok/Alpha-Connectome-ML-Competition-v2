@@ -1,0 +1,17 @@
+{
+  "schema": "a14_scale_blend_authorization_v1",
+  "status": "authorized",
+  "user_command": "Разрешаю выполнить только Meta-stage conditional A14/K1 по freeze `experiment_a14_scale_blend_v1.r7`, SHA `346ca12ac55af85994206eadc177b2d1980615588e084c82127e418ed69c7226`: чтение сохранённых Meta2048 targets/predictions, route-moments, nested selection и exact float32 replay. Новые fit, U512, Screen/Confirm, valid, ZIP, submission и изменение `docs/model_results.md` запрещены.",
+  "freeze_sha256": "346ca12ac55af85994206eadc177b2d1980615588e084c82127e418ed69c7226",
+  "permissions": {
+    "external_train_parquet_read": true,
+    "meta_target_read": true,
+    "meta_scoring": true
+  },
+  "u512": false,
+  "new_fit": false,
+  "screen": false,
+  "confirm": false,
+  "submission": false,
+  "created_utc": "2026-11-05T02:34:12.827096+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "alpha-connectome.f01-transfer-authorization.v1",
+  "status": "authorized",
+  "run_permission": true,
+  "data_access_permission": true,
+  "meta_generation_permission": true,
+  "meta_selection_permission": true,
+  "scoring_permission": false,
+  "u512_permission": false,
+  "submission_permission": false,
+  "recipe_file_sha256": "fae52c96187651b84fef3209fcc667c7a76f9955df408314bf4bc90724c4b72d",
+  "recipe_payload_sha256": "3ce0afd1c9b2465d3060a63ca957188bd26606095c1dbc3d57e9eb98879f2313",
+  "preflight_file_sha256": "c164721e8144f0a31434c47a6d04cb9dc40faee5e5e321f1f51974808d29ef36",
+  "memberships_sha256": "4140a71ce45d2e965b9cdb01da64fb83fcf00ee79dca88292286f64fef9adb48",
+  "source_map_sha256": "dc31a065c6e00805ad6bd10b771ce2b8f9a1a467edf10f0013e8098385edbfe8",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "valid_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\valid.parquet",
+  "user_command": "wait and launch when resources are free (reviewed retry)",
+  "authorized_utc": "2026-11-09T06:49:47.325460+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "a14_scale_blend_posthoc_u512_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "1d90d830ba7a3e110e5d52ee29433c1048d312ba1402442aef4afe56a3f5669e",
+  "scope": "Static leakage and reproducibility review of the post-hoc exact U512 K1 diagnostic; no fit or scoring performed by this review.",
+  "checked": [
+    "parent K1 selection is SHA-bound to r7 and was completed before U512 was opened",
+    "candidate formula SHA 4c8814b0ae8a4d3e49458a26370873007528636309ced05fa4e7f2f8b4cc843e is fixed before this diagnostic",
+    "evaluation is exact ordered U512 with membership SHA f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "canonical audit reports zero U512 overlap with scale Base+Meta+Screen",
+    "routing uses the frozen Base-trained gate and raw causal prefix rows 0..98 only",
+    "candidate and A14 control reuse identical source predictions, mask, scorer, order and float32 convex-blend implementation",
+    "no model fit, coefficient search or U512 tuning exists in the authorized stage"
+  ],
+  "risks": [
+    "the original frozen Meta gate failed and remains failed",
+    "U512 is a repeatedly reused development comparison, not an independent holdout",
+    "the user override was issued after observing Meta results, so this stage is explicitly post-hoc"
+  ],
+  "stop_conditions": [
+    "any source SHA, U512 membership/order, route, mask, scorer or A14 control mismatch",
+    "any request for fit, tuning or docs/model_results.md publication"
+  ]
+}

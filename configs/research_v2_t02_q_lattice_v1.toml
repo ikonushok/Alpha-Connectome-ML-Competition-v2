@@ -1,0 +1,67 @@
+[experiment]
+id = "T02-q-lattice-v1"
+status = "candidate_not_authorized"
+canonical_plan = "docs/working_plans/post_a16_parallel_research_20261106.md"
+task_spec = "configs/research_v2_t00_t06.spec.json#T02"
+knowledge_destination = "docs/research_report_v2.md only after a validated comparable result and a shared-writer check"
+non_goals = ["new base-model fit", "new q-gate fit", "oracle q as a working result", "wide alpha search", "Screen/Confirm/platform/submission"]
+
+[selection]
+membership = "exact ordered Meta2048"
+membership_source = "artifacts/runs/global_scale_specialists_residual_20261101/split.json#memberships.meta"
+membership_sha256 = "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee"
+raw_predictions = "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/meta/predictions.npy"
+predicted_routes = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions/manifest.json"
+alpha_grid = [0.25, 0.50, 0.75]
+selection_metric = "maximum pooled Global WP mean"
+tie_break = "smaller alpha"
+u512_closed = true
+limitation = "A16 weights were already selected on Meta2048; selection scores are exploratory, while U512 remains the matched evaluation"
+
+[evaluation]
+membership = "exact ordered U512"
+membership_source = "configs/universal_compare_u512.json#ordered_seq_ix"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+raw_predictions = "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/predictions.npy"
+control = "A16-ENS: A14 + A11L-LIN"
+control_wp_mean_exact = 0.429949358224216
+requires_post_selection_freeze = true
+requires_separate_u512_authorization = true
+
+[transforms]
+q_values = [0.12543313205242157, 0.24132972955703735, 0.4685360789299011, 0.6568676829338074]
+rounding = "numpy.rint ties-to-even on float64 p/q"
+hard_snap = "float32(clip(q * rint(float64(p) / q), -2, 2))"
+shrink = "float32((1-float32(alpha))*p + float32(alpha)*hard_snap)"
+raw_source_contract = "finite float32 A16 predictions already inside [-2,2]"
+predicted_q = "frozen linear gate from raw112 rows0..98 only"
+oracle_q = "frozen target-derived label; diagnostic only; never selects alpha"
+
+[diagnostics]
+retain = ["predicted-vs-true route confusion", "misroute sequence ids", "raw/snap clipping-edge counts", "changed prediction counts", "per-sequence sufficient moments", "paired whole-sequence intervals"]
+oracle_gap_threshold_wp = 0.001
+oracle_gap_rule = "oracle minus predicted mean WP >= threshold and oracle improves raw"
+
+[resources]
+cpu_threads_cap = 4
+ram_bytes_cap = 8589934592
+gpu_or_vram = 0
+selection_cpu_threads = 1
+selection_ram_bytes = 2147483648
+evaluation_cpu_threads = 1
+evaluation_ram_bytes = 2147483648
+no_future_stage_reservations = true
+foreign_processes = "telemetry only"
+release_after_durable_checkpoint = true
+scratch = "none; stream directly to durable sufficient moments"
+
+[permissions]
+artifact_read = true
+external_data_read = false
+meta_scoring = false
+u512_scoring = false
+screen = false
+confirm = false
+submission = false
+commit_push = false
+

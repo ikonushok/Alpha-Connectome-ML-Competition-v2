@@ -1,0 +1,193 @@
+[experiment]
+id = "lgb_specialists_a11l_a12l_v1"
+status = "a12l_specified_pending_common_admission_freeze_and_reviews"
+recipes = ["A11L", "A12L"]
+seed = 17
+evidence_root = "artifacts/runs/lgb_specialists_a11l_a12l_20261103"
+user_command = "запусти еще несколько задач, укажи их в docs/model_results.md"
+resource_split_user_command = "да"
+resource_split_scope = "A12L under a separate freeze after completed A11L; no new seed, family, Screen, Confirm or submission"
+
+[sources]
+split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+labels = "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
+comparison = "configs/universal_compare_u512.json"
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+labels_sha256 = "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695"
+comparison_membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+a09s_evidence = "artifacts/runs/x1_a09_a09s_20261103"
+a09s_complete_marker = "artifacts/runs/x1_a09_a09s_20261103/stages/A09S_benchmark.complete.json"
+
+[features]
+representation = "X1"
+input_size = 448
+ordered_blocks = ["raw112", "diff112", "EMA16", "EMA128"]
+scaler = "exact A09S all-row Base6144 X1 scaler; no refit"
+loss_rows = "exact A09S S4 mask; histories computed before selection"
+sequence_batch_rows = 32768
+
+[recipes]
+A11L_global = "exact native GX1-S4 checkpoint from A09S"
+A11L_specialists = "four independent LightGBM pairs on true-scale Base subsets and X1-S4"
+A12L_global = "one independent LightGBM pair on all Base and X1-S4"
+A12L_specialists = "exact A11L specialist checkpoint reuse"
+residual = "R-STD full/noE OOF and final, raw112 X0 scaler, full need_prediction mask"
+required_outputs = ["G", "E", "AVG", "LIN", "R", "native", "U512"]
+negative_meta_skips_final_or_benchmark = false
+
+[lightgbm]
+version = "4.7.0"
+boosting_type = "gbdt"
+tree_learner = "serial"
+objective = "regression_l2"
+metric = "None"
+num_boost_round = 300
+learning_rate = 0.05
+num_leaves = 31
+max_depth = 8
+min_data_in_leaf = 1000
+min_sum_hessian_in_leaf = 0.001
+min_gain_to_split = 0.0
+lambda_l1 = 0.0
+lambda_l2 = 1.0
+max_bin = 63
+bin_construct_sample_cnt = 200000
+feature_fraction = 1.0
+bagging_fraction = 1.0
+bagging_freq = 0
+boost_from_average = true
+linear_tree = false
+extra_trees = false
+feature_pre_filter = false
+zero_as_missing = false
+use_missing = false
+device_type = "cpu"
+num_threads = 8
+deterministic = true
+force_col_wise = true
+histogram_pool_size = 512
+seed = 17
+data_random_seed = 17
+feature_fraction_seed = 17
+bagging_seed = 17
+early_stopping_round = 0
+
+[neural]
+dtype = "float32"
+initialization_device = "cpu"
+seed = 17
+epochs = 3
+checkpoint = "fixed final epoch3"
+batch_sequences = 8
+chunk_steps = 256
+tbptt_detach = true
+gradient_accumulation = 1
+optimizer = "AdamW"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay_ndim_ge_2 = 0.0001
+weight_decay_bias = 0.0
+amsgrad = false
+foreach = false
+fused = false
+scheduler = "none"
+gradient_norm_clip = 1.0
+gradient_norm_type = 2.0
+dropout = 0.0
+amp = false
+tf32 = false
+deterministic_algorithms = true
+cudnn_benchmark = false
+intraop_threads = 4
+interop_threads = 4
+epoch_order = "research_neural.epoch_order"
+
+[residual]
+variants = ["full", "noE"]
+input_size = 120
+hidden_size = 32
+layers = 2
+folds = 4
+ridge_lambda = 0.001
+mask = "full need_prediction; S4 forbidden"
+weights = "abs(clipped target)/training-fold mean"
+final_required_after_negative_meta = true
+
+[comparison]
+name = "U512"
+sequence_count = 512
+processed_rows = 10240000
+scored_rows = 10189312
+scorer = "Global pooled weighted Pearson; float32; clip[-2,2]; abs(clipped target)"
+control = "A14-ENS: BLEND-RAW"
+control_t0 = 0.4162536735675669
+control_t1 = 0.42771287112470613
+control_mean = 0.42198327234613653
+control_directory = "artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW"
+development_reused = true
+
+[resources]
+policy = "configs/parallel_workers_v1.json"
+activation_profile = "configs/experiment_lgb_specialists_a12l_resources_v1.json"
+worker_id = "lgb_a11"
+active_recipes = ["A12L"]
+deferred_recipes = []
+cpu_threads = 8
+profile = "T"
+peak_ram_bytes = 30064771072
+peak_vram_bytes = 8589934592
+owned_disk_bytes = 68719476736
+free_disk_floor_bytes = 34359738368
+admission_free_ram_bytes = 38654705664
+max_a11l_spool_bytes = 23801421424
+max_a12l_spool_bytes = 55266822864
+stages = ["A12L_base", "A12L_meta", "A12L_oof", "A12L_final", "A12L_native", "A12L_benchmark"]
+foreign_processes = "telemetry only; never presence veto"
+timeouts = false
+
+[resources.benchmark_request]
+minimum_available_ram_bytes = 4294967296
+cpu_threads = 4
+max_ram_bytes = 4294967296
+max_vram_bytes = 0
+max_disk_bytes = 6442450944
+
+[budget.A11L]
+expected_gpu_hours = 2
+expected_cpu_hours = 24
+expected_wall_hours = 8
+hard_gpu_hours = 4
+hard_cpu_hours = 50
+hard_wall_hours = 16
+lightgbm_E_single_fit_cpu_hour_cap = 12
+
+[budget.A12L]
+expected_gpu_hours = 4
+expected_cpu_hours = 24
+expected_wall_hours = 10
+hard_gpu_hours = 8
+hard_cpu_hours = 50
+hard_wall_hours = 20
+lightgbm_G_single_fit_cpu_hour_cap = 16
+
+[budget.execution]
+enforce_timeouts = false
+one_owned_fit_at_a_time = true
+tree_cpu_threads = 8
+scratch_layouts_at_once = 1
+
+[scope]
+implementation_permission = true
+data_access_permission = true
+run_permission = true
+u512_scoring_permission = true
+benchmark_permission = true
+authorized_stages = ["A12L_base", "A12L_meta", "A12L_oof", "A12L_final", "A12L_native", "A12L_benchmark"]
+screen_permission = false
+confirm_permission = false
+submission_permission = false
+seed19_permission = false
+

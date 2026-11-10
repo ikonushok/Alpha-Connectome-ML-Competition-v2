@@ -1,0 +1,119 @@
+{
+  "schema": "h2_t1_hidden_head_u512_implementation_v1",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "status": "implemented_evaluation_closed",
+  "created_utc": "2026-11-09T06:35:00+00:00",
+  "protocol_sha256": "37d26070269dc3fec940a06d8dd3f81e73f1210222bf576c2950088cf490788f",
+  "source_bindings": {
+    "evaluation_module": {
+      "path": "src/alpha_connectome/research_h2_t1_hidden_head_u512.py",
+      "sha256": "b053b11cd91b55f119b6be18f541f8f4de5fcaace1148c19eb827b92f7673dca",
+      "bytes": 18693
+    },
+    "cli": {
+      "path": "scripts/run_h2_t1_hidden_head_u512.py",
+      "sha256": "0b4580be28093664d195be6204ed121dd5531bac74158cb49d6889987462cd17",
+      "bytes": 1531
+    },
+    "tests": {
+      "path": "tests/test_research_h2_t1_hidden_head_u512.py",
+      "sha256": "b52cffa210a05c12ce4fafe4d0fabeab36edf47a39b3d8c5e0b0f7b7ef84397a",
+      "bytes": 2067
+    },
+    "protocol": {
+      "path": "configs/experiment_h2_t1_hidden_head_v1.u512.freeze.json",
+      "sha256": "37d26070269dc3fec940a06d8dd3f81e73f1210222bf576c2950088cf490788f",
+      "bytes": 18130
+    },
+    "h2_fit_module": {
+      "path": "src/alpha_connectome/research_h2_t1_hidden_head.py",
+      "sha256": "cf465fc5ae8764d31366cb80da77d9d2d46345eab5e4547b006622531d4e3230",
+      "bytes": 28060
+    },
+    "h2_fit_cli": {
+      "path": "scripts/run_h2_t1_hidden_head.py",
+      "sha256": "2277b016409905db81db38e2e5a61ff073bccbbea393397abf411edc8d4da95f",
+      "bytes": 1754
+    },
+    "joint_hidden_module": {
+      "path": "src/alpha_connectome/research_joint_hidden_meta_head.py",
+      "sha256": "4f2e6821d7e07977e1a03b28490e497960e54a72fd162332e37ddd4ff460d425",
+      "bytes": 32313
+    },
+    "metric": {
+      "path": "src/alpha_connectome/metric.py",
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+      "bytes": 4443
+    },
+    "bootstrap": {
+      "path": "src/alpha_connectome/research.py",
+      "sha256": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+      "bytes": 22187
+    },
+    "exact_reader": {
+      "path": "src/alpha_connectome/research_scale_compare.py",
+      "sha256": "d5d7b2ba565f20279117d69054af9c2a0e5eb4753935ca98563905327333e415",
+      "bytes": 41751
+    },
+    "ledger": {
+      "path": "src/alpha_connectome/research_scale_io.py",
+      "sha256": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
+      "bytes": 18620
+    },
+    "data": {
+      "path": "src/alpha_connectome/data.py",
+      "sha256": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+      "bytes": 6081
+    },
+    "t01_gpu": {
+      "path": "src/alpha_connectome/research_t01_gpu.py",
+      "sha256": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6",
+      "bytes": 12585
+    },
+    "fast_score_cuda": {
+      "path": "artifacts/runs/research_v2/a18_e10_50_50_20261109/fast_160_80_112/score_cuda.py",
+      "sha256": "044a43ee10ceca85203994820e52a1b7a7724022349a60658c7adc29b5c6fc49",
+      "bytes": 11206
+    },
+    "fast_release": {
+      "path": "artifacts/runs/research_v2/a18_e10_50_50_20261109/fast_160_80_112/fast_release.py",
+      "sha256": "2148cd01ba2e06e9e21c4601b40592dde182c462731f17f443b640dc1b34874d",
+      "bytes": 15604
+    }
+  },
+  "entrypoint": "scripts/run_h2_t1_hidden_head_u512.py",
+  "actions": [
+    "inspect",
+    "score-u512"
+  ],
+  "output_directory": "artifacts/runs/research_v2/h2_t1_hidden_head_20261109/attempt_001/u512",
+  "contracts": [
+    "authorization verified before output or external data I/O",
+    "one exact ordered U512 CUDA replay",
+    "frozen FAST closure checked",
+    "E10 and FAST replay bitwise equal historical frozen arrays",
+    "candidate t0 bitwise equal same-run FAST",
+    "only candidate t1 replaced",
+    "canonical pooled Global WP and paired whole-sequence bootstrap",
+    "immutable one-attempt output"
+  ],
+  "permissions": {
+    "external_data_read": false,
+    "cached_statistics_fit_read": false,
+    "Meta_feature_generation": false,
+    "Meta_score": false,
+    "model_fit": false,
+    "research_inference": false,
+    "U512_read_or_score": false,
+    "Screen": false,
+    "Confirm": false,
+    "submission": false,
+    "results_table_edit": false,
+    "git_publish": false
+  },
+  "validation": {
+    "synthetic_contract_tests": "required before authorization",
+    "real_u512": "closed until preflight, reviews and authorization"
+  },
+  "payload_sha256": "169f24f015989711bfc085814ca83b73091de8a20c6efaec8a8c1a32e6c54b0b"
+}

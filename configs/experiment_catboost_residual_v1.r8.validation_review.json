@@ -1,0 +1,13 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "44d27a053523da8184bbc875b3a73cf38f65697c0c8c854e5706583a95d889cf",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {"command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r8 tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py", "exit_code": 0, "result": "14 passed"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze-resources", "exit_code": 0, "result": "resource r8 frozen with A05P freeze SHA"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze", "exit_code": 0, "result": "scientific continuation r8 frozen"}
+  ],
+  "achieved_level": "L2 fold0 OOF fit and score committed; full experiment pending",
+  "risks": ["remaining OOF folds, final fit and U512 scoring pending"]
+}

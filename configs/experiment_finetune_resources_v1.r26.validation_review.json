@@ -1,0 +1,33 @@
+{
+  "schema": "finetune_a02_resources_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "a04d7c875e67309f01f1305cbf78b956fd4247665262dd140e1b8ea409894ded",
+  "payload_sha256": "2c34a57d15b33b2ffbd507b14c7947cf319a454f2f3ebb4c0dff469e981703e6",
+  "achieved_level": "L0",
+  "scope": "Independent static validation and provenance review of the append-only A02 resource freeze R26; no external data read, transfer, fit, scoring, scientific-stage execution or coordination-state mutation.",
+  "evidence": {
+    "source_bindings_verified": "9/9 current SHA matches",
+    "payload_digest_verified": true,
+    "predecessor_r25_sha256": "fc24c35d226514baaca38d47eb982677a7b545a4851358b1aab0d29834f250e0",
+    "append_only_predecessor_binding_verified": true,
+    "transfer_sha256_verified": "41d1a73e81211269238f6824476bea74202c80be8f823b89e4b9c1dd0f517f1f",
+    "scientific_r27_freeze_binding_verified": true,
+    "scientific_r27_authorization_binding_verified": true,
+    "resource_policy_unchanged_from_r25": true,
+    "lock_order_unchanged_from_r25": true,
+    "scientific_bindings_unchanged_from_r25": true,
+    "embedded_synthetic_tests_replayed": "10 passed in 4.20s",
+    "external_data_opened": false,
+    "real_transfer_performed": false,
+    "fit_or_scoring_run": false
+  },
+  "limitations": [
+    "The full resource test suite was not rerun; only the exact embedded seven-node selection producing ten tests was replayed.",
+    "No real admission, child execution, transfer, fit or scoring behavior was exercised by this review.",
+    "Host capacity and live coordination state were intentionally not inspected, so this review does not grant or prove current runtime admission.",
+    "The bound scientific R27 files were checked only for exact SHA identity; their scientific validity is outside this resource-review scope."
+  ],
+  "data_or_scoring_executed": false,
+  "reviewer": "independent validation_prefreeze agent",
+  "created_utc": "2026-11-05T02:29:04.9925461Z"
+}

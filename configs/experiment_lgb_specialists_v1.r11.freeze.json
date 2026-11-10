@@ -1,0 +1,87 @@
+{
+  "schema": "lgb_specialists_a11l_benchmark_freeze_v11",
+  "status": "frozen_pending_reviews",
+  "recipes": [
+    "A11L"
+  ],
+  "deferred_recipes": [
+    "A12L"
+  ],
+  "stages": [
+    "A11L_benchmark"
+  ],
+  "deferred_stages": [],
+  "config_sha256": "5cb2b889559e1cc958a1fa53f7e88150c9926d1d4f334ec980864e827a2ad791",
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "training_u512_overlap": 0,
+  "labels_sha256": "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695",
+  "split_binding": {
+    "source_status": "materialized_pending_recipe_review",
+    "base_sequences": 6144,
+    "meta_sequences": 2048,
+    "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+  },
+  "source_sha256": {
+    "configs/experiment_lgb_specialists_v1.toml": "5cb2b889559e1cc958a1fa53f7e88150c9926d1d4f334ec980864e827a2ad791",
+    "src/alpha_connectome/research_lgb_specialists.py": "efa97e5031c00e3784df2643a9fa46284f5fe9beb62a6fa4357d30bd451420aa",
+    "scripts/prepare_lgb_specialists.py": "e181747ed34a5b6375a001dc8adc028fdf7865bdf329ba5069fe9404b26894f2",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_x1_specialists.py": "f34e04e3429f7ca8a09369cd40ec461c720e6ed2fd8daa1bf15908efa903bed3",
+    "src/alpha_connectome/research_residual.py": "608fc07d1dd758d1c622120a63a00770d3fc93b351cf027202225365eca35e51",
+    "src/alpha_connectome/research_scale_experiment.py": "f192354ccf8939327276a5a5e16beb56ffe8b0f448d9e66146c38926630f17a0",
+    "src/alpha_connectome/research_gru.py": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+    "src/alpha_connectome/native_gru.cpp": "c2d2a01c445eabef193dd7c297c8fe9fcc12488eef591345f5884996b83abb4a",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "configs/parallel_workers_v1.json": "86d396d5ef950d55749dc1ac5e0f7257324bc7294ec602a4fbd183da380d9c14",
+    "artifacts/runs/x1_a09_a09s_20261103/stages/A09S_benchmark.complete.json": "74e31930ac837ec3f123ee72ccbb35a7fc9a92eaf0f7ead2d906bd1ae9fe3846",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/stages/preparation.complete.json": "68b967f671fd4601b938714fff9b44d8dd90e04860862e015bcc536070238161",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/stages/A11L_base.complete.json": "ec2d6e809775dda032274de2121e08666ebc002fadb5c675ecf5140f49f590eb",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/stages/A11L_meta.complete.json": "8aa4c76457656f81d853b20ee7bb3b79a77f868e7d1c932b81614c25c4f6b80d",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/stages/A11L_oof.complete.json": "6e126713b1912c5535235eff2d1bd474ed4989a03f949794c10970369db0d9da",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/stages/A11L_final.complete.json": "ae454a163a43f89bd2ccc3b213839e3947bb707e0f0c757cc26b20b8e1765ab9",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/stages/A11L_native.complete.json": "059adaece49bba6d74a39ef4eb8ad0dfd7aa1bfa8bbeaa612fa1b6ec3f676f2b",
+    "artifacts/runs/global_scale_specialists_residual_20261101/split.json": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+    "artifacts/runs/global_scale_specialists_residual_20261101/folds.json": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+    "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "configs/universal_compare_u512.json": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/metrics.json": "9cce4c06730b1de8b10be76077c3576503249d8c71d9d53f085c4b37b8652c30",
+    "artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/predictions.npy": "bc13969b71c2ed423b9f8e7d4a5e7de9e6985dd0a7a84220899da297f4853e8d",
+    "artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/moments.npz": "2f961108ebd7b503a09aaca6dbaa9d0d3aaeb1e78dc49472ff0018c89a94b46e",
+    "artifacts/runs/residual_ensemble_a14r11_20261104/u512/result.json": "434ec9b1c9370d1a99fbd3715750e391bd49a6e1b707e7ee75eb95a5c97c844c",
+    "artifacts/runs/residual_ensemble_a14r11_20261104/u512/complete.json": "d4d51492fd53f8b8423fd581f53b1eb7f36e9bf1a181cbad946ca0b1b2a3672b",
+    "artifacts/runs/x1_a09_a09s_20261103/stages/A09S_base.complete.json": "5d2b8419ea702314bbed29b3224b04e0d8f0096dc56dede9fcd21ab3d0e897cd",
+    "artifacts/runs/x1_a09_a09s_20261103/stages/A09S_meta.complete.json": "295c21ab5145e0a58aecd403b6692afb83f58da4add6bcf74ab8c0897059f026",
+    "artifacts/runs/x1_a09_a09s_20261103/stages/A09S_oof.complete.json": "8d1fe5418b112be33017cd4515502edf9c16f807dc01ebee9ab5e75bf79ed268",
+    "artifacts/runs/x1_a09_a09s_20261103/stages/A09S_final.complete.json": "a794263ba95d34457de161260cfa6ea8f66971230949cc2e59cffef00305611b",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/complete.json": "c0ab1a7e2c1541d3d4d706d9f0a83bb9d0cd9f1ba34e34b7eb228cf84ddf47a2",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/meta_predictions/noE/manifest.json": "78770a447a0b3435961f98696af93bf6aa54eef770f3e875c7042a669fa6359d",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/oof/noE/result.json": "c1de30071bda7d94ec7f75e2aaeb9046769ca61fcde851ac17b6037e7fa9b9d6",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/final/noE/pair_complete.json": "9c27428c42c57ad2ca3e6e5fe4ff61ea53ff830fddbb836b27fc06d92db4a54f",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/complete.json": "86befc4987e74f7af53ccc862b97b98e825108ed85764301ee71686d77869677",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/binding.json": "7548f477f20d3484103af8c2c4d6ccac8031894cdf76dbe15eaadb63b03b4913",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/scaler_X1.npz": "652b529e4afdc68706d7e76c05c2089c6f8577e42efdb7c87fb5c187c099e9b6",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz": "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee",
+    "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63"
+  },
+  "ancestor_complete_sha256": "74e31930ac837ec3f123ee72ccbb35a7fc9a92eaf0f7ead2d906bd1ae9fe3846",
+  "fit_only_complete_sha256": {
+    "preparation": "68b967f671fd4601b938714fff9b44d8dd90e04860862e015bcc536070238161",
+    "A11L_base": "ec2d6e809775dda032274de2121e08666ebc002fadb5c675ecf5140f49f590eb",
+    "A11L_meta": "8aa4c76457656f81d853b20ee7bb3b79a77f868e7d1c932b81614c25c4f6b80d",
+    "A11L_oof": "6e126713b1912c5535235eff2d1bd474ed4989a03f949794c10970369db0d9da",
+    "A11L_final": "ae454a163a43f89bd2ccc3b213839e3947bb707e0f0c757cc26b20b8e1765ab9",
+    "A11L_native": "059adaece49bba6d74a39ef4eb8ad0dfd7aa1bfa8bbeaa612fa1b6ec3f676f2b"
+  },
+  "control_binding": {
+    "recipe": "A14-ENS: BLEND-RAW",
+    "directory": "artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW",
+    "metrics_sha256": "9cce4c06730b1de8b10be76077c3576503249d8c71d9d53f085c4b37b8652c30",
+    "mean": 0.42198327234613653
+  },
+  "recipe_binding": "fdcd88733d5b2e66fcfdc233ec2f5acedf50f7469030964cffc495d37db4dfc9",
+  "run_permission": false,
+  "screen_permission": false
+}

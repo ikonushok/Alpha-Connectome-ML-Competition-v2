@@ -1,0 +1,27 @@
+{
+  "status": "FIX_PROVEN",
+  "reason": "The same four-process Windows spawn import failed with c10.dll/WinError 1114 before the fix and passed after residual Torch imports became call-local; 44 related tests also passed.",
+  "same_command": true,
+  "full_suite": "44 related residual/scale/T02 tests passed",
+  "before": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_research_t02_selective_nonzero_spawn.py -q",
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 4885,
+    "stdout": "FAILED: four concurrent Windows spawn workers importing ExactReader raised OSError [WinError 1114]. Import path: research_scale_compare -> research_residual -> torch -> c10.dll. 1 failed in 3.18s."
+  },
+  "after": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_research_t02_selective_nonzero_spawn.py -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 2260,
+    "stdout": ". [100%]\n1 passed in 0.62s"
+  },
+  "broader": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_research_residual.py tests/test_research_scale.py tests/test_research_scale_io.py tests/test_research_t02_selective_nonzero.py -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 7880,
+    "stdout": "44 passed in 7.88s"
+  }
+}

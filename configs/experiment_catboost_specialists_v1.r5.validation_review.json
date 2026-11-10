@@ -1,0 +1,15 @@
+{
+  "schema": "catboost_specialists_validation_review_v5",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "0d4124fc76dfb91b0644cfb230cbd2e632f558c9c12bff3da5f60a76a2600011",
+  "evidence": {
+    "reproducer_red": "1 failed in 3.37s: model_results must retain one canonical table",
+    "reproducer_green": "1 passed in 3.50s",
+    "current_header_green": "1 passed in 3.78s",
+    "full_suite": "20 passed, 1 authorization-gate blocked in 18.35s",
+    "research_catboost_specialists_sha256": "7b2569e749ed8727dcc44fda5d0e39ae791c165bc83e13d0212a9895115ee706",
+    "tests_test_research_catboost_specialists_sha256": "8bbf14f635cb40ea7387c2ad00bc3efe7f4bd3f54df9be628477360bc85bb992",
+    "model_results_sha256": "fd4da06409301b56754644fd137087ae5680a5cf6d95b835a0fb8ff377457dae",
+    "risk": "authorization-dependent suite case must be rerun after the explicit r5 run gate"
+  }
+}

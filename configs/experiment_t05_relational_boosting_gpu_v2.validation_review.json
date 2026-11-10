@@ -1,0 +1,23 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_validation_review_v2",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-06T17:23:28+11:00",
+  "achieved_level": "L1_STATIC_PLUS_SYNTHETIC_GPU",
+  "evidence": {
+    "targeted_tests": {"command": ".venv\\Scripts\\python.exe -m pytest tests/test_research_t05.py tests/test_research_t05_gpu.py -q", "result": "24 passed in 0.97s"},
+    "gpu_probe": {"command": ".venv\\Scripts\\python.exe scripts\\run_t05_relational_boosting_gpu.py probe", "result": "PASS; CatBoost 1.2.10; 300 trees; 640 features; GPU prediction"},
+    "split_counts": {"fit": 512, "tune": 128, "compare": 256, "u512": 512},
+    "u512_overlap": 0,
+    "cpu_fallback": false,
+    "legacy_cpu_attempt_eligible": false
+  },
+  "not_yet_proven": [
+    "full-scale GPU fit succeeds for all twenty target/layout models",
+    "full-scale resource peaks remain inside the frozen envelope",
+    "Compare256 and exact U512 metrics",
+    "docs/model_results_v2.md numeric T05 row"
+  ],
+  "release_claim": false,
+  "external_data_read": false,
+  "fit_started": false
+}

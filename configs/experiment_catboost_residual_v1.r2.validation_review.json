@@ -1,0 +1,21 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "e9a5b242e24cafe904d20799a17972d14c52cf444451fc3fef6f4770933d00e5",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_resource_freeze tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py",
+      "exit_code": 0,
+      "result": "12 passed"
+    },
+    {
+      "command": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/parallel_worker_gate.ps1",
+      "exit_code": 0,
+      "result": "host_visibility_confirmed=true; ready_to_request_atomic_reservation"
+    }
+  ],
+  "regression_fixed": "v1 mirror _journal is now SHA/sequence-checked instead of treated as state payload",
+  "achieved_level": "L1 synthetic, metadata and host preflight evidence",
+  "risks": ["no real CatBoost fit/RSS/final replay/U512 score yet"]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "b8b3d6d22a260bf21ec6d5fbace55bac10d3d6979204a7814555b4aa9be863da",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {"command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r11b tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py", "exit_code": 0, "result": "15 passed"},
+    {"command": ".venv/Scripts/python.exe -c verified_a02_policy_hashes(configs, A02 policy)", "exit_code": 0, "result": "4 validated resource freeze policy SHAs"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze-resources", "exit_code": 0, "result": "resource r11 frozen"},
+    {"command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze", "exit_code": 0, "result": "scientific continuation r11 frozen"}
+  ],
+  "achieved_level": "fold0-2 OOF committed; fold3 and U512 pending",
+  "risks": ["future A02 freeze must pass exact schema, status and payload SHA"]
+}

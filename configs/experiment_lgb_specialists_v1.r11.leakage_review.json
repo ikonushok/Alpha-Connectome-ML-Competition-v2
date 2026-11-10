@@ -1,0 +1,24 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "6e50f613931ca4a9ce8c88c653d287316059fb739d5b35f5867b409eda12a2d2",
+  "evidence": {
+    "scope": "r11 continuation of exact A11L benchmark from saved progress 40/512; A12L and fit excluded",
+    "memberships": [
+      "Base6144 and Meta2048 are disjoint",
+      "Base/Meta overlap with exact ordered U512 is zero",
+      "U512 membership SHA is f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+    ],
+    "immutable_inputs": [
+      "all six preparation/base/meta/oof/final/native marker hashes match",
+      "A14-ENS metrics, predictions, moments, result and complete artifacts are frozen",
+      "A14-ENS mean is 0.42198327234613653 on the same U512 membership"
+    ],
+    "continuation": "r10 stopped after 40 sequences on process-telemetry OSError; no result or stage marker was written; resumable arrays remain bound to the same ordered membership",
+    "missing_evidence": [
+      "remaining 472 U512 sequences and final metrics",
+      "U512 is reused development comparison, not independent holdout"
+    ],
+    "residual_risk": "runtime must finish exact row coverage and paired comparison against frozen A14-ENS"
+  }
+}

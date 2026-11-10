@@ -1,0 +1,69 @@
+{
+  "schema": "research_v2_t02_publication_validation_review_v1",
+  "task_id": "T02",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 real-project static publication verification against sealed T02 evidence",
+  "scientific_result_scope": "unchanged exact matched U512 development result; publication transition only",
+  "created_utc": "2026-11-06T03:07:43.8830891Z",
+  "validated_claims": {
+    "publication_freeze_payload_sha_is_valid": true,
+    "all_publication_freeze_permissions_are_false": true,
+    "publication_verifier_sources_match_frozen_sha": true,
+    "immutable_t02_evidence_matches_frozen_sha": true,
+    "model_results_v2_semantic_binding_passes": true,
+    "document_has_one_table_and_one_t02_row": true,
+    "document_control_matches_a16_exact_u512": true,
+    "document_t02_values_match_result_rounding": true,
+    "document_t04_closure_matches_negative_gate": true,
+    "external_data_read_is_false": true,
+    "new_scoring_is_false": true
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -m py_compile src/alpha_connectome/research_t02_publication.py scripts/verify_t02_publication.py tests/test_research_t02_publication.py; .venv/Scripts/python.exe -m pytest tests/test_research_t02_publication.py -q",
+      "exit_code": 0,
+      "result": "6 passed in 0.37s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/verify_t02_publication.py freeze-candidate",
+      "exit_code": 1,
+      "result": "stopped before file creation because cp1251 stdout could not encode Unicode minus; no evidence changed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m py_compile src/alpha_connectome/research_t02_publication.py scripts/verify_t02_publication.py tests/test_research_t02_publication.py; .venv/Scripts/python.exe -m pytest tests/test_research_t02_publication.py -q",
+      "exit_code": 0,
+      "result": "7 passed in 0.78s after UTF-8 stdout regression coverage"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/verify_t02_publication.py verify --freeze configs/research_v2_t02_q_lattice_v1.publication.freeze.json",
+      "exit_code": 0,
+      "result": "publication_evidence_pass; result SHA 07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608; external_data_read=false; new_scoring=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_t02_publication.py tests/test_research_q_normalized.py -q",
+      "exit_code": 0,
+      "result": "14 passed in 1.06s"
+    }
+  ],
+  "evidence_sha256": {
+    "publication_freeze": "641f26c36020502d0b1964875426c3eb0582844dae56c91d84180841520cd05e",
+    "model_results_v2_at_transition": "4471906edc6d79bd7e039da36da11073bfc3e3e846833a4d1f6039d0be88c6e5",
+    "evaluation_result": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+    "publication_module": "d7970d8b224a33fcfe0fc7c24ff79778c09dea4ece72fae362bb76f3d8c945ea",
+    "publication_cli": "57c55d42a6411649acfd8e8f9a897153c2d9cad45b47ccf71efeff88290c94e3",
+    "publication_tests": "88423f73e264627935e5be70370983cbd2406dc541d9d785f911a026913ac389"
+  },
+  "decision": {
+    "publication_transition_valid": true,
+    "experiment_result_changed": false,
+    "promote_q_lattice_variant": false,
+    "escalate_to_t04": false
+  },
+  "missing_checks": [
+    "No external data, fit, inference, U512 rescoring, Screen, Confirm, platform or submission command was run for this revision.",
+    "The broad repository suite was not claimed; completed-attempt lifecycle tests elsewhere remain stage-dependent.",
+    "No commit or push was performed."
+  ],
+  "residual_risk": "The verify-only revision depends on the frozen implementation of a private T04 helper; a future refactor requires a new reviewed publication freeze.",
+  "review_does_not_grant_permission": true
+}

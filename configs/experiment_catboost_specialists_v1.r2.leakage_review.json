@@ -1,0 +1,29 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v2",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "03fc5e8a12f6bcacdf1c673a8b130955e0c5bc46f220cc4979a05beee37f518c",
+  "evidence": {
+    "scope": "A11C continuation from failed OOF under r2; A12C and all new fit families excluded",
+    "scientific_protocol": [
+      "split, folds, labels, CatBoost recipe, residual architecture, seeds, epochs, scaler, scorer and exact ordered U512 are unchanged",
+      "Base/Meta membership has zero overlap with exact U512",
+      "optimizer fix only maps frozen weight_decay_ndim_ge_2 to the make_optimizer weight_decay contract"
+    ],
+    "checkpoint_reuse": [
+      "A11C_base marker SHA f2ce19b000a35496baa3ff2192d84a6478228044141ac6d1ee510a0b9099dc9c",
+      "A11C_meta marker SHA 96ccff54ab39c6a3a242e25e74b42c7b6e47276f831793324cf0b17647080b88",
+      "failed OOF attempt produced no completed OOF marker and may resume only through existing immutable-prefix checks"
+    ],
+    "validation": [
+      "five focused optimizer/revision-lifecycle tests passed",
+      "full CatBoost-specialists suite passed 15 tests",
+      "all r2 frozen source SHA matched and training_u512_overlap is 0"
+    ],
+    "missing_evidence": [
+      "completed A11C OOF/final/native/U512",
+      "runtime resource completion under the currently active shared pool",
+      "U512 remains development/reused rather than an independent holdout"
+    ],
+    "residual_risk": "partial OOF arrays exist from the failed attempt; recovery must prove immutable membership and completed-prefix integrity before reuse"
+  }
+}

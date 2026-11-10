@@ -5,8 +5,14 @@ __pycache__/
 .pytest-*/
 .pytest_tmp*/
 .ruff_cache/
+catboost_info/
 .venv/
 .idea/
+
+# Preserve the frozen runtime source copies, but never traverse its local junctions.
+.a12l_frozen_r1_runtime/artifacts/
+.a12l_frozen_r1_runtime/configs/
+.a12l_frozen_r1_runtime/docs/
 
 # Local machine configuration and generated outputs.
 configs/paths.local.toml

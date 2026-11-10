@@ -1,0 +1,22 @@
+{
+  "schema": "parallel_workers_v1",
+  "execution_enabled": false,
+  "enforce_time_budgets": false,
+  "block_foreign_python": false,
+  "time_budget_role": "planning only; no timeouts",
+  "validation_status": "pending_a15_r4_source_guard_validation",
+  "authorization": {"worker": "h96_a15_r4", "resource_registration_only": true, "run_permission": false, "screen_permission": false, "confirm_permission": false, "independent_confirm_permission": false, "submission_permission": false},
+  "registry_directory": "artifacts/coordination/h96_a15_r4_parallel_worker_pending",
+  "limits": {"max_workers": 1, "max_gpu_workers": 1, "max_cpu_threads": 4, "max_ram_bytes": 12884901888, "max_vram_bytes": 6442450944, "max_owned_disk_bytes": 42949672960, "minimum_available_ram_bytes": 8589934592, "minimum_free_vram_bytes": 2147483648, "minimum_free_disk_bytes": 34359738368, "health_poll_seconds": 5, "lock_timeout_seconds": 10},
+  "cumulative_budget": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 0, "expected_wall_seconds": 0, "max_gpu_seconds": 0, "max_cpu_seconds": 0, "max_wall_seconds": 0, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 0, "protected_completion_cpu_seconds": 0},
+  "workers": {"h96_a15_r4": {"allowed_experiments": ["A15", "A15-NOE"], "cpu_threads": 4, "max_ram_bytes": 12884901888, "max_vram_bytes": 6442450944, "max_disk_bytes": 34359738368, "output_directory": "artifacts/runs/h96_a15_r4_20261104", "stages": {
+    "preparation": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 0, "expected_wall_seconds": 0, "max_gpu_seconds": 0, "max_cpu_seconds": 0, "max_wall_seconds": 0, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 0, "protected_completion_cpu_seconds": 0},
+    "base": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 0, "expected_wall_seconds": 0, "max_gpu_seconds": 0, "max_cpu_seconds": 0, "max_wall_seconds": 0, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 0, "protected_completion_cpu_seconds": 0},
+    "meta": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 0, "expected_wall_seconds": 0, "max_gpu_seconds": 0, "max_cpu_seconds": 0, "max_wall_seconds": 0, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 0, "protected_completion_cpu_seconds": 0},
+    "oof": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 0, "expected_wall_seconds": 0, "max_gpu_seconds": 0, "max_cpu_seconds": 0, "max_wall_seconds": 0, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 0, "protected_completion_cpu_seconds": 0},
+    "final": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 0, "expected_wall_seconds": 0, "max_gpu_seconds": 0, "max_cpu_seconds": 0, "max_wall_seconds": 0, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 0, "protected_completion_cpu_seconds": 0},
+    "benchmark": {"expected_gpu_seconds": 0, "expected_cpu_seconds": 0, "expected_wall_seconds": 0, "max_gpu_seconds": 0, "max_cpu_seconds": 0, "max_wall_seconds": 0, "reserve_gpu_seconds": 0, "reserve_cpu_seconds": 0, "protected_completion_cpu_seconds": 0}
+  }}}
+}
+
+

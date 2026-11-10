@@ -1,0 +1,24 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "6c730f53e046f309c95aa0a9b380078a8a02a840248dbe8f47a9c7d30ba770c8",
+  "evidence": {
+    "scope": "r16 readiness for immediate parallel A11L_benchmark continuation",
+    "achieved_level": "project-specific resource-delta review; no completed U512 claim",
+    "commands": [
+      "r15-to-r16 delta reviewed: disk reservation 8 to 6 GiB plus revision bindings",
+      "r14 targeted suite: 22 passed; r15 admission logic independently reviewed",
+      "r16 source/config hashes match freeze"
+    ],
+    "bindings": [
+      "freeze SHA 6c730f53e046f309c95aa0a9b380078a8a02a840248dbe8f47a9c7d30ba770c8",
+      "source SHA 587740a2fe0cca4da9ecea3dc21241ae0b03d4eca23f5b137e0ebd97d042ed54",
+      "config SHA 4201e9699a0e9d1a1daafdaea0c32080ee307d9852e3ec0dc3393c72f32b4ad8"
+    ],
+    "missing_checks": [
+      "real lease and progress above 40/512",
+      "completed metrics, marker and atomic docs publication"
+    ],
+    "residual_risk": "admission evidence does not yet prove full completion"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "h2_t1_hidden_head_preflight_v1",
+  "status": "READY_FOR_EXACT_FIT",
+  "observed_utc": "2026-11-09T05:54:35.4155152Z",
+  "created_utc": "2026-11-09T05:56:56.2339995Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "fit_scope": "one t1-only ridge",
+  "device": "cuda:0",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "implementation_freeze_sha256": "d0f21f07fffe439352b694f936f4aade46933ab908bbb1fd84bbb3c187577a06",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "pyarrow": "18.1.0",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "device_name": "NVIDIA GeForce RTX 5080",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "gpu": {
+    "inventory_csv": "0, NVIDIA GeForce RTX 5080, GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b, 576.88, 16303, 14548, 12.0",
+    "free_vram_bytes_torch": 15589179392,
+    "total_vram_bytes_torch": 17094475776,
+    "compute_processes": [
+      "1856, [Insufficient Permissions], [N/A]",
+      "11532, [Insufficient Permissions], [N/A]",
+      "11696, [Insufficient Permissions], [N/A]",
+      "12576, [Insufficient Permissions], [N/A]",
+      "16896, [Insufficient Permissions], [N/A]",
+      "17844, [Insufficient Permissions], [N/A]",
+      "9992, [Insufficient Permissions], [N/A]",
+      "19392, [Insufficient Permissions], [N/A]",
+      "21344, [Insufficient Permissions], [N/A]",
+      "8972, [Insufficient Permissions], [N/A]",
+      "7736, [Insufficient Permissions], [N/A]",
+      "21944, [Insufficient Permissions], [N/A]",
+      "22748, [Insufficient Permissions], [N/A]",
+      "10808, [Insufficient Permissions], [N/A]",
+      "10908, [Insufficient Permissions], [N/A]",
+      "15592, [Insufficient Permissions], [N/A]",
+      "10112, [Insufficient Permissions], [N/A]",
+      "29100, [Insufficient Permissions], [N/A]",
+      "25136, [Insufficient Permissions], [N/A]",
+      "23724, [Insufficient Permissions], [N/A]"
+    ],
+    "foreign_processes_are_telemetry_only": true
+  },
+  "host": {
+    "ram_total_bytes": 68043718656,
+    "ram_free_bytes": 57888690176,
+    "workspace_disk_total_bytes": 1023142785024,
+    "workspace_disk_free_bytes": 51871752192,
+    "ram_probe": "Win32 GlobalMemoryStatusEx",
+    "disk_probe": "PowerShell Get-PSDrive C"
+  },
+  "numerical_time_or_resource_limits": null,
+  "checks": {
+    "cuda_available": true,
+    "implementation_suite": "9 passed after R2 implementation change",
+    "implementation_inspect": "PASS",
+    "exact_u512_common_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "U512_read_or_score": false,
+    "external_data_read": false,
+    "cache_read_during_preflight": false,
+    "model_fit_during_preflight": false
+  },
+  "interpretation": "Hardware and runtime are compatible with the exact one-fit recipe. This READY record is not authorization and opens no evaluation stage.",
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "U512_read_or_score": false,
+    "Screen": false,
+    "Confirm": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "payload_sha256": "0dda331ac03dbdd7f5dcbbd6061ec4c736ef59f81fcbe7b61c9d6e005b8f8aa9"
+}

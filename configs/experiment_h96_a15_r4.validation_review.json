@@ -1,0 +1,119 @@
+{
+  "schema": "h96_a15_r4_independent_validation_review_v1",
+  "reviewer_role": "independent_validation_reviewer",
+  "reviewed_at": "2026-11-04T10:57:29.3861782Z",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1_pre_run_protocol_validation_only",
+  "freeze_sha256": "6dd6e5b05d9ecdcd41b118244b380759f16aae5fd5cd4d71788cb4393b9ce025",
+  "freeze_payload_sha256": "1425e69ed0f91a6feb2b6a69ff79840e0eba10ddcbed2d1b8e5eddedc4d0fde6",
+  "checked_evidence": {
+    "freeze": {
+      "path": "configs/experiment_h96_a15_r4.freeze.json",
+      "file_sha256_matches": true,
+      "canonical_payload_sha256_matches": true,
+      "frozen_source_hashes_checked": 28,
+      "frozen_source_hash_mismatches": 0,
+      "verify_freeze_passed": true,
+      "status": "frozen_pending_independent_reviews_and_resource_admission"
+    },
+    "routing_and_isolation": {
+      "explicit_cli_protocol": "a15r4",
+      "experiment_id": "h96_a15_r4",
+      "worker_id": "h96_a15_r4",
+      "evidence_directory": "artifacts/runs/h96_a15_r4_20261104",
+      "registry_directory": "artifacts/coordination/h96_a15_r4_parallel_worker",
+      "active_policy": "configs/parallel_worker_h96_a15_r4.json",
+      "evidence_directory_exists": false,
+      "authorization_exists": false,
+      "r3_evidence_references_found_in_r4_config_freeze_or_policy": false,
+      "r3_mixed_source_evidence_reused": false
+    },
+    "scientific_delta_r3_to_r4": {
+      "result": "zero",
+      "normalized_config_equality_test_present": true,
+      "observed_differences": [
+        "experiment identity, command and isolated evidence path",
+        "worker and policy paths",
+        "current wrapper parity receipt path and SHA256"
+      ],
+      "recipe": "A15",
+      "candidate_epochs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "fit_count": 30,
+      "training_u512_overlap": 0
+    },
+    "wrapper_parity_receipt": {
+      "path": "artifacts/runs/native_gru_v2_20261103/parity/5b1a43eb6ec42fb8c4d58971364f00961dead321a2ad8f719f9548b0ab642064.json",
+      "file_sha256": "08422e86747ea1cef55e26bd3fe922c4baaac676e5158dc480abdb73aa3334aa",
+      "status": "passed",
+      "kind": "synthetic_native_v2_parity",
+      "steps": 20000,
+      "shape": [112, 96, 2, 2],
+      "python_wrapper_sha256": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+      "current_wrapper_hash_matches_receipt": true,
+      "library_hash_matches_receipt": true,
+      "full_chunk_warmup_reset_causal": "pass"
+    },
+    "mid_stage_source_guard": {
+      "implementation_present": true,
+      "current_wrapper_rehash_before_parity_and_resume_paths": true,
+      "recorded_passing_parity_source_binding_checked": true,
+      "candidate_drift_regression_test_present": true,
+      "completed_refit_drift_regression_test_present": true
+    },
+    "commands": [
+      {
+        "command": "Get-FileHash -Algorithm SHA256 configs/experiment_h96_a15_r4.freeze.json",
+        "exit_code": 0,
+        "result": "6dd6e5b05d9ecdcd41b118244b380759f16aae5fd5cd4d71788cb4393b9ce025"
+      },
+      {
+        "command": "Python canonical payload and 28 frozen source SHA256 verification",
+        "exit_code": 0,
+        "result": "payload matched; 28/28 source hashes matched"
+      },
+      {
+        "command": ".venv/Scripts/python.exe -c select_protocol('a15r4'); verify_freeze()",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol a15r4",
+        "exit_code": 0,
+        "result": "inspected; data_opened=false; evidence_exists=false; training_u512_overlap=0"
+      },
+      {
+        "command": ".venv/Scripts/python.exe scripts/prepare_h96.py plan --protocol a15r4",
+        "exit_code": 0,
+        "result": "30 fits; A15/A15-NOE; candidate epochs 1..14"
+      },
+      {
+        "command": ".venv/Scripts/python.exe scripts/prepare_h96.py status --protocol a15r4",
+        "exit_code": 0,
+        "result": "freeze=true; authorization=false; evidence=false; data_opened=false"
+      },
+      {
+        "command": "pytest --collect-only for the exact recorded focused selector",
+        "exit_code": 0,
+        "result": "37 collected, 7 deselected; exact selection matches recorded main-session run"
+      },
+      {
+        "command": "main-session focused suite recorded in active policy",
+        "exit_code": 0,
+        "result": "37 passed, 7 deselected; raw_data_opened=false; fit_run=false"
+      }
+    ]
+  },
+  "missing_evidence": [
+    "No independent data-contract check was run because external data access was outside this review scope.",
+    "No fit, scoring, U512 evaluation, streaming production run or publication was executed.",
+    "The focused suite execution result is main-session evidence; this reviewer independently matched its exact 37-test collection but did not rerun it under the one-output-file/read-only constraint.",
+    "Current resource admission and an independent leakage/reproducibility verdict are not part of this validation artifact."
+  ],
+  "residual_risks": [
+    "Synthetic unit and parity evidence cannot establish real-data correctness, model quality, long-run runtime stability or absence of data leakage.",
+    "A15-r4 remains pending independent leakage review, current resource admission and a separate exact-freeze run authorization.",
+    "The current wrapper receipt proves the frozen synthetic parity case only; the mid-stage source guard is contract-tested but has not yet been exercised during an authorized r4 training run.",
+    "Existing A15-r3 artifacts are intentionally excluded and cannot be treated as A15-r4 evidence."
+  ],
+  "no_run_authorization": true
+}

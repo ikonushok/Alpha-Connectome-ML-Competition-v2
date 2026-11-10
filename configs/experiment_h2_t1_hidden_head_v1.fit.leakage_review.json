@@ -1,0 +1,51 @@
+{
+  "schema": "h2_t1_hidden_head_fit_leakage_review_v1",
+  "status": "PASS_WITH_RISKS_FOR_EXACT_FIT",
+  "reviewed_utc": "2026-11-09T05:57:44.0803259Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "fit_scope": "one t1-only ridge",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "implementation_freeze_sha256": "d0f21f07fffe439352b694f936f4aade46933ab908bbb1fd84bbb3c187577a06",
+  "preflight_sha256": "ec02b38723efa4fef9465dfcda46f44b3977f1e17046cf0d9adb56c8aaeb6ae0",
+  "reviewed_contracts": {
+    "membership": "Exact ordered Meta2048 and four whole-sequence folds are SHA-bound; Base6144, Meta2048, Screen256 and E10 Fit have zero overlap with exact U512.",
+    "features": "Target-axis-1 cache contains the frozen order FAST_t1, E10_t0/t1, upper64, lower64, square(upper64); seq_ix, targets, masks and true scale are not predictors.",
+    "scaler_and_fit": "Weighted mean/std and lambda=0.001 ridge use all and only Meta2048 t1 sufficient moments; one CUDA float64 solve, no CPU/pseudoinverse fallback.",
+    "causality": "No feature generation or sequence replay occurs in this fit stage; upstream causal-state provenance remains bound to H1/r4 evidence.",
+    "t0": "No t0 moment axis is read for fitting; no t0 coefficient or artifact is produced.",
+    "Meta": "No repeated Meta score or gate exists. Historical H1/post-hoc numbers remain adaptive design evidence.",
+    "comparison": "Exact ordered U512 remains the permanent common comparison membership and is closed during this fit."
+  },
+  "runtime_mandatory_checks": [
+    "authorization and reviews verify before cache/output access",
+    "fresh preflight and live CUDA backend match",
+    "cache SHA, dtype, shapes, exact Meta order, 19901 rows per sequence and finite moments",
+    "nonnegative scatter diagonal within frozen tolerance",
+    "folds still exactly partition Meta2048",
+    "one model with target=1 and no evaluation outputs"
+  ],
+  "residual_risks": [
+    "The H1/r4 feature arrays were SHA-sealed after their original generation; current integrity does not independently reconstruct their historical numerical computation.",
+    "The eventual final FAST inference graph differs from fold-matched OOF FAST used to form training moments; this OOF-to-final distribution shift remains declared development risk.",
+    "This review admits only the fit. It provides no evidence of H2 quality, runtime replay, t0 parity on real sequences or U512 behavior."
+  ],
+  "stop_conditions": [
+    "Any SHA, membership, fold, dtype, shape, finite-value, CUDA or normal-equation check fails.",
+    "The attempt directory already exists.",
+    "Any request expands to Meta/U512 scoring, another seed, changed lambda/features or another fit."
+  ],
+  "U512_read_or_score": false,
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "external_data_read": false,
+    "Meta_score": false,
+    "U512_read_or_score": false,
+    "Screen": false,
+    "Confirm": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "verdict_scope": "Review evidence supports opening exactly one separately authorized fit-only stage. Review itself grants no permission.",
+  "payload_sha256": "5289533796da59648483296ff9c5050a05006832ea1dfbc1536c997f05f382ab"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "alpha-connectome.f03-runtime-authorization.v1",
+  "status": "authorized",
+  "run_permission": true,
+  "data_access_permission": true,
+  "benchmark_permission": true,
+  "inference_permission": true,
+  "scoring_permission": false,
+  "u512_permission": false,
+  "submission_permission": false,
+  "recipe_file_sha256": "b6c9cea8f36daba620da4cf18af9f577881a0f4479a632aca6232e47455c94e0",
+  "recipe_payload_sha256": "834b947138c2fe13a37ee91556b843953635109ff1321fd7040cbbb40befc385",
+  "preflight_file_sha256": "9ef95aac8255f19f5a4f7a9e9d3466123e49399e19bb1d730c581b0231a4b508",
+  "f03_recipe_file_sha256": "14a4cbbf10e98598cf51d92844fa17603149fa156ff312584cbb8eb50f06cf1c",
+  "benchmark_membership_sha256": "76378e656fee0b6a8f7e4aee6e98c6e0eda9a3674e9cbf4d087f47402bdff8b3",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "train_footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+  "user_command": "2026-11-10: user said 'го' to launch the exact frozen F03 CUDA runtime benchmark after freeze and preflight were reported.",
+  "authorized_utc": "2026-11-09T23:05:18.0707087Z"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_preflight_v2",
+  "status": "PASS_WITH_RISKS",
+  "recorded_local": "2026-11-06T19:28:00+11:00",
+  "experiment_id": "T05-relational-multihorizon-catboost-gpu-v2r5",
+  "config_sha256": "e11edded0dda2bf755d7b447fe25562cb111e75d68cafcba5213973bac210fb8",
+  "change": "close each Fit memmap after synchronous Pool construction and open Tune memmap only for prediction",
+  "scientific_recipe_changed": false,
+  "split_or_u512_binding_changed": false,
+  "tests": "24 passed in 0.90s",
+  "pool_after_memmap_close_smoke": "PASS; GPU fit completed after source mmap close",
+  "gpu_probe": "PASS; 300 trees; 640 features; GPU prediction",
+  "live_resources": {"ram_available_bytes": 53959401472, "disk_free_bytes": 126410784768, "gpu_used_mib": 225, "gpu_total_mib": 16303, "gpu_free_mib": 15665, "gpu_utilization_pct": 0},
+  "superseded_r6": {"reason": "wide Pool coexisted with both source memmaps and failed RAM admission", "eligible_for_compare_or_u512": false, "r6_models_reused": false},
+  "risk": "full-scale closed-memmap RAM peak remains to be proven"
+}

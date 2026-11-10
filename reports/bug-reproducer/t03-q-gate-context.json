@@ -1,0 +1,74 @@
+{
+  "title": "T03 runner omitted explicit closed Screen/Confirm permissions",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-06",
+  "mode": "prove-fix",
+  "original_report": "The authorized T03 r1 attempt exited during build_prefix_features before reading any dataset rows. Its stage telemetry completed in 0.375 seconds and no feature cache was created.",
+  "discovery_scope": [
+    "T03 runner-to-reader authorization boundary",
+    "failed r1 evidence inventory",
+    "existing T03 and scale tests"
+  ],
+  "candidates": [],
+  "expected": "The T03 Base/Meta-only runner explicitly passes data/run=true and screen/confirm=false to BaseMetaReader.",
+  "actual": "The runner passed only data/run=true, so BaseMetaReader rejected the request before resolving or reading the dataset.",
+  "environment": "Windows 11, Python 3.12.10, pytest, project .venv",
+  "reproduction": "A focused unit test calls the real _open_reader path with a contract reader that enforces the canonical explicit permission boundary without opening external data.",
+  "failure_signal": "PermissionError: non-Base/Meta roles must be explicitly closed",
+  "root_cause": "_open_reader created a reduced authorization mapping that omitted screen_permission and confirm_permission, while BaseMetaReader intentionally requires both keys to be exactly false.",
+  "fix_summary": "Added screen_permission=false and confirm_permission=false to the authorization mapping passed by _open_reader.",
+  "why_causal": "The two added values satisfy the existing fail-closed BaseMetaReader contract while leaving Base/Meta membership, data binding, recipe and model behavior unchanged.",
+  "reproduction_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_q_gate_v2.py",
+      "line": 199,
+      "summary": "Focused reader-permission regression test approved at Gate 1."
+    }
+  ],
+  "fix_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/src/alpha_connectome/research_q_gate_v2.py",
+      "line": 800,
+      "summary": "Two explicit closed permissions approved at Gate 2."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Exact reproducer",
+      "status": "passed",
+      "detail": "Same command changed from exit 1 to exit 0."
+    },
+    {
+      "name": "Relevant broader suite",
+      "status": "passed",
+      "detail": "21 passed in tests/test_research_q_gate_v2.py and tests/test_research_scale.py."
+    },
+    {
+      "name": "Syntax compilation",
+      "status": "passed",
+      "detail": "py_compile passed for module, CLI and test."
+    },
+    {
+      "name": "Replacement freeze inspection",
+      "status": "passed",
+      "detail": "r2 candidate metadata passed with unchanged split and recipe; no external data read."
+    }
+  ],
+  "reproduce": [
+    ".\\.venv\\Scripts\\python.exe -m pytest tests/test_research_q_gate_v2.py::test_open_reader_passes_explicit_closed_non_base_permissions -q",
+    ".\\.venv\\Scripts\\python.exe -m pytest tests/test_research_q_gate_v2.py tests/test_research_scale.py -q"
+  ],
+  "limitations": [
+    "The focused reproducer mocks only the reader constructor; real Base/Meta I/O is verified by the separately frozen T03 run."
+  ],
+  "residual_risks": [
+    "Scientific T03 metrics remain unproven until the r2 evidence set completes and verifies."
+  ],
+  "notes": [
+    "Gate 1 approval: user said 'го на все'.",
+    "Gate 2 approval: user said 'да'.",
+    "The failed r1 directories and telemetry were preserved; no partial artifacts were deleted.",
+    "No dependency, split, recipe, seed, model family or data scope changed."
+  ]
+}
+

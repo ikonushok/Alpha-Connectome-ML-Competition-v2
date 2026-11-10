@@ -1,0 +1,125 @@
+{
+  "schema": "research_v2_t04_preparation_preflight_v1",
+  "task_id": "T04",
+  "status": "preparation_complete_execution_closed_negative_T02_gate",
+  "created_local": "2026-11-06T15:33:25.3554930+11:00",
+  "created_utc": "2026-11-06T04:33:25.3554930Z",
+  "scope": "static implementation, synthetic tests, draft split/recipe/comparison freeze; no external data, fit, predictions or scoring",
+  "resource_policy": {
+    "preparation_cpu_threads_cap": 2,
+    "preparation_ram_bytes_cap": 4294967296,
+    "gpu_requested": false,
+    "gpu_lease_acquired": false,
+    "future_resources_reserved": false,
+    "foreign_processes_are_telemetry_only": true,
+    "future_tree_pilot_is_stage_only": true,
+    "future_tree_pilot_cpu_threads": 2,
+    "future_tree_pilot_ram_bytes_cap": 4294967296,
+    "future_tree_pilot_minimum_free_disk_bytes": 10737418240,
+    "fresh_preflight_required_again_before_any_authorized_run": true
+  },
+  "telemetry": {
+    "primary_method": "kernel32 GlobalMemoryStatusEx/GetSystemTimes + shutil.disk_usage + nvidia-smi",
+    "secondary_method": "PowerShell Get-PSDrive plus direct nvidia-smi",
+    "cim_attempt": "failed: client could not access CIM resource; alternatives succeeded",
+    "before_patch": {
+      "logical_cpu": 20,
+      "cpu_load_pct": 33.7,
+      "ram_total_bytes": 68043718656,
+      "ram_available_bytes": 37453488128,
+      "commit_available_bytes": 39948779520,
+      "disk_total_bytes": 1023142785024,
+      "disk_free_bytes": 130580660224,
+      "gpu": "0, NVIDIA GeForce RTX 5080, 16303 MiB total, 1423 MiB used, 14467 MiB free, 1% utilization"
+    },
+    "before_validation": {
+      "logical_cpu": 20,
+      "cpu_load_pct": 21.3,
+      "ram_total_bytes": 68043718656,
+      "ram_available_bytes": 37481910272,
+      "commit_available_bytes": 39897923584,
+      "disk_total_bytes": 1023142785024,
+      "disk_free_bytes": 130590191616,
+      "gpu": "0, NVIDIA GeForce RTX 5080, 16303 MiB total, 1426 MiB used, 1% utilization"
+    },
+    "after_initial_cleanup": {
+      "logical_cpu": 20,
+      "cpu_load_pct": 39.2,
+      "ram_total_bytes": 68043718656,
+      "ram_available_bytes": 36593356800,
+      "commit_available_bytes": 39074545664,
+      "disk_total_bytes": 1023142785024,
+      "disk_free_bytes": 130578731008,
+      "gpu": "0, NVIDIA GeForce RTX 5080, 16303 MiB total, 1437 MiB used, 1% utilization"
+    },
+    "before_final_validation": {
+      "logical_cpu": 20,
+      "cpu_load_pct": 26.6,
+      "ram_total_bytes": 68043718656,
+      "ram_available_bytes": 36850532352,
+      "commit_available_bytes": 39291912192,
+      "disk_total_bytes": 1023142785024,
+      "disk_free_bytes": 130580590592,
+      "gpu": "0, NVIDIA GeForce RTX 5080, 16303 MiB total, 1436 MiB used, 1% utilization"
+    },
+    "after_final_cleanup": {
+      "logical_cpu": 20,
+      "cpu_load_pct": 60.1,
+      "ram_total_bytes": 68043718656,
+      "ram_available_bytes": 36835889152,
+      "commit_available_bytes": 39177392128,
+      "disk_total_bytes": 1023142785024,
+      "disk_free_bytes": 130573733888,
+      "gpu": "0, NVIDIA GeForce RTX 5080, 16303 MiB total, 1433 MiB used, 1% utilization"
+    },
+    "process_peak_ram_bytes": null,
+    "process_peak_ram_note": "not instrumented; only short static/synthetic commands were admitted",
+    "disk_delta_note": "host free-space deltas include concurrent foreign activity and are telemetry, not a T04 ownership claim"
+  },
+  "admission": {
+    "static_patch_stage": "admitted within preparation cap",
+    "synthetic_validation_stage": "admitted with BLAS/OpenMP thread cap 2",
+    "fit_tree_pilot": "not admitted: T02 sealed gate is negative and run/data/fit permissions are false",
+    "evaluate_predicted_q": "not admitted",
+    "u512": "not owned by T04; separate coordinator only"
+  },
+  "cleanup": {
+    "consumer_count": 0,
+    "events": [
+      {
+        "stage": "initial_validation",
+        "manifest": [
+          {"path": "src/alpha_connectome/__pycache__/research_q_normalized.cpython-312.pyc", "bytes": 74242},
+          {"path": "scripts/__pycache__/prepare_q_normalized.cpython-312.pyc", "bytes": 3488},
+          {"path": "tests/__pycache__/test_research_q_normalized.cpython-312-pytest-8.4.2.pyc", "bytes": 30005},
+          {"path": "tests/__pycache__/test_research_q_normalized.cpython-312.pyc", "bytes": 12318}
+        ]
+      },
+      {
+        "stage": "final_revalidation",
+        "manifest": [
+          {"path": "src/alpha_connectome/__pycache__/research_q_normalized.cpython-312.pyc", "bytes": 74549},
+          {"path": "scripts/__pycache__/prepare_q_normalized.cpython-312.pyc", "bytes": 3488},
+          {"path": "tests/__pycache__/test_research_q_normalized.cpython-312.pyc", "bytes": 12416}
+        ]
+      }
+    ],
+    "all_manifest_files_deleted": true,
+    "recursive_delete_used": false,
+    "glob_delete_used": false,
+    "directories_deleted": false,
+    "t04_scratch_created": false,
+    "durable_evidence_deleted": false,
+    "shared_cache_deleted": false
+  },
+  "permissions": {
+    "external_data_read": false,
+    "fit": false,
+    "meta_prediction": false,
+    "u512_scoring": false,
+    "screen": false,
+    "submission": false,
+    "commit_push": false
+  },
+  "review_does_not_grant_permission": true
+}

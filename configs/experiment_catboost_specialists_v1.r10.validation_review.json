@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_specialists_validation_review_v10",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "1be5704048189979882994c37848557c9b57e5f8702727c4442ff3331c7847ee",
+  "evidence": {
+    "mmap_fix": "FIX_PROVEN by red-green ordering test; direct quantized Pool sees closed raw mmap handles before fit",
+    "file_backed_candidate": "REJECTED: Pool.save after raw mmap close caused native access violation; patch reverted and speculative test removed",
+    "performance_equivalence": "PASS: 1 passed, 24 deselected; exact tree leaf counts, leaf values and predictions",
+    "targeted_regressions": "PASS: 3 passed, 22 deselected",
+    "research_catboost_specialists_sha256": "bdff8d37f0920691014d8c9e1c9338976381494431a23766a47f6e859a824c55",
+    "tests_test_research_catboost_specialists_sha256": "5196a8757514ea2f6830f48525262662ee071614a32f6cfd9d913a634903e707",
+    "risk": "full-scale A12C remains the decisive validation of peak RAM"
+  }
+}

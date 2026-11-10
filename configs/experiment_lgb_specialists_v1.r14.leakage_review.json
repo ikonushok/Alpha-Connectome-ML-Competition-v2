@@ -1,0 +1,31 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "0eb1f8412b5845956a7ba86337b0b796fceb2f3879250a212b8ac5fc919e8966",
+  "evidence": {
+    "scope": "r14 operational continuation of A11L_benchmark from 40/512; A12L and all fit stages excluded",
+    "scientific_binding": [
+      "Base6144/Meta2048/U512 memberships, folds, labels, control and completed fit-marker hashes equal r13",
+      "Base and Meta are disjoint and have zero overlap with exact ordered U512",
+      "current control remains A14-ENS BLEND-RAW mean 0.42198327234613653 on the same U512 membership",
+      "models, weights, scalers, route, inference, scorer, mask, clipping and dtype are unchanged"
+    ],
+    "resource_amendment": [
+      "only A11L_benchmark narrows the lgb_a11 request from 8 to 4 GiB RAM; CPU 4, VRAM 0 and disk 8 GiB are unchanged",
+      "the measured prior A11L benchmark peak was 2.51 GiB, below the new 4 GiB Job cap",
+      "the request remains bounded by the existing worker ceilings and cannot raise them or affect another stage",
+      "base policy file SHA remains unchanged for the live A11C lease"
+    ],
+    "validation": [
+      "22 targeted tests passed, including concurrent admission behavior",
+      "freeze delta changes only revision bindings and the benchmark RAM request from 8 to 4 GiB",
+      "progress next_index remains 40 and training_u512_overlap remains 0"
+    ],
+    "missing_evidence": [
+      "real 4 GiB lease and remaining 472 U512 sequences",
+      "completed metrics, publication and stage marker",
+      "U512 is reused development comparison, not an independent holdout"
+    ],
+    "residual_risk": "real host telemetry or resource floors may still reject admission; any failure must remain resumable and must not alter science"
+  }
+}

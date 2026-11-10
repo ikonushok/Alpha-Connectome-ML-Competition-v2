@@ -1,0 +1,97 @@
+{
+  "schema": "research_v2_t02_selective_shrink_freeze_v1",
+  "task_id": "T02-selective-shrink-v2",
+  "status": "frozen_saved_moments_analysis_pending_run",
+  "created_utc": "2026-11-06T03:25:39.701829+00:00",
+  "authority": {
+    "user_command": "го",
+    "scope": "analyze saved Meta2048 moments and design narrow T02-v2",
+    "external_data_read_authorized": false,
+    "new_prediction_inference_authorized": false,
+    "u512_scoring_authorized": false
+  },
+  "inputs": {
+    "selection_result": "artifacts/runs/research_v2/T02/q_lattice_v1/selection/result.json",
+    "selection_result_sha256": "3c5c2b7077f583ae004daf33c961db12c2e0d40ba7a09fa24d2900c19a7b2fe5",
+    "selection_complete": "artifacts/runs/research_v2/T02/q_lattice_v1/selection/complete.json",
+    "selection_complete_sha256": "b2209dbbd47a78ee3673ae0cda7767813e74cdc7e52f4b17fba86f515ee9ac53",
+    "base_freeze": "configs/research_v2_t02_q_lattice_v1.freeze.json",
+    "base_freeze_sha256": "7ca57fd3df4d3bc0c472e1b8f51649bd19ca89ce6d732cc211c57f1bbda07d12",
+    "split": "artifacts/runs/global_scale_specialists_residual_20261101/split.json",
+    "split_sha256": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+    "folds": "artifacts/runs/global_scale_specialists_residual_20261101/folds.json",
+    "folds_file_sha256": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+    "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+    "labels": "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+    "labels_file_sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "labels_sha256": "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695",
+    "route_manifest": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions/manifest.json",
+    "route_manifest_sha256": "32588d84aefe4eb450d7a940153a9992845b8504534027520da5596eaa2d2e71",
+    "membership": "exact ordered Meta2048",
+    "membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "variant_moments_sha256": {
+      "raw": "5cf2f5f4e7e3043df05b8a7e4701933e1b196ba03f92c24552af427af1264fdc",
+      "predicted_shrink_025": "f30076fade056ba2e3abed85e2cf9c5735f86b97418fdaa0102a9ec243eca464",
+      "predicted_shrink_050": "993eedfeea976518eae026cb9ebd14384dc0f102fc5774a47f8fcfa79e223dbe",
+      "predicted_shrink_075": "e1663d0c6b7b181754d5f26144a905c475c67af965b809f686038069eafbc4ef"
+    }
+  },
+  "recipe": {
+    "alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "candidate_count": 256,
+    "alpha_scope": "one alpha per predicted q route, shared by t0 and t1",
+    "outer_folds": 4,
+    "fold_selection": "maximize pooled mean Global WP on the other three frozen folds",
+    "tie_break": "smaller sum(alpha), then lexicographically smaller q1..q4 tuple",
+    "oof_score": "stitch held-out per-sequence moments; one pooled Global WP",
+    "final_map": "same selector on all Meta2048; U512 cannot select it",
+    "bootstrap": {
+      "repetitions": 1000,
+      "seed": 17,
+      "unit": "whole sequence"
+    },
+    "true_q_role": "diagnostic grouping only"
+  },
+  "acceptance_gate": {
+    "pooled_oof_delta_mean_gt": 0.0,
+    "pooled_oof_delta_each_target_gt": 0.0,
+    "paired_ci95_mean_lower_gt": 0.0,
+    "minimum_positive_heldout_folds": 3,
+    "final_map_must_change_at_least_one_route": true
+  },
+  "resources": {
+    "cpu_threads": 1,
+    "ram_bytes": 1073741824,
+    "disk_bytes": 67108864,
+    "gpu_requested": false
+  },
+  "permissions": {
+    "run_permission": false,
+    "saved_artifact_read_permission": false,
+    "external_data_read_permission": false,
+    "fit_permission": false,
+    "new_prediction_inference_permission": false,
+    "u512_scoring_permission": false,
+    "screen_permission": false,
+    "submission_permission": false,
+    "commit_push_permission": false
+  },
+  "source_files_sha256": {
+    "configs/research_v2_t02_selective_shrink_v2.toml": "e60e370217e196d77f1ba16d759fc462b67e1465f009bb299e37734a68dbede7",
+    "src/alpha_connectome/research_t02_selective.py": "0d44c82e023fd34e6d1d8f435dd8eb644a76e15287f52d42206e44c65e3bcdfa",
+    "scripts/analyze_t02_selective.py": "7179852058a8474c177b6c5d8f8d77bd2bfff31d36d915eb9c66d9fb06317d7d",
+    "tests/test_research_t02_selective.py": "c919029c4d9809ac0ff3f33c426e4f9e9df01c67c49ff315aeac12311d54346f",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_t02_q_lattice.py": "3f0b6d06660ceeee12240fe746dd122f31cd580eaacb29b700649651264476fa"
+  },
+  "output": {
+    "path": "artifacts/runs/research_v2/T02/selective_shrink_v2",
+    "must_be_absent_before_run": true,
+    "write_mode": "exclusive"
+  }
+}

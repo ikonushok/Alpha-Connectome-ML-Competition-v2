@@ -1,0 +1,50 @@
+{
+  "schema": "x1_specialists_a09_a09s_authorization_v1",
+  "status": "authorized",
+  "freeze_sha256": "d8647cabe85821a4270b2361b5e491e63aa7bee1a535181cc331e00a7e4b7cf8",
+  "leakage_review_sha256": "576bea16f7af01f4cf8b253e35cd4a46674eeeb4e7c1d58811c9bf8d99a5551f",
+  "validation_review_sha256": "7aee22a90f28e80da9afa99514019728f977fe578eeedd3927da1cef19f814f5",
+  "recipes": [
+    "A09",
+    "A09S"
+  ],
+  "data_access_permission": true,
+  "run_permission": true,
+  "comparison_permission": true,
+  "u512_scoring_permission": true,
+  "screen_permission": false,
+  "confirm_permission": false,
+  "a11_a12_permission": false,
+  "technical_continuation": {
+    "scope": "resume the failed A09_oof recovery state with the canonical residual optimizer schema adapter, then continue only the originally frozen A09/A09S stages",
+    "checkpoint_sha256": "de122847108579b12e7b686e86aea64d69563edc34c8038cd7939e48fca00845",
+    "fit_repeated": false,
+    "base_stage_sha256": "d4fc56837ca6a423dae8c9d67ed027cc4670a2e133b05f1189457b842c26d49d",
+    "meta_stage_sha256": "a54ff0d6f14c92264776c3ac949ddef3b3ce8393be7c3a7aa956f3059af85a6e",
+    "residual_optimizer_schema": {
+      "weight_decay": 0.0001,
+      "scientific_recipe_changed": false,
+      "source_sha256": "d0af19e638627399d2d11a9ac246c630300246966e8e0d318857a6ec942daead"
+    },
+    "oof_recover_membership_sha256": "de59e0405f11c589b47734e1d287f4458083b61704063a997362f9e122fefdb9",
+    "residual_fit_started_before_amendment": false,
+    "broader_suite_green": false
+  },
+  "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet"
+}

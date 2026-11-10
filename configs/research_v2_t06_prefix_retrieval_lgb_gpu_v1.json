@@ -1,0 +1,49 @@
+{
+  "schema": "alpha_connectome_t06_lgb_gpu_runtime_v1",
+  "status": "prepared_not_authorized",
+  "base_recipe": "configs/research_v2_t06_prefix_retrieval_v1.toml",
+  "base_recipe_sha256": "34f07b81fb5d9c2c8fcc7caea6c87e065d6aff7c18da65228bd6c33eb795a06c",
+  "training": {
+    "backend": "LightGBM CUDA",
+    "device_type": "cuda",
+    "gpu_device_id": 0,
+    "cpu_fallback": false,
+    "deterministic": false,
+    "seed_policy": "retain all frozen seed=17 fields; GPU arithmetic is not claimed deterministic"
+  },
+  "research_inference": {
+    "backend": "nvForest",
+    "device": "gpu",
+    "device_id": 0,
+    "precision": "double",
+    "cpu_fallback": false
+  },
+  "container": {
+    "image": "alpha-connectome-t06-gpu:26.10-lgb4.7.0",
+    "image_id": "sha256:f347f081dc5cf54409543b80cbe6d44ee3475a08130891fbc600343abbaed112",
+    "base_image_digest": "sha256:a2f110d265b6cd0031ec75ef5892ee30bf637958030ccd004f40bf0a5fe0aa39",
+    "dockerfile": "docker/t06-gpu/Dockerfile",
+    "dockerfile_sha256": "f60dcd10b09b55f658b11c01b53f8070fe1f9a61d7935beee1e2e86e0a30f884",
+    "python": "3.12.16",
+    "cuda_toolkit": "12.9.86",
+    "rapids": "26.10",
+    "lightgbm": "4.7.0=cuda129_h9d201d2_8",
+    "liblightgbm": "4.7.0=cuda129_h7b54fca_8",
+    "nvforest": "26.10.00"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5080",
+    "uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "compute_capability": "12.0",
+    "driver_version": "576.88",
+    "memory_total_mib": 16303,
+    "minimum_free_memory_mib": 4096
+  },
+  "permissions": {
+    "data_read": false,
+    "fit": false,
+    "compare_inference": false,
+    "u512_scoring": false,
+    "submission": false
+  }
+}

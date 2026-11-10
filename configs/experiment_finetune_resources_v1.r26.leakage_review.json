@@ -1,0 +1,43 @@
+{
+  "schema": "finetune_a02_resources_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "a04d7c875e67309f01f1305cbf78b956fd4247665262dd140e1b8ea409894ded",
+  "scope": "Independent static leakage and reproducibility review of the A02 resource-provenance revision only; no coordination mutation, external data, fit, prediction or scoring.",
+  "evidence": {
+    "payload_sha256_verified": "2c34a57d15b33b2ffbd507b14c7947cf319a454f2f3ebb4c0dff469e981703e6",
+    "append_only_predecessor": {
+      "path": "configs/experiment_finetune_resources_v1.r25.freeze.json",
+      "sha256": "fc24c35d226514baaca38d47eb982677a7b545a4851358b1aab0d29834f250e0",
+      "verified": true
+    },
+    "transfer_binding": {
+      "path": "configs/experiment_finetune_resources_v1.r13.transfer.json",
+      "sha256": "41d1a73e81211269238f6824476bea74202c80be8f823b89e4b9c1dd0f517f1f",
+      "verified": true
+    },
+    "scientific_r27_bindings_verified": true,
+    "source_bindings_verified": "9/9 SHA matches",
+    "a02_resource_policy_unchanged_from_r25": true,
+    "a02_resource_config_sha_unchanged_from_r25": true,
+    "lock_order_unchanged_from_r25": true,
+    "changed_source_bindings": [
+      "configs/parallel_workers_v1.json",
+      "src/alpha_connectome/research_finetune_resources.py",
+      "src/alpha_connectome/research_parallel.py"
+    ],
+    "resource_provenance_only": true,
+    "real_transfer_performed": false,
+    "external_data_opened": false,
+    "fit_or_scoring_run": false,
+    "focused_resource_tests": "10 passed in 4.04s"
+  },
+  "limitations": [
+    "The full resource suite was not rerun; the focused frozen set of ten tests passed independently.",
+    "This review does not validate scientific r27 results, metrics or publication claims; it validates only resource provenance and fail-closed bindings.",
+    "execution_enabled=true describes the admitted resource policy and is not new scientific run permission."
+  ],
+  "data_scoring_executed": false,
+  "coordination_state_changed": false,
+  "reviewer": "independent leakage_prefreeze agent",
+  "created_utc": "2026-11-05T02:29:01Z"
+}

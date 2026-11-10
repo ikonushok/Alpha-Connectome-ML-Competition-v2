@@ -1,0 +1,28 @@
+{
+  "schema": "a14_scale_blend_preflight_v1",
+  "status": "admissible",
+  "freeze_sha256": "7e2b9901c9e0ba6e6563215c917d3368c1d57eae0eb14bda5901c5f3aaabe690",
+  "host_visibility_confirmed": true,
+  "logical_cpus": 20,
+  "ram_available_bytes": 43952467968,
+  "disk_free_bytes": 114631589888,
+  "gpu_free_bytes": 14898167808,
+  "gpu_required": false,
+  "foreign_reservations": {
+    "count": 0,
+    "cpu_threads": 0,
+    "ram_bytes": 0
+  },
+  "requested": {
+    "cpu_threads": 4,
+    "ram_bytes": 8589934592,
+    "disk_bytes": 10737418240
+  },
+  "contracts": {
+    "admission_rechecked_before_any_source_open": true,
+    "admission_rechecked_before_each_bounded_sequence": true,
+    "foreign_processes_are_telemetry": true,
+    "never_evict_other_workers": true
+  },
+  "created_utc": "2026-11-04T01:39:11.940470+00:00"
+}

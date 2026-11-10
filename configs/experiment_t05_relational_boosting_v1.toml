@@ -1,0 +1,134 @@
+[experiment]
+id = "T05-relational-multihorizon-lgb-v1"
+status = "candidate_not_frozen_not_authorized"
+canonical_plan = "docs/working_plans/post_a16_parallel_research_20261106.md"
+task_spec = "configs/research_v2_t00_t06.spec.json#T05"
+knowledge_destination = "docs/research_report_v2.md only after a validated comparable result"
+non_goals = ["full Cartesian feature grid", "CatBoost", "future windows", "U512 tuning", "submission"]
+
+[split]
+candidate = "configs/experiment_t05_relational_boosting_v1.split.candidate.json"
+fit_role = "fit"
+fit_sequences = 512
+tune_role = "tune"
+tune_sequences = 128
+internal_evaluation_role = "compare"
+internal_evaluation_sequences = 256
+selection = "per-target earliest maximum Tune128 Global WP"
+evaluation = "Compare256 opens only after every layout and selected tree count are sealed"
+
+[features]
+dtype = "float32"
+raw_order = "src/alpha_connectome/features.py:FEATURE_NAMES"
+layouts = ["RAW", "RAW-DIFF", "RAW-DIFF-EMA16", "X1", "X1+REL-LINEAR", "X1+REL-NONLINEAR", "X1+LAGS", "X1+ROLLING-EW", "X1+STATE-A", "X1+PREFIX"]
+selected_channels = ["i0_p0", "i0_p21", "i0_v0", "i0_v21", "i1_p0", "i1_p21", "i1_v0", "i1_v21"]
+lags = [1, 2, 4, 8, 16, 32, 64, 128, 256]
+rolling_horizons = [4, 16, 64, 256]
+state_reset = "new T05FeatureStream at every seq_ix"
+warmup = "all rows 0..98 update state; row99 receives the complete allowed prefix"
+missing_lag = "zero until the requested causal history exists"
+rolling_min_periods = 1
+rolling_std = "population std over current and past rows in the window"
+rolling_slope = "least-squares slope against absolute step; invariant to window origin"
+ew_rule = "alpha=2/(window+1), current row included, row0 mean=x0 and variance=0"
+rel_linear = "matched i0+i1 followed by i0-i1 for p/v/dp/dv"
+rel_nonlinear = "hypot(i0,i1), i0*i1, (i0-i1)/(abs(i0)+abs(i1)+1e-6)"
+state_a = "outer product of current RMS for i0/i1 p/v/dp/dv groups with a0..a7"
+prefix = "selected-channel mean/std/last-first/RMS on rows0..98; zero before row98 and constant from row98"
+learned_preprocessing = "none; frozen formulas only; tree split selection uses Fit rows only"
+
+[targets]
+order = ["t0", "t1"]
+dtype = "float32"
+clip = [-2.0, 2.0]
+fit_weight = "abs(clipped target) / Fit scored-row mean abs(clipped target), separately per target"
+mask_train = "need_prediction"
+
+[lightgbm]
+family = "lightgbm"
+version = "4.7.0"
+models = "one independent booster per target"
+boosting_type = "gbdt"
+objective = "regression_l2"
+metric = "None; custom canonical global clipped Weighted Pearson"
+num_boost_round = 300
+learning_rate = 0.05
+num_leaves = 31
+max_depth = 8
+min_data_in_leaf = 1000
+min_sum_hessian_in_leaf = 0.001
+min_gain_to_split = 0.0
+lambda_l1 = 0.0
+lambda_l2 = 1.0
+max_bin = 63
+bin_construct_sample_cnt = 200000
+feature_fraction = 1.0
+bagging_fraction = 1.0
+bagging_freq = 0
+boost_from_average = true
+linear_tree = false
+extra_trees = false
+feature_pre_filter = false
+zero_as_missing = false
+use_missing = false
+device_type = "cpu"
+num_threads = 4
+deterministic = true
+force_col_wise = true
+seed = 17
+data_random_seed = 17
+feature_fraction_seed = 17
+bagging_seed = 17
+early_stopping_rounds = 30
+early_stopping_min_delta = 0.0
+dataset_backend = "bounded float32 Sequence blocks; Tune references Fit bins"
+sequence_batch_rows = 65536
+
+[ablations]
+control_order = ["RAW", "RAW-DIFF", "RAW-DIFF-EMA16", "X1"]
+candidate_order = ["X1+REL-LINEAR", "X1+REL-NONLINEAR", "X1+LAGS", "X1+ROLLING-EW", "X1+STATE-A", "X1+PREFIX"]
+rule = "every candidate differs from X1 by exactly one frozen block"
+fit_order = "controls then candidates; one layout materialized at a time"
+catboost = "not in current experiment"
+
+[gates]
+primary = "Compare256 mean Global WP delta versus matched X1 > 0 and each target delta >= -0.001"
+diversity_only = "candidate mean delta >= -0.001, each target delta >= -0.003, mean weighted error correlation versus X1 < 0.98"
+ranking = "primary pass first, then mean delta, then lower mean error correlation; ties retain earlier frozen layout order"
+finalist_limit = 1
+u512 = "closed; a passing T05 layout only becomes a proposal for a separate frozen transaction"
+error_diversity = "official target weights on Compare256; clipped target/predictions; report each target separately"
+streaming_runtime = "measure full 20000-row transform, numeric state payload and callback projection before finalist proposal"
+
+[comparison]
+membership = "exact ordered U512"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+control = "A16-ENS: A14 + A11L-LIN"
+control_wp_t0 = 0.421929
+control_wp_t1 = 0.437969
+control_wp_mean_exact = 0.429949358224216
+control_artifact = "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json"
+control_artifact_sha256 = "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521"
+development_reused = true
+
+[resources]
+cpu_threads = 4
+cpu_threads_cap = 6
+ram_bytes_cap = 12884901888
+gpu_or_vram = 0
+max_projected_layout = "X1+ROLLING-EW"
+max_projected_features = 640
+max_projected_scratch_bytes = 32605798400
+max_projected_binned_ram_upper_bytes = 11004456960
+minimum_free_disk_after_scratch_bytes = 75161927680
+writer_slots = 1
+release = "delete only current task-owned layout spool after its Dataset is durable; release stage lease immediately"
+
+[execution]
+data_read = false
+fit = false
+meta_prediction = false
+u512_scoring = false
+run_permission = false
+required_before_run = ["accepted exact split including q distribution", "final recipe freeze and hashes", "A16 artifact SHA", "PASS leakage review", "live stage preflight", "separate user authorization in this chat"]
+

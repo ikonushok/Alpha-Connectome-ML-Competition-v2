@@ -1,0 +1,17 @@
+{
+  "schema": "a16_pair_blend_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3e8591a6a39fbae6f1665a4c8de123d0a4fc20d2a7f22bcc96ce1d91e2389699",
+  "reviewer_thread": "01a19959-9aa9-74e3-8ead-b1a3c4c77451",
+  "evidence": {
+    "verified_frozen_source_count": 25,
+    "scope": "single Meta-selected target-wise convex blend; no model fit, no U512 tuning",
+    "membership": "Independent metadata check: exact ordered Meta2048, four sequence folds; Base/Meta disjoint from U512512.",
+    "formula": "float32 clipped inputs, weight grid0..1 step.01; separate heads; Global WP pooled and fold-selected held predictions.",
+    "corrected_pre_review_findings": "r2 inspected: digest over original Meta order in final replay, explicit authorized reader exact Meta/U512 lists, CLI src/bootstrap Torch before PyArrow; U512 array hashes deferred until frozen Meta leader.",
+    "admission": "Narrow adapter supports only entirely absent legacy A02 state under existing A02 lock; partial/live/corrupt state remains strict; shared policy and other processes untouched.",
+    "control": "A14-ENS exact same U512 mean0.42198327234613653, scorer/mask/source SHA frozen.",
+    "limitations": "Exploratory crossfit because upstream A14 weights were chosen on full Meta; runtime and final U512 metrics not yet observed.",
+    "test_claim": "No pytest run by root reviewer; owner must retain its actual targeted test output before execution."
+  }
+}

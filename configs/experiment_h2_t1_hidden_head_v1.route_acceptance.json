@@ -1,0 +1,54 @@
+{
+  "schema": "h2_design_route_acceptance_v1",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "recorded_utc": "2026-11-09T05:36:49.233058+00:00",
+  "status": "design_route_accepted_execution_closed",
+  "purpose": "Record the user response received after the immutable scientific recipe was frozen; no change to the recipe or its bound plan.",
+  "user_response": "Минимальный H2, только development-сравнение",
+  "accepted_route": {
+    "t0": "frozen FAST-control, bitwise unchanged",
+    "t1": "one ridge fit on all Meta2048 from saved r4 sufficient moments, after separate fit authorization",
+    "Meta_gate": "no repeated gate; H1/post-hoc remains adaptive design evidence only",
+    "evaluation": "exact-U512 development comparison only, after separate authorization",
+    "independent_confirmation": false
+  },
+  "recipe_binding": {
+    "path": "configs/experiment_h2_t1_hidden_head_v1.freeze.json",
+    "sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+    "payload_sha256": "de1fff32867894b9ba37e77a77c65370fc62f9a6efc784ad0591197cbbcbb5f6",
+    "modified": false
+  },
+  "approval_scope": "Design route only; not acceptance of every launch prerequisite and not execution authorization.",
+  "authorization_document": false,
+  "scientific_recipe_changes": false,
+  "opens_execution_gate": false,
+  "permissions": {
+    "external_data_read": false,
+    "cached_statistics_fit_read": false,
+    "Meta_feature_generation": false,
+    "model_fit": false,
+    "final_fit": false,
+    "research_inference": false,
+    "Meta_score": false,
+    "U512_read_or_score": false,
+    "Screen": false,
+    "Confirm": false,
+    "Dev_or_Remaining": false,
+    "submission_build_validate_upload": false,
+    "create_future_evidence_directory": false,
+    "edit_results_tables": false,
+    "git_add_commit_push": false
+  },
+  "remaining_gates": [
+    "H2 implementation and synthetic validation",
+    "cache provenance/numerical audits and execution code seal",
+    "fresh resource/runtime preflight",
+    "separate exact-recipe fit authorization",
+    "separate exact-U512 evaluation authorization"
+  ],
+  "validation": {
+    "level": "L0",
+    "scope": "Acceptance record JSON/payload, immutable recipe SHA, and all execution permissions closed; no numerical work."
+  },
+  "payload_sha256": "70c2910f36104e133288368b46a61518d77755f47a64c9e74e1d897bbb73ca2f"
+}

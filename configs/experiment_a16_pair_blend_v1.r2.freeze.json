@@ -1,0 +1,300 @@
+{
+  "schema": "a16_pair_blend_freeze_v2",
+  "status": "frozen",
+  "task_spec": {
+    "goal": "Оценить единственный target-wise convex pair-blend сохранённых A14-ENS и A11L-LIN без новых model fits.",
+    "non_goals": "Новые fit, seeds, модели, признаки, Screen/Confirm, submission, U512 tuning, остановка чужих процессов.",
+    "source_of_truth": "docs/data_contract.md; exact ordered Meta2048/folds; configs/universal_compare_u512.json; current A14 U512 control.",
+    "knowledge_destination": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16 and one exact U512 row in docs/model_results.md.",
+    "primary_role": "agents/experiment_manager.md",
+    "reviewer": "agents/leakage_reproducibility_reviewer.md",
+    "validation_target": "Exact saved-prediction Meta selection, float32 replay and one frozen exact-U512 development comparison.",
+    "stop_conditions": "Any SHA/order/fold/mask/scorer/disjointness mismatch; inadmissible resources; U512 opened before leader freeze."
+  },
+  "recipe": {
+    "schema": "a16_pair_blend_recipe_v1",
+    "sources": [
+      "A14-ENS: BLEND-RAW",
+      "A11L-LIN"
+    ],
+    "formula": "clip(float32((1-w_k)*clip(A14_k)+w_k*clip(A11L-LIN_k)),-2,2)",
+    "weight_grid": [
+      0.0,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.029999999329447746,
+      0.03999999910593033,
+      0.05000000074505806,
+      0.05999999865889549,
+      0.07000000029802322,
+      0.07999999821186066,
+      0.09000000357627869,
+      0.10000000149011612,
+      0.10999999940395355,
+      0.11999999731779099,
+      0.12999999523162842,
+      0.14000000059604645,
+      0.15000000596046448,
+      0.1599999964237213,
+      0.17000000178813934,
+      0.18000000715255737,
+      0.1899999976158142,
+      0.20000000298023224,
+      0.20999999344348907,
+      0.2199999988079071,
+      0.23000000417232513,
+      0.23999999463558197,
+      0.25,
+      0.25999999046325684,
+      0.27000001072883606,
+      0.2800000011920929,
+      0.28999999165534973,
+      0.30000001192092896,
+      0.3100000023841858,
+      0.3199999928474426,
+      0.33000001311302185,
+      0.3400000035762787,
+      0.3499999940395355,
+      0.36000001430511475,
+      0.3700000047683716,
+      0.3799999952316284,
+      0.38999998569488525,
+      0.4000000059604645,
+      0.4099999964237213,
+      0.41999998688697815,
+      0.4300000071525574,
+      0.4399999976158142,
+      0.44999998807907104,
+      0.46000000834465027,
+      0.4699999988079071,
+      0.47999998927116394,
+      0.49000000953674316,
+      0.5,
+      0.5099999904632568,
+      0.5199999809265137,
+      0.5299999713897705,
+      0.5400000214576721,
+      0.550000011920929,
+      0.5600000023841858,
+      0.5699999928474426,
+      0.5799999833106995,
+      0.5899999737739563,
+      0.6000000238418579,
+      0.6100000143051147,
+      0.6200000047683716,
+      0.6299999952316284,
+      0.6399999856948853,
+      0.6499999761581421,
+      0.6600000262260437,
+      0.6700000166893005,
+      0.6800000071525574,
+      0.6899999976158142,
+      0.699999988079071,
+      0.7099999785423279,
+      0.7200000286102295,
+      0.7300000190734863,
+      0.7400000095367432,
+      0.75,
+      0.7599999904632568,
+      0.7699999809265137,
+      0.7799999713897705,
+      0.7900000214576721,
+      0.800000011920929,
+      0.8100000023841858,
+      0.8199999928474426,
+      0.8299999833106995,
+      0.8399999737739563,
+      0.8500000238418579,
+      0.8600000143051147,
+      0.8700000047683716,
+      0.8799999952316284,
+      0.8899999856948853,
+      0.8999999761581421,
+      0.9100000262260437,
+      0.9200000166893005,
+      0.9300000071525574,
+      0.9399999976158142,
+      0.949999988079071,
+      0.9599999785423279,
+      0.9700000286102295,
+      0.9800000190734863,
+      0.9900000095367432,
+      1.0
+    ],
+    "tie_break": "ascending grid; exact tie chooses smaller A11L weight",
+    "selection": {
+      "membership": "exact ordered Meta2048",
+      "outer_folds": 4,
+      "per_fold": "select other three folds, score held fold",
+      "final": "select full ordered Meta2048"
+    },
+    "replay": "exact float32 final weights on Meta before U512 leader freeze",
+    "u512": "one frozen leader, exact ordered U512, no post-U512 refinement",
+    "metric": "canonical pooled Global WP; need_prediction; float32 clip[-2,2]; abs(clipped target)",
+    "limitation": "exploratory: upstream A14 weights were selected on full Meta2048"
+  },
+  "recipe_sha256": "c343a8389379953b6354ebf3dd49f0a938ee62739c2523fa790f28e57550aa0f",
+  "source_bindings": {
+    "config": {
+      "path": "configs/experiment_a16_pair_blend_v1.toml",
+      "sha256": "e6259a02d79e42a072c9a14d32f5fe1a70b94a5229af50e034272e3275e26298",
+      "bytes": 2300
+    },
+    "implementation": {
+      "path": "src/alpha_connectome/research_a16_pair_blend.py",
+      "sha256": "2ed65b200841f169cc910db5d04a677c4f57fcdefaa449e38643fb7c268e87d6",
+      "bytes": 31203
+    },
+    "cli": {
+      "path": "scripts/prepare_a16_pair_blend.py",
+      "sha256": "a531742ca02a164629f4e934097cf40ff1ce7c3dcbacb10b92358dc2e2a97db8",
+      "bytes": 1201
+    },
+    "tests": {
+      "path": "tests/test_research_a16_pair_blend.py",
+      "sha256": "2c7dba5a843a2e4e5b5cf8bae07e45e9a3aa2f9e954de3fb4c484cdc674c9663",
+      "bytes": 2854
+    },
+    "resource_policy": {
+      "path": "configs/experiment_residual_ensemble_resources_v1.json",
+      "sha256": "3ab32e4aca74d259b087fcbe247f0d611b64e05d1b7fbab6d31791985aa24f5f",
+      "bytes": 1312
+    },
+    "resource_runtime": {
+      "path": "src/alpha_connectome/research_residual_ensemble_resources.py",
+      "sha256": "654814469af75475701ac2f3ab28f6c1052681f455741970e984c9b50f1f0796",
+      "bytes": 12186
+    },
+    "resource_bridge_runtime": {
+      "path": "src/alpha_connectome/research_catboost_resources.py",
+      "sha256": "a02bf01d16a74df879063421cc9ba1002b3213824b18ce5996247e280416e2cb",
+      "bytes": 24331
+    },
+    "parallel_runtime": {
+      "path": "src/alpha_connectome/research_parallel.py",
+      "sha256": "3b332e78b14490d3ac1a7152a0a604b3f53b6879c21f5d73507ce4988847a2b8",
+      "bytes": 38601
+    },
+    "data_contract": {
+      "path": "docs/data_contract.md",
+      "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+      "bytes": 4042
+    },
+    "metric": {
+      "path": "src/alpha_connectome/metric.py",
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+      "bytes": 4443
+    },
+    "split": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/split.json",
+      "sha256": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+      "bytes": 149008
+    },
+    "folds": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/folds.json",
+      "sha256": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+      "bytes": 36968
+    },
+    "a14_leaders": {
+      "path": "artifacts/runs/residual_ensemble_a14r11_20261104/meta_selection/leaders.json",
+      "sha256": "8c9e214131a18fe8a617c9d79b0753ae92b2ffb52a9b3531703221ac2e8f169d",
+      "bytes": 1500
+    },
+    "a14_meta_a10c": {
+      "path": "artifacts/runs/residual_catboost_a10c_20261102/oof/A10C.npy",
+      "sha256": "519a2e9d32a14374e920b9b305efa0d48de2d47d4e33f17e5c90654fc7dcc627",
+      "bytes": 327680128
+    },
+    "a14_meta_a10l": {
+      "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/oof/A10L.npy",
+      "sha256": "c5d26a2b9e6e6ea757b03f85c8aafbe8e79f68cf1aeff7fd65716d5561e6ec40",
+      "bytes": 327680128
+    },
+    "a14_meta_lin": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/LIN.npy",
+      "sha256": "7511f0f7cc6b8804d3a68a8d4038087fe7629df7cc81381baffcd5d1c7452558",
+      "bytes": 327680128
+    },
+    "a11_meta": {
+      "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/oof/full/LIN.npy",
+      "sha256": "9d125b5f3d6a775539eff8b27aadde63e0223552d4d78932ae6d593cd9e66f1e",
+      "bytes": 327680128
+    },
+    "a11_meta_manifest": {
+      "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/meta_predictions/full/manifest.json",
+      "sha256": "4534eb139d5b5908fed88fc0975413e0ac9e3cf4a8c0a712997900996e3be056",
+      "bytes": 202759
+    },
+    "a11_meta_result": {
+      "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/oof/full/result.json",
+      "sha256": "a1f688525a15128a9232c8326e72680e34ad6297a1403b02017f3fdea19a1776",
+      "bytes": 77041
+    },
+    "u512_config": {
+      "path": "configs/universal_compare_u512.json",
+      "sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+      "bytes": 12037
+    },
+    "a14_u512_metrics": {
+      "path": "artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/metrics.json",
+      "sha256": "9cce4c06730b1de8b10be76077c3576503249d8c71d9d53f085c4b37b8652c30",
+      "bytes": 438
+    },
+    "a11_u512_metrics": {
+      "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/benchmark/variants/A11L-LIN/metrics.json",
+      "sha256": "e40a611c076a9f6614bb8446f6b6e328683c289560098fbf7bfdc2db75bccea3",
+      "bytes": 466
+    },
+    "reader_authorization": {
+      "path": "configs/experiment_lgb_specialists_v1.r16.authorization.json",
+      "sha256": "1a6dc46ece07f46ae796fbc791c715f197935222015da2230a0f66c3039a1944",
+      "bytes": 2072
+    },
+    "reader_runtime": {
+      "path": "src/alpha_connectome/research_scale_compare.py",
+      "sha256": "ac57653c1eec203ab5dbcab919d1adcddc49c714bf5b8f891e04737c3b8aeaec",
+      "bytes": 41588
+    },
+    "a14_runtime": {
+      "path": "src/alpha_connectome/research_residual_ensemble.py",
+      "sha256": "69818f008aeba78aad9b5c82e961b0c048712063e88d8e78d4ca81812e8b707d",
+      "bytes": 83305
+    },
+    "a14_u512_predictions": {
+      "path": "artifacts/runs/residual_ensemble_a14r11_20261104/u512/BLEND-RAW/predictions.npy",
+      "expected_sha256": "bc13969b71c2ed423b9f8e7d4a5e7de9e6985dd0a7a84220899da297f4853e8d",
+      "expected_bytes": 81920128,
+      "verification": "deferred_until_after_meta_leader_freeze"
+    },
+    "a11_u512_predictions": {
+      "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/benchmark/variants/A11L-LIN/predictions.npy",
+      "expected_sha256": "07ad1957b0746b6cd2c5884c2fe06399330e06f6a2109f1471b5f5ce318558b1",
+      "expected_bytes": 81920128,
+      "verification": "deferred_until_after_meta_leader_freeze"
+    }
+  },
+  "meta_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_binding": {
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control": "A14-ENS: BLEND-RAW",
+    "wp_t0": 0.4162536735675669,
+    "wp_t1": 0.42771287112470613,
+    "wp": 0.42198327234613653,
+    "mask": "need_prediction",
+    "scorer": "src/alpha_connectome/metric.py",
+    "development_reused": true
+  },
+  "permissions": {
+    "saved_meta_oof_read": true,
+    "external_train_parquet_read_for_exact_meta_targets": true,
+    "exact_u512_read_and_score": true,
+    "docs_model_results_update": true,
+    "new_fit": false,
+    "new_seed": false,
+    "screen": false,
+    "submission": false,
+    "stop_other_workers": false
+  },
+  "created_utc": "2026-11-04T12:06:59.797070+00:00"
+}

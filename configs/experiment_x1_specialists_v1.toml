@@ -1,0 +1,140 @@
+[experiment]
+id = "x1_specialists_a09_a09s_v1"
+status = "specified_pending_common_admission_native_freeze_review"
+recipes = ["A09", "A09S"]
+seed = 17
+user_command = "запускай новые исследования; пусть также работают в параллели для эффективного использования ресурсов"
+evidence_root = "artifacts/runs/x1_a09_a09s_20261103"
+
+[sources]
+split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+labels = "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
+gate_model = "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz"
+gate_protocol = "artifacts/runs/global_scale_specialists_residual_20261101/gate/protocol.json"
+comparison = "configs/universal_compare_u512.json"
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+comparison_membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+
+[features]
+representation = "X1"
+input_size = 448
+ordered_blocks = ["raw112", "diff112", "EMA16", "EMA128"]
+causal_engine = "research.expanded_features"
+scaler_fit = "all rows of ordered Base6144 only; population mean/std; float64 moments; float32 mean/std; zero std -> 1"
+scaler_reuse = "A09 and A09S reuse only when exact Base input membership and feature-engine SHA match"
+residual_raw = "raw112 through the frozen Base X0 scaler; never X1"
+
+[s4]
+enabled_for = "A09S G/E supervised loss only"
+sampling_seed = 17
+namespace = "5plus2-followup/s4"
+rule = "need_prediction AND ((step_in_seq-99) modulo 4 == first_byte(SHA256('5plus2-followup/s4\\n17\\n{seq_ix}\\n')) modulo 4)"
+state = "X1 and GRU update on every one of 20000 rows; only optimizer loss is masked"
+scaler = "same all-row Base X1 scaler as A09"
+residual = "full need_prediction mask; S4 forbidden"
+
+[base_model]
+architecture = "GRU(448,64,2,bias=true,batch_first=true,unidirectional)+Linear(64,2)"
+models = ["G", "E1", "E2", "E3", "E4"]
+global_membership = "ordered Base6144"
+specialist_membership = "ordered Base sequences of the corresponding frozen true scale; labels are training metadata only"
+outside_base_route = "frozen predicted gate from raw112 rows0..98"
+specialist_state = "all four consume rows0..98; only selected specialist consumes rows99..19999"
+
+[neural]
+dtype = "float32"
+initialization_device = "cpu"
+seed = 17
+epochs = 3
+checkpoint = "fixed final epoch3"
+batch_sequences = 8
+chunk_steps = 256
+tbptt_detach = true
+gradient_accumulation = 1
+optimizer = "AdamW"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay_ndim_ge_2 = 0.0001
+weight_decay_bias = 0.0
+amsgrad = false
+foreach = false
+fused = false
+scheduler = "none"
+gradient_norm_clip = 1.0
+gradient_norm_type = 2.0
+dropout = 0.0
+amp = false
+tf32 = false
+deterministic_algorithms = true
+cudnn_benchmark = false
+intraop_threads = 4
+interop_threads = 4
+epoch_order = "research_neural.epoch_order"
+
+[residual]
+variants = ["full", "noE"]
+architecture = "two independent GRU(120,32,2)+Linear(32,1)"
+inputs = "Base-scaled raw112 + predicted-scale one-hot4 + clipped G2 + clipped selected E2"
+no_e = "same z120 with E columns exactly zero"
+mask = "need_prediction for every residual fit and evaluation"
+folds = 4
+oof_fits_per_recipe = 16
+final_fits_per_recipe = 4
+linear_control = "weighted centered ridge lambda0.001 on q4+G2+E2"
+ridge_lambda = 0.001
+
+[comparison]
+name = "U512"
+sequence_count = 512
+processed_rows = 10240000
+scored_rows = 10189312
+mask = "need_prediction"
+scorer = "Global pooled weighted Pearson; float32; clip[-2,2]; abs(clipped target)"
+control = "exact saved LightGBM + GRU17, 50/50"
+control_directory = "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17"
+control_metrics_sha256 = "ddc51fdf8ec4a326b5402045ab6678d2f60609a74b7994b20bfd5262954c9e35"
+control_moments_sha256 = "e7e2cd9d7da84a523b6a9f37b3c1a95eb858ca7a17bac78da48023534dee19ac"
+control_predictions_sha256 = "fe6af6e30a8c46cb679c0e690bd661f0f3c9d28b4f6ca2bf7b83e82909fd3152"
+control_provenance_sha256 = "5fe6ef752f96f09b132477e4c1c20365e327e893cffe7576c5e5c5093795bd28"
+control_t0 = 0.4051609883
+control_t1 = 0.4213181150
+control_mean = 0.41323955166275517
+development_reused = true
+independent_holdout_claim = false
+paired_bootstrap_repetitions = 1000
+paired_bootstrap_seed = 17
+
+[native]
+required_before_meta = true
+required_before_u512 = true
+single_cpp_core = "src/alpha_connectome/native_gru.cpp"
+required_abi = "X1 GRU input448 hidden64 layers2 output2 plus existing residual R32"
+python_production_inference = false
+
+[resources]
+policy = "configs/parallel_workers_v1.json"
+pending_policy_review = "configs/parallel_workers_a08_a09.pending.json"
+worker_id = "x1_a09"
+cpu_threads = 4
+max_ram_bytes = 12884901888
+max_vram_bytes = 6442450944
+max_disk_bytes = 34359738368
+stages = ["preparation", "A09_base", "A09_meta", "A09_oof", "A09_final", "A09_benchmark", "A09S_base", "A09S_meta", "A09S_oof", "A09S_final", "A09S_benchmark"]
+foreign_processes = "telemetry only; never presence veto"
+timeouts = false
+
+[scope]
+implementation_permission = true
+data_access_permission = true
+run_permission = true
+u512_scoring_permission = true
+screen_permission = false
+independent_confirm_permission = false
+submission_permission = false
+seed19_permission = false
+negative_meta_does_not_skip_final_or_benchmark = true
+a11_a12_permission = false
+

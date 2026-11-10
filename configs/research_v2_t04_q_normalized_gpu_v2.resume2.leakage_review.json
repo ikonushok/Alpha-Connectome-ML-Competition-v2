@@ -1,0 +1,25 @@
+{
+  "schema": "research_v2_t04_gpu_resume2_leakage_review_v1",
+  "status": "PASS_WITH_RISKS",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.resume2.freeze.json",
+  "freeze_sha256": "c8e07e875a3179793f70b3c8ed1901110bec6e804c7822864c2542c4c887d117",
+  "reviewed_scope": "Meta2048 continuation only; no refit and no U512 in this transaction",
+  "findings": {
+    "fit_reused_without_refit": true,
+    "model_sha256_unchanged": true,
+    "meta_rows_consumed_before_prior_failure": 0,
+    "meta_predictions_created_before_prior_failure": false,
+    "split_recipe_metric_unchanged": true,
+    "prior_failed_resume_evidence_preserved": true,
+    "gpu_research_inference_required": true,
+    "cpu_fallback_allowed": false
+  },
+  "gates": {
+    "fit_permission": false,
+    "meta_prediction_permission": false,
+    "u512_permission": false,
+    "screen_permission": false,
+    "separate_authorization_required": true
+  },
+  "residual_risk": "Runtime Meta evidence does not exist until a separately authorized continuation completes."
+}

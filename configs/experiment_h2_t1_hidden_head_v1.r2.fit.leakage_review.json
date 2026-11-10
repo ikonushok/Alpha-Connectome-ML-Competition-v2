@@ -1,0 +1,39 @@
+{
+  "schema": "h2_t1_hidden_head_fit_leakage_review_v1",
+  "status": "PASS_WITH_RISKS_FOR_EXACT_FIT",
+  "reviewed_utc": "2026-11-09T06:03:43.4775145Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "fit_scope": "one t1-only ridge",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "implementation_freeze_sha256": "d637e9f53c3fdee4ca9c9f79c47d4ec87a29dfb6a0d900bbf85155c21ab542fe",
+  "preflight_sha256": "e2f5aad2ad125c12c70f9493b03dc30374a01ae43b497a2408997f93c09c7e0c",
+  "source_amendment": {
+    "path": "configs/experiment_h2_t1_hidden_head_v1.source_amendment.json",
+    "sha256": "7ac257847a002c974ea1a6a9444f7e2cb0445662a5e59393149f2bb8c0ec86e6",
+    "classification": "One exact test-only override; no runtime/scientific binding changed.",
+    "changed_test_result": "1 passed"
+  },
+  "checks": [
+    "Exact Meta2048 and fold memberships remain bound; zero U512 overlap.",
+    "Only cached target axis 1 is eligible for one CUDA solve; no t0 fit/artifact.",
+    "No Meta score or repeated Meta gate exists.",
+    "Exact ordered U512 remains permanent common membership and is closed.",
+    "Authorization, fresh R3 preflight and both reviews precede cache/output access.",
+    "Runtime must verify all 246 unchanged bindings plus the exact test-only override, cache SHA/shape/dtype/order/finite values and fold partition."
+  ],
+  "residual_risks": [
+    "Feature-cache SHA was sealed after original H1 generation.",
+    "OOF-to-final FAST distribution shift remains declared development risk.",
+    "Fit provides no real-sequence t0 parity or quality evidence."
+  ],
+  "U512_read_or_score": false,
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "Meta_score": false,
+    "U512_read_or_score": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "payload_sha256": "88906e4af41dc7760cce48889f9febc06f254166534c6b993c759ffa167b8595"
+}

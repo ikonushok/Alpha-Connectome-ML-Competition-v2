@@ -1,0 +1,22 @@
+{
+  "schema": "h96_a15_r4_source_transfer_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "d2f7e55cde3d9415ab3271210892f5b63efe8d8f1f3fbfbc61b6597129189e79",
+  "scope": "Static leakage/reproducibility review of the A15-r4 coordination-only source transfer; no data read, fit or scoring.",
+  "checked": [
+    "parent scientific freeze and authorization remain SHA-bound",
+    "membership, folds, epoch-selection memberships, seed17 recipe and exact U512 binding are unchanged",
+    "only research_h96.py continuation guard and research_parallel.py coordination/runtime code differ from the parent freeze",
+    "research_parallel.py delta is limited to bounded Windows telemetry retry plus lease resize/GPU-yield accounting",
+    "completed G96 checkpoint, fit record, native parity and refit artifacts are bound by exact SHA and remain unchanged",
+    "next scientific work is the first unfinished base specialist E1; no completed fit is repeated"
+  ],
+  "risks": [
+    "U512 remains a reused development benchmark",
+    "runtime source-transfer behavior has focused tests but has not yet been exercised by a continued real-data stage",
+    "authorization and current resource admission are still required before continuation"
+  ],
+  "data_opened": false,
+  "fit_run": false,
+  "scoring_run": false
+}

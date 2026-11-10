@@ -1,0 +1,46 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_preflight_v2_r2",
+  "status": "PASS_WITH_RISKS",
+  "recorded_local": "2026-11-06T17:35:48+11:00",
+  "reason": "Successor freeze after the first full-size RAW-DIFF Pool proved the original post-Pool 15.1 GiB RAM gate over-conservative.",
+  "reproduction": {
+    "classification": "REPRODUCED_OPERATIONAL_GUARD",
+    "stage": "RAW-DIFF after Pool construction and before first GPU fit",
+    "model_fit_started": false,
+    "scratch_released": true,
+    "durable_models_changed": false
+  },
+  "approved_change": {
+    "user_command": "да",
+    "before_materialization_ram_floor_bytes": 15111094272,
+    "before_gpu_fit_ram_floor_bytes": 8668643328,
+    "before_gpu_prediction_ram_floor_bytes": 8589934592,
+    "scientific_recipe_changed": false,
+    "split_or_membership_changed": false
+  },
+  "bindings": {
+    "config_sha256": "2e9706146a74ca6538303a445b6ce730b3bdde3a678b971be6919785ccba66da",
+    "split_sha256": "7b26ac9d0af04cce97cec82d94137c3396814474b053dec981fbcb11297560b4",
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+  },
+  "validation": {
+    "targeted_tests": "24 passed in 0.99s",
+    "prior_gpu_probe": "PASS; CatBoost 1.2.10; 300 trees; 640 features; GPU prediction",
+    "probe_relevance": "GPU recipe and prediction functions are unchanged by r2"
+  },
+  "live_resources": {
+    "cpu_load_pct": 19.1,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 28488175616,
+    "disk_free_bytes": 129004232704,
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "gpu_used_mib": 1141,
+    "gpu_utilization_pct": 1
+  },
+  "external_data_read_for_r2_preflight": false,
+  "risks": [
+    "full-scale CatBoost Pool and GPU peak remain stage-observed rather than analytically guaranteed",
+    "every target fit and research prediction still has a fresh fail-closed resource preflight",
+    "CatBoost GPU reductions are not bitwise deterministic"
+  ]
+}

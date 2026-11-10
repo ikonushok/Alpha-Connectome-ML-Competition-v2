@@ -1,0 +1,50 @@
+{
+  "schema": "alpha_connectome_t05_fit_preflight_v1",
+  "status": "PASS",
+  "captured_local": "2026-11-06 Asia/Sakhalin",
+  "stage": "fit_controls_and_single_block_ablations",
+  "live": {
+    "logical_cpu": 20,
+    "cpu_load_pct": 5.3,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 45988978688,
+    "commit_available_bytes": 49872551936,
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 132583350272,
+    "gpu": "RTX 5080; 16303 MiB total, 1505 MiB used, 2% utilization",
+    "gpu_requested": false,
+    "gpu_process_details": "Insufficient Permissions; treated as telemetry, not veto",
+    "foreign_processes_managed": false
+  },
+  "admission": {
+    "cpu_threads": 4,
+    "cpu_threads_user_cap": 6,
+    "ram_bytes_cap": 12884901888,
+    "gpu_or_vram": 0,
+    "io_writer_slots": 1,
+    "one_layout_at_a_time": true,
+    "future_stage_resources_reserved": false,
+    "leave_capacity_for_a12c_and_sibling": true
+  },
+  "worst_layout": {
+    "layout": "X1+ROLLING-EW",
+    "features": 640,
+    "scratch_spool_bytes": 32605798400,
+    "estimated_binned_ram_upper_bytes": 11004456960,
+    "projected_free_disk_after_spool_bytes": 99977551872,
+    "minimum_free_disk_after_spool_bytes": 75161927680
+  },
+  "cleanup": {
+    "root": "artifacts/scratch/research_v2/T05/t05_relational_boosting_v1_20261106",
+    "known_current_layout_files_only": true,
+    "delete_after_dataset_durable": true,
+    "durable_or_shared_artifacts_deleted": false,
+    "release_lease_after_checkpoint": true
+  },
+  "limitations": [
+    "RAM is a conservative projection until the first real layout peak is observed.",
+    "Admission is rechecked by the runner before every layout.",
+    "No GPU resource is reserved."
+  ]
+}
+

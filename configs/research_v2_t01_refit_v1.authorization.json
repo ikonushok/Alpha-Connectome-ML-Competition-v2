@@ -1,0 +1,20 @@
+{
+  "schema": "research_v2_t01_refit_authorization_v1",
+  "authorized_at_local": "2026-11-06",
+  "user_command": "да; разрешаю до 4гб",
+  "scope": "run exact frozen T01-R recipe through Selection122, Evaluation146 and exact U512 scoring",
+  "freeze_sha256": "87c2cca7b7e031acf1ec38d30e73315e558644d8e06f03459861df273292c880",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "train_bytes": 29240219011,
+  "train_mtime_ns": 1577833200000000000,
+  "train_footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+  "run_permission": true,
+  "data_access_permission": true,
+  "fit_permission": true,
+  "selection_scoring_permission": true,
+  "u512_scoring_permission": true,
+  "submission_permission": false,
+  "git_publish_permission": false
+}

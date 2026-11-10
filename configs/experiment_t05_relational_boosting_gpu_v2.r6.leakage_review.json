@@ -1,0 +1,11 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_leakage_review_v2",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-06T19:19:34+11:00",
+  "change_scope": "container type for unchanged frozen feature names only",
+  "fit_tune_compare_u512_overlap": 0,
+  "causal_feature_contract_unchanged": true,
+  "cpu_fit_or_research_inference": false,
+  "prior_artifacts_reused": false,
+  "risk": "U512 is development/reused and not an independent holdout"
+}

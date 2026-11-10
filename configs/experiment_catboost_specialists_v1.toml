@@ -1,0 +1,230 @@
+[experiment]
+id = "catboost_specialists_a11c_a12c_v1"
+status = "specified_pending_a09s_native_reviews_and_parent_admission"
+branches = ["A11C", "A12C"]
+seed = 17
+evidence_root = "artifacts/runs/catboost_specialists_a11c_a12c_20261103"
+user_scope = "A11C then A12C from the accepted 5+2 follow-up matrix; no new split, seed, family, Screen, Confirm, ZIP or shared-source edits"
+user_command = ""
+
+[sources]
+split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+labels = "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
+gate_model = "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz"
+comparison = "configs/universal_compare_u512.json"
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+comparison_membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+
+[ancestor_a09s]
+root = "artifacts/runs/x1_a09_a09s_20261103"
+complete_marker = "artifacts/runs/x1_a09_a09s_20261103/stages/A09S_benchmark.complete.json"
+freeze = "configs/experiment_x1_specialists_v1.freeze.json"
+authorization = "configs/experiment_x1_specialists_v1.authorization.json"
+scaler = "artifacts/runs/x1_a09_a09s_20261103/shared_scaler"
+global_fit = "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G"
+meta_predictions = "artifacts/runs/x1_a09_a09s_20261103/A09S/meta_predictions/full"
+noe_meta_predictions = "artifacts/runs/x1_a09_a09s_20261103/A09S/meta_predictions/noE"
+noe_oof = "artifacts/runs/x1_a09_a09s_20261103/A09S/oof/noE"
+noe_final = "artifacts/runs/x1_a09_a09s_20261103/A09S/final/noE"
+reuse = "exact SHA-bound completed artifacts only; never refit A09S here"
+
+[features]
+representation = "X1"
+input_size = 448
+ordered_blocks = ["raw112", "diff112", "EMA16", "EMA128"]
+dtype = "float32"
+scaler = "exact A09S all-row Base6144 X1 scaler"
+scaler_fit_here = false
+seq_ix_feature = false
+
+[s4]
+namespace = "5plus2-followup/s4"
+sampling_seed = 17
+rule = "need_prediction AND ((step_in_seq-99) modulo 4 == first_byte(SHA256('5plus2-followup/s4\n17\n{seq_ix}\n')) modulo 4)"
+global_rows = 30567933
+state_and_history_rows = 20000
+loss_only = true
+
+[targets]
+values = "clip(float32 target,-2,2)"
+weights = "abs(clipped target) / exact A09S Base-S4 mu for the same target"
+mu_reuse = "same pair for A11C E1-E4 and A12C G; no q-specific or local refit"
+
+[catboost]
+version = "1.2.10"
+task_type = "CPU"
+loss_function = "RMSE"
+eval_metric = "RMSE"
+iterations = 300
+learning_rate = 0.05
+depth = 6
+grow_policy = "SymmetricTree"
+l2_leaf_reg = 3.0
+boosting_type = "Plain"
+bootstrap_type = "No"
+rsm = 1.0
+random_strength = 0.0
+border_count = 63
+feature_border_type = "GreedyLogSum"
+nan_mode = "Forbidden"
+leaf_estimation_method = "Gradient"
+leaf_estimation_iterations = 1
+leaf_estimation_backtracking = "No"
+boost_from_average = true
+has_time = true
+random_seed = 17
+thread_count = 4
+dev_score_calc_obj_block_size = 250000
+use_best_model = false
+allow_writing_files = false
+checkpoint = "exact iteration300; no eval set, selection or early stopping"
+quantization = "training-part only; target1 may reuse only SHA-bound borders from target0 of the same part"
+
+[a11c]
+global = "exact A09S GX1-S4 native checkpoint"
+specialists = "four independent CatBoost pairs on the corresponding Base true-scale X1-S4 rows"
+base_fits = 8
+residual_oof = "own full R-STD OOF: 8 fits; noE is SHA-reused from A09S or separately re-authorized"
+noe_policy = "own full OOF is 8 R fits; noE must reuse exact A09S noE by G/meta/residual-recipe SHA, otherwise HOLD or a separately admitted additional 8-fit control"
+required_outputs = ["base", "meta", "oof", "final", "lin", "native", "u512"]
+
+[a12c]
+global = "one CatBoost pair on all ordered Base6144 X1-S4 rows"
+specialists = "exact SHA reuse of completed A11C E1-E4"
+base_fits = 2
+residual_oof = "own full and noE R-STD; 16 fits total"
+required_outputs = ["base", "meta", "oof", "final", "lin", "native", "u512"]
+
+[residual]
+architecture = "two independent GRU(120,32,2)+Linear(32,1)"
+inputs = "Base-scaled raw112 + predicted-scale one-hot4 + clipped G2 + clipped selected E2"
+mask = "full need_prediction; S4 forbidden"
+variants = ["full", "noE"]
+input_size = 120
+hidden_size = 32
+layers = 2
+folds = 4
+ridge_lambda = 0.001
+negative_meta_skips_final_native_u512 = false
+final_required_after_negative_meta = true
+
+[neural]
+dtype = "float32"
+initialization_device = "cpu"
+seed = 17
+epochs = 3
+checkpoint = "fixed final epoch3"
+batch_sequences = 8
+chunk_steps = 256
+tbptt_detach = true
+gradient_accumulation = 1
+optimizer = "AdamW"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay_ndim_ge_2 = 0.0001
+weight_decay_bias = 0.0
+amsgrad = false
+foreach = false
+fused = false
+scheduler = "none"
+gradient_norm_clip = 1.0
+gradient_norm_type = 2.0
+dropout = 0.0
+amp = false
+tf32 = false
+deterministic_algorithms = true
+cudnn_benchmark = false
+intraop_threads = 4
+interop_threads = 4
+epoch_order = "research_neural.epoch_order"
+
+[native]
+single_cpp_core = "src/alpha_connectome/native_gru.cpp"
+a11_global_requirement = "owner-provided X1 GRU input448 hidden64 layers2 output2 ABI and parity"
+catboost_inference = "CatBoost 1.2.10 CPU model; no second GRU implementation and no new C++ tree kernel"
+residual_requirement = "existing single C++ R32 GRU ABI and parity for every final residual head"
+python_production_inference = false
+
+[comparison]
+name = "U512"
+sequence_count = 512
+processed_rows = 10240000
+scored_rows = 10189312
+mask = "need_prediction"
+scorer = "Global pooled weighted Pearson; float32 inputs; clip[-2,2]; abs(clipped target); float64 stable moments"
+control = "exact saved LightGBM + GRU17, 50/50"
+control_t0 = 0.4051609883
+control_t1 = 0.4213181150
+control_mean = 0.41323955166275517
+control_directory = "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17"
+development_reused = true
+
+[loader]
+layout = "one direct float32 Fortran-order npy per training part; no C-order twin"
+sequence_batch_rows = 32768
+quantized_pool = "one target at a time; after complete quantization/save close raw mmap, reload the same target via quantized://, then fit"
+retention = "keep manifests, borders, model SHA and failures; scratch cleanup only by explicit authority after all consumers"
+scratch_cleanup_default = false
+scratch_cleanup_scope = "only branch-owned raw X1/vector and quantized Pool files after their SHA-bound model checkpoint; never ancestor A09S or durable evidence"
+global_mmap_file_bytes = 54777735936
+global_quantized_one_byte_payload_bytes = 13694433984
+global_vector_file_bytes = 489086928
+global_full_copy_reservation_scenario_bytes = 128033960080
+global_retained_scratch_scenario_bytes = 82655690832
+peak_ram_status = "pending full-scale measurement; mmap file length is not simultaneous RSS/private commit"
+supported_lower_ram_file_quantizer = "catboost.utils.quantize supports Native DSV/libsvm, not the selected F-order npy; no 200+ GiB text fallback"
+synthetic_fixture = "100000x448 on CatBoost 1.2.10: Pool construction did not make a full private copy; quantize/save and raw-mmap release passed; result is not a full-scale admission proof"
+
+[resources]
+worker_id = "cat_a11_a12"
+policy = "configs/parallel_workers_v1.json"
+cpu_threads = 8
+profile = "T"
+peak_ram_bytes = 51539607552
+peak_vram_bytes = 12884901888
+owned_disk_bytes = 85899345920
+free_disk_floor_bytes = 34359738368
+admission_free_ram_bytes = 60129542144
+admission = "parent coordinator only; fresh host telemetry and exact per-part estimate required"
+memory_admission = "do not infer peak from mmap file length; require measured Pool/quantize/fit evidence or a conservative exclusive slot"
+fit_concurrency = 1
+timeouts = false
+foreign_processes = "telemetry only; never kill or use presence as veto"
+stages = ["preparation", "A11C_base", "A11C_meta", "A11C_oof", "A11C_final", "A11C_native", "A11C_u512", "A12C_base", "A12C_meta", "A12C_oof", "A12C_final", "A12C_native", "A12C_u512"]
+
+[budget.A11C]
+expected_gpu_hours = 2
+expected_cpu_hours = 96
+expected_wall_hours = 18
+hard_gpu_hours = 4
+hard_cpu_hours = 194
+hard_wall_hours = 36
+catboost_E_single_fit_cpu_hour_cap = 32
+
+[budget.A12C]
+expected_gpu_hours = 4
+expected_cpu_hours = 96
+expected_wall_hours = 18
+hard_gpu_hours = 8
+hard_cpu_hours = 194
+hard_wall_hours = 36
+catboost_G_single_fit_cpu_hour_cap = 48
+
+[budget.execution]
+enforce_timeouts = false
+one_owned_fit_at_a_time = true
+tree_cpu_threads = 8
+scratch_layouts_at_once = 1
+
+[scope]
+implementation_permission = true
+data_access_permission = false
+fit_permission = false
+u512_scoring_permission = false
+screen_permission = false
+confirm_permission = false
+submission_permission = false
+seed19_permission = false

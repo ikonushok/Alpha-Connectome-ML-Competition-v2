@@ -1,0 +1,26 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "6e50f613931ca4a9ce8c88c653d287316059fb739d5b35f5867b409eda12a2d2",
+  "evidence": {
+    "scope": "r11 authorization readiness for resumed A11L_benchmark only",
+    "achieved_level": "project-specific continuation and contract evidence; no completed U512 quality claim",
+    "commands": [
+      "pytest research_lgb_specialists plus research_gru: 20 passed",
+      "freeze r11: exit 0",
+      "parallel worker policy SHA stable before authorization"
+    ],
+    "bindings": [
+      "freeze SHA 6e50f613931ca4a9ce8c88c653d287316059fb739d5b35f5867b409eda12a2d2",
+      "research_lgb_specialists source SHA efa97e5031c00e3784df2643a9fa46284f5fe9beb62a6fa4357d30bd451420aa",
+      "progress next_index is 40 with no completed result or stage marker",
+      "control is current A14-ENS BLEND-RAW"
+    ],
+    "missing_checks": [
+      "completed real U512 result",
+      "result and stage-marker SHA verification",
+      "atomic docs/model_results.md publication"
+    ],
+    "residual_risk": "process telemetry remains susceptible to short-lived process churn; progress is resumable"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "research_v2_t03_q_gate_leakage_review_v1",
+  "task_id": "T03",
+  "review_scope": "static freeze and synthetic contracts before any external data access or fit",
+  "freeze_path": "configs/research_v2_t03_q_gate_v2.freeze.json",
+  "freeze_sha256": "07ccfef34bb5914b790282d8e4efb57b841cfb02a158f2a382562346c82cc3dd",
+  "verdict": "PASS_WITH_RISKS",
+  "execution_status": "HOLD_PENDING_EXPLICIT_USER_AUTHORIZATION_AND_FRESH_PREFLIGHT",
+  "created_utc": "2026-11-06T01:36:15.3632150Z",
+  "checks": {
+    "whole_sequence_fit_meta_partition": true,
+    "fit_base_count_6144": true,
+    "evaluation_meta_count_2048": true,
+    "four_exact_fit_folds_of_1536": true,
+    "fit_folds_partition_base_once": true,
+    "fit_meta_disjoint": true,
+    "fit_meta_u512_overlap_zero": true,
+    "seq_ix_not_a_feature": true,
+    "canonical_112_feature_order_bound": true,
+    "candidate_reads_raw_rows_0_through_98_only": true,
+    "future_row_mutation_invariance_tested": true,
+    "q_labels_are_frozen_training_metadata_only": true,
+    "baseline_and_candidate_share_base_oof_folds": true,
+    "candidate_preprocessing_fits_fold_train_only": true,
+    "final_candidate_fits_base_only": true,
+    "meta_never_enters_candidate_fit": true,
+    "working_meta_result_uses_predicted_q": true,
+    "oracle_q_is_diagnostic_only": true,
+    "same_frozen_g_e1_e4_and_scaler_downstream": true,
+    "all_20000_rows_advance_changed_route_specialist_state": true,
+    "state_resets_per_complete_sequence": true,
+    "warmup_outputs_zero_but_warmup_state_consumed": true,
+    "pooled_global_wp_not_sequence_average": true,
+    "mask_float32_clipping_target_weights_bound": true,
+    "a16_u512_control_artifact_sha_frozen": true,
+    "u512_screen_submission_closed": true,
+    "single_seed_no_search": true,
+    "source_split_labels_gate_models_native_core_sha_frozen": true,
+    "task_owned_output_and_scratch_paths": true,
+    "cleanup_requires_exact_owner_and_zero_consumers": true,
+    "foreign_processes_are_telemetry_not_veto": true,
+    "gpu_not_requested": true
+  },
+  "reviewed_evidence": {
+    "split": {
+      "path": "configs/research_v2_t03_q_gate_v2.split.json",
+      "sha256": "5cdba30007a051623772c14479e9a4834941c66a2b2446387bfbd9dca88835cf"
+    },
+    "implementation": {
+      "path": "src/alpha_connectome/research_q_gate_v2.py",
+      "sha256": "157ca72194592494a2a9a7d015a3698feefa843705258878bf9d7f1a2e4ca8c8"
+    },
+    "cli": {
+      "path": "scripts/prepare_q_gate_v2.py",
+      "sha256": "1a4edbcc57d6ce8fae36218f7ec5a9403cf3a9c28f25f0945a68f4caeff560bc"
+    },
+    "synthetic_tests": {
+      "path": "tests/test_research_q_gate_v2.py",
+      "sha256": "58ad9dd01412b242cb55f3e65b0748e9cd66752cdb8fb657c714d51fcfee1faf"
+    },
+    "preflight": {
+      "path": "configs/research_v2_t03_q_gate_v2.preflight.json",
+      "sha256": "12888227478b74221d641ead934da914ad3e887dcd70dfd1846114b7bbf481ac",
+      "execution_admission": false
+    }
+  },
+  "observed_commands": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_q_gate_v2.py inspect --freeze configs/research_v2_t03_q_gate_v2.freeze.json",
+      "exit_code": 0,
+      "result": "candidate_metadata_pass; run_permission=false; external_data_read=false; U512 not scored"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_q_gate_v2.py -q",
+      "exit_code": 0,
+      "result": "9 passed in 0.64s before final CLI ordering guard test was added; final rerun required by validation review"
+    },
+    {
+      "command": "preload torch; load four frozen E checkpoints/native predictors; run 257 synthetic rows",
+      "exit_code": 0,
+      "result": "all four outputs finite float32 [257,2]"
+    }
+  ],
+  "risks_and_missing_evidence": [
+    "External train.parquet was not opened; real prefix feature extraction is unexecuted.",
+    "No Base OOF or Meta prediction was generated; balanced accuracy and WP improvement are unknown.",
+    "The full 2048-sequence routing substitution path and exact pooled scorer have not run on real data.",
+    "Historical current-gate training was not rerun; the exact saved gate is bound by SHA and its inference compatibility was inspected.",
+    "PyArrow-before-Torch causes c10.dll initialization failure in this Windows environment; the official run CLI now preloads Torch and a four-specialist synthetic native smoke passed.",
+    "The preflight is a point-in-time freeze check, not execution admission; every authorized stage must take a fresh snapshot."
+  ],
+  "next_required_action": "User must explicitly accept this exact split, recipe and resource budget and authorize T03 data read/fit/Meta diagnostic; then rerun live preflight before creating evidence paths.",
+  "review_does_not_grant_permission": true
+}

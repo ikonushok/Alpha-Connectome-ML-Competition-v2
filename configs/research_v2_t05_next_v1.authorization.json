@@ -1,0 +1,28 @@
+{
+  "schema": "research_v2_t05_next_authorization_v1",
+  "status": "authorized",
+  "authorized_local_date": "2026-11-08",
+  "freeze_sha256": "8ea01455210a1937511dbe9e3669492b67d52bd56a1d5950bc8f3d246ff70433",
+  "user_command": "Разрешаю запуск T05-next по SHA 8ea01455210a1937511dbe9e3669492b67d52bd56a1d5950bc8f3d246ff70433 на Selection122/Evaluation146. Запускай на GPU через общий WorkerPool со свежим preflight, без монополии ресурсов, переобучения и U512.",
+  "stages": [
+    "selection122_a16",
+    "selection122_x1",
+    "selection122_rolling",
+    "select",
+    "evaluation146_a16",
+    "evaluation146_x1",
+    "evaluation146_rolling",
+    "evaluate"
+  ],
+  "permissions": {
+    "external_train_exact_cohorts": true,
+    "gpu_source_inference": true,
+    "gpu_blend_selection": true,
+    "gpu_blend_inference": true,
+    "evaluation_scoring": true,
+    "source_fit": false,
+    "u512": false,
+    "submission": false,
+    "git_publish": false
+  }
+}

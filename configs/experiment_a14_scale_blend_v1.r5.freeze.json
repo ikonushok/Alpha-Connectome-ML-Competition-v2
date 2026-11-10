@@ -1,0 +1,661 @@
+{
+  "schema": "a14_scale_blend_freeze_v1",
+  "status": "frozen_pending_reviews_and_authorization",
+  "task_spec": {
+    "goal": "Проверить, улучшает ли causal predicted-scale conditional blend сохранённый A14 global blend без новых model fits.",
+    "non_goals": "Новые Base/residual fits, t1-only residual, новые seeds/families, U512 tuning, Screen, Confirm, submission, остановка чужих процессов.",
+    "source_of_truth": "docs/data_contract.md; exact Meta2048/folds; immutable A10C/A10L/LIN OOF; saved prefix-only predicted route.",
+    "knowledge_destination": "artifacts/runs/a14_scale_blend_20261104 after post-freeze authorization; docs/model_results.md only after a separately authorized exact U512 result.",
+    "primary_role": "agents/experiment_manager.md",
+    "reviewer": "agents/leakage_reproducibility_reviewer.md",
+    "validation_target": "Nested Meta cross-fit evidence for a route-conditional blend; no independent-holdout claim.",
+    "stop_conditions": "Any SHA/order/fold/route/mask/scorer mismatch; U512 value read; missing positive reviews; unavailable admission lock."
+  },
+  "recipe": {
+    "schema": "a14_scale_blend_recipe_v1",
+    "source_order": [
+      "A10C",
+      "A10L",
+      "LIN"
+    ],
+    "routes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "targets": [
+      "t0",
+      "t1"
+    ],
+    "simplex": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.10000000149011612,
+        0.8999999761581421
+      ],
+      [
+        0.0,
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      [
+        0.0,
+        0.30000001192092896,
+        0.699999988079071
+      ],
+      [
+        0.0,
+        0.4000000059604645,
+        0.6000000238418579
+      ],
+      [
+        0.0,
+        0.5,
+        0.5
+      ],
+      [
+        0.0,
+        0.6000000238418579,
+        0.4000000059604645
+      ],
+      [
+        0.0,
+        0.699999988079071,
+        0.30000001192092896
+      ],
+      [
+        0.0,
+        0.800000011920929,
+        0.20000000298023224
+      ],
+      [
+        0.0,
+        0.8999999761581421,
+        0.10000000149011612
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.10000000149011612,
+        0.0,
+        0.8999999761581421
+      ],
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.800000011920929
+      ],
+      [
+        0.10000000149011612,
+        0.20000000298023224,
+        0.699999988079071
+      ],
+      [
+        0.10000000149011612,
+        0.30000001192092896,
+        0.6000000238418579
+      ],
+      [
+        0.10000000149011612,
+        0.4000000059604645,
+        0.5
+      ],
+      [
+        0.10000000149011612,
+        0.5,
+        0.4000000059604645
+      ],
+      [
+        0.10000000149011612,
+        0.6000000238418579,
+        0.30000001192092896
+      ],
+      [
+        0.10000000149011612,
+        0.699999988079071,
+        0.20000000298023224
+      ],
+      [
+        0.10000000149011612,
+        0.800000011920929,
+        0.10000000149011612
+      ],
+      [
+        0.10000000149011612,
+        0.8999999761581421,
+        0.0
+      ],
+      [
+        0.20000000298023224,
+        0.0,
+        0.800000011920929
+      ],
+      [
+        0.20000000298023224,
+        0.10000000149011612,
+        0.699999988079071
+      ],
+      [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.6000000238418579
+      ],
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.5
+      ],
+      [
+        0.20000000298023224,
+        0.4000000059604645,
+        0.4000000059604645
+      ],
+      [
+        0.20000000298023224,
+        0.5,
+        0.30000001192092896
+      ],
+      [
+        0.20000000298023224,
+        0.6000000238418579,
+        0.20000000298023224
+      ],
+      [
+        0.20000000298023224,
+        0.699999988079071,
+        0.10000000149011612
+      ],
+      [
+        0.20000000298023224,
+        0.800000011920929,
+        0.0
+      ],
+      [
+        0.30000001192092896,
+        0.0,
+        0.699999988079071
+      ],
+      [
+        0.30000001192092896,
+        0.10000000149011612,
+        0.6000000238418579
+      ],
+      [
+        0.30000001192092896,
+        0.20000000298023224,
+        0.5
+      ],
+      [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.4000000059604645
+      ],
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.30000001192092896
+      ],
+      [
+        0.30000001192092896,
+        0.5,
+        0.20000000298023224
+      ],
+      [
+        0.30000001192092896,
+        0.6000000238418579,
+        0.10000000149011612
+      ],
+      [
+        0.30000001192092896,
+        0.699999988079071,
+        0.0
+      ],
+      [
+        0.4000000059604645,
+        0.0,
+        0.6000000238418579
+      ],
+      [
+        0.4000000059604645,
+        0.10000000149011612,
+        0.5
+      ],
+      [
+        0.4000000059604645,
+        0.20000000298023224,
+        0.4000000059604645
+      ],
+      [
+        0.4000000059604645,
+        0.30000001192092896,
+        0.30000001192092896
+      ],
+      [
+        0.4000000059604645,
+        0.4000000059604645,
+        0.20000000298023224
+      ],
+      [
+        0.4000000059604645,
+        0.5,
+        0.10000000149011612
+      ],
+      [
+        0.4000000059604645,
+        0.6000000238418579,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.5
+      ],
+      [
+        0.5,
+        0.10000000149011612,
+        0.4000000059604645
+      ],
+      [
+        0.5,
+        0.20000000298023224,
+        0.30000001192092896
+      ],
+      [
+        0.5,
+        0.30000001192092896,
+        0.20000000298023224
+      ],
+      [
+        0.5,
+        0.4000000059604645,
+        0.10000000149011612
+      ],
+      [
+        0.5,
+        0.5,
+        0.0
+      ],
+      [
+        0.6000000238418579,
+        0.0,
+        0.4000000059604645
+      ],
+      [
+        0.6000000238418579,
+        0.10000000149011612,
+        0.30000001192092896
+      ],
+      [
+        0.6000000238418579,
+        0.20000000298023224,
+        0.20000000298023224
+      ],
+      [
+        0.6000000238418579,
+        0.30000001192092896,
+        0.10000000149011612
+      ],
+      [
+        0.6000000238418579,
+        0.4000000059604645,
+        0.0
+      ],
+      [
+        0.699999988079071,
+        0.0,
+        0.30000001192092896
+      ],
+      [
+        0.699999988079071,
+        0.10000000149011612,
+        0.20000000298023224
+      ],
+      [
+        0.699999988079071,
+        0.20000000298023224,
+        0.10000000149011612
+      ],
+      [
+        0.699999988079071,
+        0.30000001192092896,
+        0.0
+      ],
+      [
+        0.800000011920929,
+        0.0,
+        0.20000000298023224
+      ],
+      [
+        0.800000011920929,
+        0.10000000149011612,
+        0.10000000149011612
+      ],
+      [
+        0.800000011920929,
+        0.20000000298023224,
+        0.0
+      ],
+      [
+        0.8999999761581421,
+        0.0,
+        0.10000000149011612
+      ],
+      [
+        0.8999999761581421,
+        0.10000000149011612,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "rho_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "formula": "w_route=(1-rho)*w_global+rho*w_local; predictions use target-wise float32 convex blend and final clip[-2,2]",
+    "outer_folds": 4,
+    "inner_policy": "the three non-held outer folds; each inner candidate is trained on the other two and evaluated on the inner held fold",
+    "minimum_route_sequences": 96,
+    "rare_route_fallback": "w_route=w_global when the training membership contains fewer than 96 sequences for that predicted route",
+    "local_search": "deterministic coordinate search over routes 0..3, maximum four passes, exact ties keep the first enumerated candidate",
+    "max_coordinate_passes": 4,
+    "rho_selection": "nested pooled Global WP; exact ties choose the smaller rho",
+    "metric": "canonical pooled Global WP; need_prediction; float32; clip[-2,2]; abs(clipped target)",
+    "acceptance": {
+      "minimum_crossfit_mean_delta": 0.0005,
+      "minimum_crossfit_target_delta": -0.0005,
+      "baseline_replay_absolute_tolerance": 1e-12,
+      "pass_action": "freeze one final conditional formula; do not open U512 automatically",
+      "fail_action": "record rejected result and stop; t1-only residual is a separate future experiment requiring a new freeze and permission"
+    },
+    "u512": "closed during selection; reused development benchmark may only be opened after leader freeze and separate permission",
+    "crossfit_limitation": "exploratory: source OOF learners across folds share residual train sets"
+  },
+  "recipe_sha256": "3f7adefcb7570917bbaffff289a293e181c42e78e4668ec19aca4aafd9901bf0",
+  "comparison_binding": {
+    "membership": "exact ordered Meta2048",
+    "membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+    "control": "A14 BLEND-RAW selected on the same outer training folds",
+    "expected_control_crossfit_t0": 0.4313407574839556,
+    "expected_control_crossfit_t1": 0.43128159423771323,
+    "expected_control_crossfit_mean": 0.43131117586083445,
+    "scorer": "canonical pooled Global WP; need_prediction; float32; clip[-2,2]; abs(clipped target)",
+    "u512": "closed during selection; reused development benchmark may only be opened after leader freeze and separate permission"
+  },
+  "meta_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "route_counts_by_fold": [
+    [
+      63,
+      61,
+      173,
+      215
+    ],
+    [
+      63,
+      63,
+      168,
+      218
+    ],
+    [
+      63,
+      63,
+      169,
+      217
+    ],
+    [
+      64,
+      59,
+      168,
+      221
+    ]
+  ],
+  "source_bindings": {
+    "meta_split": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/split.json",
+      "sha256": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+      "bytes": 149008
+    },
+    "meta_folds": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/folds.json",
+      "sha256": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+      "bytes": 36968
+    },
+    "meta_manifest": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/meta_predictions/manifest.json",
+      "sha256": "32588d84aefe4eb450d7a940153a9992845b8504534027520da5596eaa2d2e71",
+      "bytes": 202764
+    },
+    "a10c_oof": {
+      "path": "artifacts/runs/residual_catboost_a10c_20261102/oof/A10C.npy",
+      "sha256": "519a2e9d32a14374e920b9b305efa0d48de2d47d4e33f17e5c90654fc7dcc627",
+      "bytes": 327680128
+    },
+    "a10l_oof": {
+      "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/oof/A10L.npy",
+      "sha256": "c5d26a2b9e6e6ea757b03f85c8aafbe8e79f68cf1aeff7fd65716d5561e6ec40",
+      "bytes": 327680128
+    },
+    "lin_oof": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/oof/LIN.npy",
+      "sha256": "7511f0f7cc6b8804d3a68a8d4038087fe7629df7cc81381baffcd5d1c7452558",
+      "bytes": 327680128
+    },
+    "a10c_oof_result": {
+      "path": "artifacts/runs/residual_catboost_a10c_20261102/oof/result.json",
+      "sha256": "ecc01be34479823d9ae93b3e2bb9ee12ea276ff9875ae2fc91a6860576e26605",
+      "bytes": 56264
+    },
+    "a10l_oof_result": {
+      "path": "artifacts/runs/residual_lgb_a10l_20261102_r2/oof/result.json",
+      "sha256": "566cf655c7bb3c64dc1d74581123b8e44d02d068dad6fac2d795d5d90983c928",
+      "bytes": 41218
+    },
+    "a14_selection": {
+      "path": "artifacts/runs/residual_ensemble_a14r11_20261104/meta_selection/selection.json",
+      "sha256": "ecf0efb2e0fc8f1ba2a407ea46a5201140c1153b2b229ac1b0bde14ea05d67ee",
+      "bytes": 8392
+    },
+    "a14_leaders": {
+      "path": "artifacts/runs/residual_ensemble_a14r11_20261104/meta_selection/leaders.json",
+      "sha256": "8c9e214131a18fe8a617c9d79b0753ae92b2ffb52a9b3531703221ac2e8f169d",
+      "bytes": 1500
+    },
+    "metric": {
+      "path": "src/alpha_connectome/metric.py",
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+      "bytes": 4443
+    },
+    "data_contract": {
+      "path": "docs/data_contract.md",
+      "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+      "bytes": 4042
+    },
+    "config": {
+      "path": "configs/experiment_a14_scale_blend_v1.toml",
+      "sha256": "d9292031f8b030a0ca9f3935d8784f6903933bbcf46b8216ed3eca7e4a354cd3",
+      "bytes": 4134
+    },
+    "resource_policy": {
+      "path": "configs/experiment_a14_scale_blend_resources_v1.json",
+      "sha256": "6157c004ed69755cbf5b29bcb51ee09f2ca9d1ef26bbf0d6b71c1aa50ab56a69",
+      "bytes": 1285
+    },
+    "implementation": {
+      "path": "src/alpha_connectome/research_a14_scale_blend.py",
+      "sha256": "709076491d63426525271ef3757b55e3ff6062f4b24c5c433dad731a996e1df2",
+      "bytes": 44317
+    },
+    "cli": {
+      "path": "scripts/prepare_a14_scale_blend.py",
+      "sha256": "476e4d11f56bc352d5ece62f3bffe0de13137dfeff058f9eb7abc45a288f7159",
+      "bytes": 1535
+    },
+    "tests": {
+      "path": "tests/test_research_a14_scale_blend.py",
+      "sha256": "7156a0e31f56440d3c8fd7d0abe5065c74b22eef5c30b561241c704ecd40ef47",
+      "bytes": 6910
+    },
+    "runtime_data": {
+      "path": "src/alpha_connectome/data.py",
+      "sha256": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+      "bytes": 6081
+    },
+    "runtime_features": {
+      "path": "src/alpha_connectome/features.py",
+      "sha256": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+      "bytes": 334
+    },
+    "runtime_paths": {
+      "path": "src/alpha_connectome/paths.py",
+      "sha256": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818",
+      "bytes": 1313
+    },
+    "runtime_research": {
+      "path": "src/alpha_connectome/research.py",
+      "sha256": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+      "bytes": 22187
+    },
+    "runtime_residual_ensemble": {
+      "path": "src/alpha_connectome/research_residual_ensemble.py",
+      "sha256": "69818f008aeba78aad9b5c82e961b0c048712063e88d8e78d4ca81812e8b707d",
+      "bytes": 83305
+    },
+    "runtime_residual_ensemble_resources": {
+      "path": "src/alpha_connectome/research_residual_ensemble_resources.py",
+      "sha256": "654814469af75475701ac2f3ab28f6c1052681f455741970e984c9b50f1f0796",
+      "bytes": 12186
+    },
+    "runtime_parallel": {
+      "path": "src/alpha_connectome/research_parallel.py",
+      "sha256": "3b332e78b14490d3ac1a7152a0a604b3f53b6879c21f5d73507ce4988847a2b8",
+      "bytes": 38601
+    },
+    "runtime_catboost_resources": {
+      "path": "src/alpha_connectome/research_catboost_resources.py",
+      "sha256": "a02bf01d16a74df879063421cc9ba1002b3213824b18ce5996247e280416e2cb",
+      "bytes": 24331
+    },
+    "runtime_queue_resources": {
+      "path": "src/alpha_connectome/research_queue_resources.py",
+      "sha256": "bd5645b348ec1058ff9471180fcc78f6aef4a7c00c3807735f109832fa491b22",
+      "bytes": 22059
+    },
+    "runtime_scale_io": {
+      "path": "src/alpha_connectome/research_scale_io.py",
+      "sha256": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
+      "bytes": 18620
+    },
+    "runtime_catboost_residual": {
+      "path": "src/alpha_connectome/research_catboost_residual.py",
+      "sha256": "e3c5ae6f200aebd8dbbbf930e26bd307aa0a18825274ebc5afa0d021ba134bd7",
+      "bytes": 82171
+    },
+    "runtime_scale_compare": {
+      "path": "src/alpha_connectome/research_scale_compare.py",
+      "sha256": "ac57653c1eec203ab5dbcab919d1adcddc49c714bf5b8f891e04737c3b8aeaec",
+      "bytes": 41588
+    },
+    "runtime_scale_experiment": {
+      "path": "src/alpha_connectome/research_scale_experiment.py",
+      "sha256": "f192354ccf8939327276a5a5e16beb56ffe8b0f448d9e66146c38926630f17a0",
+      "bytes": 76753
+    },
+    "runtime_scale": {
+      "path": "src/alpha_connectome/research_scale.py",
+      "sha256": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+      "bytes": 11555
+    },
+    "runtime_residual": {
+      "path": "src/alpha_connectome/research_residual.py",
+      "sha256": "608fc07d1dd758d1c622120a63a00770d3fc93b351cf027202225365eca35e51",
+      "bytes": 21381
+    },
+    "runtime_catboost_policy": {
+      "path": "configs/experiment_catboost_resources_v1.json",
+      "sha256": "b50c152b8e2b5f842cbaf5974820e9c827864ef6888fb0be0e55c41e8033371d",
+      "bytes": 1527
+    },
+    "runtime_catboost_resource_freeze": {
+      "path": "configs/experiment_catboost_resources_v1.r12.freeze.json",
+      "sha256": "75f486e6ac0ade770d4033d55bd8676feedc89f90a9e1786b8f26026ede856c3",
+      "bytes": 1718
+    },
+    "runtime_catboost_config": {
+      "path": "configs/experiment_catboost_residual_v1.toml",
+      "sha256": "c294c12819673b8d6c15f773d69e19c960cc9a83e1d8f6b108770f5d9a726c7e",
+      "bytes": 5908
+    },
+    "runtime_catboost_freeze": {
+      "path": "configs/experiment_catboost_residual_v1.r13.freeze.json",
+      "sha256": "86cf0e872c142e462c29737e12361498c1ef1bfaef2720155a2a1916e7ccad09",
+      "bytes": 7572
+    },
+    "context_router": {
+      "path": "agents/context_router.md",
+      "sha256": "d0b9b1d12d1c2a8e691eb20714177330ec7765a25745f42b05735a9583dcfbde",
+      "bytes": 4353
+    },
+    "experiment_manager": {
+      "path": "agents/experiment_manager.md",
+      "sha256": "5ab0bf7402d56db8bfefd97cdcc29af13ac1684702d975c320ae1c65052e0053",
+      "bytes": 5279
+    },
+    "leakage_reviewer": {
+      "path": "agents/leakage_reproducibility_reviewer.md",
+      "sha256": "998e3b6edae7809b24815ae02133eaca83675863561eab53cbb22f0c9c56c548",
+      "bytes": 5050
+    },
+    "validation_reviewer": {
+      "path": "agents/validation_reviewer.md",
+      "sha256": "d2f97afa02df24d79bb881fbc214701ca1e4fa4c3d191f04726e0b5a8bd69c77",
+      "bytes": 4148
+    }
+  },
+  "resource_budget": {
+    "policy": "configs/experiment_a14_scale_blend_resources_v1.json",
+    "worker": "residual_ensemble",
+    "cpu_threads": 4,
+    "max_ram_bytes": 8589934592,
+    "max_disk_bytes": 10737418240,
+    "gpu_required": false
+  },
+  "permissions": {
+    "implementation": true,
+    "static_saved_artifact_read": true,
+    "preflight": true,
+    "external_train_parquet_read": false,
+    "meta_target_read": false,
+    "meta_scoring": false,
+    "new_fit": false,
+    "u512": false,
+    "screen": false,
+    "confirm": false,
+    "submission": false,
+    "docs_model_results_update": false,
+    "stop_other_workers": false
+  },
+  "post_freeze_run_permission": false,
+  "supersedes": {
+    "path": "configs/experiment_a14_scale_blend_v1.r4.freeze.json",
+    "sha256": "5f1666ca42573f341817310ebe1f46fe2c47c6332b1c53b82816a46a0ce68540",
+    "reason": "superseded after independent HOLD review; no authorization, data read or scoring occurred"
+  },
+  "created_utc": "2026-11-04T01:50:11.709734+00:00"
+}

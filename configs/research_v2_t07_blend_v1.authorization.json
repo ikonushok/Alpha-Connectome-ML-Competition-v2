@@ -1,0 +1,32 @@
+{
+  "schema": "research_v2_t07_authorization_v1",
+  "status": "authorized",
+  "created_local": "2026-11-10",
+  "freeze_path": "configs/research_v2_t07_blend_v1.freeze.json",
+  "freeze_sha256": "b0d9c17b2451c991d1492da6338f1842879851e26059c6bdf412cec1931ffdeb",
+  "contract_sha256": "9661179de6e62dd55b70587c3aa51f62bc6a2e41a68f26e63e11c25e01702ed5",
+  "user_command": "Разрешаю Selection122 → Evaluation146 для указанного SHA",
+  "stages": [
+    "selection_moments",
+    "selection_solve_seal",
+    "evaluation_apply",
+    "evaluation_score_seal"
+  ],
+  "permissions": {
+    "selection_targets": true,
+    "selection_moments": true,
+    "gpu_fit": true,
+    "gpu_inference": true,
+    "evaluation_targets": true,
+    "evaluation_scoring": true,
+    "u512": false,
+    "u512_targets": false,
+    "u512_scoring": false,
+    "confirm": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "scope": "Exactly one frozen MG14-R plus A16 ridge-simplex candidate. Selection122 then Evaluation146; no retune or alternate candidate.",
+  "negative_gate": "Stop T07 without retuning and keep U512 closed.",
+  "u512_authorized": false
+}

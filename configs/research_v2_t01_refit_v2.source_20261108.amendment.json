@@ -1,0 +1,85 @@
+{
+  "schema": "research_v2_t01_refit_source_amendment_v1",
+  "created_utc": "2026-11-08T04:56:22.444191+00:00",
+  "status": "REVIEWED_SOURCE_CORRECTION_NOT_RUN_ADMISSION",
+  "freeze": "configs/research_v2_t01_refit_v2.freeze.json",
+  "freeze_sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+  "superseded_policy_amendment": "configs/research_v2_t01_refit_v2.policy_20261108.amendment.json",
+  "superseded_policy_amendment_sha256": "16aa1fa33ffc7e4f166f22da073d78a518cbdae76e40888d8047b480d64ccfd4",
+  "canonical_plan": "docs/working_plans/post_a16_parallel_research_20261106.md",
+  "canonical_plan_sha256": "8ccbce17657fa565d3ca22ab160dc0ea8b27b96b9cc988ec88a4106c0dbb0a38",
+  "policy_review": "Current accepted plan updates branch status and shared admission ownership; same scientific r2 recipe, GPU-only policy, T07 publisher, separate U512 admission remain in force.",
+  "result_destination": "docs/model_results_v2.md",
+  "user_authorization": "делай. больше не справивай у меня разшение на тесты - делай и продолжай работу - мне важен конечный результат; тесты ради тестов не проводи",
+  "authorization_context": "Reply to the exact two-file arithmetic/GPU-only correction; tests authorized without repeated approval.",
+  "source_changes": [
+    {
+      "path": "src/alpha_connectome/research_t01_legacy.py",
+      "old_sha256": "8bb5cdf9ab1b200ecb8f89999a4f0c90cf6adab2fff0946eb1de5b7538f60b81",
+      "new_sha256": "b0318db9682c272c31ed5644b3c270fc66eee8d969ea22319ac0da242db84976",
+      "original_frozen_bytes": "artifacts/runs/research_v2/T01/refit_v2_original_legacy.source.txt"
+    },
+    {
+      "path": "src/alpha_connectome/research_t01_refit_runner.py",
+      "old_sha256": "31fb77f95dfdeeed9249399a48d45076bca44b4e10365fd02081c5d213b0d611",
+      "new_sha256": "88c22f027919a2f30dc47b503c6139497ee94017802b6b08b12d5fb5efdbf39a",
+      "original_frozen_bytes": "artifacts/runs/research_v2/T01/refit_v2_original_runner.source.txt"
+    }
+  ],
+  "changes": [
+    "MG14 node accumulation now uses sequential float64 sums and per-node clipping/float32, as frozen.",
+    "A single MG14 graph serves the CPU synthetic reference and CUDA research backend.",
+    "Research MG14 mixing keeps neural/forest leaves on CUDA.",
+    "Blend grid construction, argmax fit and selected blend application execute on CUDA; CPU is used only for the permitted scoring.",
+    "CUDA unavailability rejects learned blend selection; ascending grid/first argmax retains smaller-alpha tie break."
+  ],
+  "scientific_scope_unchanged": [
+    "whole-sequence split/order",
+    "architectures and initialization",
+    "optimizer/loss/learning rate",
+    "seeds and epochs",
+    "checkpoint policy",
+    "MG14 DAG counts and leaf order",
+    "21-point per-target alpha grid",
+    "A16-GPU-R1 artifact/control binding"
+  ],
+  "protected_functions_ast_unchanged": {
+    "src/alpha_connectome/research_t01_legacy.py": [
+      "LegacyGRU",
+      "LegacyMinGRU",
+      "LegacyMinGRUBlock",
+      "T168",
+      "select_t168_structure",
+      "weighted_mse"
+    ],
+    "src/alpha_connectome/research_t01_refit_runner.py": [
+      "AuthorizedReader",
+      "fit_t168",
+      "fit_neural",
+      "batch_orders",
+      "fit_cache_scaler",
+      "fit_scaler",
+      "_wp"
+    ]
+  },
+  "tests": {
+    "path": "tests/test_research_t01_refit_run_contracts.py",
+    "sha256": "afdcfc28b73197b3227b01bb7169e9e9f3c32fa7e7336fcd9c87df0d7f3b42bb"
+  },
+  "review": "artifacts/runs/research_v2/T01/refit_v2_20261108.fix1_review.json",
+  "execution_admission": false,
+  "u512_admission": false,
+  "remaining_execution_gates": [
+    "shared stage admission",
+    "separate Selection/Evaluation/U512 capabilities and weight seal",
+    "pre-fit frozen determinism",
+    "paired diagnostics and exact scorer binding",
+    "bounded cache hashing/memory projection",
+    "fresh stage-specific resource preflight"
+  ],
+  "fit_started": false,
+  "source_snapshots": {
+    "artifacts/runs/research_v2/T01/refit_v2_fix1_legacy.source.txt": "b0318db9682c272c31ed5644b3c270fc66eee8d969ea22319ac0da242db84976",
+    "artifacts/runs/research_v2/T01/refit_v2_fix1_runner.source.txt": "88c22f027919a2f30dc47b503c6139497ee94017802b6b08b12d5fb5efdbf39a"
+  }
+}

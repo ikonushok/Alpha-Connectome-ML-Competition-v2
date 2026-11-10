@@ -1,0 +1,25 @@
+{
+  "verdict": "PASS",
+  "created_utc": "2026-11-09T03:22:32.117803+00:00",
+  "scope": "T01 exact t168_fit_t0 activation only",
+  "source_amendment_sha256": "d9071200fd8ddf1fba389056d61212ece793375666cd7a49d35abb21a4936e23",
+  "freeze_sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "checks": {
+    "sequences": 8485,
+    "rows": 168859985,
+    "fit_u512_overlap": 0,
+    "cache_checkpoint_sha256": "c15f890b952fa631281bc9e9e2ad8ef3a906b25a09d625002e7052faae3ce296",
+    "cache_manifest_sha256": "1e90292b0b8642a60245833e8caec41fd301cb32a898940f4b4f6ceb92ff0a93",
+    "x_sha256_from_seal": "30ace6380a7902248b9c81756f769aa7241114903e27fe839576f1a8b90cf514",
+    "y_sha256_from_seal": "a66a26af65de8231feb27662176785ab3ce06d3e2c86b0ff12abbc84983a707e",
+    "source_unchanged_since_cache": true
+  },
+  "role": "agents/validation_reviewer.md",
+  "review_method": "Static metadata and source verification. Live preflight pending.",
+  "evidence_level": "L0 for activation",
+  "notes": [
+    "Cache receipt SHA and file identity verified; full cache payload hashes recorded by the successful preparation run.",
+    "53 existing tests passed in the source-compatible recovery review. Full-scale GPU memory and fit not yet measured."
+  ]
+}

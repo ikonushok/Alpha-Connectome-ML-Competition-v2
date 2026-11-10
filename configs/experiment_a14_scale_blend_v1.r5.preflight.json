@@ -1,0 +1,34 @@
+{
+  "schema": "a14_scale_blend_preflight_v1",
+  "status": "admissible",
+  "foreign_reservations": {
+    "count": 0,
+    "cpu_threads": 0,
+    "ram_bytes": 0
+  },
+  "requested": {
+    "cpu_threads": 4,
+    "ram_bytes": 8589934592,
+    "disk_bytes": 10737418240
+  },
+  "host": {
+    "host_visibility_confirmed": true,
+    "logical_cpus": 20,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 47956533248,
+    "disk_free_bytes": 114619236352,
+    "gpu_available": true,
+    "gpu_total_bytes": 17094934528,
+    "gpu_free_bytes": 15379464192
+  },
+  "freeze_sha256": "1bf87c96e8b03cc18dfc2433b537ce137e6bf17cbd07995b46f4902aaf03e13a",
+  "gpu_required": false,
+  "contracts": {
+    "admission_completed_before_freeze_envelope_verification": true,
+    "execution_lease_precedes_prediction_or_target_source_open": true,
+    "admission_rechecked_before_each_bounded_sequence": true,
+    "foreign_processes_are_telemetry": true,
+    "never_evict_other_workers": true
+  },
+  "created_utc": "2026-11-04T01:50:19.900457+00:00"
+}

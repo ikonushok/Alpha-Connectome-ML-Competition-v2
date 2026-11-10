@@ -1,0 +1,11 @@
+{
+  "schema": "catboost_specialists_validation_review_v4",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "7a1408100464f31cd1c61f50328ccf41bf70bda4b82391afa31c4033282c8d2e",
+  "evidence": {
+    "focused_tests": "2 passed in 3.22s",
+    "research_catboost_specialists_sha256": "da052136a18968294af56c98c15dc1dc9576f1a9b2d13d7151c579d9826b579b",
+    "tests_test_research_catboost_specialists_sha256": "036991377dbe2518802c3187aa1ef25a96f027c1a7bd659673c9e77f8df0d5f4",
+    "risk": "full-scale concurrent peak is bounded by the reduced Job profile but not yet measured"
+  }
+}

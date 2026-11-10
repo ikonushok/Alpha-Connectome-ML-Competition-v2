@@ -1,0 +1,74 @@
+{
+  "title": "Four Windows spawn workers fail while importing ExactReader",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-06",
+  "mode": "prove-fix",
+  "original_report": "The authorized four-worker T02-v2-NZ U512 run failed before reading U512 with c10.dll / WinError 1114.",
+  "discovery_scope": [
+    "T02-v2-NZ process worker entry point",
+    "ExactReader import graph",
+    "research_scale_compare residual callers",
+    "focused Windows spawn reproducer"
+  ],
+  "candidates": [],
+  "expected": "Four spawned workers can import ExactReader without initializing an unrelated Torch model stack.",
+  "actual": "Concurrent imports reached research_residual -> torch and at least one worker failed c10.dll initialization with WinError 1114.",
+  "environment": "Windows 11, Python 3.12.10, PyTorch 2.11.0+cu128, four spawn workers",
+  "reproduction": "A focused pytest starts four ProcessPoolExecutor workers with the Windows spawn context; each imports ExactReader and returns its class name.",
+  "failure_signal": "OSError [WinError 1114] while loading torch/lib/c10.dll through the ExactReader import path.",
+  "root_cause": "research_scale_compare imported all research_residual symbols at module import time. ExactReader itself does not use them, but every spawned reader worker therefore initialized Torch concurrently.",
+  "fix_summary": "Removed the module-level research_residual import and imported the same symbols inside run, _load_linear_residual_models, and run_linear_residual_confirm where they are actually used.",
+  "why_causal": "Importing ExactReader no longer imports Torch; the unchanged four-worker reproducer now passes, while residual execution paths retain the same implementations through local imports.",
+  "reproduction_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_t02_selective_nonzero_spawn.py",
+      "line": 1,
+      "summary": "Gate-1-approved four-process Windows spawn regression test."
+    }
+  ],
+  "fix_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/src/alpha_connectome/research_scale_compare.py",
+      "line": 363,
+      "summary": "Gate-2-approved lazy residual/Torch imports; ExactReader API unchanged."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Exact same spawn reproducer",
+      "status": "passed",
+      "detail": "Exit 1 before fix, exit 0 after fix."
+    },
+    {
+      "name": "Related residual/scale suite",
+      "status": "passed",
+      "detail": "44 tests passed."
+    },
+    {
+      "name": "Python compilation",
+      "status": "passed",
+      "detail": "research_scale_compare and T02-v2-NZ entry points compiled."
+    },
+    {
+      "name": "Diff whitespace",
+      "status": "passed",
+      "detail": "git diff --check reported no errors."
+    }
+  ],
+  "reproduce": [
+    ".venv/Scripts/python.exe -m pytest tests/test_research_t02_selective_nonzero_spawn.py -q",
+    ".venv/Scripts/python.exe -m pytest tests/test_research_residual.py tests/test_research_scale.py tests/test_research_scale_io.py tests/test_research_t02_selective_nonzero.py -q"
+  ],
+  "limitations": [
+    "The failed U512 attempt remains immutable evidence and has not been retried yet.",
+    "The test covers Windows spawn import behavior, not the full external-data evaluation."
+  ],
+  "residual_risks": [
+    "Changing research_scale_compare invalidates old source hashes for a retry; a new reviewed evaluation freeze revision is required.",
+    "The full U512 metric and documentation row still do not exist."
+  ],
+  "notes": [
+    "No dependency, public API, model recipe, membership, or numerical operation changed.",
+    "Task-specific report names avoid overwriting unrelated dirty bug-reproducer reports."
+  ]
+}

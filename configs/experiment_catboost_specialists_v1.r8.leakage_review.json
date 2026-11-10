@@ -1,0 +1,15 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v8",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "365bd356be6b6e14c40ace39f6fb2b72d43c3c814457cc80ef8d2d6cab50ab2d",
+  "evidence": {
+    "training_u512_overlap": 0,
+    "membership_unchanged": true,
+    "recipe_unchanged": true,
+    "seed_unchanged": true,
+    "quantization_unchanged": "same CatBoost Pool.quantize parameters and persisted borders; only the redundant Pool.save/reload step is bypassed for A12C G",
+    "a11c_result_sha256": "9ecd74220498af8e9f9a61337913eb2a84fdaea00df5ce7287d3719b6f6c5d28",
+    "rescore_permission": false,
+    "risk": "full-scale in-memory quantized Pool peak RAM remains to be measured by the authorized run"
+  }
+}

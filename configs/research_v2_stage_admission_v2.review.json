@@ -1,0 +1,33 @@
+{
+  "schema": "research_v2_stage_admission_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "policy_path": "configs/research_v2_stage_admission_v2.json",
+  "policy_sha256": "3996ec183ce5323b96a7d2e799cfcf90aa16062b1e2947caaa806b43c8ff49df",
+  "implementation_sha256": "527a8ca7e68392b3e9a31a6122187103054344c12ac46e94304964bf7e6173b4",
+  "grants_run_permission": false,
+  "review_method": "Sequential resource/leakage and validation passes in this session; no independent-subagent claim",
+  "changes": [
+    "Preserve 17 prior worker profiles and all host reserves",
+    "Add 7 current-stage T07 profiles with shared task identity",
+    "Review existing WorkerPool changes: incomplete foreign telemetry never reaps live opaque PID; bounded downward requests and owned disk credit; no new caps"
+  ],
+  "synthetic_validation": {
+    "command": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp .venv/test-tmp-t07-resource-review-20261110 tests/test_research_t07_runner.py tests/test_research_t07.py tests/test_metric.py tests/test_research_stage_requests.py tests/test_research_parallel.py tests/test_research_queue_v3.py",
+    "passed": 100,
+    "seconds": 7.34,
+    "exit_code": 0,
+    "scientific_stages_run": false
+  },
+  "transition_requirements": [
+    "same common registry and admission lock",
+    "exact predecessor file/canonical SHA",
+    "all leases closed; no reap/eviction",
+    "append-only policy transition; old policy files retained"
+  ],
+  "limits": [
+    "No automatic dispatcher; each owner retries READY stages without holding a lease",
+    "Current stages are reservations, not OS-enforced caps",
+    "Real CUDA preflight remains required for numerical T07",
+    "Historical consumers require explicit successor binding before further execution"
+  ]
+}

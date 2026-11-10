@@ -1,0 +1,351 @@
+{
+  "schema": "alpha-connectome.f02-joint-a16-recipe.v1",
+  "status": "FROZEN_AWAITING_SEPARATE_RUN_PERMISSION",
+  "experiment_id": "F02-JOINT-A16",
+  "created_utc": "2026-11-09T21:05:59.360683+00:00",
+  "run_permission": false,
+  "u512_permission": false,
+  "submission_permission": false,
+  "task_spec": {
+    "goal": "Correct the F01 greedy-objective mismatch by selecting the final four-source A16 blend jointly on unchanged Meta2048 folds.",
+    "non_goals": "No G/E or residual refit, no new source predictions, no split/fold change, no U512, no second recipe, no submission.",
+    "user_authority": "2026-11-10: user said 'go' after the proposed freeze/implementation step; this is not learned-fit run permission.",
+    "source_of_truth": "docs/working_plans/f02_joint_a16_20261110.md and this freeze.",
+    "primary_role": "agents/experiment_manager.md",
+    "reviewer": "agents/leakage_reproducibility_reviewer.md"
+  },
+  "f01_evidence": {
+    "path": "artifacts/runs/f01_a16_transfer_20261109",
+    "manifest_sha256": "d51a298ef6449f4a3f7b501c9bdde57e8d02dde2afc6db85e653006eeb53354d",
+    "status": "completed_meta_gate_fail_u512_unread"
+  },
+  "observations": {
+    "unit": "whole Meta sequence; rows remain in causal order",
+    "targets": "float32 t0/t1, clipped to [-2,2] only by canonical scorer",
+    "sources": [
+      "F01 A10C",
+      "F01 A10L",
+      "F01 LIN",
+      "unchanged A11L-LIN"
+    ],
+    "mask": "the exact saved F01 Meta mask; no new Parquet access"
+  },
+  "defined_method": {
+    "feasible_set": "four nonnegative target-wise weights summing to one; historical A14 simplex step 0.1 crossed with A11L share step 0.01, duplicate A11L-only points removed",
+    "prediction": "p_w = w0*A10C + w1*A10L + w2*LIN + w3*A11L; convexity keeps p_w within [-2,2] because every source is already clipped",
+    "objective": "maximize canonical target-wise global weighted Pearson directly for final p_w; weights |clip(y,-2,2)|; float64 sufficient moments on CUDA",
+    "crossfit": "for held fold k, select weights from the other three complete-sequence folds and apply once to fold k",
+    "tie_break": "first maximum in the frozen grid order: smaller A11L share first, then historical A14 simplex order; unique A11L-only point last",
+    "final_weights": "select once on all Meta2048 only after crossfit predictions are closed"
+  },
+  "assumptions": [
+    "F01 source predictions, targets, masks and A11L OOF order are immutable and correctly aligned to unchanged Meta2048",
+    "the four-source convex lattice is the only calibrated object; no model or source is refit",
+    "float64 source moments define selection; selected float32 weights are replayed on CUDA for canonical Meta scoring"
+  ],
+  "joint_grid": {
+    "rows": 6601,
+    "columns": [
+      "A10C",
+      "A10L",
+      "LIN",
+      "A11L"
+    ],
+    "dtype": "float32",
+    "sha256": "1ed252a4248ca1272d94f2e0b0fec1a550bf5022b855b79959b84bd0499bb061",
+    "required_control_anchors": [
+      {
+        "scope": "fold0",
+        "target": 0,
+        "weights": [
+          0.0,
+          0.28200003504753113,
+          0.18800000846385956,
+          0.5299999713897705
+        ]
+      },
+      {
+        "scope": "fold0",
+        "target": 1,
+        "weights": [
+          0.05299999937415123,
+          0.3179999887943268,
+          0.1589999943971634,
+          0.4699999988079071
+        ]
+      },
+      {
+        "scope": "fold1",
+        "target": 0,
+        "weights": [
+          0.0,
+          0.2759999930858612,
+          0.18400000035762787,
+          0.5400000214576721
+        ]
+      },
+      {
+        "scope": "fold1",
+        "target": 1,
+        "weights": [
+          0.10399999469518661,
+          0.25999999046325684,
+          0.15600000321865082,
+          0.47999998927116394
+        ]
+      },
+      {
+        "scope": "fold2",
+        "target": 0,
+        "weights": [
+          0.0,
+          0.3219999670982361,
+          0.1379999965429306,
+          0.5400000214576721
+        ]
+      },
+      {
+        "scope": "fold2",
+        "target": 1,
+        "weights": [
+          0.05199999734759331,
+          0.36399999260902405,
+          0.10399999469518661,
+          0.47999998927116394
+        ]
+      },
+      {
+        "scope": "fold3",
+        "target": 0,
+        "weights": [
+          0.0,
+          0.3760000169277191,
+          0.09400000423192978,
+          0.5299999713897705
+        ]
+      },
+      {
+        "scope": "fold3",
+        "target": 1,
+        "weights": [
+          0.1589999943971634,
+          0.26499998569488525,
+          0.10599999874830246,
+          0.4699999988079071
+        ]
+      },
+      {
+        "scope": "final",
+        "target": 0,
+        "weights": [
+          0.0,
+          0.3219999670982361,
+          0.1379999965429306,
+          0.5400000214576721
+        ]
+      },
+      {
+        "scope": "final",
+        "target": 1,
+        "weights": [
+          0.05199999734759331,
+          0.31200000643730164,
+          0.15600000321865082,
+          0.47999998927116394
+        ]
+      }
+    ]
+  },
+  "inputs": {
+    "targets": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/meta_targets.npy",
+      "sha256": "30c9f826d10ebeba97aa4d19b6b864b4698bc55eae103fc67243c22f80a06f48",
+      "bytes": 327680128
+    },
+    "masks": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/meta_masks.npy",
+      "sha256": "2754483e334b386f8f9d634db7c8cdaf2a987f12049908d36211257e0fe24bb9",
+      "bytes": 40960128
+    },
+    "new_sources": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/new_a14_sources.npy",
+      "sha256": "9a63e391b5ee24a0d7d2950a7878bf776750725fb33421a0c49e2cd1108e9437",
+      "bytes": 983040128
+    },
+    "a11l": {
+      "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/oof/full/LIN.npy",
+      "sha256": "9d125b5f3d6a775539eff8b27aadde63e0223552d4d78932ae6d593cd9e66f1e",
+      "bytes": 327680128
+    },
+    "control_predictions": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/control_predictions.npy",
+      "sha256": "aee1711164432905413407bad19ba080447eb817ca2ca7bbbd607346bd1cd145",
+      "bytes": 327680128
+    }
+  },
+  "meta_protocol": {
+    "membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "sequences": 2048,
+    "folds": 4,
+    "fold_size": 512,
+    "metric": "canonical pooled Global WP; never average sequence WP",
+    "control": "exact saved A16_CONTROL_REPLAY predictions from F01",
+    "gate": "candidate mean WP strictly greater than control and each target delta >= -0.001",
+    "fail_action": "stop before U512; no fallback selector or recipe amendment",
+    "pass_action": "freeze joint weights, then request a separate exact U512 scoring authorization"
+  },
+  "exact_u512_comparison_binding": {
+    "manifest": {
+      "path": "configs/universal_compare_u512.json",
+      "sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+      "bytes": 12037
+    },
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "sequence_count": 512,
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "control": {
+      "name": "A16-ENS: A14 + A11L-LIN",
+      "wp_t0": 0.42192935003564674,
+      "wp_t1": 0.4379693664127852,
+      "wp": 0.429949358224216,
+      "metrics": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+        "sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+        "bytes": 436
+      },
+      "predictions": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/predictions.npy",
+        "sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+        "bytes": 81920128
+      }
+    },
+    "scorer": {
+      "path": "src/alpha_connectome/metric.py",
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+      "bytes": 4443
+    },
+    "mask": "need_prediction",
+    "dtype": "float32",
+    "clip": [
+      -2.0,
+      2.0
+    ],
+    "weight": "abs(clipped target)",
+    "authorization": "closed now; one exact score only after Meta leader freeze and separate user command"
+  },
+  "resource_policy": {
+    "selection_device": "CUDA only; CPU fallback forbidden",
+    "cpu_scope": "I/O, canonical scoring, orchestration and evidence sealing only",
+    "monopoly": "forbidden; foreign processes are telemetry and are never stopped",
+    "numeric_limits": "none invented; preflight requires valid positive resource telemetry and CUDA availability"
+  },
+  "artifact_lifecycle": {
+    "evidence_root": "artifacts/runs/f02_joint_a16_20261110",
+    "atomic": true,
+    "required_evidence": [
+      "authorization",
+      "protocol",
+      "runtime",
+      "fold moments",
+      "crossfit predictions",
+      "selected weights",
+      "metrics",
+      "ledger",
+      "manifest"
+    ]
+  },
+  "bindings": {
+    "f01_selection": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/selection.json",
+      "sha256": "e97a0d40aba8c352b13450dacfa43838fa3d35f97da9b57a9c215081a71cbc2e",
+      "bytes": 6828
+    },
+    "f01_completion": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/completion.json",
+      "sha256": "6f24394093c3e61612e937cb94f511810076012c2621ff8eda5ac4e8a303f7b5",
+      "bytes": 202
+    },
+    "f01_manifest": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/artifact_manifest.json",
+      "sha256": "d51a298ef6449f4a3f7b501c9bdde57e8d02dde2afc6db85e653006eeb53354d",
+      "bytes": 611099
+    },
+    "f01_manifest_digest": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/artifact_manifest.sha256",
+      "sha256": "e097a35917d1c11fdfdf11bbe230aa0faa4e3e1f314d9822b851957ad579397b",
+      "bytes": 66
+    },
+    "f01_targets": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/meta_targets.npy",
+      "sha256": "30c9f826d10ebeba97aa4d19b6b864b4698bc55eae103fc67243c22f80a06f48",
+      "bytes": 327680128
+    },
+    "f01_masks": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/meta_masks.npy",
+      "sha256": "2754483e334b386f8f9d634db7c8cdaf2a987f12049908d36211257e0fe24bb9",
+      "bytes": 40960128
+    },
+    "f01_new_sources": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/new_a14_sources.npy",
+      "sha256": "9a63e391b5ee24a0d7d2950a7878bf776750725fb33421a0c49e2cd1108e9437",
+      "bytes": 983040128
+    },
+    "f01_control_predictions": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/control_predictions.npy",
+      "sha256": "aee1711164432905413407bad19ba080447eb817ca2ca7bbbd607346bd1cd145",
+      "bytes": 327680128
+    },
+    "f01_recipe": {
+      "path": "configs/experiment_f01_a16_transfer_v1.recipe.freeze.json",
+      "sha256": "c0e95c552b29e3b1eeba0d994d96d04e259ea7df295f973fb8b7b26de4272215",
+      "bytes": 34541
+    },
+    "split_freeze": {
+      "path": "configs/experiment_f01_a16_alldata_v1.split.freeze.json",
+      "sha256": "543f26ebc106a666b1d360d550277afa1d8355a77c8cc070424c6a952ead7272",
+      "bytes": 222156
+    },
+    "meta_folds": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/folds.json",
+      "sha256": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+      "bytes": 36968
+    },
+    "a11l_oof": {
+      "path": "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/oof/full/LIN.npy",
+      "sha256": "9d125b5f3d6a775539eff8b27aadde63e0223552d4d78932ae6d593cd9e66f1e",
+      "bytes": 327680128
+    },
+    "implementation": {
+      "path": "src/alpha_connectome/f02_joint_a16.py",
+      "sha256": "5ef5fa4e029136125337aa81666e9ee3c7411634817273e2382280099d391770",
+      "bytes": 22612
+    },
+    "prepare_cli": {
+      "path": "scripts/prepare_f02_joint_a16.py",
+      "sha256": "451a239799b3e2b87edae132482459d453038110e5aa288cde0ab7775a7684be",
+      "bytes": 12161
+    },
+    "run_cli": {
+      "path": "scripts/run_f02_joint_a16.py",
+      "sha256": "525f419b8291f74650fc78f3d15f5a27c20a9c3928510f83ef0cec57fc38d703",
+      "bytes": 1196
+    },
+    "contract_tests": {
+      "path": "tests/test_f02_joint_a16.py",
+      "sha256": "c1c1791929b05f7d683c945676a8ee064eab1d73b8269f66ee08f13614c8c9a7",
+      "bytes": 2985
+    },
+    "data_contract": {
+      "path": "docs/data_contract.md",
+      "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+      "bytes": 4042
+    },
+    "repository_policy": {
+      "path": "AGENTS.md",
+      "sha256": "393ce87317e97943a98a6461b1c8b10bcc6ffbf49b358d9ffcf3ddbefc1c3c8d",
+      "bytes": 20306
+    }
+  },
+  "payload_sha256": "3573dc2399bea8a5349d262c0a764d913d687a127a0cd78056eeaa3898109071"
+}

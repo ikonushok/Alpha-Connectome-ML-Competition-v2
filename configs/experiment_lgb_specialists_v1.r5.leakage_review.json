@@ -1,0 +1,30 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "64d6d95f27319abdcd7226f6e142adbabce07e6f04acd46c5beee5beebbec4ae",
+  "evidence": {
+    "scope": "freeze r5; A11L fit-only through native; benchmark and A12L deferred",
+    "change": "research_gru generic parity reuse now ignores only passing diagnostic measurement jitter; identity/build/weights/source/device/tolerance remain exact",
+    "red_green": [
+      "real A09S predictor reproduced existing evidence mismatch from chunked error jitter",
+      "targeted regression changed 1 failed to 1 passed",
+      "research_gru plus LGB specialist suites: 17 passed; LGB gate suite after r5 constants: 12 passed"
+    ],
+    "base_reuse": [
+      "A11L_base complete marker and E1-E4 immutable checkpoints already exist",
+      "parity-jitter change is outside LightGBM spool/fit/prediction code",
+      "runtime _completed_stage revalidates checkpoint SHA before reuse"
+    ],
+    "contracts": [
+      "whole-sequence split/folds/labels/U512 bindings unchanged",
+      "Base+Meta vs U512 overlap remains zero",
+      "A09S G/noE/scaler artifacts remain SHA-bound",
+      "A12L and A11L_benchmark remain deferred"
+    ],
+    "missing_evidence": [
+      "A11L Meta/OOF/final/native not yet completed under r5",
+      "no U512 permission in r5"
+    ],
+    "residual_risk": "base was produced under r4 source inventory; accepted for r5 only because changed code is isolated to native GRU parity evidence reuse and base SHA is revalidated"
+  }
+}

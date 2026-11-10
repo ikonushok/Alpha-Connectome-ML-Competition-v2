@@ -1,0 +1,25 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "1fcb3c701d5d0fc5690acedd7c72bd437bdb71a8469489ef3c0a6f8492d1eb35",
+  "evidence": {
+    "scope": "r15 readiness for immediate parallel A11L_benchmark continuation only",
+    "achieved_level": "project-specific resource-delta review; no completed U512 quality claim",
+    "commands": [
+      "r14-to-r15 freeze delta reviewed: only local minimum available RAM and revision bindings changed",
+      "r14 targeted pytest suite: 22 passed in 9.94s",
+      "r15 freeze SHA verified as 1fcb3c701d5d0fc5690acedd7c72bd437bdb71a8469489ef3c0a6f8492d1eb35"
+    ],
+    "bindings": [
+      "source SHA 9fad1c408d10435fb57f765146494375eaa04510ea8dbc00e2edd25d9d827f58",
+      "config SHA d68a05e52ed1b1ada6d577106f10a59df67c5b35f65452a30123ba520fb62bd6",
+      "request: 4 CPU, 4 GiB Job RAM, 4 GiB local free-RAM floor, 8 GiB disk, 0 VRAM"
+    ],
+    "missing_checks": [
+      "real lease records the r15 request while A11C remains active",
+      "completed exact U512 rows, metrics and paired comparison",
+      "atomic replacement of the two A11L placeholders in docs/model_results.md"
+    ],
+    "residual_risk": "admission evidence does not yet prove full real-host completion or final ranking"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "verdict": "PASS",
+  "stage": "t168_s00_t0",
+  "freeze_sha256": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0",
+  "lease": "c28000525c784b68b9471bd14be72254",
+  "released": true,
+  "capacity": {
+    "device": "NVIDIA GeForce RTX 5080",
+    "max_allocation_bytes": 4273618944,
+    "global_bytes": 17094475776
+  },
+  "backend": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "device": "NVIDIA GeForce RTX 5080",
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "stage_request": {
+    "cpu_threads": 4,
+    "ram_bytes": 17179869184,
+    "vram_bytes": 8589934592,
+    "disk_bytes": 1073741824
+  },
+  "host_reserve": {
+    "cpu_threads": 0,
+    "ram_bytes": 8589934592,
+    "vram_bytes": 2147483648,
+    "disk_bytes": 4294967296
+  },
+  "before": {
+    "logical_cpus": 20,
+    "ram_available_bytes": 52834603008,
+    "disk_free_bytes": 11226898432,
+    "gpu_free_bytes": 15105785856
+  },
+  "after_gpu_free_bytes": 15053357056,
+  "synthetic_fit_trees": 1,
+  "synthetic_cuda_inference_rows": 4096,
+  "full_scale_fit_verified": false,
+  "training_permission": false
+}

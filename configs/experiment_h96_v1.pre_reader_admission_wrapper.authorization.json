@@ -1,0 +1,48 @@
+{
+  "schema": "h96_a08_authorization_v1",
+  "status": "authorized_waiting_resource_lease",
+  "created_utc": "2026-11-03T04:29:38.579277+00:00",
+  "worker_id": "h96_a08",
+  "user_command": "Запускай новые исследования; пусть также работают в параллели для эффективного использования ресурсов.",
+  "freeze_sha256": "234671b98d2d0c58e54ecbc6bbc77d33ce596db00d0688404d146397faafa6d2",
+  "review_sha256": {
+    "leakage": "ac39536bf001eeec8f645a86693b0012bafa2005b0272871f38abdaa293efb3f",
+    "validation": "862271c74d90300618def006a6d4f399fd2189715d04334c57a8f1a0716b9972"
+  },
+  "scope": [
+    "A08",
+    "A08-NOE",
+    "five_base_H96",
+    "16_OOF_R",
+    "4_final_R",
+    "LIN",
+    "native_parity",
+    "exact_U512",
+    "model_results_update"
+  ],
+  "screen_permission": false,
+  "confirm_permission": false,
+  "independent_confirm_permission": false,
+  "submission_permission": false,
+  "resource_admission_required": true,
+  "run_permission": true,
+  "data_access_permission": true,
+  "u512_permission": true,
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "payload_sha256": "414b42c643def62c73d0b05a0a90a924b0db875bf12458ad9aae5c9502e0b2ad"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3f53bf1fb70f5ff475ed823c7224f76411050f2c138b0961dcd40c30c4516909",
+  "evidence": {
+    "scope": "r10 authorization readiness for A11L_benchmark only",
+    "achieved_level": "project-specific static and contract evidence; no U512 quality claim yet",
+    "commands": [
+      "prepare_lgb_specialists.py inspect: exit 0; overlap 0; ancestor complete; worker registered",
+      "pytest research_lgb_specialists plus research_gru: 20 passed",
+      "py_compile: passed",
+      "freeze r10: exit 0"
+    ],
+    "bindings": [
+      "freeze SHA 3f53bf1fb70f5ff475ed823c7224f76411050f2c138b0961dcd40c30c4516909",
+      "research_lgb_specialists source SHA 9d28fa33bde9bfbd67c6255646b432a9c352793a00dd8607699659e072b7b2d8",
+      "control is current A14-ENS BLEND-RAW with exact artifacts and displayed mean"
+    ],
+    "missing_checks": [
+      "real A11L U512 run",
+      "result SHA and exact row coverage",
+      "atomic docs/model_results.md publication"
+    ],
+    "residual_risk": "tests and freeze validate admission, not the future benchmark metrics or ranking"
+  }
+}

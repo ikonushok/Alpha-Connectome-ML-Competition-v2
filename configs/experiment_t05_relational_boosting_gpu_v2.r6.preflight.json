@@ -1,0 +1,16 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_preflight_v2",
+  "status": "PASS_WITH_RISKS",
+  "recorded_local": "2026-11-06T19:19:34+11:00",
+  "experiment_id": "T05-relational-multihorizon-catboost-gpu-v2r4",
+  "config_sha256": "4b9af773ceffd0d44e3457d815953c1dceaa535d657b3fac9d71a6bdc7707cb7",
+  "change": "normalize FeaturesData num_feature_names to list for CatBoost 1.2.10",
+  "scientific_recipe_changed": false,
+  "split_or_u512_binding_changed": false,
+  "tests": "24 passed in 0.88s",
+  "wide_features_data_pool_smoke": "PASS 8x552",
+  "gpu_probe": "PASS; 300 trees; 640 features; GPU prediction",
+  "live_resources": {"ram_available_bytes": 53320216576, "disk_free_bytes": 126663376896, "gpu_used_mib": 225, "gpu_total_mib": 16303, "gpu_free_mib": 15665, "gpu_utilization_pct": 0},
+  "superseded_r5": {"reason": "CatBoost 1.2.10 rejected tuple feature names before t0", "eligible_for_compare_or_u512": false, "r5_models_reused": false},
+  "risk": "full-scale FeaturesData memory peak remains to be proven"
+}

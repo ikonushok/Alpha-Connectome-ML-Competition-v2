@@ -1,0 +1,485 @@
+{
+  "schema": "research_v2_t04_q_normalized_gpu_freeze_v2",
+  "task_id": "T04",
+  "experiment_id": "T04-q-normalized-catboost-gpu-v2",
+  "status": "frozen",
+  "authority": {
+    "static_preparation_authorized": true,
+    "external_data_read_authorized": false,
+    "fit_authorized": false,
+    "meta_prediction_authorized": false,
+    "u512_authorized": false,
+    "screen_authorized": false,
+    "commit_push_authorized": false,
+    "negative_T02_override_frozen": true
+  },
+  "dependencies": {
+    "T02": {
+      "status": "fail",
+      "gate_status": "fail",
+      "evaluation_freeze_path": "configs/research_v2_t02_q_lattice_v1.evaluation.freeze.json",
+      "evaluation_freeze_sha256": "abef4b1b7439e96f33c2344606fc3f980f5684f1deed5fbbcad3f2b574b0d084",
+      "result_path": "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/result.json",
+      "result_sha256": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+      "completion_sha256": "26825d256b6c2dd58da07aa60c628c62d46a8633712f158feb717491b080eab6",
+      "selected_alpha": 0.25,
+      "evaluation_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "best_predicted_variant": "predicted_shrink_025",
+      "best_predicted_delta_wp": -0.0013528881220058464,
+      "max_oracle_gap_wp": 0.00011848759765153982,
+      "oracle_gap_threshold_wp": 0.001,
+      "escalate_to_t04": false
+    },
+    "T03": {
+      "status": "pass",
+      "evidence_root": "artifacts/runs/research_v2/T03/q_gate_v2_r2",
+      "result_sha256": "f910ce1d49b992d9eb166e9da02e03d213ce4a034222c5ccb471378cfdcff9d9",
+      "completion_sha256": "3b6c0677a306582f6fcf6bc15b21a64686db13e4d3d2aaaa0cbd22a2d1d15795",
+      "gate_model_sha256": "dc6c221751f37a09535a87095cd2758437ae16073afdf6eb04e83753fa48ecd6",
+      "meta_routes_sha256": "8528413080c512cde1bb673bd99564ff8f6189b8c850c9b68c8a969fff363260",
+      "gate_fit_result_sha256": "ec2bb6f962cfc6a0fe7295994375b7ab99a57b81ea8639623a3fb4408b2ed207",
+      "meta_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+      "gate_status": "pass"
+    }
+  },
+  "blocked_dependencies": [],
+  "config_path": "configs/research_v2_t04_q_normalized_gpu_v2.toml",
+  "config_sha256": "da1a3a0e9eb5c4f2ef237ed01a7fb98defa5a7abd01ab90d42dd61e236f703b1",
+  "split_path": "configs/research_v2_t04_q_normalized_v1.split.candidate.json",
+  "split_sha256": "84882f4b7be29b8259c13a86618b5f8b61c830723c79c0fbb1142652458449d1",
+  "split": {
+    "schema": "research_v2_t04_q_normalized_split_candidate_v1",
+    "status": "candidate_closed_negative_T02_gate",
+    "seed": 17,
+    "memberships": {
+      "fit": {
+        "source": "configs/research_wave2_split.json",
+        "source_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+        "field": "memberships.fit",
+        "count": 512,
+        "ordered_sha256": "c40f6c59441d320aa63e7b28112be53beb8f5aa89b842d051a7a517c3d672efb"
+      },
+      "tune": {
+        "source": "configs/research_wave2_split.json",
+        "source_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+        "field": "memberships.tune",
+        "count": 128,
+        "ordered_sha256": "b8cace419380aa6747c167ca71c4c5f443edac38a14e292f9a6a7d911c4b9e45"
+      },
+      "evaluation": {
+        "source": "configs/research_v2_t03_q_gate_v2.split.json",
+        "source_sha256": "5cdba30007a051623772c14479e9a4834941c66a2b2446387bfbd9dca88835cf",
+        "field": "evaluation_seq_ix",
+        "count": 2048,
+        "ordered_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee"
+      }
+    },
+    "ordered_membership_sha256": "c69aa6e2819469e7f1208e9d21696021a9d243451abe9a5d717843fb524823c1",
+    "counts": {
+      "fit": 512,
+      "tune": 128,
+      "evaluation": 2048
+    },
+    "q_class_counts_q1_q4": {
+      "fit": [
+        67,
+        50,
+        186,
+        209
+      ],
+      "tune": [
+        13,
+        21,
+        41,
+        53
+      ],
+      "evaluation": [
+        256,
+        246,
+        671,
+        875
+      ]
+    },
+    "whole_sequences": true,
+    "roles_disjoint": true,
+    "fit_tune_are_t03_base_subsets": true,
+    "evaluation_is_exact_t03_meta": true,
+    "u512_overlap_count": 0,
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "q_labels": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+      "sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+      "q_values": [
+        0.12543313205242157,
+        0.24132972955703735,
+        0.4685360789299011,
+        0.6568676829338074
+      ]
+    },
+    "wave2_source_membership_sha256": "27e82e4be4d06c8a997df65c70422947d799974d2713e2e46069061cfa051e86",
+    "payload_sha256": "44787314e7811581389c8260f40026a7c54bb996c99930206e87c83b747502b2"
+  },
+  "preparation_preflight": {
+    "path": "configs/research_v2_t04_q_normalized_gpu_v2.preflight.json",
+    "sha256": "95ce3a6ccc055bacea1b780b93f30f9f3d6ab8b077c8df1f935e8c0264ac4c2e",
+    "status": "pass",
+    "does_not_authorize_run": true
+  },
+  "recipe": {
+    "features": {
+      "layout": "RAW112",
+      "count": 112,
+      "dtype": "float32",
+      "order": "src/alpha_connectome/features.py:FEATURE_NAMES",
+      "learned_preprocessing": "CatBoost feature borders; fit only on Fit512",
+      "causality": "current row only; all 20000 rows are read and state resets per seq_ix"
+    },
+    "targets": {
+      "order": [
+        "t0",
+        "t1"
+      ],
+      "dtype": "float32",
+      "control": "raw float32 y",
+      "candidate": "raw float32 y/q_true",
+      "fit_weight": "abs(clip(float32 y,-2,2)); no renormalization",
+      "mask_train": "need_prediction"
+    },
+    "census": {
+      "scope": "Fit-only whole sequences",
+      "normalization": "raw float32 y/q_true computed in float64 for census",
+      "mask": "need_prediction",
+      "integer_tolerance": 0.0001,
+      "outputs": [
+        "per-target integer-index histogram",
+        "min/max and unique support",
+        "per-q counts",
+        "off-lattice count",
+        "maximum integer residual",
+        "outside-metric-clip count"
+      ],
+      "ordinal_gate": "off-lattice count must be zero; observed support requires a separate ordinal recipe",
+      "ordinal_recipe_frozen": false
+    },
+    "routing": {
+      "fit_q": "frozen true q label",
+      "tune_q": "T03 whole-sequence Base OOF hard predicted q",
+      "evaluation_q": "T03 sealed Meta2048 hard predicted q",
+      "soft_q": "posterior from the same sealed T03 causal prefix gate; diagnostic only",
+      "oracle_q": "diagnostic only; never selects a working result",
+      "q_values": [
+        0.12543313205242157,
+        0.24132972955703735,
+        0.4685360789299011,
+        0.6568676829338074
+      ]
+    },
+    "inference": {
+      "primary": "clip(q_hat_hard*z_hat,-2,2)",
+      "soft_ablation": "posterior mean of clip(q_k*z_hat,-2,2) over causal q posterior",
+      "control": "clip(y_hat_raw,-2,2)",
+      "oracle": "clip(q_true*z_hat,-2,2); diagnostic only",
+      "warmup_predictions": "zero on rows 0..98",
+      "research_backend": "CatBoost predict task_type=GPU on device 0",
+      "routing_backend": "sealed T03 softmax artifact executed with torch float64 on cuda:0",
+      "cpu_inference": "forbidden for research evaluation; reserved for separately frozen final submission runtime/parity"
+    },
+    "catboost": {
+      "family": "catboost",
+      "version": "1.2.10",
+      "models": "one independent regressor per target and formulation; four total",
+      "task_type": "GPU",
+      "devices": "0",
+      "loss_function": "RMSE",
+      "eval_metric": "RMSE",
+      "iterations": 300,
+      "learning_rate": 0.05,
+      "depth": 8,
+      "grow_policy": "SymmetricTree",
+      "l2_leaf_reg": 3.0,
+      "boosting_type": "Plain",
+      "bootstrap_type": "No",
+      "rsm": 1.0,
+      "random_strength": 0.0,
+      "border_count": 63,
+      "feature_border_type": "GreedyLogSum",
+      "nan_mode": "Forbidden",
+      "leaf_estimation_method": "Gradient",
+      "leaf_estimation_iterations": 1,
+      "leaf_estimation_backtracking": "No",
+      "boost_from_average": true,
+      "has_time": true,
+      "random_seed": 17,
+      "thread_count": 2,
+      "gpu_ram_part": 0.8,
+      "allow_writing_files": false,
+      "use_best_model": false,
+      "checkpoint_policy": "fixed iteration300; no Tune checkpoint selection",
+      "training_dtype": "float32 input; CatBoost GPU internal quantization",
+      "determinism": "single frozen seed and deterministic data order; CatBoost GPU floating reductions are not bitwise deterministic",
+      "cpu_fallback": false
+    },
+    "gates": {
+      "primary": "Meta2048 predicted-q mean Global WP delta versus matched raw-y control > 0",
+      "target_floor": "each target delta >= -0.001",
+      "u512_override": "one exact U512 transaction after technical completion regardless of Meta sign, per explicit user request",
+      "working_result": "predicted q only",
+      "override_u512_rule": "run one exact frozen U512 transaction after technically complete Fit/Tune/Meta, regardless of Meta delta sign; never retune after U512"
+    }
+  },
+  "comparison_binding": {
+    "role": "internal exact ordered T03 Meta2048",
+    "membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "control": "matched RAW112 CatBoost-GPU trained on raw y",
+    "candidate": "matched RAW112 CatBoost-GPU trained on y divided by true q",
+    "scorer": "src/alpha_connectome/metric.py:GlobalWeightedPearson",
+    "mask": "need_prediction",
+    "dtype": "float32",
+    "clip": [
+      -2.0,
+      2.0
+    ],
+    "fit_backend": "CatBoost task_type=GPU devices=0",
+    "research_inference_backend": "CatBoost predict task_type=GPU devices=0 plus sealed T03 softmax via torch cuda:0",
+    "cpu_research_inference_allowed": false,
+    "working_route": "sealed T03 hard predicted q",
+    "soft_q_ablation": "sealed T03 causal posterior; never selected post hoc",
+    "oracle_is_diagnostic_only": true,
+    "development_reused": true,
+    "independent_holdout_claim": false,
+    "u512_open": false
+  },
+  "u512_comparison_binding": {
+    "status": "frozen_for_one_post_fit_transaction",
+    "membership_config": "configs/universal_compare_u512.json",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "overlap_fit_tune_evaluation": 0,
+    "control": "freeze current accepted A16 exact-U512 control artifact, metric and SHA before scoring",
+    "scorer": "src/alpha_connectome/metric.py:GlobalWeightedPearson",
+    "mask": "need_prediction AND is_scored",
+    "inference_backend": "CatBoost GPU predict on device 0",
+    "coordinator": "separate U512 freeze/authorization; no post-U512 selection",
+    "membership_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "candidate_membership_overlap": 0,
+    "scoring_owned_by_t04": false,
+    "control_binding_complete": true,
+    "control_id": "A16-ENS",
+    "control_metric": {
+      "wp_t0": 0.42192935003564674,
+      "wp_t1": 0.4379693664127852,
+      "wp": 0.429949358224216
+    },
+    "control_artifacts": {
+      "metrics.json": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+        "sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+        "bytes": 436
+      },
+      "moments.npz": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/moments.npz",
+        "sha256": "4a43c4068d42576c2206f61217e6ddbdacb0097891e1d3e0e6eae2e7a7cca1ce",
+        "bytes": 58482
+      },
+      "predictions.npy": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/predictions.npy",
+        "sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+        "bytes": 81920128
+      },
+      "complete.json": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/complete.json",
+        "sha256": "3345a69984d52f11e80b7749e6ebf68e8b1f45258da627fca45b85058d483284",
+        "bytes": 167
+      }
+    },
+    "coordinator_required_after_fit": true
+  },
+  "data_binding": {
+    "source_binding": {
+      "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+      "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+      "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+      "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+      "bytes": 29240219011,
+      "row_groups": 10607,
+      "rows": 212140000,
+      "path_config": "configs/paths.local.toml",
+      "dataset": "train.parquet",
+      "contract": "docs/data_contract.md",
+      "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+    },
+    "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+    "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+    "base_meta_membership_sha256": "d7873335b8cfd8237b9fc6605d9624705ba5bd070f20cd05673644c945123335",
+    "external_data_opened_during_freeze": false
+  },
+  "resources": {
+    "cpu_threads_cap": 2,
+    "ram_bytes_cap": 21474836480,
+    "gpu_requested": true,
+    "gpu_index": 0,
+    "gpu_min_free_vram_bytes": 11811160064,
+    "gpu_ram_part": 0.8,
+    "projection": {
+      "features": 112,
+      "fit_tune_scored_rows": 12736640,
+      "evaluation_processed_rows": 40960000,
+      "evaluation_scored_rows": 40757248,
+      "scratch_feature_spool_bytes": 5706014720,
+      "estimated_quantized_bytes": 1925779968,
+      "durable_prediction_bytes": 1310720000,
+      "variants": [
+        "raw_control",
+        "predicted_q_hard",
+        "predicted_q_soft",
+        "oracle_q"
+      ],
+      "models": 4
+    },
+    "stages": {
+      "fit_tree_pilot": {
+        "cpu_threads": 2,
+        "ram_bytes": 21474836480,
+        "disk_bytes": 16106127360,
+        "gpu_required": true,
+        "gpu_index": 0,
+        "min_free_vram_bytes": 11811160064
+      },
+      "evaluate_predicted_q": {
+        "cpu_threads": 2,
+        "ram_bytes": 21474836480,
+        "disk_bytes": 16106127360,
+        "gpu_required": true,
+        "gpu_index": 0,
+        "min_free_vram_bytes": 11811160064
+      },
+      "seal": {
+        "cpu_threads": 1,
+        "ram_bytes": 1073741824,
+        "disk_bytes": 67108864,
+        "gpu_required": false
+      }
+    },
+    "foreign_processes_are_telemetry_only": true,
+    "launch_requires_fresh_live_preflight": true
+  },
+  "artifacts": {
+    "output_root": "artifacts/runs/research_v2/T04/q_normalized_catboost_gpu_v2_20261106",
+    "scratch_root": "artifacts/scratch/research_v2/T04/q_normalized_catboost_gpu_v2_20261106",
+    "output_exists_at_freeze": false,
+    "scratch_exists_at_freeze": false,
+    "durable_prediction_variants": [
+      "raw_control",
+      "predicted_q_hard",
+      "predicted_q_soft",
+      "oracle_q"
+    ],
+    "cleanup_scope": "only the exact T04-owned scratch attempt"
+  },
+  "permissions": {
+    "run_permission": false,
+    "data_access_permission": false,
+    "fit_permission": false,
+    "meta_prediction_permission": false,
+    "u512_permission": false,
+    "screen_permission": false,
+    "submission_permission": false,
+    "commit_push_permission": false
+  },
+  "source_files_sha256": {
+    "configs/research_v2_t04_q_normalized_gpu_v2.toml": "da1a3a0e9eb5c4f2ef237ed01a7fb98defa5a7abd01ab90d42dd61e236f703b1",
+    "configs/research_v2_t04_q_normalized_v1.split.candidate.json": "84882f4b7be29b8259c13a86618b5f8b61c830723c79c0fbb1142652458449d1",
+    "src/alpha_connectome/research_q_normalized.py": "e1c8c6396a9aa03df8cbaafb50998ff55271eb831a9ccc72c2c358e8107eda7e",
+    "scripts/prepare_q_normalized.py": "03c9b6359b24123db54f6797488a8fad1dc79350c6703960317bcf4dbbfa5102",
+    "tests/test_research_q_normalized.py": "1be83c095b9afd94a2040305a555f67353ad08a70f9abcb4134bada2c7078016",
+    "src/alpha_connectome/research_q_gate_v2.py": "87e62d0a273003710ecd46bc561a62cdae32b32a84446d2f228384008609d352",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "configs/research_v2_t00_t06.spec.json": "cf1e0750bd7e9fe03fe91139ab644e5e216d80dcf04df6aa2f7e410d5958095b",
+    "configs/universal_compare_u512.json": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "docs/data_contract.md": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+    "docs/working_plans/post_a16_parallel_research_20261106.md": "a26c8ef457d5debf0df0a8a578d49eb3498b4564e05b7127240d9d9ccf0be7bd",
+    "AGENTS.md": "393ce87317e97943a98a6461b1c8b10bcc6ffbf49b358d9ffcf3ddbefc1c3c8d"
+  },
+  "external_data_opened_during_freeze": false,
+  "override": {
+    "kind": "explicit_user_override_of_negative_T02_gate",
+    "user_command": "\u0437\u0430\u043f\u0443\u0441\u0442\u0438 U512 - \u043c\u043d\u0435 \u043d\u0443\u0436\u043d\u0430 \u0437\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u0430\u044f \u0442\u0430\u0431\u043b\u0438\u0446\u0430\n\u043d\u043e \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0430 U512 \u0432\u0441\u0435 \u0440\u0430\u0432\u043d\u043e \u043d\u0430\u0434\u043e \u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0432 \u0442\u0430\u0431\u043b\u0438\u0446\u0443\n\u043e\u0431\u0443\u0447\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0432\u043e\u0434\u0438\u043c \u043d\u0430 gpu\n\u043d\u0430 cpu \u0442\u043e\u043b\u044c\u043a\u043e \u0438\u043d\u0444\u0435\u0440\u0435\u043d\u0441 \u0438 \u0442\u043e \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u0441\u0430\u0431\u043c\u0438\u0442\u0430 \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0441\u0447\u0438\u0442\u0430\u0442\u044c \u0432\u0440\u0435\u043c\u044f",
+    "date_local": "2026-11-06 Asia/Sakhalin",
+    "t02_original_status": "fail",
+    "t02_result_sha256": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+    "t02_escalate_to_t04": false,
+    "fit_meta_requested": true,
+    "exact_u512_requested": true,
+    "u512_runs_after_technical_completion_regardless_of_meta_sign": true,
+    "does_not_change_T02_result": true,
+    "does_not_grant_run_authority": true
+  },
+  "run_preflight": {
+    "path": "configs/research_v2_t04_q_normalized_gpu_v2.preflight.json",
+    "sha256": "95ce3a6ccc055bacea1b780b93f30f9f3d6ab8b077c8df1f935e8c0264ac4c2e",
+    "observed": {
+      "schema": "research_v2_t04_q_normalized_gpu_preflight_v2",
+      "status": "pass",
+      "observed_at": "2026-11-06T16:59:47.6811902+11:00",
+      "user_device_policy": "\u043e\u0431\u0443\u0447\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0432\u043e\u0434\u0438\u043c \u043d\u0430 gpu; \u043d\u0430 cpu \u0442\u043e\u043b\u044c\u043a\u043e \u0438\u043d\u0444\u0435\u0440\u0435\u043d\u0441 \u0438 \u0442\u043e \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u0441\u0430\u0431\u043c\u0438\u0442\u0430 \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0441\u0447\u0438\u0442\u0430\u0442\u044c \u0432\u0440\u0435\u043c\u044f",
+      "scope": "static GPU recipe preparation and synthetic backend probes only",
+      "does_not_authorize_data_read": true,
+      "does_not_authorize_fit": true,
+      "does_not_authorize_meta": true,
+      "does_not_authorize_u512": true,
+      "cpu_threads_cap": 2,
+      "ram_bytes_cap": 21474836480,
+      "gpu_requested": true,
+      "gpu_index": 0,
+      "gpu_min_free_vram_bytes": 11811160064,
+      "host": {
+        "platform": "Windows-11-10.0.26200-SP0",
+        "logical_cpu": 20,
+        "cpu_load_pct": 56.8,
+        "ram_total_bytes": 68043718656,
+        "ram_available_bytes": 30747275264,
+        "commit_available_bytes": 32104865792,
+        "disk_total_bytes": 1023142785024,
+        "disk_free_bytes": 103681671168
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5080",
+        "uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+        "memory_total_bytes": 17094934528,
+        "memory_used_bytes": 1229979648,
+        "memory_free_bytes": 15431892992,
+        "utilization_gpu_pct": 1,
+        "driver_version": "576.88"
+      },
+      "runtime": {
+        "python": "3.12.10",
+        "numpy": "2.5.4",
+        "catboost": "1.2.10",
+        "torch": "2.11.0+cu128",
+        "torch_cuda": "12.8",
+        "input_dtype": "float32",
+        "training_task_type": "GPU",
+        "research_prediction_task_type": "GPU",
+        "devices": "0",
+        "cpu_training_fallback": false,
+        "determinism": "seed and data order frozen; CatBoost GPU floating reductions are not bitwise deterministic"
+      },
+      "backend_probes": {
+        "lightgbm_cuda": "fail: installed LightGBM 4.7.0 was built without USE_CUDA",
+        "lightgbm_opencl_gpu": "fail: installed LightGBM 4.7.0 was built without USE_GPU",
+        "catboost_gpu_fit_probe": "pass",
+        "catboost_gpu_predict_probe": "pass",
+        "exact_recipe_probe": "pass: two 300-tree fits and task_type=GPU prediction completed on synthetic RAW112-shaped input",
+        "t03_q_gate_gpu_inference": "pass: torch float64 cuda:0 probabilities match the sealed NumPy reference at rtol=atol=1e-12",
+        "matched_used_split_borders": "not required: get_borders reports target-dependent used splits, not the common border-generation recipe"
+      },
+      "catboost_gpu_fit_probe": "pass",
+      "catboost_gpu_predict_probe": "pass",
+      "foreign_processes_are_telemetry_only": true,
+      "fresh_live_preflight_required_before_every_gpu_stage": true
+    },
+    "must_be_rechecked_at_each_stage": true
+  },
+  "payload_sha256": "8ff755766e4afae3b59d3ce76d64d0d83768682145a225e57a77d70100fda8d0"
+}

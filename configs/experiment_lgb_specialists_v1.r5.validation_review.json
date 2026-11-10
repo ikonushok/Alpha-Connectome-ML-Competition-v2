@@ -1,0 +1,29 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "64d6d95f27319abdcd7226f6e142adbabce07e6f04acd46c5beee5beebbec4ae",
+  "evidence": {
+    "scope": "r5 authorization readiness for A11L fit-only through native",
+    "achieved_level": "L0 static plus focused red-to-green runtime gate evidence; no model-quality claim",
+    "commands": [
+      "real A11L_meta rerun: deterministic ValueError existing generic parity evidence differs",
+      "diagnostic comparison: only chunked_output_max_abs_error differed within tolerance",
+      "targeted regression red: 1 failed",
+      "targeted regression green: 1 passed",
+      "combined research_gru and specialist suite: 17 passed",
+      "r5 specialist gate suite: 12 passed",
+      "py_compile and git diff --check: passed",
+      "freeze r5: exit 0"
+    ],
+    "observed": [
+      "r5 binds corrected research_gru and all unchanged scientific inputs",
+      "A11L_base/E1-E4 complete artifacts exist",
+      "benchmark and A12L remain outside active r5 scope"
+    ],
+    "missing_checks": [
+      "Meta/OOF/final/native runtime evidence",
+      "U512 metrics/publication"
+    ],
+    "residual_risk": "passing tests establish the parity reuse fix, not downstream predictions, metrics, or model quality"
+  }
+}

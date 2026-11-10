@@ -1,0 +1,264 @@
+{
+  "schema": "alpha-connectome.f03-fixed-half-recipe.v1",
+  "status": "FROZEN_NO_RUN_PERMISSION",
+  "experiment_id": "F03-FIXED-HALF",
+  "created_utc": "2026-11-09T22:08:31.857359+00:00",
+  "run_permission": false,
+  "u512_permission": false,
+  "submission_permission": false,
+  "task_spec": {
+    "goal": "Define the single fixed 0.5/0.5 ensemble of A16_CONTROL_REPLAY and F02-JOINT-A16 and quantify its structural execution cost.",
+    "non_goals": "No coefficient search, fit, new Meta predictions, U512 read, submission build, runtime benchmark or platform claim.",
+    "user_authority": "2026-11-10: user said 'go' after the proposed recipe-freeze and execution-cost check; U512 remained explicitly excluded.",
+    "source_of_truth": "docs/working_plans/f03_fixed_half_20261110.md and this freeze.",
+    "primary_role": "agents/experiment_manager.md",
+    "reviewer": "agents/leakage_reproducibility_reviewer.md"
+  },
+  "parents": {
+    "f01": {
+      "role": "A16_CONTROL_REPLAY parent and old Base6144 G/E branch",
+      "manifest_sha256": "d51a298ef6449f4a3f7b501c9bdde57e8d02dde2afc6db85e653006eeb53354d",
+      "meta_status": "FAIL"
+    },
+    "f02": {
+      "role": "F02-JOINT-A16 parent and Base9920 G/E transfer branch",
+      "manifest_sha256": "ebe756d339b8874dd7552db1aa90fa2c11d07af9a1c84781670aa1f70920684c",
+      "meta_status": "FAIL"
+    }
+  },
+  "defined_method": {
+    "parent_coefficients": {
+      "A16_CONTROL_REPLAY": 0.5,
+      "F02_JOINT_A16": 0.5
+    },
+    "coefficient_selection": "none; the single 0.5/0.5 point is fixed",
+    "prediction": "float32 clip(0.5 * A16_CONTROL_REPLAY + 0.5 * F02_JOINT_A16, -2, 2) on CUDA",
+    "execution_order": "process one complete sequence causally; share the prefix scale route and A11L branch; evaluate old and new G/E plus their residual replays sequentially; merge the two final parent predictions",
+    "state_reset": "reset every recurrent branch at each seq_ix boundary",
+    "selection_provenance": "posthoc hypothesis formed after observing the F02 Meta failure; Meta2048 is development-used and provides no independent confirmation"
+  },
+  "meta_development_observation": {
+    "status": "exploratory_replay_not_a_new_evidence_set",
+    "membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "candidate_wp": 0.44137358888032363,
+    "control_wp": 0.43993786414265723,
+    "delta_wp": 0.001435724737666344,
+    "delta_t0": 0.0014839154203272753,
+    "delta_t1": 0.0013875340550054127,
+    "qualification": "same already-used Meta2048; coefficients were fixed before this single replay, but the hypothesis itself was formed posthoc"
+  },
+  "resource_cost": {
+    "old_ge_checkpoint_bytes": 3613975,
+    "new_ge_checkpoint_bytes": 3613975,
+    "combined_ge_checkpoint_bytes": 7227950,
+    "incremental_ge_checkpoint_bytes_vs_single_branch": 3613975,
+    "one_sequence_one_parent_prediction_bytes": 160000,
+    "three_sequence_prediction_arrays_bytes": 480000,
+    "future_u512_candidate_prediction_file_bytes": 81920128,
+    "execution_multipliers": {
+      "prefix_scale_gate": 1,
+      "ge_branch": 2,
+      "residual_replay_A10C_A10L_LIN": 2,
+      "independent_A11L_branch": 1,
+      "final_parent_blend": 2,
+      "fixed_half_merge": 1
+    },
+    "shared_artifacts": "A10C/A10L/LIN/A11L model files are loaded once but A10C/A10L/LIN inference runs once per G/E branch",
+    "timing_claim": "unknown until a separately authorized runtime benchmark; operation counts are structural multipliers, not a wall-time estimate",
+    "peak_memory_claim": "not measured; sequential branch execution avoids requiring both full pipeline states concurrently, while exact allocator peak remains unknown"
+  },
+  "meta_protocol": {
+    "membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "metric": "canonical pooled Global WP on exact saved masks",
+    "independence": "development-used; no holdout claim",
+    "u512_action": "closed; requires a separate command, a dedicated runner/freeze, preflight and reviews"
+  },
+  "exact_u512_comparison_binding": {
+    "manifest": {
+      "path": "configs/universal_compare_u512.json",
+      "sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+      "bytes": 12037
+    },
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "sequence_count": 512,
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "control": {
+      "name": "A16-ENS: A14 + A11L-LIN",
+      "wp_t0": 0.42192935003564674,
+      "wp_t1": 0.4379693664127852,
+      "wp": 0.429949358224216,
+      "metrics": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+        "sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+        "bytes": 436
+      },
+      "predictions": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/predictions.npy",
+        "sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+        "bytes": 81920128
+      }
+    },
+    "scorer": {
+      "path": "src/alpha_connectome/metric.py",
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+      "bytes": 4443
+    },
+    "mask": "need_prediction",
+    "dtype": "float32",
+    "clip": [
+      -2.0,
+      2.0
+    ],
+    "weight": "abs(clipped target)",
+    "authorization": "closed now; one exact score only after Meta leader freeze and separate user command"
+  },
+  "artifact_lifecycle": {
+    "evidence_root": null,
+    "reason": "this step defines and inspects a recipe only; no authorized evaluation transaction exists",
+    "future_rule": "a future run must use one atomic evidence set and cannot mutate F01 or F02 evidence"
+  },
+  "bindings": {
+    "f01_manifest": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/artifact_manifest.json",
+      "sha256": "d51a298ef6449f4a3f7b501c9bdde57e8d02dde2afc6db85e653006eeb53354d",
+      "bytes": 611099
+    },
+    "f01_manifest_digest": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/artifact_manifest.sha256",
+      "sha256": "e097a35917d1c11fdfdf11bbe230aa0faa4e3e1f314d9822b851957ad579397b",
+      "bytes": 66
+    },
+    "f01_selection": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/selection.json",
+      "sha256": "e97a0d40aba8c352b13450dacfa43838fa3d35f97da9b57a9c215081a71cbc2e",
+      "bytes": 6828
+    },
+    "control_meta_predictions": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/control_predictions.npy",
+      "sha256": "aee1711164432905413407bad19ba080447eb817ca2ca7bbbd607346bd1cd145",
+      "bytes": 327680128
+    },
+    "f02_manifest": {
+      "path": "artifacts/runs/f02_joint_a16_20261110/artifact_manifest.json",
+      "sha256": "ebe756d339b8874dd7552db1aa90fa2c11d07af9a1c84781670aa1f70920684c",
+      "bytes": 2817
+    },
+    "f02_manifest_digest": {
+      "path": "artifacts/runs/f02_joint_a16_20261110/artifact_manifest.sha256",
+      "sha256": "056876ccde7afb2827eabb75e7e2822140ad8cdeee3fce43f5544ef197212ead",
+      "bytes": 66
+    },
+    "f02_selection": {
+      "path": "artifacts/runs/f02_joint_a16_20261110/selection.json",
+      "sha256": "e1fb348e4203e854faca44050a2ca630524d038d3e0b2c06efbe8030da4e637a",
+      "bytes": 3718
+    },
+    "f02_completion": {
+      "path": "artifacts/runs/f02_joint_a16_20261110/completion.json",
+      "sha256": "3b6d6e6d93975deea7b3e60935e6116e68521cf3697954c459a4f80f943064ae",
+      "bytes": 197
+    },
+    "f02_meta_predictions": {
+      "path": "artifacts/runs/f02_joint_a16_20261110/candidate_predictions.npy",
+      "sha256": "56fed6845648394a6da32c10f5dbce2e18b1615ba8964ac6c1e6adeb0edff4b5",
+      "bytes": 327680128
+    },
+    "f01_recipe": {
+      "path": "configs/experiment_f01_a16_transfer_v1.recipe.freeze.json",
+      "sha256": "c0e95c552b29e3b1eeba0d994d96d04e259ea7df295f973fb8b7b26de4272215",
+      "bytes": 34541
+    },
+    "f02_recipe": {
+      "path": "configs/experiment_f02_joint_a16_v1.recipe.freeze.json",
+      "sha256": "afc1ed610b4a1a3a414fd6401c0389e72be1fa906d6e1fec5a4d3376e192d776",
+      "bytes": 12682
+    },
+    "split_freeze": {
+      "path": "configs/experiment_f01_a16_alldata_v1.split.freeze.json",
+      "sha256": "543f26ebc106a666b1d360d550277afa1d8355a77c8cc070424c6a952ead7272",
+      "bytes": 222156
+    },
+    "implementation": {
+      "path": "src/alpha_connectome/f03_fixed_half.py",
+      "sha256": "19fb347ff867146abe889bab0f3025742a92b1bf3dcd424e45454accec69c154",
+      "bytes": 5545
+    },
+    "prepare_cli": {
+      "path": "scripts/prepare_f03_fixed_half.py",
+      "sha256": "a31d27230cc3bddfa0cab9ffffbc91b63bb85e9c5914d8bccebe27b49119fc87",
+      "bytes": 10519
+    },
+    "contract_tests": {
+      "path": "tests/test_f03_fixed_half.py",
+      "sha256": "7ec974497c04ad414a45cd735e92746c1ecc4911b5cb7b4d0fdc97c910e1b6f1",
+      "bytes": 2083
+    },
+    "plan": {
+      "path": "docs/working_plans/f03_fixed_half_20261110.md",
+      "sha256": "0acf9a0ca50f28a91a9a845bb94bd897ef853de8c66b2a61fc28df7d04d06cc3",
+      "bytes": 3639
+    },
+    "data_contract": {
+      "path": "docs/data_contract.md",
+      "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+      "bytes": 4042
+    },
+    "repository_policy": {
+      "path": "AGENTS.md",
+      "sha256": "393ce87317e97943a98a6461b1c8b10bcc6ffbf49b358d9ffcf3ddbefc1c3c8d",
+      "bytes": 20306
+    },
+    "old_G": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt",
+      "sha256": "4484ec0855cb56ca57b71439b5cd19d1c2dd4804333823dd53a543be81067fec",
+      "bytes": 722795
+    },
+    "new_G": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/G.pt",
+      "sha256": "f0b643974ca0b820167b2d02541d604f0d08a91466b9df02888bb68af205cd92",
+      "bytes": 722795
+    },
+    "old_E1": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E1.pt",
+      "sha256": "7db57b2f0e8722cd4fff93b730e00fe27311d051cb45e9fe32472179c2f6d83b",
+      "bytes": 722795
+    },
+    "new_E1": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/E1.pt",
+      "sha256": "b4ea41923a9551b7235beed8848ab71415d81e41326db9e98fb627dfef38048b",
+      "bytes": 722795
+    },
+    "old_E2": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E2.pt",
+      "sha256": "2237b709a9d572b9648e4b92156fff356a061767f790fc73e8a696eda5e698a4",
+      "bytes": 722795
+    },
+    "new_E2": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/E2.pt",
+      "sha256": "e1bbf0a605897a1951c6c34ca40636c1a46b21ad1fc8bd0d20d1d8918d05dc7c",
+      "bytes": 722795
+    },
+    "old_E3": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E3.pt",
+      "sha256": "90bca92c1634227d031173db359eb36e48fece51ddf8c8694e3ac6d2f85cd327",
+      "bytes": 722795
+    },
+    "new_E3": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/E3.pt",
+      "sha256": "0dd8bb9e35cb70c8cbb24b2e428743b20e7fe3a2f71a0eeb59f47e4246f6a04d",
+      "bytes": 722795
+    },
+    "old_E4": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E4.pt",
+      "sha256": "a986d7ead6eea369c8c2f61eb61b7da2ab3e4237eb665e5560486bba56c55f69",
+      "bytes": 722795
+    },
+    "new_E4": {
+      "path": "artifacts/runs/f01_a16_transfer_20261109/E4.pt",
+      "sha256": "c00b11c344dfd9de821ec4ef39ae2589a3a70036d56536485dbeae4088b57e4e",
+      "bytes": 722795
+    }
+  },
+  "payload_sha256": "5c1813f6ebb4f330a8dfd8d07f56070c0bdfa04ea99fc16eaa1aa36eeff18149"
+}

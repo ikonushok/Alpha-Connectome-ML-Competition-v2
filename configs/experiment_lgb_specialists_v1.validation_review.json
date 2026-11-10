@@ -1,0 +1,30 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "be69dd6a30cb7d9962a9ec68d80fe96da8a1b42cc09f4143a74030c75bc2ac95",
+  "evidence": {
+    "scope": "frozen A11L authorization readiness only; no scientific quality claim",
+    "achieved_level": "L0 static integrity plus targeted unit evidence; scientific result remains unestablished",
+    "observed": [
+      "freeze exists and binds exact config/source/ancestor/policy SHA",
+      "inspect reports exact split/folds/U512 SHA, zero overlap, bound ancestor and registered worker",
+      "targeted suite passed 8/8",
+      "Python compilation and diff whitespace checks passed",
+      "A12L is explicitly deferred and absent from active stages"
+    ],
+    "commands": [
+      "prepare_lgb_specialists.py freeze: exit 0, frozen_pending_reviews",
+      "prepare_lgb_specialists.py inspect: exit 0",
+      "pytest tests/test_research_lgb_specialists.py: 8 passed in 3.28s",
+      "py_compile: exit 0",
+      "git diff --check: exit 0"
+    ],
+    "missing_checks": [
+      "no data reader execution yet",
+      "no LightGBM training or residual OOF/final evidence",
+      "no native parity evidence",
+      "no exact U512 predictions, metrics, paired comparison, or publication evidence"
+    ],
+    "residual_risk": "unit tests validate contracts but do not validate data, runtime, metric outputs, performance, or model quality"
+  }
+}

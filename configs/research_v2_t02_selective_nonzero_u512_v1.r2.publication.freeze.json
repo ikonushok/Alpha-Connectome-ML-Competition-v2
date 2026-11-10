@@ -1,0 +1,24 @@
+{
+  "schema": "research_v2_t02_selective_nonzero_publication_freeze_v2",
+  "task_id": "T02-selective-nonzero-u512-v1",
+  "status": "published_development_u512",
+  "created_utc": "2026-11-06T04:03:33.443324+00:00",
+  "evaluation_freeze_sha256": "a07dd4e09666cf165a4262160ecb296ce204635867f63dd14c24b4cb27ab6fbf",
+  "evaluation_result_sha256": "185aa7bbd7a1ff6b13d7f59530639cbcf39c0e1375b3747c894d1fd5e55fe57f",
+  "document_path": "docs/model_results_v2.md",
+  "document_sha256": "c88936290fd1f4b734f8bcd6e82ea1feac574b64608c6ec4484b4b8fd9964a0b",
+  "document_row": "| T02-v2-NZ | q-route selective shrink, forced nonzero | post-hoc forced-nonzero: Meta2048 выбрал `alpha[q1..q4]=[0,25;0;0;0]`; Meta Δ `−0,00000558` | 0,421929 | 0,437964 | 0,429946 | −0,000003 | — | 4 CPU exact U512; paired 95% CI mean `[−0,00000587; −0,00000065]`; на `0,00000307` хуже A16; development/reused, не новый лидер |",
+  "claims": {
+    "policy_q1_q4": [
+      0.25,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wp": 0.4299462856227223,
+    "delta_wp": -3.0726014932924706e-06,
+    "posthoc_forced_nonzero": true,
+    "development_reused": true,
+    "independent_holdout_claim": false
+  }
+}

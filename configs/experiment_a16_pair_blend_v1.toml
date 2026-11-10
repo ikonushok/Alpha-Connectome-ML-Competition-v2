@@ -1,0 +1,41 @@
+[experiment]
+id = "a16_pair_blend_v1"
+status = "frozen_recipe_pending_preflight"
+user_command = "Проверь ансамбль A14-ENS + A11L-LIN: подбери веса отдельно для t0/t1 на Meta/OOF, оцени лучший вариант на U512 и внеси результат в docs/model_results.md. Текущие процессы не прерывай."
+
+[task_spec]
+goal = "Оценить единственный target-wise convex pair-blend сохранённых A14-ENS и A11L-LIN без новых model fits."
+non_goals = "Новые fit, seeds, модели, признаки, Screen/Confirm, submission, U512 tuning, остановка чужих процессов."
+source_of_truth = "docs/data_contract.md; exact ordered Meta2048/folds; configs/universal_compare_u512.json; current A14 U512 control."
+knowledge_destination = "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16 and one exact U512 row in docs/model_results.md."
+primary_role = "agents/experiment_manager.md"
+reviewer = "agents/leakage_reproducibility_reviewer.md"
+validation_target = "Exact saved-prediction Meta selection, float32 replay and one frozen exact-U512 development comparison."
+stop_conditions = "Any SHA/order/fold/mask/scorer/disjointness mismatch; inadmissible resources; U512 opened before leader freeze."
+
+[recipe]
+name = "A16-ENS: A14 + A11L-LIN"
+formula = "clip(float32((1-w_k)*clip(A14_k)+w_k*clip(A11L_LIN_k)),-2,2)"
+weights = "target-wise w_k in {0.00,0.01,...,1.00}; exact ties choose smaller w"
+selection = "four whole-sequence outer folds; choose on other three and score held fold; final weights on full ordered Meta2048"
+limitation = "exploratory: upstream A14 coefficients were already selected on full Meta2048"
+u512 = "freeze the single final leader before reading either U512 prediction array or U512 target"
+
+[permissions]
+saved_meta_oof_read = true
+external_train_parquet_read_for_exact_meta_targets = true
+exact_u512_read_and_score = true
+docs_model_results_update = true
+new_fit = false
+new_seed = false
+screen = false
+submission = false
+stop_other_workers = false
+
+[resources]
+policy = "configs/experiment_residual_ensemble_resources_v1.json"
+worker = "residual_ensemble"
+cpu_threads = 4
+max_ram_bytes = 8589934592
+max_disk_bytes = 10737418240
+

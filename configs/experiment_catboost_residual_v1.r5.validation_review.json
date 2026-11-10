@@ -1,0 +1,30 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3d5fcf41d9492e9cda4bc7403bade97da13ba4889256444e129d78d99ceb90ca",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r5 tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py",
+      "exit_code": 0,
+      "result": "13 passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze-resources",
+      "exit_code": 0,
+      "result": "resource r4 frozen; 13 passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze",
+      "exit_code": 0,
+      "result": "scientific continuation r5 frozen without raw-data read"
+    }
+  ],
+  "observed_failure": "r4 CatBoost Pool allocation failed before quantization or any trained tree under a 16 GiB Job Object cap",
+  "technical_repair": "raise only the preplanned CatBoost process-tree cap to 28 GiB and strictly reuse the complete SHA-bound spool",
+  "achieved_level": "L1 pre-fit plus real 30,567,936-row spool evidence",
+  "risks": [
+    "real CatBoost fit, final replay and U512 score remain pending",
+    "28 GiB remains an estimate until the retry"
+  ]
+}

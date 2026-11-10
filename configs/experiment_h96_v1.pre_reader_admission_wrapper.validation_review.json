@@ -1,0 +1,116 @@
+{
+  "schema": "h96_a08_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "234671b98d2d0c58e54ecbc6bbc77d33ce596db00d0688404d146397faafa6d2",
+  "freeze_payload_sha256": "d1117696cf77fbe68dae705b2ff39a82ef2bd3d5a96219964f7f44695bd20cbc",
+  "reviewer_independence": {
+    "independent_from_a08_implementation_owner": true,
+    "scope": "validation only",
+    "production_code_changed_by_reviewer": false,
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "14 passed in 5.65s"
+    },
+    {
+      "command": "research_h96.verify_freeze(); WorkerPool(configs/parallel_worker_h96_a08.json)",
+      "exit_code": 0,
+      "result": "VERIFY_FREEZE_OK; 28 frozen source hashes matched; WorkerPool constructor and cumulative budget validation passed"
+    },
+    {
+      "command": "check_generic_synthetic_parity(H96GRU(17), steps=20000) repeated twice",
+      "exit_code": 0,
+      "result": "both passed with identical shape, parameter SHA, library SHA and causal reset contract"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m py_compile src/alpha_connectome/research_h96.py scripts/prepare_h96.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "research_parallel.system_snapshot(repo_root) with host visibility",
+      "exit_code": 0,
+      "result": "host visibility confirmed while A09 was active"
+    }
+  ],
+  "results": {
+    "source_hashes": {
+      "status": "matched",
+      "count": 28
+    },
+    "authorization_fix": {
+      "status": "FIX_PROVEN",
+      "evidence_path": "reports/bug-reproducer/bug-reproducer-evidence.json",
+      "evidence_sha256": "b625cc66b5bd8a63a07975ca3f0237797c419acf9736f3ee95fb2ec58341b105",
+      "research_h96_sha256": "6bc669864301d8ad5f7371d533aee6e117db7c19e4bb7720372318d0a05da680",
+      "test_sha256": "7db948f0db782a09522c6440ec4b76782c04b82885e5225e19f75d49a86510c7",
+      "red": "missing confirm_permission and base_meta_membership_sha256",
+      "green": "focused regression passed and complete H96 module passed",
+      "confirm_permission_false_emitted_and_enforced": true,
+      "canonical_base_meta_membership_emitted_and_enforced": true
+    },
+    "resource_policy": {
+      "path": "configs/parallel_worker_h96_a08.json",
+      "file_sha256": "d3e988fd474e3e5b8e27514ebfd28ae332bffcc079955d313b2b9e92f02bf7ab",
+      "canonical_sha256": "d5d1016a111a80c7514f0ae76f40b21e81e553070514bf7774b3e6dea9e7b57c",
+      "registry_directory": "artifacts/coordination/h96_a08_parallel_worker",
+      "constructor_validation": "passed",
+      "cumulative_sums_match_stages": true,
+      "limits": {
+        "cpu_threads": 4,
+        "ram_bytes": 12884901888,
+        "vram_bytes": 6442450944,
+        "owned_disk_bytes": 34359738368
+      },
+      "host_snapshot_during_a09": {
+        "logical_cpus": 20,
+        "ram_available_bytes": 39546839040,
+        "gpu_free_bytes": 14320402432,
+        "disk_free_bytes": 123084075008,
+        "headroom_exceeds_a08_limits": true
+      }
+    },
+    "native_h96": {
+      "status": "passed_repeatable_H96_factory_gate",
+      "shape": [112, 96, 2, 2],
+      "steps": 20000,
+      "parameter_sha256": "1bfe939c75248045e2d5677f3864aee064fc2c19bd75b96e8709d5a237dc2839",
+      "library_sha256": "0e87278a7f1a2937b075569e4edec0c6997c506c4775d5446e9716ad6d3f7de7",
+      "repeatable": true,
+      "full_chunk_warmup_reset_causal": "pass"
+    },
+    "resume_retention_gates": {
+      "completed_artifact_hash_verification": true,
+      "self_describing_epoch3_checkpoint_required": true,
+      "partial_record_without_checkpoint_rejected": true,
+      "partial_manifests_verified_or_rejected": true,
+      "real_interrupted_a08_run_tested": false
+    },
+    "publication_gate": {
+      "one_canonical_table_required": true,
+      "only_two_predeclared_a08_rows_replaced": true,
+      "complete_exact_u512_result_required": true,
+      "publication_marker_binds_result_and_document": true
+    },
+    "comparison_binding": {
+      "membership": "exact ordered U512",
+      "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "sequence_count": 512,
+      "processed_rows": 10240000,
+      "scored_rows": 10189312,
+      "training_ancestor_overlap": 0
+    }
+  },
+  "risks": [
+    "Scientific model quality is not validated; no A08 data, fit or U512 scoring was performed by this review.",
+    "Host RAM, VRAM and disk headroom are dynamic and must be rechecked atomically when each lease is acquired.",
+    "WDDM reports some GPU clients without confirmed compute attribution; admission relies on actual free VRAM and hard per-worker limits.",
+    "Resume and retention behavior is supported by static contracts and focused tests, not by a real interrupted A08 training run.",
+    "The full repository pytest suite was not rerun and is not claimed green."
+  ]
+}

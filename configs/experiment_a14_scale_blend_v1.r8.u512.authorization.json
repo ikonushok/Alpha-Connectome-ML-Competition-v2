@@ -1,0 +1,15 @@
+{
+  "schema": "a14_scale_blend_posthoc_u512_authorization_v1",
+  "status": "authorized",
+  "freeze_sha256": "1d90d830ba7a3e110e5d52ee29433c1048d312ba1402442aef4afe56a3f5669e",
+  "user_command": "даю явное разрешение на post-hoc U512-оценку K1 после отрицательного Meta-gate; разница −0,000183503 для меня приемлема",
+  "permissions": {
+    "u512_data_read": true,
+    "u512_score": true,
+    "new_fit": false,
+    "docs_model_results_write": false
+  },
+  "negative_meta_gate_acknowledged": true,
+  "posthoc_development_diagnostic": true,
+  "created_utc": "2026-11-05T02:59:40.037750+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "b8b3d6d22a260bf21ec6d5fbace55bac10d3d6979204a7814555b4aa9be863da",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r10 ledger prefix and fold0-2 commits preserved",
+    "A02 policy discovery accepts only validated, self-hashed immutable resource freezes r11 or later",
+    "A02 journal hash-chain, mirror and active lease aggregate checks retained",
+    "scientific recipe, folds, training-only quantization and U512 binding unchanged"
+  ],
+  "risks": ["fold3 target1 interrupted fit must restart", "U512 remains reused development comparison"],
+  "scientific_recipe_changed": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "h96_a08_v2_host_preflight_v1",
+  "status": "passed_ready_for_separate_authorization",
+  "captured_utc": "2026-11-03T06:11:18.1265451Z",
+  "experiment_id": "h96_a08_v2",
+  "recipe": "A08-V2",
+  "worker_id": "h96_a08_v2",
+  "freeze_sha256": "b89511356d89960f38380b40eb58f812e69c1236cfdd8471f883209fb290d624",
+  "review_sha256": {
+    "leakage": "85707cd3b76baa762ad532a4584b8802b7d52c63892c87b7570c8cb0fa78a3ac",
+    "validation": "a7a7966d097d7256606fa415d186aeec23eee8973499975a1996b23089c54019"
+  },
+  "resource_policy": {
+    "path": "configs/parallel_worker_h96_a08_v2.json",
+    "sha256": "9dbb5483ad3b3fd97967c69c672e1e6b0e651aeaae1b89f013c19ee84afcd122",
+    "requested_cpu_threads": 4,
+    "max_worker_ram_bytes": 12884901888,
+    "max_worker_vram_bytes": 6442450944,
+    "max_owned_disk_bytes": 42949672960,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_vram_bytes": 2147483648,
+    "minimum_free_disk_bytes": 34359738368
+  },
+  "host": {
+    "logical_processors": 20,
+    "ram_total_bytes": 68043718656,
+    "ram_free_bytes": 39965724672,
+    "disk_path": "C:",
+    "disk_free_bytes": 114067881984,
+    "gpu": {
+      "index": 0,
+      "uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+      "name": "NVIDIA GeForce RTX 5080",
+      "driver_version": "576.88",
+      "memory_total_mib": 16303,
+      "memory_used_mib": 2042,
+      "memory_free_mib": 13848,
+      "utilization_percent": 61,
+      "temperature_c": 44
+    }
+  },
+  "foreign_gpu_processes": {
+    "count": 23,
+    "pids": [
+      984,
+      6292,
+      11240,
+      2800,
+      12184,
+      12220,
+      12920,
+      14756,
+      11584,
+      17196,
+      17040,
+      19136,
+      19204,
+      4332,
+      19852,
+      20652,
+      19832,
+      14308,
+      5472,
+      31164,
+      43576,
+      40568,
+      35560
+    ],
+    "process_name_and_per_process_memory": "unavailable_insufficient_permissions",
+    "role": "telemetry_only_not_a_blocker"
+  },
+  "checks": {
+    "cpu_capacity": "pass",
+    "ram_capacity_with_host_floor": "pass",
+    "vram_capacity_with_free_floor": "pass",
+    "disk_capacity_with_free_floor": "pass",
+    "freeze_and_reviews_bound": "pass"
+  },
+  "decision": {
+    "host_preflight": "pass",
+    "resource_lease_acquired": false,
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false,
+    "execution_started": false
+  },
+  "user_command": "го",
+  "user_command_context": "resource preflight and preparation of a separate A08-v2 run authorization; no fit in this step"
+}

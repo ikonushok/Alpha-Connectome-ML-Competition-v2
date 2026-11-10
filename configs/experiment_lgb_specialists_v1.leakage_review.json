@@ -1,0 +1,31 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "be69dd6a30cb7d9962a9ec68d80fe96da8a1b42cc09f4143a74030c75bc2ac95",
+  "evidence": {
+    "scope": "frozen A11L pre-fit static review only; A12L deferred",
+    "contracts": [
+      "exact Base6144/Meta2048 whole-sequence memberships and four Meta512 folds",
+      "Base+Meta vs exact ordered U512 overlap=0",
+      "seq_ix used as membership key, not X1 feature",
+      "exact A09S Base scaler and G provenance are SHA-bound",
+      "LightGBM E fit uses exact X1-S4 rows, float32 clipped targets and abs(clipped target) weights",
+      "Meta uses predicted prefix0..98 scale route; selected E is zero on warmup",
+      "four-fold residual OOF and final/full/noE lineage are explicit",
+      "native SingleRowFast parity is mandatory before exact U512",
+      "all frozen sources and ancestor marker are SHA-bound"
+    ],
+    "commands": [
+      "prepare_lgb_specialists.py inspect: ancestor complete_and_bound, worker registered, overlap 0, data_opened false",
+      "pytest tests/test_research_lgb_specialists.py: 8 passed",
+      "py_compile: passed",
+      "git diff --check: passed"
+    ],
+    "missing_evidence": [
+      "no train data opened during review",
+      "no A11L fit, Meta predictions, native parity, or U512 score yet",
+      "runtime stage evidence must be revalidated before each downstream claim"
+    ],
+    "residual_risk": "inherited frozen primitives and runtime behavior are not proven by static/unit evidence alone"
+  }
+}

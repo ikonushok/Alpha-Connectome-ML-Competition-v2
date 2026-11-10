@@ -1,0 +1,190 @@
+{
+  "schema": "h2_t1_hidden_head_implementation_freeze_v1",
+  "status": "implementation_frozen_execution_closed",
+  "created_utc": "2026-11-09T05:44:28.6354404Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "recipe_payload_sha256": "de1fff32867894b9ba37e77a77c65370fc62f9a6efc784ad0591197cbbcbb5f6",
+  "route_acceptance_sha256": "9b15ff3dd4b699e6bddebc7cf47b4f5c7358bdc17ad8d5acadefd4515fa650f2",
+  "route_acceptance_payload_sha256": "70c2910f36104e133288368b46a61518d77755f47a64c9e74e1d897bbb73ca2f",
+  "u512_invariant_sha256": "88503d9f685ce00ef058b06a849568beee296d881c715b1ba1f6d14c19c9c895",
+  "u512_invariant_payload_sha256": "411158b00d4e54889d95dca1d71af73e0f17b0ae96a20dac594ab70034023154",
+  "scope": {
+    "implemented": [
+      "verify immutable H2 recipe, selected route, implementation freeze, future preflight and stage authorization",
+      "reuse exact H1 target-1 feature order and extract only cached target axis 1",
+      "merge scalar-target weighted centered moments in fixed fold and Meta order",
+      "fit one standardized affine ridge on CUDA float64 with no CPU or pseudoinverse fallback",
+      "apply one t1 head on CUDA and compose it with a bitwise copy of frozen FAST t0",
+      "apply the frozen development-only gate as a pure function",
+      "write one future fit-only immutable attempt after explicit authorization"
+    ],
+    "not_implemented": [
+      "Meta scoring or a repeated Meta gate",
+      "U512 reader, replay, scoring or evidence",
+      "Screen, Confirm, submission, results-table or Git publication paths",
+      "independent confirmation"
+    ],
+    "import_side_effects": "No file, artifact, model, data or GPU access at module import."
+  },
+  "fail_closed_order": [
+    "require an existing authorization path",
+    "verify recipe, route and implementation SHA/payloads",
+    "verify exact fit-only authorization and bound READY preflight",
+    "verify and read cached moments",
+    "verify fold partition and aggregate target-1 moments",
+    "create the authorized attempt directory",
+    "perform exactly one CUDA ridge solve",
+    "close fit evidence with Meta and U512 explicitly unopened"
+  ],
+  "scientific_contract": {
+    "trained_targets": [
+      "t1"
+    ],
+    "fit_count": 1,
+    "ridge_lambda": 0.001,
+    "predictors": 195,
+    "t0": "Copied from the same-run frozen FAST output with uint32 bit equality checked on every row.",
+    "cache": "Existing H1/r4 per-sequence sufficient moments, target axis 1 only; exact SHA, shapes, dtype, membership and rows checked before fit.",
+    "fit_device": "cuda:0 float64",
+    "inference_device": "cuda:0 float64 affine, then float32 clip[-2,2]",
+    "evaluation": "Absent from the fit runner; any future exact-U512 development comparison remains separately authorized."
+  },
+  "authorization_contract": {
+    "schema": "h2_t1_hidden_head_fit_authorization_v1",
+    "stage": "fit_t1_only",
+    "attempt": 1,
+    "output_directory": "artifacts/runs/research_v2/h2_t1_hidden_head_20261109/attempt_001",
+    "requires_exact_recipe_route_implementation_preflight_sha": true,
+    "preflight_schema": "h2_t1_hidden_head_preflight_v1",
+    "preflight_status": "READY_FOR_EXACT_FIT",
+    "preflight_max_age_seconds": 3600,
+    "preflight_live_match": [
+      "torch",
+      "cuda",
+      "cudnn",
+      "device_name",
+      "compute_capability"
+    ],
+    "inherit_prior_authorization": false
+  },
+  "validation": {
+    "commands_before_seal": [
+      {
+        "command": ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_research_h2_t1_hidden_head.py -k \"not recipe_route_and_implementation and not cuda_single_target\"",
+        "exit_code": 0,
+        "result": "7 passed, 2 deselected"
+      },
+      {
+        "command": ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_research_h2_t1_hidden_head.py::test_cuda_single_target_fit_has_no_t0_artifact",
+        "exit_code": 0,
+        "result": "1 passed on CUDA synthetic data"
+      }
+    ],
+    "covered": [
+      "CLI exposes inspect and fit-t1 only",
+      "authorization rejection occurs before cache or output access",
+      "target-1 feature order equals H1 target axis 1",
+      "single-target merge agrees with H1 two-target algebra",
+      "asymmetric composition preserves all t0 bits",
+      "development gate requires t0 identity, positive t1/mean and positive paired lower bound",
+      "CPU fit and learned inference are rejected",
+      "CUDA solve produces one t1 model and no t0 artifact"
+    ],
+    "not_claimed": [
+      "real cache numerical validity",
+      "real H2 fit",
+      "FAST replay or runtime parity",
+      "Meta or U512 quality",
+      "submission readiness"
+    ],
+    "target_level": "L0 static plus narrow synthetic implementation checks; no model-quality claim"
+  },
+  "reviews": {
+    "leakage": {
+      "verdict": "PASS_WITH_RISKS_FOR_IMPLEMENTATION_ONLY",
+      "closed": [
+        "No t0 model is fit or stored.",
+        "No Meta scoring path exists.",
+        "No evaluation action exists in the CLI.",
+        "Authorization and READY preflight precede cache/output access.",
+        "Historical H1 authorization cannot satisfy the H2 schema and hashes."
+      ],
+      "remaining": [
+        "Existing cache was SHA-sealed after its original generation.",
+        "OOF-to-final upstream distribution shift remains accepted development risk.",
+        "Real cache checks and runtime causality/parity remain unexecuted."
+      ]
+    },
+    "validation": {
+      "verdict": "PASS_WITH_RISKS_FOR_IMPLEMENTATION_ONLY",
+      "achieved_level": "L0 plus narrow synthetic checks",
+      "execution_status": "HOLD until a fresh preflight, review and explicit exact-fit authorization"
+    }
+  },
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "external_data_read": false,
+    "Meta_feature_generation": false,
+    "Meta_score": false,
+    "research_inference": false,
+    "U512_read_or_score": false,
+    "Screen": false,
+    "Confirm": false,
+    "submission": false,
+    "results_table_edit": false,
+    "git_publish": false
+  },
+  "files": {
+    "configs/experiment_h2_t1_hidden_head_v1.freeze.json": {
+      "sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+      "bytes": 84171
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.route_acceptance.json": {
+      "sha256": "9b15ff3dd4b699e6bddebc7cf47b4f5c7358bdc17ad8d5acadefd4515fa650f2",
+      "bytes": 2407
+    },
+    "docs/working_plans/h2_t1_hidden_head_20261109.md": {
+      "sha256": "bd5da610048cb94228076b8651457be82249a1e99124db6dd0a007cddb250b66",
+      "bytes": 13743
+    },
+    "src/alpha_connectome/research_h2_t1_hidden_head.py": {
+      "sha256": "6d917df2f2ae5389cda08612376937e00bbbb5aab9df93d982702e36be864338",
+      "bytes": 25151
+    },
+    "scripts/run_h2_t1_hidden_head.py": {
+      "sha256": "2277b016409905db81db38e2e5a61ff073bccbbea393397abf411edc8d4da95f",
+      "bytes": 1754
+    },
+    "tests/test_research_h2_t1_hidden_head.py": {
+      "sha256": "97cedc0238a984d99861f286d0a270bddd4436298c5ce82d18e04724fb67e0dc",
+      "bytes": 6372
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.u512_invariant.json": {
+      "sha256": "88503d9f685ce00ef058b06a849568beee296d881c715b1ba1f6d14c19c9c895",
+      "bytes": 1852
+    },
+    "src/alpha_connectome/research_joint_hidden_meta_head.py": {
+      "sha256": "4f2e6821d7e07977e1a03b28490e497960e54a72fd162332e37ddd4ff460d425",
+      "bytes": 32313
+    },
+    "src/alpha_connectome/research.py": {
+      "sha256": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+      "bytes": 22187
+    },
+    "src/alpha_connectome/research_scale_io.py": {
+      "sha256": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
+      "bytes": 18620
+    },
+    "src/alpha_connectome/metric.py": {
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+      "bytes": 4443
+    },
+    "docs/data_contract.md": {
+      "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+      "bytes": 4042
+    }
+  },
+  "payload_sha256": "d77d1a02dad1bb68fdbae351dec216a6de8f409cfbe9eb613a642b2b5b723a10"
+}

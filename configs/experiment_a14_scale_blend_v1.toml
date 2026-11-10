@@ -1,0 +1,78 @@
+[experiment]
+id = "a14_scale_blend_v1"
+status = "specified_pending_freeze_review"
+user_command = "Создай самостоятельную задачу улучшения качества A14 и запускай её параллельно на свободных ресурсах."
+
+[task_spec]
+goal = "Проверить, улучшает ли causal predicted-scale conditional blend сохранённый A14 global blend без новых model fits."
+non_goals = "Новые Base/residual fits, t1-only residual, новые seeds/families, U512 tuning, Screen, Confirm, submission, остановка чужих процессов."
+source_of_truth = "docs/data_contract.md; exact Meta2048/folds; immutable A10C/A10L/LIN OOF; saved prefix-only predicted route."
+knowledge_destination = "artifacts/runs/a14_scale_blend_20261104 after post-freeze authorization; docs/model_results.md only after a separately authorized exact U512 result."
+primary_role = "agents/experiment_manager.md"
+reviewer = "agents/leakage_reproducibility_reviewer.md"
+validation_target = "Nested Meta cross-fit evidence for a route-conditional blend; no independent-holdout claim."
+stop_conditions = "Any SHA/order/fold/route/mask/scorer mismatch; U512 value read; missing positive reviews; unavailable admission lock."
+
+[sources]
+order = ["A10C", "A10L", "LIN"]
+prediction_dtype = "float32"
+route = "exact saved prefix-only predicted route from immutable Meta prediction files"
+route_values = [0, 1, 2, 3]
+targets = ["t0", "t1"]
+
+[selection]
+outer_folds = 4
+inner_folds = "the three non-held outer folds; each inner candidate is trained on the other two and evaluated on the inner held fold"
+simplex_step = 0.1
+simplex_count = 66
+rho_grid = [0.0, 0.25, 0.5, 0.75, 1.0]
+formula = "w_route=(1-rho)*w_global+rho*w_local; predictions use target-wise float32 convex blend and final clip[-2,2]"
+global_weights = "selected separately per target on the relevant training folds from the same 0.1 simplex"
+local_search = "deterministic coordinate search over routes 0..3, maximum four passes, exact ties keep the first enumerated candidate"
+rho_selection = "nested pooled Global WP; exact ties choose the smaller rho"
+minimum_route_sequences = 96
+rare_route_fallback = "w_route=w_global when the training membership contains fewer than 96 sequences for that predicted route"
+final = "select rho by full four-fold cross-fit, then select global/local weights on all ordered Meta2048"
+float_selection_note = "weight search uses float64 sufficient moments; the acceptance gate is recomputed by exact float32 prediction replay"
+
+[comparison_binding]
+membership = "exact ordered Meta2048"
+membership_sha256 = "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+control = "A14 BLEND-RAW selected on the same outer training folds"
+expected_control_crossfit_t0 = 0.4313407574790402
+expected_control_crossfit_t1 = 0.431281594029151
+expected_control_crossfit_mean = 0.4313111757540956
+scorer = "canonical pooled Global WP; need_prediction; float32; clip[-2,2]; abs(clipped target)"
+u512 = "closed during selection; reused development benchmark may only be opened after leader freeze and separate permission"
+
+[acceptance]
+minimum_crossfit_mean_delta = 0.0005
+minimum_crossfit_target_delta = -0.0005
+baseline_replay_absolute_tolerance = 1e-12
+pass_action = "freeze one final conditional formula; do not open U512 automatically"
+fail_action = "record rejected result and stop; t1-only residual is a separate future experiment requiring a new freeze and permission"
+
+[permissions]
+implementation = true
+static_saved_artifact_read = true
+preflight = true
+external_train_parquet_read = false
+meta_target_read = false
+meta_scoring = false
+new_fit = false
+u512 = false
+screen = false
+confirm = false
+submission = false
+docs_model_results_update = false
+stop_other_workers = false
+
+[resources]
+policy = "configs/experiment_a14_scale_blend_resources_v1.json"
+worker = "residual_ensemble"
+cpu_threads = 4
+max_ram_bytes = 8589934592
+max_disk_bytes = 10737418240
+gpu_required = false
+

@@ -1,0 +1,29 @@
+{
+  "schema": "residual_ensemble_cpu_bridge_v1",
+  "execution_enabled": true,
+  "registry_directory": "artifacts/coordination/residual_ensemble_a14",
+  "limits": {
+    "max_cpu_threads": 4,
+    "max_owned_disk_bytes": 10737418240,
+    "common_cpu_threads": 16,
+    "common_reserved_ram_bytes": 51539607552,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_disk_bytes": 34359738368,
+    "health_poll_seconds": 5,
+    "lock_timeout_seconds": 10
+  },
+  "inputs": {
+    "v1_registry": "artifacts/coordination/parallel_workers_v1",
+    "v2_registry": "artifacts/coordination/parallel_queue_v2",
+    "catboost_registry": "artifacts/coordination/catboost_cpu_bridge_v1",
+    "a02_registry": "artifacts/coordination/finetune_a02"
+  },
+  "worker": {"id": "residual_ensemble", "cpu_threads": 4, "max_ram_bytes": 8589934592,
+             "max_disk_bytes": 10737418240,
+             "output_directory": "artifacts/runs/residual_ensemble_a14r12_20261104",
+             "allowed_stages": ["meta_replay", "meta_selection", "u512", "publication"]},
+  "contracts": {"no_scientific_timeouts": true, "foreign_python_is_telemetry": true,
+                "read_foreign_registries_under_locks": true,
+                "bounded_units_hold_all_admission_locks": true,
+                "never_evict_other_workers": true}
+}

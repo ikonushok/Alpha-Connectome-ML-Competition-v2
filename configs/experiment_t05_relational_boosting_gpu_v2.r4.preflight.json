@@ -1,0 +1,22 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_preflight_v2_r4",
+  "status": "PASS_WITH_RISKS",
+  "recorded_local": "2026-11-06T18:24:37+11:00",
+  "config_sha256": "9768487fd56d1638a55368417d1705ed2274f6b65d0e4fe18d4632761c62f50a",
+  "split_sha256": "7b26ac9d0af04cce97cec82d94137c3396814474b053dec981fbcb11297560b4",
+  "approved_change": "receipt-only layout directories are safely resumable; any model or unknown file blocks retry",
+  "tests": "24 passed in 0.92s",
+  "full_scale_evidence": {
+    "RAW": "completed GPU fit",
+    "RAW-DIFF": "completed GPU fit",
+    "RAW-DIFF-EMA16": "READY stop before fit; scratch released"
+  },
+  "live_resources": {
+    "ram_available_bytes": 53620539392,
+    "disk_free_bytes": 111698010112,
+    "gpu_used_mib": 604,
+    "gpu_utilization_pct": 0
+  },
+  "scientific_recipe_changed": false,
+  "split_or_u512_binding_changed": false
+}

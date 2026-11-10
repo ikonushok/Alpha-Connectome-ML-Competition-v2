@@ -1,0 +1,12 @@
+{
+  "schema": "catboost_specialists_validation_review_v8",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "365bd356be6b6e14c40ace39f6fb2b72d43c3c814457cc80ef8d2d6cab50ab2d",
+  "evidence": {
+    "full_scale_red": "Pool.save reproduced bad allocation at exact 32, 40 and 45 GiB Job caps",
+    "direct_quantized_synthetic_smoke": "PASS: two targets, exact iteration300, reload parity and no quantized file in 8.13s",
+    "research_catboost_specialists_sha256": "100b04964c9a530394e366a297d38690ce096672b66a82c539375ee274d45366",
+    "tests_test_research_catboost_specialists_sha256": "f8d8bd42276176ac554f8e315d33b78ae3986c0dc4e55d2cdc903f230e3350d5",
+    "risk": "full-scale A12C remains the decisive validation of memory feasibility"
+  }
+}

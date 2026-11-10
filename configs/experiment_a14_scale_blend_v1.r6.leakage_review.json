@@ -1,0 +1,26 @@
+{
+  "schema": "a14_scale_blend_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "78a0ab8a39cb910a3d0b6954dc3bfe59ef8d7407925004699fe20e1509ef11f7",
+  "scope": "Independent static leakage and reproducibility review; no data read or scoring.",
+  "evidence": {
+    "source_bindings_verified": "41/41 SHA and byte size matches",
+    "runtime_closure_includes_scale_resources": true,
+    "nested_whole_sequence_folds": true,
+    "route_is_saved_causal_prefix_only": true,
+    "execution_lease_precedes_source_open": true,
+    "u512_closed": true,
+    "new_fit_closed": true,
+    "synthetic_static_tests": "9 passed",
+    "torch_exact_reader_import_probe": "IMPORT_OK"
+  },
+  "limitations": [
+    "Runtime admission remains blocked until a current admissible R6 preflight receipt exists.",
+    "Exact float32 control replay and acceptance gate are not yet executed.",
+    "Meta evidence is exploratory because residual learner train sets overlap across source OOF folds.",
+    "Interrupted stages fail closed but require explicit recovery."
+  ],
+  "data_scoring_executed": false,
+  "reviewer": "independent leakage_prefreeze agent",
+  "created_utc": "2026-11-04T01:57:00+00:00"
+}

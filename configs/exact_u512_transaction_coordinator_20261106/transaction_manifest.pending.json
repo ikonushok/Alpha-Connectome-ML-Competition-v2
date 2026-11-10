@@ -1,0 +1,273 @@
+{
+  "schema_id": "alpha_connectome_exact_u512_transaction_manifest_v1",
+  "transaction_id": "exact_u512_pending_20261106",
+  "created_local": "2026-11-06 Asia/Sakhalin",
+  "status": "preparation_blocked",
+  "execution_enabled": false,
+  "coordinator_path": "configs/exact_u512_transaction_coordinator_20261106",
+  "scope": {
+    "single_exact_u512_transaction": true,
+    "max_finalists": 3,
+    "fit_allowed": false,
+    "post_observation_tuning_allowed": false,
+    "post_observation_replacement_allowed": false,
+    "u512_development_reused": true,
+    "independent_holdout_claim": false
+  },
+  "permissions": {
+    "external_dataset_read": false,
+    "fit": false,
+    "meta_generation": false,
+    "u512_scoring": false,
+    "result_publication": false,
+    "commit": false,
+    "push": false
+  },
+  "membership": {
+    "path": "configs/universal_compare_u512.json",
+    "file_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "ordered_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "sequence_count": 512,
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "unique_seq_ix_count": 512,
+    "development_reused": true,
+    "independent_holdout_claim": false
+  },
+  "control_binding": {
+    "status": "blocked_t00_atomic_reconciliation",
+    "allowed_decisions": [
+      "promote_A18_ENS",
+      "retain_A16_ENS_explicitly"
+    ],
+    "selected_control": null,
+    "t00_atomic_reconciliation": null,
+    "observed_evidence": [
+      {
+        "path": "artifacts/runs/research_v2/T00/local_reconciliation_20261106/control_binding.json",
+        "sha256": "6887f359c37268e4a4d74219e22dd82dd24cc21cce772863796815243f1d7859"
+      },
+      {
+        "path": "artifacts/runs/research_v2/T00/local_reconciliation_20261106/manifest.json",
+        "sha256": "f1f458e3482e20d217d8a6a08723da9452d3d94d8fcd55bb3adf51006aa69718"
+      },
+      {
+        "path": "artifacts/runs/research_v2/T00/legacy_lineage_20261106/historical_best_binding.json",
+        "sha256": "c02bbad3ce4abf98f4917f0e1a5c5ab9221d337dc4ec8a369caa5354ba126870"
+      }
+    ],
+    "blocker": "T00 binds A16-ENS as current control and A18-ENS as an unpromoted better local leader, but no atomic promote/retain decision reconciles the current canonical documents."
+  },
+  "comparison_binding": {
+    "status": "observed_not_frozen",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "scorer": {
+      "path": "src/alpha_connectome/metric.py",
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5"
+    },
+    "mask": "need_prediction",
+    "dtype": "float32",
+    "clipping": [-2, 2],
+    "weight": "abs(clipped target) separately for t0 and t1",
+    "aggregation": "global pooled weighted Pearson separately for t0/t1; arithmetic mean of two; never average sequence WP",
+    "warmup_and_state": "all 20000 rows update state; rows 0..98 warm up and are unscored; reset at seq_ix boundary; current and past rows only",
+    "data_contract": {
+      "path": "docs/data_contract.md",
+      "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+    },
+    "inference_protocol": null,
+    "identical_across_control_and_finalists": false
+  },
+  "finalist_set": {
+    "frozen": false,
+    "frozen_before_any_u512_observation": false,
+    "u512_observed": false,
+    "set_sha256": null,
+    "items": []
+  },
+  "gates": {
+    "G00_exact_membership": {
+      "status": "pass_static",
+      "evidence": [
+        {
+          "path": "configs/universal_compare_u512.json",
+          "sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874"
+        }
+      ],
+      "note": "Parsed locally: 512 unique seq_ix; declared and recomputed processed/scored row counts agree. No dataset was read."
+    },
+    "G01_T00_current_control": {
+      "status": "blocked",
+      "evidence": [
+        {
+          "path": "artifacts/runs/research_v2/T00/local_reconciliation_20261106/control_binding.json",
+          "sha256": "6887f359c37268e4a4d74219e22dd82dd24cc21cce772863796815243f1d7859"
+        },
+        {
+          "path": "docs/model_results.md",
+          "sha256": "3833b1d9ec4ae4144895168cc6c6de6016ce2f789ead2cf8a5d9f295db16971c"
+        },
+        {
+          "path": "docs/research_report.md",
+          "sha256": "31da64177ccefddbd88ac72babd3f02cfbf85e30afbbd78bde457b8aca83347b"
+        }
+      ],
+      "note": "A16 current-control claim and A18 local-leader claim are not closed by one current atomic T00 decision."
+    },
+    "G02_finalist_set_freeze": {
+      "status": "blocked",
+      "evidence": [],
+      "note": "No finalist is eligible: T01 is HOLD, T04 is closed by its negative prerequisite, T05 has no Compare/selection seal, and T06 has a reviewed pre-run freeze but no authorized run or selection evidence. The frozen set remains intentionally empty."
+    },
+    "G03_independent_selection": {
+      "status": "blocked",
+      "evidence": [],
+      "note": "Independent Meta/selection PASS evidence is absent for every still-possible finalist."
+    },
+    "G04_u512_disjointness": {
+      "status": "blocked",
+      "evidence": [],
+      "note": "No per-finalist Fit/Meta/Tune membership or zero-overlap audit is bound."
+    },
+    "G05_comparison_binding": {
+      "status": "blocked",
+      "evidence": [
+        {
+          "path": "src/alpha_connectome/metric.py",
+          "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5"
+        },
+        {
+          "path": "docs/data_contract.md",
+          "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+        }
+      ],
+      "note": "Shared metric sources match the frozen U512 config, but no finalist inference protocol exists to prove identical binding."
+    },
+    "G06_artifact_freeze": {
+      "status": "blocked",
+      "evidence": [],
+      "note": "No finalist artifact manifest or frozen SHA set is bound; T05 is incomplete and T06 has not run its frozen internal pilot."
+    },
+    "G07_live_stage_preflight": {
+      "status": "waiting",
+      "evidence": [],
+      "note": "Must be measured immediately before the scoring stage; no resource is reserved while blocked."
+    },
+    "G08_user_transaction_authorization": {
+      "status": "blocked",
+      "evidence": [],
+      "note": "Current authority covers preparation and waiting only; it explicitly requires a later concrete transaction permission."
+    },
+    "G09_atomic_publication": {
+      "status": "waiting",
+      "evidence": [],
+      "note": "Publication targets and preimage hashes must be frozen only after control/finalist binding and before scoring; no result may be visible early."
+    }
+  },
+  "authorization": {
+    "granted": false,
+    "user_command": null,
+    "received_local": null,
+    "frozen_manifest_sha256": null,
+    "authorized_scope": null
+  },
+  "resources": {
+    "policy": {
+      "work_conserving": true,
+      "stage_only_lease": true,
+      "no_future_reservations": true,
+      "no_gpu_during_cpu_io_stage": true,
+      "foreign_processes_telemetry_only": true,
+      "release_after_durable_checkpoint": true,
+      "disk_checked_before_after_stage_and_cleanup": true
+    },
+    "current_lease": null,
+    "scoring_preflight": null
+  },
+  "publication": {
+    "status": "blocked_until_validated_transaction",
+    "results_visible": false,
+    "targets_frozen": false,
+    "targets": [],
+    "logical_atomicity": "all_or_nothing",
+    "preimage_guard": true,
+    "rollback_on_partial_failure": true,
+    "publish_only_after_validated_transaction": true
+  },
+  "cleanup": {
+    "scratch_root": "artifacts/scratch/exact_u512_transaction_coordinator_20261106/exact_u512_pending_20261106",
+    "scratch_created": false,
+    "task_owned_only": true,
+    "manifest_required": true,
+    "zero_consumers_required": true,
+    "no_globs": true,
+    "no_symlink_or_reparse_escape": true,
+    "protected_durable_evidence": true,
+    "status": "not_required",
+    "deleted_paths": []
+  },
+  "readiness": {
+    "verdict": "HOLD",
+    "achieved_level": "L0",
+    "observations": [
+      {
+        "source_path": "configs/universal_compare_u512.json",
+        "source_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+        "finding": "Static exact-U512 identity and row-count checks pass."
+      },
+      {
+        "source_path": "artifacts/runs/research_v2/T00/local_reconciliation_20261106/control_binding.json",
+        "source_sha256": "6887f359c37268e4a4d74219e22dd82dd24cc21cce772863796815243f1d7859",
+        "finding": "T00 names A16-ENS current control and A18-ENS an unpromoted local leader; it records no promotion event."
+      },
+      {
+        "source_path": "docs/model_results.md",
+        "source_sha256": "3833b1d9ec4ae4144895168cc6c6de6016ce2f789ead2cf8a5d9f295db16971c",
+        "finding": "Current document hash differs from the T00 snapshot 52d8071f9c25becfc9684d5719f40c698ff99e13c01d7965f1de4009c1eb1a74."
+      },
+      {
+        "source_path": "docs/research_report_v2.md",
+        "source_sha256": null,
+        "finding": "The T00 protocol references this canonical report, but it is absent from the current worktree."
+      },
+      {
+        "source_path": "configs/research_v2_t01_refit_v1.validation_review.json",
+        "source_sha256": "115f8f8533b71e7518375a5d7fbc9dd06ffda09b8ef32da29895375fea5b3bb3",
+        "finding": "T01 implementation is now bound, but the verdict remains HOLD at L0; live preflight and exact frozen-recipe run permission are absent, and no data read, fit, prediction, selection/evaluation or U512 score exists."
+      },
+      {
+        "source_path": "configs/research_v2_t04_q_normalized_v1.freeze.candidate.json",
+        "source_sha256": "67321ccd9df63626d1b80b6199246da8bd91da707d5ee2891dbde46a7750d45b",
+        "finding": "T04 is closed without fit because its frozen T02 prerequisite gate is negative; it cannot supply a finalist."
+      },
+      {
+        "source_path": "configs/experiment_t05_relational_boosting_v1.final.validation_review.json",
+        "source_sha256": "43decad07164987c8b159d1e6e143e664310633446c55f0b9e7dd73482a628d3",
+        "finding": "T05 has only pre-run PASS_WITH_RISKS evidence. Compare256, selection seal and finalist artifact are missing; the current X1+REL-NONLINEAR layout is incomplete."
+      },
+      {
+        "source_path": "configs/research_v2_t06_prefix_retrieval_v1.freeze.json",
+        "source_sha256": "41535711e9d72e1d65155a110081d66453219ee5abb52c2925d8bcea78fc5ee6",
+        "finding": "T06 has a frozen recipe and exact zero-overlap Fit512/Tune128/Compare256 split, but run_permission=false and no fit, Compare256, selection or finalist evidence exists."
+      },
+      {
+        "source_path": "configs/research_v2_t06_prefix_retrieval_v1.validation_review.json",
+        "source_sha256": "5f2841b477c415add30e2f4fdb640978cb82525dfaaba224ce671325b93cb66f",
+        "finding": "T06 leakage review is PASS and validation is PASS_WITH_RISKS only for static/synthetic pre-run evidence; explicit permission for freeze 41535711...fc5ee6 remains mandatory."
+      }
+    ],
+    "missing_evidence": [
+      "sealed atomic T00 promote-A18 or retain-A16 decision with current document hashes",
+      "one-to-three finalist identities frozen before U512",
+      "independent Meta/selection PASS for every finalist",
+      "zero Fit/Meta/Tune overlap audit for every finalist",
+      "identical scorer/mask/dtype/clipping/inference binding",
+      "finalist artifact manifests and SHA256 values",
+      "completed T05 Compare256/selection seal or a durable negative close",
+      "completed T06 internal gate and selection seal or a durable negative close",
+      "live scoring-stage resource preflight and stage-only lease",
+      "separate user authorization referencing the frozen transaction manifest SHA",
+      "atomic publication target/preimage freeze and reviewer PASS"
+    ]
+  }
+}

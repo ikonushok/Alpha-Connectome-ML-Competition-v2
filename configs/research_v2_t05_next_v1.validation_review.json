@@ -1,0 +1,76 @@
+{
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-08T16:24:10.641963+11:00",
+  "candidate_sha256": "d2dd9394002f8ceba0e884d068faf48c7548d3cb21cef81ef65a0121e2bd8820",
+  "recipe_sha256": "3777a2e97f6c7a52d0962dd34f9ee4342b5658daea5cc1d6a8fd1208f5d9beca",
+  "reviewed_files_sha256": "aaa9f898dc9cafdddd6fe84a864678075a90557fa93218ee318a3cd7628c7036",
+  "policy_sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+  "policy_review_sha256": "217598a8329dc0c59911c3563ae8176c15d6faa2e8b22034b32e85a5afc95c0b",
+  "grants_run_permission": false,
+  "real_data_read": false,
+  "review_method": "Separate owner review passes. No independent reviewer claimed.",
+  "role": "agents/validation_reviewer.md",
+  "scope": "L0 static binding, focused unit contracts and live CUDA selection/replay on synthetic arrays.",
+  "probe_command": ".\\.venv\\Scripts\\python.exe -B -c 'import os,runpy; os.environ[\"CUDA_VISIBLE_DEVICES\"]=\"0\"; import lightgbm,torch; runpy.run_path(\"scripts/probe_t05_next_cuda.py\",run_name=\"__main__\")'",
+  "probe_exit_code": 0,
+  "probe": {
+    "verdict": "PASS",
+    "candidate_sha256": "d2dd9394002f8ceba0e884d068faf48c7548d3cb21cef81ef65a0121e2bd8820",
+    "probe_source_sha256": "8e608687e321f5aaaef9c89ad933f45eba49a4b92ba8051da1920bfe69032fe5",
+    "recipe_sha256": "3777a2e97f6c7a52d0962dd34f9ee4342b5658daea5cc1d6a8fd1208f5d9beca",
+    "backend": {
+      "device_name": "NVIDIA GeForce RTX 5080",
+      "cuda": "12.8",
+      "cudnn": 91900,
+      "compute_capability": [
+        12,
+        0
+      ]
+    },
+    "worker": "T05_NEXT_select",
+    "stage": "select",
+    "lease_token": "fd98ac6995ab40f8bea7f318ffbd5397",
+    "lease_closed": true,
+    "lease_status": "completed",
+    "preflight": {
+      "logical_cpus": 20,
+      "ram_available_bytes": 53095374848,
+      "gpu_free_bytes": 15781068800,
+      "gpu_total_bytes": 17094934528,
+      "disk_free_bytes": 126806831104
+    },
+    "synthetic_seed": 17205,
+    "synthetic_sequences": 2,
+    "processed_rows": 40000,
+    "scored_rows": 39802,
+    "weights": {
+      "x1": [
+        0.23000000417232513,
+        0.7699999809265137
+      ],
+      "rolling": [
+        0.23000000417232513,
+        0.7699999809265137
+      ]
+    },
+    "canonical_replay_atol": 1e-10,
+    "peak_torch_allocated_bytes": 97462784,
+    "real_data_read": false
+  },
+  "shared_registry_release_observed": true,
+  "pytest": {
+    "command": ".\\.venv\\Scripts\\python.exe -B -m pytest -q tests/test_research_t05_next.py tests/test_research_t05.py tests/test_research_t05_gpu.py tests/test_research_stage_requests.py --basetemp=.venv/test-tmp-t05-final-review",
+    "exit_code": 0,
+    "passed": 61,
+    "seconds": 5.29
+  },
+  "windows_bootstrap": {
+    "direct_probe": "CIM access denied inside sandbox. Host-visible attempt admitted and released lease after c10.dll initialization failed (WinError 1114).",
+    "import_only_diagnosis": "LightGBM then Torch succeeded. Importing research_scale_resources, which loads PyArrow, before Torch reproduced c10.dll failure.",
+    "launch_contract": "Fresh process with CUDA_VISIBLE_DEVICES=0, import LightGBM then Torch before WorkerPool. Verified on synthetic probe; production code not edited."
+  },
+  "risks": [
+    "Two generated complete sequences cover selection, seal and replay. Full-data inference, resource peaks and scientific effect are unmeasured.",
+    "Probe telemetry applies only to that lease. Each real stage needs new live admission."
+  ]
+}

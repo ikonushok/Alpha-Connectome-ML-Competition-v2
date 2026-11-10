@@ -1,0 +1,21 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_preflight_v2_r3",
+  "status": "PASS_WITH_RISKS",
+  "recorded_local": "2026-11-06T17:38:00+11:00",
+  "reason": "Bind the user-approved split RAM gates to the stabilized concurrent config revision v2r1.",
+  "config_sha256": "0b38e9f018bc708db7d1631210276924464bf328220090dbb38f4f4dfe0909d6",
+  "split_sha256": "7b26ac9d0af04cce97cec82d94137c3396814474b053dec981fbcb11297560b4",
+  "reproduced_guard": "RAW-DIFF stopped after Pool construction and before GPU fit under the obsolete 15.1 GiB post-Pool floor; scratch released",
+  "approved_ram_floors_bytes": {
+    "before_materialization": 15111094272,
+    "before_gpu_fit": 8668643328,
+    "before_gpu_prediction": 8589934592
+  },
+  "validation": {
+    "tests": "24 passed",
+    "gpu_probe": "PASS; CatBoost 1.2.10, 300 trees, 640 features, GPU prediction",
+    "full_scale_raw_r1": "PASS; not reused in r3"
+  },
+  "scientific_recipe_changed": false,
+  "split_or_u512_binding_changed": false
+}

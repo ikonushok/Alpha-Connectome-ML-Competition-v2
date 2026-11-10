@@ -1,0 +1,17 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "38c3beb908afa18ab510994a813599404a88662f36cea3013da9ab348a8e2a3e",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r3 ledger prefix preserved through pre-fit WinError1114 failure",
+    "whole-sequence Meta folds, A00 SHA reuse and exact non-overlapping U512",
+    "training-only CatBoost quantization and target-local border reuse",
+    "A10C-NOE exact-zero E columns",
+    "fixed CatBoost 1.2.10 CPU/300-tree/seed17 recipe",
+    "LightGBM-before-CatBoost-before-Torch import order only; scientific recipe unchanged"
+  ],
+  "risks": ["first real Pool RSS unmeasured", "U512 is reused development comparison"],
+  "data_sequences_read": 0,
+  "fit_started": false
+}

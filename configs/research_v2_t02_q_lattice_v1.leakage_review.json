@@ -1,0 +1,58 @@
+{
+  "schema": "research_v2_t02_q_lattice_leakage_review_v1",
+  "task_id": "T02",
+  "review_scope": "static leakage and reproducibility review before any external Meta/U512 read",
+  "freeze_path": "configs/research_v2_t02_q_lattice_v1.freeze.json",
+  "freeze_sha256": "7ca57fd3df4d3bc0c472e1b8f51649bd19ca89ce6d732cc211c57f1bbda07d12",
+  "verdict": "PASS_WITH_RISKS",
+  "execution_status": "READY_FOR_EXPLICITLY_AUTHORIZED_META_SELECTION_AFTER_FRESH_PREFLIGHT",
+  "created_utc": "2026-11-06T02:30:50.4283541Z",
+  "checks": {
+    "current_zero_delta_control_is_a16": true,
+    "research_report_v2_control_matches_a16": true,
+    "selection_is_exact_ordered_meta2048": true,
+    "evaluation_is_exact_ordered_u512": true,
+    "selection_evaluation_overlap_zero": true,
+    "whole_sequences_only": true,
+    "selection_and_evaluation_q_counts_frozen": true,
+    "a16_meta_and_u512_prediction_sha_frozen": true,
+    "raw_control_replay_required_before_any_candidate_claim": true,
+    "alpha_family_frozen_before_meta_read": true,
+    "alpha_selected_only_on_meta": true,
+    "post_selection_freeze_required_before_u512": true,
+    "predicted_q_uses_only_raw_prefix_rows_0_through_98": true,
+    "saved_meta_routes_rechecked_against_frozen_gate": true,
+    "oracle_q_never_selects_alpha_or_working_variant": true,
+    "predicted_and_oracle_outputs_are_separate": true,
+    "canonical_global_wp_mask_dtype_clip_weight_bound": true,
+    "paired_intervals_resample_whole_sequences": true,
+    "no_model_fit_or_learned_preprocessing": true,
+    "seq_ix_is_alignment_key_only": true,
+    "u512_screen_confirm_submission_closed": true,
+    "cpu_cap_four_ram_cap_eight_gib_gpu_zero": true,
+    "task_owned_output_and_scratch_paths_unused": true,
+    "streaming_implementation_creates_no_scratch": true
+  },
+  "reviewed_evidence": {
+    "recipe_sha256": "644039cc3cef8b87a829431860118208537373483b64e5a41a375f579d1fa8e5",
+    "implementation_sha256": "3f0b6d06660ceeee12240fe746dd122f31cd580eaacb29b700649651264476fa",
+    "cli_sha256": "670bb2314dfc4bb84c8babf9ad15fe1261984fa9b36e54afde97a814bc302f68",
+    "tests_sha256": "d68d24cf86dabd7e2cd688d1449493706b75d38111457620253c317687dae33f",
+    "selection_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "evaluation_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "a16_meta_predictions_sha256": "7a3d52530586ac1aa02a6aa09db9c86bb757e1aacb62ed5a82372d87de59d934",
+    "a16_u512_predictions_sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+    "a16_u512_metrics_sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+    "linear_gate_sha256": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+    "meta_route_manifest_sha256": "32588d84aefe4eb450d7a940153a9992845b8504534027520da5596eaa2d2e71"
+  },
+  "risks_and_missing_evidence": [
+    "A16 blend weights were already selected on Meta2048, so Meta selection scores are exploratory; only separately frozen U512 can provide the matched T02 evaluation.",
+    "No external target, raw prefix, Meta route replay, transformed prediction or T02 metric has been read or computed yet.",
+    "A PASS static review does not grant data access or Meta scoring permission.",
+    "After Meta selection, U512 remains HOLD until selected alpha is sealed in a new evaluation freeze, reviewed, preflighted and separately authorized.",
+    "U512 is a reused development benchmark and cannot support an independent-holdout claim."
+  ],
+  "review_does_not_grant_permission": true
+}
+

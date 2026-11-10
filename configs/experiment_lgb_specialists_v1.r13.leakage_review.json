@@ -1,0 +1,31 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "cc7bb529b57164fd01c8167f2317ad63c9207d2b57fecda66726022035a5d860",
+  "evidence": {
+    "scope": "r13 operational continuation of A11L_benchmark from 40/512; A12L and all fit stages excluded",
+    "scientific_binding": [
+      "Base6144/Meta2048/U512 memberships, folds, labels, control and completed fit-marker hashes equal r12",
+      "Base and Meta are disjoint and have zero overlap with exact ordered U512",
+      "current control remains A14-ENS BLEND-RAW mean 0.42198327234613653 on the same U512 membership",
+      "models, weights, scalers, route, inference, scorer, mask, clipping and dtype are unchanged"
+    ],
+    "resource_amendment": [
+      "only A11L_benchmark may narrow the lgb_a11 request to 4 CPU, 8 GiB RAM, 0 VRAM and 8 GiB disk",
+      "the request is bounded by the existing worker ceilings and cannot raise them or affect another stage",
+      "base policy file SHA and registry canonical policy SHA remain unchanged for the live A11C lease",
+      "the actual narrowed profile SHA and scientific freeze SHA are appended to the lease journal"
+    ],
+    "validation": [
+      "22 targeted tests passed, including concurrent cat8 plus lgb4 admission and live peer check",
+      "all frozen source SHA match and progress next_index remains 40",
+      "inspect reports training_u512_overlap=0, ancestor complete, worker registered and data_opened=false"
+    ],
+    "missing_evidence": [
+      "real narrowed lease and remaining 472 U512 sequences",
+      "completed metrics, publication and stage marker",
+      "U512 is reused development comparison, not an independent holdout"
+    ],
+    "residual_risk": "real host telemetry or free-space floors may still reject admission; any such failure must remain resumable and must not alter science"
+  }
+}

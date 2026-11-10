@@ -1,0 +1,19 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_validation_review_v2_r2",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-06T17:35:48+11:00",
+  "achieved_level": "L1_STATIC_PLUS_SYNTHETIC_GPU_AND_ONE_FULL_LAYOUT",
+  "evidence": {
+    "targeted_tests": "24 passed in 0.99s",
+    "synthetic_gpu_probe": "PASS",
+    "full_scale_raw_layout": "two 300-tree GPU models completed under r1; Tune diagnostic 0.37761680624680777",
+    "raw_diff_guard": "fail-closed before model fit; scratch released",
+    "approved_r2_change": "separate RAM floors for materialization, GPU fit and GPU prediction"
+  },
+  "not_yet_proven": [
+    "r2 full-scale fit for all ten layouts",
+    "Compare256 result",
+    "exact U512 result and documentation update"
+  ],
+  "release_claim": false
+}

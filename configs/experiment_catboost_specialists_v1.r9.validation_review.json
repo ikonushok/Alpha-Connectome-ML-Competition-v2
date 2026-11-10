@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_specialists_validation_review_v9",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "ea18c64752e58560c2f3c3059f69a53891899e22e3bf3f5e465c7b7d0c9de50a",
+  "evidence": {
+    "reproduction": "REPRODUCED: direct-quantized Pool reached fit while raw mmap handles remained open",
+    "targeted_red_green": "PASS: 1 passed, 23 deselected after the same test failed on the mmap-open assertion before the fix",
+    "real_catboost_fit": "PASS: 1 passed, 23 deselected; two targets, exact iteration300 and reload parity",
+    "broader_suite": "23 passed; the sole pre-revision failure was the expected old-r14 runtime SHA rejection",
+    "research_catboost_specialists_sha256": "805064f85242007e32f4a99c0fbe7e9f2c2305d0e355a48e5e7fe307787fb915",
+    "tests_test_research_catboost_specialists_sha256": "2e2ca192bd1fc1368b9bbe4b2ff85e84aa51e9148f6d8556577f43b4f9eb1a27",
+    "risk": "full-scale A12C remains the decisive validation of memory feasibility"
+  }
+}

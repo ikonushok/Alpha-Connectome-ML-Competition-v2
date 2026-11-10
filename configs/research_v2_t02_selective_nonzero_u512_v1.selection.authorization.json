@@ -1,0 +1,18 @@
+{
+  "schema": "research_v2_t02_selective_nonzero_selection_authorization_v1",
+  "task_id": "T02-selective-nonzero-u512-v1",
+  "freeze_sha256": "60e70ca7300c502bbbf8a5813decb1f4ce9ee89ea9d588ada3228e310232ba5c",
+  "user_command": "так сделай T02-v на U512; предикт можно сделать быстрее",
+  "authorized_scope": "select exactly one best forced-nonzero route-alpha map from sealed Meta2048 moments",
+  "recipe_accepted": true,
+  "budget_accepted": true,
+  "run_permission": true,
+  "saved_meta_artifact_read_permission": true,
+  "u512_artifact_read_permission": false,
+  "external_data_read_permission": false,
+  "fit_permission": false,
+  "screen_permission": false,
+  "submission_permission": false,
+  "commit_push_permission": false,
+  "created_utc": "2026-11-06T03:46:00+00:00"
+}

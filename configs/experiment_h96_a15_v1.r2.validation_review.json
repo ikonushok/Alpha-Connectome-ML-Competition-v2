@@ -1,0 +1,177 @@
+{
+  "schema": "h96_a15_r2_validation_review_v1",
+  "created_utc": "2026-11-03T23:25:10.3786222Z",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1_synthetic_provenance_and_selection_plus_L0_frozen_bindings",
+  "scope": "independent validation of immutable A15-r2 pre-run contract only; no data access, fit, scoring or authorization",
+  "freeze_sha256": "8f9d54179024aff8d1580c12940dbd19bfbff110312a0aef75113e2f67055c90",
+  "freeze_payload_sha256": "ce7d51f720c99ddf46797f6a3ac3216a5418632839af6d09b11830c83cca8084",
+  "reviewer_independence": {
+    "independent_from_a15_r2_implementation_owner": true,
+    "role": "validation reviewer",
+    "leakage_review_performed": false,
+    "production_code_changed_by_reviewer": false,
+    "frozen_sources_config_tests_or_docs_changed_by_reviewer": false,
+    "only_review_artifact_written": "configs/experiment_h96_a15_v1.r2.validation_review.json",
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false,
+    "authorization_issued": false
+  },
+  "evidence": {
+    "freeze": {
+      "status": "verified",
+      "schema": "h96_a15_r2_scientific_freeze_v1",
+      "source_hash_count": 28,
+      "all_frozen_source_hashes_match": true,
+      "experiment_id": "h96_a15_v1",
+      "recipe": "A15",
+      "config_sha256": "b37d9e7c4512204d85a9921b1eb13a78a1274a2e0c28b6538ede4d3d8b0bec88",
+      "implementation_sha256": "95ec0f3a82da014a9f89791faeb643da5e72780decdd57404159734a1abe2dc0",
+      "runner_sha256": "ed909d699767121c7a56648ee6855e44f9b563c2fad97ecfacdd2012e934af8d",
+      "tests_sha256": "40eb90b7718d212229b027d3c370bd04361fac139776d317fe2fa79df215d98c"
+    },
+    "protocol_and_path_routing": {
+      "explicit_cli_protocol": "a15r2",
+      "freeze_path": "configs/experiment_h96_a15_v1.r2.freeze.json",
+      "authorization_path": "configs/experiment_h96_a15_v1.r2.authorization.json",
+      "leakage_review_path": "configs/experiment_h96_a15_v1.r2.leakage_review.json",
+      "validation_review_path": "configs/experiment_h96_a15_v1.r2.validation_review.json",
+      "lifecycle_paths_isolated_from_r1": true,
+      "scientific_config_reused_from_r1": "configs/experiment_h96_a15_v1.toml",
+      "future_evidence_directory_reused_from_r1": "artifacts/runs/h96_a15_20261104",
+      "future_evidence_directory_exists": false,
+      "authorization_exists": false,
+      "data_opened": false
+    },
+    "selection_validation_provenance": {
+      "candidate_checkpoint_hash_bound": true,
+      "candidate_record_hash_bound": true,
+      "passing_native_parity_hash_bound": true,
+      "validation_membership_hash_bound": true,
+      "validation_moments_hash_bound": true,
+      "moment_schema_order_and_19901_rows_per_sequence_checked": true,
+      "pooled_metric_recomputed_from_moments": true,
+      "metric_tolerance": 1e-12,
+      "tampered_checkpoint_rejected_by_test": true,
+      "actual_trained_candidate_validated": false
+    },
+    "selection_and_refit_binding": {
+      "candidate_epochs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "selection_policy_sha256_recorded": true,
+      "validation_membership_sha256_recorded": true,
+      "candidate_evidence_hashes_recorded": true,
+      "tampered_selection_rejected_by_test": true,
+      "refit_requires_selected_epoch_in_grid": true,
+      "refit_records_selection_sha256": true,
+      "complete_marker_requires_same_selection_sha256": true,
+      "wrong_complete_marker_binding_rejected_by_test": true,
+      "actual_full_base_refit_executed": false
+    },
+    "backward_compatibility": {
+      "a08_v1_inspect_passed": true,
+      "a08_v2_inspect_passed": true,
+      "membership_folds_and_u512_bindings_unchanged": true
+    },
+    "synthetic_tests": {
+      "a15_r2_focused": "23 passed",
+      "shared_gru_trainer_h96": "37 passed",
+      "isolated_basetemp_used": true,
+      "covered": [
+        "a15r2 lifecycle path routing and closed permissions",
+        "deterministic EpochFit/EpochVal memberships",
+        "paired one-SE selection and selection tamper rejection",
+        "EpochVal provenance and sufficient-moment reproduction",
+        "selected-epoch grid and final-refit selection binding",
+        "publication insertion and existing H96 guards",
+        "generic native GRU and neural trainer contracts"
+      ]
+    },
+    "resource_preflight": {
+      "active_policy_sha256": "0fcdd20bdfdd2a26b6f33e8bd342a0758c890578a9bd13f767038176a8cdc920",
+      "active_policy_validation_status": "passed_a15_r2_preflight_and_synthetic_gru_h96_37",
+      "active_policy_execution_enabled": true,
+      "active_policy_embedded_run_permission": false,
+      "timeouts_enforced": false,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "gpu_free_mib_observed": 14272,
+      "ram_available_bytes_observed": 43321167872,
+      "disk_free_bytes_observed": 115132846080,
+      "configured_minimums_satisfied_at_review": true,
+      "foreign_processes_are_telemetry_only": true
+    },
+    "permissions": {
+      "config_data_access_permission": false,
+      "config_run_permission": false,
+      "config_u512_permission": false,
+      "config_screen_permission": false,
+      "config_confirm_permission": false,
+      "config_independent_confirm_permission": false,
+      "config_submission_permission": false,
+      "authorization_file_exists": false,
+      "review_grants_run_permission": false
+    }
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -c <select a15r2; verify_freeze; verify all frozen source hashes and paths>",
+      "exit_code": 0,
+      "result": "r2 freeze payload valid; all 28 hashes matched; lifecycle paths isolated; evidence absent; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py status --protocol a15r2",
+      "exit_code": 0,
+      "result": "r2 freeze present; r2 authorization absent; evidence absent; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol a15r2",
+      "exit_code": 0,
+      "result": "Base/Meta/Screen and exact U512 bindings inspected; overlap=0; native binding passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r2-validation tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "23 passed in 7.23s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r2-validation-shared tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "37 passed in 10.14s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol v1; inspect --protocol v2",
+      "exit_code": 0,
+      "result": "both historical protocols still inspect successfully with unchanged membership/folds/U512 bindings"
+    },
+    {
+      "command": "nvidia-smi; Windows GlobalMemoryStatusEx; shutil.disk_usage",
+      "exit_code": 0,
+      "result": "current GPU/VRAM/RAM/disk telemetry independently reproduced and exceeded configured minimums"
+    }
+  ],
+  "risks": [
+    "No parquet/data check, A15-r2 fit, real checkpoint grid, Meta generation, U512 scoring, Screen, Confirm, submission or model-quality validation was performed.",
+    "The new provenance tests use synthetic candidates and moments; they do not prove actual 14-epoch training, CUDA optimizer resume, trained-checkpoint native parity or causal streaming equivalence.",
+    "Per-epoch resume still assumes checkpoint and JSON record are both fully committed. A crash between their writes leaves fail-closed partial evidence; no automatic recovery or real interrupted-run test exists.",
+    "Lifecycle freeze/review/authorization files are isolated under r2, but r2 intentionally reuses the r1 scientific config and future evidence directory. The directory is currently absent; any superseded-r1 execution must remain forbidden to prevent collision.",
+    "The active resource policy is mutable and outside the 28 scientific source hashes. It enables lease infrastructure but embeds run_permission=false; dynamic resources must be rechecked at lease acquisition.",
+    "The frozen command is not a separate explicit run authorization. The authorize action must not be invoked without a new direct user command for this exact r2 freeze.",
+    "Only the focused 37-test scope was independently run; no full-repository green claim is made."
+  ],
+  "missing_evidence": [
+    "independent leakage/reproducibility verdict bound to this exact r2 freeze",
+    "separate explicit user run command and r2 freeze-bound authorization",
+    "real EpochFit preprocessing, candidate checkpoints, validation moments and selected epochs",
+    "real full-Base refits and native parity for every selected checkpoint",
+    "actual interrupted-run recovery evidence",
+    "Meta OOF/final evidence and exact-U512 metrics",
+    "full repository test-suite result",
+    "Screen, Confirm, full valid and submission evidence"
+  ],
+  "next_step": {
+    "status": "recommendation_not_authorized_by_this_review",
+    "action": "complete the independent r2 leakage/reproducibility review; if non-blocking, require a separate direct user command before creating r2 authorization or the shared future evidence directory",
+    "goal": "keep immutable pre-run validation separate from execution and scientific-result claims"
+  },
+  "authorization_effect": "This review does not authorize data access, fit, scoring, evidence creation or any run stage."
+}

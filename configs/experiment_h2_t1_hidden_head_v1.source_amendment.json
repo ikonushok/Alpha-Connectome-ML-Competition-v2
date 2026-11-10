@@ -1,0 +1,44 @@
+{
+  "schema": "h2_t1_hidden_head_source_amendment_v1",
+  "status": "frozen_test_only_drift_allowlist_execution_closed",
+  "created_utc": "2026-11-09T06:00:30.3847644Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "recipe_payload_sha256": "de1fff32867894b9ba37e77a77c65370fc62f9a6efc784ad0591197cbbcbb5f6",
+  "reason": "A concurrent test-only addition introduced a pure H1 U512 gate test after H2 recipe freeze. No H2/H1 runtime, cache, model, scorer, membership or inference source changed.",
+  "overrides": {
+    "tests/test_research_joint_hidden_meta_head.py": {
+      "frozen_sha256": "ee2e862567b49dff106d2a26ea15b60cea21f01ce7561fbacc6a9b8e7b353546",
+      "frozen_bytes": 7493,
+      "current_sha256": "b1d640c7ccbf277224b9ea4415d1dd57f2395cdc1730ee14f94e2ccb7edd7b88",
+      "current_bytes": 8168,
+      "classification": "test-only; not imported by the H2 runner or fit graph",
+      "observed_change": "Added a pure test of the separately frozen joint-hidden U512 gate conditions.",
+      "validation": {
+        "command": ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_research_joint_hidden_meta_head.py::test_u512_gate_keeps_045_and_paired_fast_conditions_independent",
+        "exit_code": 0,
+        "result": "1 passed"
+      }
+    }
+  },
+  "unchanged_required": {
+    "all_other_recipe_source_bindings": 246,
+    "runtime_or_scientific_source_overrides": 0,
+    "cache_or_artifact_overrides": 0,
+    "membership_or_scorer_overrides": 0
+  },
+  "U512": {
+    "membership": "exact ordered U512",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "changed": false,
+    "read_or_score_permission": false
+  },
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "U512_read_or_score": false,
+    "results_table_edit": false,
+    "git_publish": false
+  },
+  "payload_sha256": "aedf9056c220a928c005cdb4345481bf49009fcc4a57135e7a568f1a8be93a71"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "joint_hidden_meta_head_execution_authorization_v1",
+  "recipe_path": "configs/experiment_joint_hidden_meta_head_v1.r4.freeze.json",
+  "recipe_sha256": "09f60a39f8b13c01e4851257054c30f0b2ace4b377827ed28ed4465734b8dba4",
+  "attempt": 1,
+  "user_command": "го — Meta2048 OOF feature generation and GPU-fit по замороженному r4; U512, Screen, submission, docs и Git остаются закрыты",
+  "permissions": {
+    "external_train_data_read": true,
+    "meta_feature_generation": true,
+    "model_fit": true,
+    "final_fit_after_gate": true,
+    "u512_read_or_score": false,
+    "screen_confirm_submission": false,
+    "docs_or_git_publication": false
+  },
+  "resource_preflight": {
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "gpu_memory_total_mib": 16303,
+    "gpu_memory_free_mib": 10896,
+    "gpu_utilization_percent": 13,
+    "ram_total_gib": 63.37,
+    "ram_available_gib": 34.41,
+    "disk_c_free_bytes": 12977344512,
+    "persistent_moment_files_estimate_bytes": 639074304,
+    "verdict": "PASS_WITH_LOW_DISK_MARGIN"
+  }
+}

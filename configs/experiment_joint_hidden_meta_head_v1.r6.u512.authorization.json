@@ -1,0 +1,16 @@
+{
+  "schema": "joint_hidden_meta_head_u512_authorization_v1",
+  "status": "authorized",
+  "freeze_sha256": "5955c416bfba58d2c15bd52e12a8479861584c43bfd71404623d15628de98625",
+  "user_command": "го",
+  "permissions": {
+    "u512_data_read": true,
+    "u512_gpu_inference": true,
+    "u512_score": true,
+    "new_fit": false,
+    "recipe_or_membership_change": false,
+    "platform_upload": false,
+    "git_publication": false
+  },
+  "created_utc": "2026-11-09T05:58:39.032886+00:00"
+}

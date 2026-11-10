@@ -1,0 +1,454 @@
+{
+  "schema": "research_v2_t04_gpu_resume_freeze_v1",
+  "status": "frozen",
+  "task_id": "T04",
+  "experiment_id": "T04-q-normalized-catboost-gpu-v2",
+  "scope": "Meta2048 continuation only from exact completed GPU fit checkpoint",
+  "change": "replace invalid CatBoost n_features_in_ reload assertion with exact ordered feature_names_ equality; no model, recipe, data, split or metric change",
+  "previous_attempt": {
+    "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.freeze.json",
+    "freeze_sha256": "d9c986ec3b2df737f353d356c0a72d0e2a313cff576c3f238e14253cf420eea2",
+    "authorization_path": "configs/research_v2_t04_q_normalized_gpu_v2.authorization.json",
+    "authorization_sha256": "77852bd9f783d83a6f114d18217467f49f9f4a59803c2ce4e96f80ffdc65f2d5",
+    "output_root": "artifacts/runs/research_v2/T04/q_normalized_catboost_gpu_v2_20261106",
+    "checkpoint_inventory": {
+      "authorization.json": {
+        "sha256": "faa3735d46304a64f942c6c29ccd3cc54ea9f43b5280724acd61b8a980fac477",
+        "bytes": 2199
+      },
+      "fit_cleanup.json": {
+        "sha256": "13e45c9c2bc791894b60cf0a90aed6337ef8f1cafb26b2686e5d5f8bf0876825",
+        "bytes": 409
+      },
+      "fit_result.json": {
+        "sha256": "c895832af70011974cd7c630c6237714064657ea59edfcdbadca0246e22c8f00",
+        "bytes": 4285
+      },
+      "models/q_normalized_t0.cbm": {
+        "sha256": "4e95e2c4b99563a57a3b5a3cb967287bd6b5c22181babf2a3590b7a9fb3ec494",
+        "bytes": 1273816
+      },
+      "models/q_normalized_t0_history.json": {
+        "sha256": "dae4585c230502e359ba6fadd9626cece71afb6c4ca90822585100326e5f2c68",
+        "bytes": 611
+      },
+      "models/q_normalized_t1.cbm": {
+        "sha256": "37afe98c86f93986b666f3d5cca06ae87a2c53f45ae6c379f73c0d429d3fab38",
+        "bytes": 1273992
+      },
+      "models/q_normalized_t1_history.json": {
+        "sha256": "62a62f79d23d125c9ea046f3242f75d466c417f439aa7c4beaad76a52c636c0f",
+        "bytes": 611
+      },
+      "models/raw_y_t0.cbm": {
+        "sha256": "922a08df0281925e2557fac45d96a33ea7a997bb2e590c15db8521ec9598332c",
+        "bytes": 1274392
+      },
+      "models/raw_y_t0_history.json": {
+        "sha256": "9ca39cbec009ec91f9b2188a14a53cbd0a4d8fb175deae609dfa7a11ff6484ff",
+        "bytes": 597
+      },
+      "models/raw_y_t1.cbm": {
+        "sha256": "004c3fc8c210fb387cec072b3595b6f515fa159c5fd7a811d7402f00d3dd24c5",
+        "bytes": 1274376
+      },
+      "models/raw_y_t1_history.json": {
+        "sha256": "acd5e8ddc1a6c5670e3e050a9352c3669f202713e9ec30a8a3eff1c1989ad383",
+        "bytes": 599
+      },
+      "protocol.json": {
+        "sha256": "f1c31238a1b02f790fa27430505a6f07b6343cc2612141f8b476655151b42df0",
+        "bytes": 21222
+      },
+      "resources_evaluate_predicted_q.json": {
+        "sha256": "4fa26a9e95b9c0ca472e579c0eee5f84f141da76c13f8e049fb44fd0d5b0b915",
+        "bytes": 2022
+      },
+      "resources_fit_tree_pilot.json": {
+        "sha256": "bbc73279391403612a6421d63698550b797a908ae0ea1a209e27e1efb2b64e16",
+        "bytes": 2018
+      }
+    },
+    "fit_result_sha256": "c895832af70011974cd7c630c6237714064657ea59edfcdbadca0246e22c8f00",
+    "fit_reused": true,
+    "repeat_fit_allowed": false,
+    "failure_stage": "model reload before Meta prediction allocation",
+    "meta_rows_consumed_before_failure": 0
+  },
+  "dependencies": {
+    "T02": {
+      "status": "fail",
+      "gate_status": "fail",
+      "evaluation_freeze_path": "configs/research_v2_t02_q_lattice_v1.evaluation.freeze.json",
+      "evaluation_freeze_sha256": "abef4b1b7439e96f33c2344606fc3f980f5684f1deed5fbbcad3f2b574b0d084",
+      "result_path": "artifacts/runs/research_v2/T02/q_lattice_v1/evaluation/result.json",
+      "result_sha256": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+      "completion_sha256": "26825d256b6c2dd58da07aa60c628c62d46a8633712f158feb717491b080eab6",
+      "selected_alpha": 0.25,
+      "evaluation_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "best_predicted_variant": "predicted_shrink_025",
+      "best_predicted_delta_wp": -0.0013528881220058464,
+      "max_oracle_gap_wp": 0.00011848759765153982,
+      "oracle_gap_threshold_wp": 0.001,
+      "escalate_to_t04": false
+    },
+    "T03": {
+      "status": "pass",
+      "evidence_root": "artifacts/runs/research_v2/T03/q_gate_v2_r2",
+      "result_sha256": "f910ce1d49b992d9eb166e9da02e03d213ce4a034222c5ccb471378cfdcff9d9",
+      "completion_sha256": "3b6c0677a306582f6fcf6bc15b21a64686db13e4d3d2aaaa0cbd22a2d1d15795",
+      "gate_model_sha256": "dc6c221751f37a09535a87095cd2758437ae16073afdf6eb04e83753fa48ecd6",
+      "meta_routes_sha256": "8528413080c512cde1bb673bd99564ff8f6189b8c850c9b68c8a969fff363260",
+      "gate_fit_result_sha256": "ec2bb6f962cfc6a0fe7295994375b7ab99a57b81ea8639623a3fb4408b2ed207",
+      "meta_membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+      "gate_status": "pass"
+    }
+  },
+  "override": {
+    "kind": "explicit_user_override_of_negative_T02_gate",
+    "user_command": "\u0437\u0430\u043f\u0443\u0441\u0442\u0438 U512 - \u043c\u043d\u0435 \u043d\u0443\u0436\u043d\u0430 \u0437\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u0430\u044f \u0442\u0430\u0431\u043b\u0438\u0446\u0430\n\u043d\u043e \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0430 U512 \u0432\u0441\u0435 \u0440\u0430\u0432\u043d\u043e \u043d\u0430\u0434\u043e \u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0432 \u0442\u0430\u0431\u043b\u0438\u0446\u0443\n\u043e\u0431\u0443\u0447\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0432\u043e\u0434\u0438\u043c \u043d\u0430 gpu\n\u043d\u0430 cpu \u0442\u043e\u043b\u044c\u043a\u043e \u0438\u043d\u0444\u0435\u0440\u0435\u043d\u0441 \u0438 \u0442\u043e \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u0441\u0430\u0431\u043c\u0438\u0442\u0430 \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0441\u0447\u0438\u0442\u0430\u0442\u044c \u0432\u0440\u0435\u043c\u044f",
+    "date_local": "2026-11-06 Asia/Sakhalin",
+    "t02_original_status": "fail",
+    "t02_result_sha256": "07cd1fe66ba1aa84ebf0c3a950a6b8a5565ac2c0c935ddaae9e5bfa43d6e7608",
+    "t02_escalate_to_t04": false,
+    "fit_meta_requested": true,
+    "exact_u512_requested": true,
+    "u512_runs_after_technical_completion_regardless_of_meta_sign": true,
+    "does_not_change_T02_result": true,
+    "does_not_grant_run_authority": true
+  },
+  "split": {
+    "schema": "research_v2_t04_q_normalized_split_candidate_v1",
+    "status": "candidate_closed_negative_T02_gate",
+    "seed": 17,
+    "memberships": {
+      "fit": {
+        "source": "configs/research_wave2_split.json",
+        "source_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+        "field": "memberships.fit",
+        "count": 512,
+        "ordered_sha256": "c40f6c59441d320aa63e7b28112be53beb8f5aa89b842d051a7a517c3d672efb"
+      },
+      "tune": {
+        "source": "configs/research_wave2_split.json",
+        "source_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+        "field": "memberships.tune",
+        "count": 128,
+        "ordered_sha256": "b8cace419380aa6747c167ca71c4c5f443edac38a14e292f9a6a7d911c4b9e45"
+      },
+      "evaluation": {
+        "source": "configs/research_v2_t03_q_gate_v2.split.json",
+        "source_sha256": "5cdba30007a051623772c14479e9a4834941c66a2b2446387bfbd9dca88835cf",
+        "field": "evaluation_seq_ix",
+        "count": 2048,
+        "ordered_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee"
+      }
+    },
+    "ordered_membership_sha256": "c69aa6e2819469e7f1208e9d21696021a9d243451abe9a5d717843fb524823c1",
+    "counts": {
+      "fit": 512,
+      "tune": 128,
+      "evaluation": 2048
+    },
+    "q_class_counts_q1_q4": {
+      "fit": [
+        67,
+        50,
+        186,
+        209
+      ],
+      "tune": [
+        13,
+        21,
+        41,
+        53
+      ],
+      "evaluation": [
+        256,
+        246,
+        671,
+        875
+      ]
+    },
+    "whole_sequences": true,
+    "roles_disjoint": true,
+    "fit_tune_are_t03_base_subsets": true,
+    "evaluation_is_exact_t03_meta": true,
+    "u512_overlap_count": 0,
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "q_labels": {
+      "path": "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+      "sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+      "q_values": [
+        0.12543313205242157,
+        0.24132972955703735,
+        0.4685360789299011,
+        0.6568676829338074
+      ]
+    },
+    "wave2_source_membership_sha256": "27e82e4be4d06c8a997df65c70422947d799974d2713e2e46069061cfa051e86",
+    "payload_sha256": "44787314e7811581389c8260f40026a7c54bb996c99930206e87c83b747502b2"
+  },
+  "recipe": {
+    "features": {
+      "layout": "RAW112",
+      "count": 112,
+      "dtype": "float32",
+      "order": "src/alpha_connectome/features.py:FEATURE_NAMES",
+      "learned_preprocessing": "CatBoost feature borders; fit only on Fit512",
+      "causality": "current row only; all 20000 rows are read and state resets per seq_ix"
+    },
+    "targets": {
+      "order": [
+        "t0",
+        "t1"
+      ],
+      "dtype": "float32",
+      "control": "raw float32 y",
+      "candidate": "raw float32 y/q_true",
+      "fit_weight": "abs(clip(float32 y,-2,2)); no renormalization",
+      "mask_train": "need_prediction"
+    },
+    "census": {
+      "scope": "Fit-only whole sequences",
+      "normalization": "raw float32 y/q_true computed in float64 for census",
+      "mask": "need_prediction",
+      "integer_tolerance": 0.0001,
+      "outputs": [
+        "per-target integer-index histogram",
+        "min/max and unique support",
+        "per-q counts",
+        "off-lattice count",
+        "maximum integer residual",
+        "outside-metric-clip count"
+      ],
+      "ordinal_gate": "off-lattice count must be zero; observed support requires a separate ordinal recipe",
+      "ordinal_recipe_frozen": false
+    },
+    "routing": {
+      "fit_q": "frozen true q label",
+      "tune_q": "T03 whole-sequence Base OOF hard predicted q",
+      "evaluation_q": "T03 sealed Meta2048 hard predicted q",
+      "soft_q": "posterior from the same sealed T03 causal prefix gate; diagnostic only",
+      "oracle_q": "diagnostic only; never selects a working result",
+      "q_values": [
+        0.12543313205242157,
+        0.24132972955703735,
+        0.4685360789299011,
+        0.6568676829338074
+      ]
+    },
+    "inference": {
+      "primary": "clip(q_hat_hard*z_hat,-2,2)",
+      "soft_ablation": "posterior mean of clip(q_k*z_hat,-2,2) over causal q posterior",
+      "control": "clip(y_hat_raw,-2,2)",
+      "oracle": "clip(q_true*z_hat,-2,2); diagnostic only",
+      "warmup_predictions": "zero on rows 0..98",
+      "research_backend": "CatBoost predict task_type=GPU on device 0",
+      "routing_backend": "sealed T03 softmax artifact executed with torch float64 on cuda:0",
+      "cpu_inference": "forbidden for research evaluation; reserved for separately frozen final submission runtime/parity"
+    },
+    "catboost": {
+      "family": "catboost",
+      "version": "1.2.10",
+      "models": "one independent regressor per target and formulation; four total",
+      "task_type": "GPU",
+      "devices": "0",
+      "loss_function": "RMSE",
+      "eval_metric": "RMSE",
+      "iterations": 300,
+      "learning_rate": 0.05,
+      "depth": 8,
+      "grow_policy": "SymmetricTree",
+      "l2_leaf_reg": 3.0,
+      "boosting_type": "Plain",
+      "bootstrap_type": "No",
+      "rsm": 1.0,
+      "random_strength": 0.0,
+      "border_count": 63,
+      "feature_border_type": "GreedyLogSum",
+      "nan_mode": "Forbidden",
+      "leaf_estimation_method": "Gradient",
+      "leaf_estimation_iterations": 1,
+      "leaf_estimation_backtracking": "No",
+      "boost_from_average": true,
+      "has_time": true,
+      "random_seed": 17,
+      "thread_count": 2,
+      "gpu_ram_part": 0.8,
+      "allow_writing_files": false,
+      "use_best_model": false,
+      "checkpoint_policy": "fixed iteration300; no Tune checkpoint selection",
+      "training_dtype": "float32 input; CatBoost GPU internal quantization",
+      "determinism": "single frozen seed and deterministic data order; CatBoost GPU floating reductions are not bitwise deterministic",
+      "cpu_fallback": false
+    },
+    "gates": {
+      "primary": "Meta2048 predicted-q mean Global WP delta versus matched raw-y control > 0",
+      "target_floor": "each target delta >= -0.001",
+      "u512_override": "one exact U512 transaction after technical completion regardless of Meta sign, per explicit user request",
+      "working_result": "predicted q only",
+      "override_u512_rule": "run one exact frozen U512 transaction after technically complete Fit/Tune/Meta, regardless of Meta delta sign; never retune after U512"
+    }
+  },
+  "comparison_binding": {
+    "role": "internal exact ordered T03 Meta2048",
+    "membership_sha256": "8b4f8818071aa6a851006c18df3f8a5a4f4dbec5ec307a3b5686c978ffed1fee",
+    "control": "matched RAW112 CatBoost-GPU trained on raw y",
+    "candidate": "matched RAW112 CatBoost-GPU trained on y divided by true q",
+    "scorer": "src/alpha_connectome/metric.py:GlobalWeightedPearson",
+    "mask": "need_prediction",
+    "dtype": "float32",
+    "clip": [
+      -2.0,
+      2.0
+    ],
+    "fit_backend": "CatBoost task_type=GPU devices=0",
+    "research_inference_backend": "CatBoost predict task_type=GPU devices=0 plus sealed T03 softmax via torch cuda:0",
+    "cpu_research_inference_allowed": false,
+    "working_route": "sealed T03 hard predicted q",
+    "soft_q_ablation": "sealed T03 causal posterior; never selected post hoc",
+    "oracle_is_diagnostic_only": true,
+    "development_reused": true,
+    "independent_holdout_claim": false,
+    "u512_open": false
+  },
+  "u512_comparison_binding": {
+    "status": "frozen_for_one_post_fit_transaction",
+    "membership_config": "configs/universal_compare_u512.json",
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "overlap_fit_tune_evaluation": 0,
+    "control": "freeze current accepted A16 exact-U512 control artifact, metric and SHA before scoring",
+    "scorer": "src/alpha_connectome/metric.py:GlobalWeightedPearson",
+    "mask": "need_prediction AND is_scored",
+    "inference_backend": "CatBoost GPU predict on device 0",
+    "coordinator": "separate U512 freeze/authorization; no post-U512 selection",
+    "membership_config_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "candidate_membership_overlap": 0,
+    "scoring_owned_by_t04": false,
+    "control_binding_complete": true,
+    "control_id": "A16-ENS",
+    "control_metric": {
+      "wp_t0": 0.42192935003564674,
+      "wp_t1": 0.4379693664127852,
+      "wp": 0.429949358224216
+    },
+    "control_artifacts": {
+      "metrics.json": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/metrics.json",
+        "sha256": "b6a906b82c4bb3a81cfb34362a5729ab20d1030c56ba379eddf9404239b30521",
+        "bytes": 436
+      },
+      "moments.npz": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/moments.npz",
+        "sha256": "4a43c4068d42576c2206f61217e6ddbdacb0097891e1d3e0e6eae2e7a7cca1ce",
+        "bytes": 58482
+      },
+      "predictions.npy": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/predictions.npy",
+        "sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+        "bytes": 81920128
+      },
+      "complete.json": {
+        "path": "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/u512/complete.json",
+        "sha256": "3345a69984d52f11e80b7749e6ebf68e8b1f45258da627fca45b85058d483284",
+        "bytes": 167
+      }
+    },
+    "coordinator_required_after_fit": true
+  },
+  "data_binding": {
+    "source_binding": {
+      "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+      "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+      "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+      "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+      "bytes": 29240219011,
+      "row_groups": 10607,
+      "rows": 212140000,
+      "path_config": "configs/paths.local.toml",
+      "dataset": "train.parquet",
+      "contract": "docs/data_contract.md",
+      "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+    },
+    "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+    "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+    "base_meta_membership_sha256": "d7873335b8cfd8237b9fc6605d9624705ba5bd070f20cd05673644c945123335",
+    "external_data_opened_during_freeze": false
+  },
+  "resources": {
+    "cpu_threads_cap": 2,
+    "ram_bytes_cap": 21474836480,
+    "gpu_requested": true,
+    "gpu_index": 0,
+    "gpu_min_free_vram_bytes": 11811160064,
+    "gpu_ram_part": 0.8,
+    "projection": {
+      "features": 112,
+      "fit_tune_scored_rows": 12736640,
+      "evaluation_processed_rows": 40960000,
+      "evaluation_scored_rows": 40757248,
+      "scratch_feature_spool_bytes": 5706014720,
+      "estimated_quantized_bytes": 1925779968,
+      "durable_prediction_bytes": 1310720000,
+      "variants": [
+        "raw_control",
+        "predicted_q_hard",
+        "predicted_q_soft",
+        "oracle_q"
+      ],
+      "models": 4
+    },
+    "stages": {
+      "resume_evaluate_predicted_q": {
+        "cpu_threads": 2,
+        "ram_bytes": 21474836480,
+        "disk_bytes": 16106127360,
+        "gpu_required": true,
+        "gpu_index": 0,
+        "min_free_vram_bytes": 11811160064
+      },
+      "seal": {
+        "cpu_threads": 1,
+        "ram_bytes": 1073741824,
+        "disk_bytes": 67108864,
+        "gpu_required": false
+      }
+    },
+    "foreign_processes_are_telemetry_only": true,
+    "launch_requires_fresh_live_preflight": true
+  },
+  "artifacts": {
+    "output_root": "artifacts/runs/research_v2/T04/q_normalized_catboost_gpu_v2_20261106",
+    "scratch_root": "artifacts/scratch/research_v2/T04/q_normalized_catboost_gpu_v2_20261106",
+    "output_exists_at_freeze": true,
+    "scratch_exists_at_freeze": true,
+    "scratch_is_empty_at_freeze": true,
+    "pre_meta_inventory_sha256": "cf73c79d53fce2d2563d8e6330aa22efb4f0ea785ddc84ad8dbc328871471698"
+  },
+  "permissions": {
+    "run_permission": false,
+    "data_access_permission": false,
+    "fit_permission": false,
+    "meta_prediction_permission": false,
+    "u512_permission": false,
+    "screen_permission": false,
+    "submission_permission": false,
+    "commit_push_permission": false
+  },
+  "source_files_sha256": {
+    "configs/research_v2_t04_q_normalized_gpu_v2.toml": "da1a3a0e9eb5c4f2ef237ed01a7fb98defa5a7abd01ab90d42dd61e236f703b1",
+    "configs/research_v2_t04_q_normalized_v1.split.candidate.json": "84882f4b7be29b8259c13a86618b5f8b61c830723c79c0fbb1142652458449d1",
+    "src/alpha_connectome/research_q_normalized.py": "f5760d97a164f53f5bd3015db41c755c93823b165c182493bb42c11ae6ca6e9a",
+    "scripts/prepare_q_normalized.py": "3216a6acd091c8090e2f5f9a2bbacbaa1cb7f777f6f56b6b02fcd7d231baeebb",
+    "tests/test_research_q_normalized.py": "c120c5a8c05b28a641b96f13080ffc08a9b305ad94988725b97eec6d59c2fd93",
+    "src/alpha_connectome/research_q_gate_v2.py": "87e62d0a273003710ecd46bc561a62cdae32b32a84446d2f228384008609d352",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "reports/bug-reproducer/t04-catboost-reload-evidence.json": "0f5a4b52eedeacbce8a409b936da6fdc06c1f5c68d9bb5a0450a3e2be938e0cd",
+    "reports/bug-reproducer/t04-catboost-reload-report.md": "365d0399404b77ec584de069ef6301be35ce3c8ed95ab8841a357a6007cd8386",
+    "AGENTS.md": "393ce87317e97943a98a6461b1c8b10bcc6ffbf49b358d9ffcf3ddbefc1c3c8d"
+  },
+  "payload_sha256": "44771b7bf86092df4adbf4f0c47a31ddfe698d9d6d12aff57fe70a68bfa17562"
+}

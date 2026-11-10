@@ -1,0 +1,172 @@
+{
+  "schema": "h96_a15_r2_leakage_reproducibility_review_v1",
+  "created_utc": "2026-11-03T23:25:05.7919461Z",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "8f9d54179024aff8d1580c12940dbd19bfbff110312a0aef75113e2f67055c90",
+  "freeze_payload_sha256": "ce7d51f720c99ddf46797f6a3ac3216a5418632839af6d09b11830c83cca8084",
+  "reviewer_independence": {
+    "independent_from_a15_r2_implementation_owner": true,
+    "scope": "leakage and reproducibility review only",
+    "production_code_changed_by_reviewer": false,
+    "tests_changed_by_reviewer": false,
+    "protocol_freeze_or_resource_policy_changed_by_reviewer": false,
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false,
+    "run_authorization_issued": false
+  },
+  "prior_blocker_closure": {
+    "A15-LR-001": {
+      "status": "closed",
+      "finding": "selection resume previously trusted selected_epoch and partial metadata",
+      "evidence": "_select_a15_epoch now deterministically rebuilds the complete decision from all passing candidate evidence on every call and _write_or_verify_json rejects any changed selection.json. The decision includes candidate_epochs 1..14, policy SHA, bootstrap parameters, validation membership SHA, candidate hashes and diagnostics. _fit_a15_refit independently requires integer selected_epoch in range(1,15) and exact candidate_epochs 1..14.",
+      "synthetic_test": "test_a15_paired_one_se_prefers_earliest_eligible changes selected_epoch in the saved selection and observes a fail-closed ValueError; test_a15_refit_requires_in_grid_selection_and_binds_complete_marker rejects epoch15."
+    },
+    "A15-LR-002": {
+      "status": "closed",
+      "finding": "EpochVal scores/moments were not bound to checkpoint/native parity",
+      "evidence": "Each validation metrics record now binds checkpoint, candidate record, passing native parity, validation membership and moments SHA256. _verify_a15_validation_evidence validates every file and parity/checkpoint binding, exact schema/order/19901-row coverage, then reproduces wp_t0/wp_t1/wp from sufficient moments to 1e-12 before the epoch can be ranked.",
+      "synthetic_test": "test_a15_validation_evidence_binds_checkpoint_parity_and_recomputed_moments verifies the valid chain and rejects checkpoint-byte tampering."
+    },
+    "A15-LR-003": {
+      "status": "closed",
+      "finding": "full-Base refit did not bind selection provenance",
+      "evidence": "selection.json SHA256 is embedded in every refit epoch record, fit.json and complete.json. Resume validates the selection SHA, selected epoch, full train IDs and embedded checkpoint record. The complete-marker fast path requires selected_epoch and selection_sha256 equality when refit verification is invoked.",
+      "synthetic_test": "test_a15_refit_requires_in_grid_selection_and_binds_complete_marker rejects a completed marker with a wrong selection SHA."
+    }
+  },
+  "evidence": {
+    "freeze_integrity": {
+      "file_sha256_matches_reviewed_freeze": true,
+      "canonical_payload_sha256_valid": true,
+      "schema": "h96_a15_r2_scientific_freeze_v1",
+      "scientific_path_count": 28,
+      "all_frozen_source_hashes_match_current_files": true,
+      "implementation_sha256": "95ec0f3a82da014a9f89791faeb643da5e72780decdd57404159734a1abe2dc0",
+      "runner_sha256": "ed909d699767121c7a56648ee6855e44f9b563c2fad97ecfacdd2012e934af8d",
+      "tests_sha256": "40eb90b7718d212229b027d3c370bd04361fac139776d317fe2fa79df215d98c"
+    },
+    "memberships_folds_and_comparison": {
+      "base_sequences": 6144,
+      "meta_sequences": 2048,
+      "screen_sequences": 256,
+      "fold_sizes": [512, 512, 512, 512],
+      "epoch_fit_sequences": 4917,
+      "epoch_validation_sequences": 1227,
+      "epoch_fit_q_counts": [617, 576, 1607, 2117],
+      "epoch_validation_q_counts": [154, 143, 401, 529],
+      "epoch_fit_sha256": "58b502d0e909c114a0477856e5182b1dc01432b678c98fbe4384601d90cdaf6e",
+      "epoch_validation_sha256": "5a35d6970be174b095e269fabff6ef23514af514452a9edd6d25d90efb70a3b4",
+      "epoch_joint_sha256": "c81883824dea2692eb6cb3a761c325a0e734ec1b9f41c03c8221d82fd5528a17",
+      "epoch_fit_validation_overlap": 0,
+      "training_ancestor_u512_overlap": 0,
+      "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "comparison_control": "saved LightGBM + GRU17, 50/50",
+      "development_reused": true,
+      "independent_holdout_claim": false
+    },
+    "preprocessing_and_stage_separation": {
+      "selection_preprocessing": "scaler and target-weight means fit through a SequenceView restricted to EpochFit",
+      "epoch_validation_targets_used_for_preprocessing": false,
+      "fresh_refit_uses_full_base_preprocessing": true,
+      "selection_weights_or_optimizer_reused_in_refit": false,
+      "base_models_see_meta": false,
+      "meta_or_u512_participates_in_epoch_selection": false,
+      "status": "pass_static_contract"
+    },
+    "selection_evidence_chain": {
+      "candidate_epochs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "passing_native_parity_required": true,
+      "validation_metrics_bind_checkpoint_record_parity_membership_and_moments": true,
+      "pooled_score_reproduced_from_whole_sequence_moments": true,
+      "selection_recomputed_deterministically_on_resume": true,
+      "changed_selection_file_rejected": true,
+      "selected_epoch_range_checked_before_refit": true,
+      "refit_epoch_records_bind_selection_sha256": true,
+      "final_fit_and_complete_marker_bind_selection_sha256": true,
+      "status": "pass_synthetic_and_static"
+    },
+    "causal_metric_and_routing_contracts": {
+      "seq_ix_is_feature": false,
+      "canonical_feature_count": 112,
+      "complete_sequence_rows": 20000,
+      "warmup_rows": "0..98 update state and are not scored",
+      "state_reset_at_sequence_boundary": true,
+      "scale_route": "frozen Base-only gate over causal raw112 prefix rows0..98; predicted route outside Base",
+      "specialist_transition": "all four specialists warm on rows0..98; only selected specialist advances afterwards",
+      "metric": "float32 clip[-2,2], abs(clipped target), pooled Global WP per target; no sequence-WP averaging",
+      "native_only_production_recurrence": true,
+      "status": "pass_static_contract"
+    },
+    "permissions_and_resources": {
+      "config_data_access_permission": false,
+      "config_run_permission": false,
+      "config_u512_permission": false,
+      "config_screen_permission": false,
+      "config_confirm_permission": false,
+      "config_independent_confirm_permission": false,
+      "config_submission_permission": false,
+      "r2_authorization_file_exists_at_review": false,
+      "evidence_directory_exists_at_review": false,
+      "active_resource_policy_sha256": "0fcdd20bdfdd2a26b6f33e8bd342a0758c890578a9bd13f767038176a8cdc920",
+      "active_policy_embedded_run_permission": false,
+      "review_grants_run_permission": false
+    },
+    "synthetic_checks": {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r2-leakage tests/test_research_h96.py tests/test_research_gru.py tests/test_research_neural.py",
+      "exit_code": 0,
+      "result": "37 passed in 10.38s",
+      "real_data_opened": false,
+      "real_fit_or_scoring_run": false
+    }
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -c <select a15r2; verify_freeze; summarize bindings>",
+      "exit_code": 0,
+      "result": "r2 freeze SHA/payload valid; all 28 frozen sources match; EpochFit/EpochVal=4917/1227; U512 overlap=0; authorization/evidence absent; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol a15r2; status --protocol a15r2",
+      "exit_code": 0,
+      "result": "exact Base/Meta/folds/U512 and native bindings inspected; r2 freeze present; authorization/evidence absent; pending execution disabled"
+    },
+    {
+      "command": "static audit of _evaluate_a15_candidate, _verify_a15_validation_evidence, _select_a15_epoch, _fit_a15_selection and _fit_a15_refit",
+      "exit_code": 0,
+      "result": "all three prior provenance/fail-closed blockers are closed in the frozen r2 source"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r2-leakage tests/test_research_h96.py tests/test_research_gru.py tests/test_research_neural.py",
+      "exit_code": 0,
+      "result": "37 passed in 10.38s"
+    },
+    {
+      "command": "Get-FileHash r2 freeze, implementation, runner, tests and active resource policy",
+      "exit_code": 0,
+      "result": "all reviewed hashes independently captured; frozen source hashes match"
+    }
+  ],
+  "risks": [
+    "No raw data, selection preprocessing, A15 training, trained-checkpoint parity, Meta generation or U512 scoring was run; this review establishes the pre-run contract and synthetic integrity only.",
+    "A single EpochVal split and 14 inspected epochs create selection multiplicity; paired one-SE reduces but does not eliminate selection bias.",
+    "The selected epoch is assumed to transfer from an 80% EpochFit training size to a fresh 100% Base refit; this is an explicit heuristic rather than a proven invariant.",
+    "A crash after validation moments are written but before the matching metrics JSON is committed is fail-closed but does not have an explicitly tested automatic recovery path.",
+    "Actual interrupted CUDA resume, runtime resource accounting and native parity for trained checkpoints remain untested.",
+    "The active resource policy is mutable and outside the scientific freeze; its embedded run permission remains false at review time."
+  ],
+  "missing_evidence": [
+    "independent validation review bound to the same r2 freeze",
+    "separate explicit run authorization after both reviews permit it",
+    "real A15 EpochFit preprocessing, 14-epoch candidate ledgers and full-Base refits",
+    "native parity for every ranked and final trained checkpoint",
+    "actual pooled Meta and exact-U512 metrics",
+    "actual interrupted-run recovery evidence"
+  ],
+  "next_step": {
+    "status": "recommendation_not_authorized_by_this_review",
+    "action": "complete the independent validation review bound to r2; only after a separate explicit run command may the parent create r2 authorization and enter preparation/base stages",
+    "goal": "preserve separation between pre-run evidence review and permission to open data or fit"
+  },
+  "authorization_effect": "PASS_WITH_RISKS does not itself authorize data access, fit, scoring or any run stage."
+}

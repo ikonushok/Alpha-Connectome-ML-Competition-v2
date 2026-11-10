@@ -1,0 +1,41 @@
+{
+  "schema": "research_v2_t04_gpu_u512_authorization_v2",
+  "status": "authorized",
+  "created_local": "2026-11-06 Asia/Sakhalin",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.u512.freeze.json",
+  "freeze_sha256": "c56e415e5548476783dd5ccb3ceb1e1f15da0dbe6a85b4353076cfe2fd612867",
+  "user_command": "\u0437\u0430\u043f\u0443\u0441\u0442\u0438 U512 - \u043c\u043d\u0435 \u043d\u0443\u0436\u043d\u0430 \u0437\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u0430\u044f \u0442\u0430\u0431\u043b\u0438\u0446\u0430; \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0430 U512 \u0432\u0441\u0435 \u0440\u0430\u0432\u043d\u043e \u043d\u0430\u0434\u043e \u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0432 \u0442\u0430\u0431\u043b\u0438\u0446\u0443",
+  "run_permission": true,
+  "data_access_permission": true,
+  "u512_permission": true,
+  "fit_permission": false,
+  "meta_prediction_permission": false,
+  "screen_permission": false,
+  "confirm_permission": false,
+  "submission_permission": false,
+  "commit_push_permission": false,
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "resources": {
+    "cpu_threads": 2,
+    "ram_bytes_cap": 4294967296,
+    "gpu_requested": true,
+    "gpu_index": 0,
+    "research_inference_task_type": "GPU"
+  },
+  "output_root": "artifacts/runs/research_v2/T04/q_normalized_catboost_gpu_v2_20261106_u512"
+}

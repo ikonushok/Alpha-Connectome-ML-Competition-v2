@@ -1,0 +1,26 @@
+{
+  "schema": "research_v2_t04_gpu_u512_leakage_review_v1",
+  "status": "PASS_WITH_RISKS",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.u512.freeze.json",
+  "freeze_sha256": "c56e415e5548476783dd5ccb3ceb1e1f15da0dbe6a85b4353076cfe2fd612867",
+  "evaluation_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "sequence_count": 512,
+  "processed_rows": 10240000,
+  "scored_rows": 10189312,
+  "fit_meta_u512_overlap": 0,
+  "control_id": "A16-ENS",
+  "control_wp": 0.429949358224216,
+  "table_primary": "predicted_q_hard",
+  "development_reused": true,
+  "independent_holdout_claim": false,
+  "gpu_research_inference_required": true,
+  "cpu_fallback_allowed": false,
+  "negative_meta_gate_override_bound": true,
+  "permissions": {
+    "u512_permission": false,
+    "fit_permission": false,
+    "screen_permission": false,
+    "separate_authorization_required": true
+  },
+  "residual_risk": "U512 is a reused development comparison; numerical comparability is preserved but holdout independence is not restored."
+}

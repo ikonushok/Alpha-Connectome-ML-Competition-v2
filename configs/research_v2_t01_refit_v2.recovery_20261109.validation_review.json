@@ -1,0 +1,31 @@
+{
+  "verdict": "PASS",
+  "created_utc": "2026-11-08T23:16:07.672502+00:00",
+  "source_amendment_sha256": "791bcc3d0b469f48762caca74f38b27d911aa72151ed65c75047a8a837ba1537",
+  "freeze_sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "scope": "T168 preparation retry only",
+  "review_method": "Sequential source/provenance and validation passes in the coordinating chat",
+  "checks": {
+    "original_frozen_split_and_recipe": true,
+    "ordered_fit8485_only": true,
+    "fit_u512_overlap": 0,
+    "old_attempt_and_ledger_preserved": true,
+    "preallocated_disk_bytes": 114824790056,
+    "incremental_disk_request_bytes": 1073741568,
+    "free_disk_bytes_snapshot": 18740035584
+  },
+  "role": "agents/validation_reviewer.md",
+  "evidence_level": "L0 plus targeted synthetic tests and local allocation metadata",
+  "commands": [
+    ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp .venv/test-tmp-t01-recovery-final-20261109 tests/test_research_parallel.py tests/test_research_stage_requests.py tests/test_research_t01_refit.py tests/test_research_t01_refit_run_contracts.py -> 53 passed",
+    "in-memory red/green foreign PID 21488 reproduction and opaque orphan/lease guard -> PASS",
+    "in-memory admission on original actual allocation: old request rejected, reuse 1 GiB, non-owned/duplicate paths rejected, lease released -> PASS",
+    "in-memory two-sequence recovery, stale rows overwritten, ready written after the final row -> PASS",
+    "git diff --check -> exit 0"
+  ],
+  "remaining": [
+    "Live host preflight under WorkerPool",
+    "Full real cache replay and seal"
+  ]
+}

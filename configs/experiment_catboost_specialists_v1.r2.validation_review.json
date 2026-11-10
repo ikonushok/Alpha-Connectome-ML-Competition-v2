@@ -1,0 +1,26 @@
+{
+  "schema": "catboost_specialists_validation_review_v2",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "03fc5e8a12f6bcacdf1c673a8b130955e0c5bc46f220cc4979a05beee37f518c",
+  "evidence": {
+    "scope": "readiness of r2 code and immutable bindings; no execution claim",
+    "commands": [
+      "focused optimizer and revision lifecycle tests: 5 passed in 8.01s",
+      "tests/test_research_catboost_specialists.py: 15 passed in 17.39s",
+      "prepare_catboost_specialists.py inspect: overlap 0, data_opened false, fit_run false",
+      "r2 frozen source SHA audit: 0 mismatches"
+    ],
+    "bindings": [
+      "freeze SHA 03fc5e8a12f6bcacdf1c673a8b130955e0c5bc46f220cc4979a05beee37f518c",
+      "source SHA 34d48577de9bcb76a78d5cf4e3feec989a6772e0934b0b8cbe758d0adf7d58e7",
+      "config SHA c202a155b010eaf82b25aa26840fa4aece66287d69168cacaac1493dec977fc7",
+      "test SHA a49ba026becf35733fa9b7d1a69f620afbe625485091d736aa8bc2ca20244676"
+    ],
+    "missing_checks": [
+      "new r2 authorization and execution-gate check",
+      "completed OOF red-to-green runtime evidence",
+      "final exact U512 metrics and atomic docs publication"
+    ],
+    "residual_risk": "unit evidence proves the corrected paths but not full GPU-stage completion"
+  }
+}

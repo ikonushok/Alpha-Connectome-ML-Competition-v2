@@ -1,0 +1,16 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_preflight_v2",
+  "status": "PASS_WITH_RISKS",
+  "recorded_local": "2026-11-06T19:12:03+11:00",
+  "experiment_id": "T05-relational-multihorizon-catboost-gpu-v2r3",
+  "config_sha256": "c2764a0e81ca346944ad63c55791f4ab6518ad169552d1f895aa4be5555df1cc",
+  "change": "construct CatBoost Pool from FeaturesData(float32 memmap) to avoid the extra wide-layout feature copy",
+  "scientific_recipe_changed": false,
+  "split_or_u512_binding_changed": false,
+  "tests": "24 passed in 1.09s",
+  "features_data_pool_smoke": "PASS 8x4",
+  "gpu_probe": "PASS; 300 trees; 640 features; GPU prediction",
+  "live_resources": {"ram_available_bytes": 53589237760, "disk_free_bytes": 126748418048, "gpu_used_mib": 225, "gpu_total_mib": 16303, "gpu_free_mib": 15665, "gpu_utilization_pct": 0},
+  "superseded_r4": {"reason": "X1+REL-LINEAR Pool duplicate exhausted the frozen RAM admission floor before t0", "eligible_for_compare_or_u512": false, "r4_models_reused": false},
+  "risk": "full-scale memory reduction remains to be proven by clean refit"
+}

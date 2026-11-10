@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "a130800dbbf9ba376c589dfe894b5c408e42eb844f0ecbbf198857cbfe4f7f12",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r9 ledger prefix and fold0-2 commits preserved",
+    "A02 journal policy SHA is bound by immutable resource freeze r13",
+    "active A02 lease remains included in aggregate CPU/RAM admission",
+    "scientific recipe, training-only quantization and exact U512 binding unchanged"
+  ],
+  "risks": ["fold3 target1 must refit after interrupted attempt", "U512 remains reused development comparison"],
+  "scientific_recipe_changed": false
+}

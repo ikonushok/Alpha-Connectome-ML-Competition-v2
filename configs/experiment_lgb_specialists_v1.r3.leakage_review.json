@@ -1,0 +1,32 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3b93b46ccbba21136a9dd18b9ab1e3beeb3c8ae06ed7d1f9b371e08f8ceda363",
+  "evidence": {
+    "scope": "freeze r3; A11L pre-fit only; A12L deferred",
+    "contracts": [
+      "whole-sequence Base6144/Meta2048 and four Meta512 folds are SHA-bound",
+      "labels file and split/folds/comparison files are SHA-bound",
+      "Base+Meta versus exact ordered U512 overlap=0",
+      "exact U512 control predictions/moments/metrics/provenance are SHA-bound",
+      "A09S G/noE/scaler/stage evidence is SHA-bound",
+      "X1-S4 spool enforces finite float32, exact mask, clipped targets and abs-clipped weights",
+      "Meta route uses predicted causal prefix0..98 and E warmup is zero",
+      "residual OOF/final stages and mandatory native parity precede U512",
+      "all active stages are A11L only; A12L stages absent"
+    ],
+    "commands": [
+      "freeze r3: exit 0 and exact current-source inventory",
+      "inspect: ancestor complete_and_bound, worker registered, overlap 0, data_opened false",
+      "pytest targeted: 11 passed in 3.70s",
+      "py_compile: exit 0",
+      "git diff --check: exit 0"
+    ],
+    "missing_evidence": [
+      "data reader not executed by review",
+      "no A11L fits or Meta predictions yet",
+      "no runtime native parity or U512 score yet"
+    ],
+    "residual_risk": "runtime conformance and scientific outputs remain unproven until each immutable stage completes and is revalidated"
+  }
+}

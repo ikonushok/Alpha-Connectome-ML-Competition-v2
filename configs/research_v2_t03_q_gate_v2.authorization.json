@@ -1,0 +1,42 @@
+{
+  "schema": "research_v2_t03_q_gate_authorization_v1",
+  "task_id": "T03",
+  "freeze_sha256": "07ccfef34bb5914b790282d8e4efb57b841cfb02a158f2a382562346c82cc3dd",
+  "created_utc": "2026-11-06T01:44:29.3526461Z",
+  "user_command": "го",
+  "permission_context": "Direct reply to the explicit request to authorize exact T03 freeze 07ccfef34bb5914b790282d8e4efb57b841cfb02a158f2a382562346c82cc3dd with Base6144/Meta2048 CPU-only fit and Meta routing diagnostic while U512, Screen and submission remain closed.",
+  "split_accepted": true,
+  "recipe_accepted": true,
+  "budget_accepted": true,
+  "run_permission": true,
+  "data_access_permission": true,
+  "meta_prediction_permission": true,
+  "u512_permission": false,
+  "screen_permission": false,
+  "submission_permission": false,
+  "commit_push_permission": false,
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+  "resource_scope": {
+    "cpu_only": true,
+    "process_thread_cap": 2,
+    "maximum_cpu_threads": 6,
+    "maximum_ram_bytes": 12884901888,
+    "gpu_requested": false,
+    "fresh_preflight_each_stage": true
+  }
+}

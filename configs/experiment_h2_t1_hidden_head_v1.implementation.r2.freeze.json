@@ -1,0 +1,133 @@
+{
+  "schema": "h2_t1_hidden_head_implementation_freeze_v1",
+  "status": "implementation_frozen_execution_closed",
+  "revision": 2,
+  "created_utc": "2026-11-09T05:55:24.3033636Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "recipe_payload_sha256": "de1fff32867894b9ba37e77a77c65370fc62f9a6efc784ad0591197cbbcbb5f6",
+  "route_acceptance_sha256": "9b15ff3dd4b699e6bddebc7cf47b4f5c7358bdc17ad8d5acadefd4515fa650f2",
+  "route_acceptance_payload_sha256": "70c2910f36104e133288368b46a61518d77755f47a64c9e74e1d897bbb73ca2f",
+  "u512_invariant_sha256": "88503d9f685ce00ef058b06a849568beee296d881c715b1ba1f6d14c19c9c895",
+  "u512_invariant_payload_sha256": "411158b00d4e54889d95dca1d71af73e0f17b0ae96a20dac594ab70034023154",
+  "supersedes": {
+    "path": "configs/experiment_h2_t1_hidden_head_v1.implementation.freeze.json",
+    "sha256": "ceef11a3db8854e2dc1cd1981919f870aa24c0cd4758ebb0bca64a2118a1a14d",
+    "reason": "R2 additionally makes exact preflight-bound leakage and validation reviews mandatory before any cache access or fit. R1 remains immutable history."
+  },
+  "fit_contract": {
+    "target": 1,
+    "fit_count": 1,
+    "ridge_lambda": 0.001,
+    "predictors": 195,
+    "device": "cuda:0",
+    "dtype": "float64 solve; float32 clipped output",
+    "t0": "bitwise frozen FAST passthrough; no t0 fit or artifact",
+    "input": "SHA-bound H1/r4 target-axis-1 sufficient moments in exact Meta2048/fold order",
+    "outputs": "one immutable model.npz and fit-only result; Meta and U512 remain unopened"
+  },
+  "gate_order": [
+    "existing repository authorization file",
+    "exact recipe, route, U512 invariant and R2 implementation SHA/payload",
+    "fresh exact preflight no more than 3600 seconds old",
+    "preflight-bound leakage review PASS_WITH_RISKS_FOR_EXACT_FIT",
+    "preflight-bound validation review PASS_WITH_RISKS_FOR_EXACT_FIT",
+    "live CUDA backend equals preflight",
+    "cache SHA/header/membership/numerical checks",
+    "attempt directory creation and exactly one CUDA solve"
+  ],
+  "authorization_contract": {
+    "schema": "h2_t1_hidden_head_fit_authorization_v1",
+    "stage": "fit_t1_only",
+    "attempt": 1,
+    "output_directory": "artifacts/runs/research_v2/h2_t1_hidden_head_20261109/attempt_001",
+    "preflight_schema": "h2_t1_hidden_head_preflight_v1",
+    "preflight_status": "READY_FOR_EXACT_FIT",
+    "preflight_max_age_seconds": 3600,
+    "leakage_review_schema": "h2_t1_hidden_head_fit_leakage_review_v1",
+    "validation_review_schema": "h2_t1_hidden_head_fit_validation_review_v1",
+    "required_review_status": "PASS_WITH_RISKS_FOR_EXACT_FIT",
+    "inherit_prior_authorization": false
+  },
+  "validation_before_r2_seal": {
+    "latest_full_suite": ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_research_h2_t1_hidden_head.py",
+    "result": "9 passed",
+    "inspect": "PASS; exact ordered U512 and permissions false",
+    "fit_without_authorization": "PermissionError before cache/output access; evidence absent",
+    "claims": "Implementation and synthetic contracts only; no real cache fit, Meta/U512 score or quality claim."
+  },
+  "reviews": {
+    "leakage": "PASS_WITH_RISKS_FOR_IMPLEMENTATION_ONLY; exact fit needs the separately bound R2 review.",
+    "validation": "PASS_WITH_RISKS_FOR_IMPLEMENTATION_ONLY; exact fit needs the separately bound R2 review.",
+    "residual_risks": [
+      "H1/r4 feature cache SHA was sealed after original generation.",
+      "OOF-to-final upstream distribution shift remains a declared development risk.",
+      "U512 is permanent common comparison membership and remains separately gated."
+    ]
+  },
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "external_data_read": false,
+    "Meta_feature_generation": false,
+    "Meta_score": false,
+    "research_inference": false,
+    "U512_read_or_score": false,
+    "Screen": false,
+    "Confirm": false,
+    "submission": false,
+    "results_table_edit": false,
+    "git_publish": false
+  },
+  "files": {
+    "configs/experiment_h2_t1_hidden_head_v1.freeze.json": {
+      "sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+      "bytes": 84171
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.route_acceptance.json": {
+      "sha256": "9b15ff3dd4b699e6bddebc7cf47b4f5c7358bdc17ad8d5acadefd4515fa650f2",
+      "bytes": 2407
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.u512_invariant.json": {
+      "sha256": "88503d9f685ce00ef058b06a849568beee296d881c715b1ba1f6d14c19c9c895",
+      "bytes": 1852
+    },
+    "configs/experiment_h2_t1_hidden_head_v1.implementation.freeze.json": {
+      "sha256": "ceef11a3db8854e2dc1cd1981919f870aa24c0cd4758ebb0bca64a2118a1a14d",
+      "bytes": 8256
+    },
+    "src/alpha_connectome/research_h2_t1_hidden_head.py": {
+      "sha256": "b9164758089eb63227626303eddc3cdeabef582ac1b27cb04d94eeb0d41c3c49",
+      "bytes": 26591
+    },
+    "scripts/run_h2_t1_hidden_head.py": {
+      "sha256": "2277b016409905db81db38e2e5a61ff073bccbbea393397abf411edc8d4da95f",
+      "bytes": 1754
+    },
+    "tests/test_research_h2_t1_hidden_head.py": {
+      "sha256": "97cedc0238a984d99861f286d0a270bddd4436298c5ce82d18e04724fb67e0dc",
+      "bytes": 6372
+    },
+    "src/alpha_connectome/research_joint_hidden_meta_head.py": {
+      "sha256": "4f2e6821d7e07977e1a03b28490e497960e54a72fd162332e37ddd4ff460d425",
+      "bytes": 32313
+    },
+    "src/alpha_connectome/research.py": {
+      "sha256": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+      "bytes": 22187
+    },
+    "src/alpha_connectome/research_scale_io.py": {
+      "sha256": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
+      "bytes": 18620
+    },
+    "src/alpha_connectome/metric.py": {
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+      "bytes": 4443
+    },
+    "docs/data_contract.md": {
+      "sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+      "bytes": 4042
+    }
+  },
+  "payload_sha256": "9a8e4ba33bc68d16092b344a1fe0b8977c0562009234fc42c154b7381e65a0ef"
+}

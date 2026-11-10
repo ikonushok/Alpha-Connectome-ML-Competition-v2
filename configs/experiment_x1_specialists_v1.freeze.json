@@ -1,0 +1,105 @@
+{
+  "schema": "x1_specialists_a09_a09s_freeze_v1",
+  "status": "frozen_pending_reviews",
+  "config_sha256": "7e4028e0d9cd71027ac5f89014d4c0d92e42dd28b9b75f2d84ec5a13b1b46abc",
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "training_u512_overlap": 0,
+  "source_sha256": {
+    "artifacts/runs/global_scale_specialists_residual_20261101/split.json": "5d550b49549e93be3da330a109217d9e39884186feddefc5bea51c978c2ce9da",
+    "artifacts/runs/global_scale_specialists_residual_20261101/folds.json": "337f23bc490f91a9cd554177a266fff0f71a738426b3a046b235f20f10368e78",
+    "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "configs/universal_compare_u512.json": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+    "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17/metrics.json": "ddc51fdf8ec4a326b5402045ab6678d2f60609a74b7994b20bfd5262954c9e35",
+    "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17/moments.npz": "e7e2cd9d7da84a523b6a9f37b3c1a95eb858ca7a17bac78da48023534dee19ac",
+    "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17/predictions.npy": "fe6af6e30a8c46cb679c0e690bd661f0f3c9d28b4f6ca2bf7b83e82909fd3152",
+    "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17/provenance.json": "5fe6ef752f96f09b132477e4c1c20365e327e893cffe7576c5e5c5093795bd28",
+    "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+    "artifacts/runs/global_scale_specialists_residual_20261101/gate/protocol.json": "84e643a9070bfdff435adbbc85ce126e8ecf29f43c0c3ba682d1c424ee65a4d4",
+    "docs/data_contract.md": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b",
+    "docs/working_plans/scale_specialists_followup_20261102.md": "f03ff289aee6af4f74cb4d6ef5c8d2de2c298ad563702a58acb8212e0048d5e1",
+    "scripts/prepare_x1_specialists.py": "959ba053d8bfe1a3bd976d0fff8170c3f62ec1147873a4c7e8e2f7ceedff5541",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_neural.py": "291dbb3d090a0abd65682c42cc436c7b9c0670911755099f9e0e754a309d9cf4",
+    "src/alpha_connectome/research_residual.py": "608fc07d1dd758d1c622120a63a00770d3fc93b351cf027202225365eca35e51",
+    "src/alpha_connectome/research_shared.py": "ae35d83c6872161a779b050b2d3283cbd874313ccfb0c72af6ce0d70582d6bf4",
+    "src/alpha_connectome/research_parallel.py": "23f568d161afcba5feabdbc71a2a501291fbb1e64e874a0309d1eadcdcf0d8f0",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_scale_experiment.py": "f192354ccf8939327276a5a5e16beb56ffe8b0f448d9e66146c38926630f17a0",
+    "src/alpha_connectome/research_scale_io.py": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb",
+    "src/alpha_connectome/research_scale_compare.py": "ac57653c1eec203ab5dbcab919d1adcddc49c714bf5b8f891e04737c3b8aeaec",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818",
+    "src/alpha_connectome/research_gru.py": "9fc6c21661be760ef368e4c2541f13077214496ff5e10a4f40dacef5870822fc",
+    "src/alpha_connectome/research_x1_specialists.py": "d0af19e638627399d2d11a9ac246c630300246966e8e0d318857a6ec942daead",
+    "src/alpha_connectome/native_gru.cpp": "c2d2a01c445eabef193dd7c297c8fe9fcc12488eef591345f5884996b83abb4a"
+  },
+  "technical_amendment": {
+    "kind": "post_fit_native_parity_recovery",
+    "supersedes_freeze_sha256": "3048c80e85e773eeea67132a41f684eb62c188c832598050d4b53d79fb318b26",
+    "approved_scope": "pass the fitted model through a CPU reference for native parity and finalize the exact epoch_03 checkpoint without repeating fit",
+    "checkpoint": "artifacts/runs/x1_a09_a09s_20261103/A09/base/G/attempts/attempt_01/epoch_03.pt",
+    "checkpoint_sha256": "de122847108579b12e7b686e86aea64d69563edc34c8038cd7939e48fca00845",
+    "initial_state_sha256": "e0b70656ce19bd01f42f7e3858f0f8ccb6654c54098819bc46d303de915315f4",
+    "completed_epochs": [
+      1,
+      2,
+      3
+    ],
+    "fit_repeated": false,
+    "regression_test_sha256": "781dfc3c3c7d245d08887c482aa2da472523affd59070e0f1e438e17d820b52d",
+    "red_evidence": "test_base_native_parity_uses_cpu_reference_after_cuda_fit failed because cuda != cpu",
+    "green_evidence": "29 passed in 9.02s for the combined X1/GRU/H96 suite",
+    "broader_suite_status": "not green: 3 errors and 3 failures in unrelated A00R/A02/A04/CIM tests"
+  },
+  "residual_adapter_amendment": {
+    "kind": "post_meta_residual_optimizer_schema_adapter",
+    "supersedes_freeze_sha256": "fb47b93e008149737bc83f5975d1d638b5bcf3d1dce20289a81ed13ad112a30b",
+    "approved_scope": "project the already frozen X1 neural optimizer values into the canonical residual trainer schema and resume the failed A09_oof recovery state without changing recipe values",
+    "scientific_recipe_changed": false,
+    "failure": "A09_oof stopped before the first residual optimizer step with KeyError: weight_decay",
+    "optimizer_values": {
+      "learning_rate": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "weight_decay": 0.0001,
+      "amsgrad": false,
+      "foreach": false,
+      "fused": false
+    },
+    "canonical_adapter": "src/alpha_connectome/research_h96.py",
+    "canonical_adapter_source_sha256": "839e68802965772d3b44351b6c8555a51bed184ba779d94b110b9876256f9ea3",
+    "regression_test_sha256": "96de40ff9c061d02f03a9a583034038a253565d1f6415884f55b8907a41e55ae",
+    "red_evidence": "test_residual_config_translates_frozen_optimizer_schema failed because the adapter returned the unprojected X1 neural mapping",
+    "independent_green_evidence": "32 passed in 8.91s for the combined X1/GRU/H96 suite",
+    "completed_stage_sha256": {
+      "A09_base": "d4fc56837ca6a423dae8c9d67ed027cc4670a2e133b05f1189457b842c26d49d",
+      "A09_meta": "a54ff0d6f14c92264776c3ac949ddef3b3ce8393be7c3a7aa956f3059af85a6e"
+    },
+    "recover_state": {
+      "fold": 0,
+      "membership_sha256": "de59e0405f11c589b47734e1d287f4458083b61704063a997362f9e122fefdb9",
+      "preallocated_R_sha256": "94f40f5174bfa3c0d8b71585bc2c74b492969085fc3c3bd4d97169dc8206b296",
+      "preallocated_LIN_sha256": "94f40f5174bfa3c0d8b71585bc2c74b492969085fc3c3bd4d97169dc8206b296",
+      "model_files": 0,
+      "result_exists": false,
+      "complete_exists": false
+    },
+    "residual_fit_started": false,
+    "broader_suite_status": "not green: 3 errors and 3 failures in unrelated A00R/A02/A04/CIM tests"
+  },
+  "policy_sha256": "47b75b2ea7c6d93264e379d8267f6fb5eb0739b3b29b3fe57840a43f3bac4289",
+  "recipes": [
+    "A09",
+    "A09S"
+  ],
+  "recipe_binding": "527c01da9c18b6af4ae41f967010a4daf5f757c60eca247d3c20b2053a7dcca8",
+  "s4_phase_sha256": "4e1a8d5b2759e41a7db7e6a0a748e8767f56237bc75ec6c614647aa602c3f8c4",
+  "run_permission": false
+}

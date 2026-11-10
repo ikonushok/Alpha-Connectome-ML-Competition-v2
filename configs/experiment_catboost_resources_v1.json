@@ -1,0 +1,42 @@
+{
+  "schema": "catboost_cpu_bridge_v1",
+  "execution_enabled": true,
+  "timeouts_enabled": false,
+  "evict_existing_workers": false,
+  "worker": {
+    "id": "residual_catboost",
+    "cpu_threads": 8,
+    "max_ram_bytes": 38654705664,
+    "max_disk_bytes": 55834574848,
+    "output_directory": "artifacts/runs/residual_catboost_a10c_20261102",
+    "allowed_stages": ["oof", "final", "benchmark", "publication"]
+  },
+  "inputs": {
+    "v1_policy": "configs/parallel_workers_v1.json",
+    "v1_registry": "artifacts/coordination/parallel_workers_v1",
+    "v2_policy": "configs/parallel_queue_v2.json",
+    "v2_registry": "artifacts/coordination/parallel_queue_v2",
+    "a02_policy": "configs/experiment_finetune_resources_v1.json",
+    "a02_registry": "artifacts/coordination/finetune_a02"
+  },
+  "registry_directory": "artifacts/coordination/catboost_cpu_bridge_v1",
+  "foreign_journal_policy_sha256": {
+    "v1": "f0de4bbcd7fb54d427449d35a28c84dc65c0e4d4155e81a7e671a22c1c26bff2",
+    "v2": "185a4c13d9b416304844ce87825c0c7d3c3c657d87765b9c122cd7ec50ad3995"
+  },
+  "limits": {
+    "max_cpu_threads": 16,
+    "max_actual_worker_ram_bytes": 51539607552,
+    "minimum_available_ram_bytes": 8589934592,
+    "minimum_free_disk_bytes": 34359738368,
+    "lock_timeout_seconds": 10,
+    "health_poll_seconds": 5
+  },
+  "contracts": {
+    "read_existing_journals_only": true,
+    "foreign_processes_are_telemetry": true,
+    "no_gpu_reservation": true,
+    "completed_lgb_must_remain_complete": true,
+    "one_catboost_lease": true
+  }
+}

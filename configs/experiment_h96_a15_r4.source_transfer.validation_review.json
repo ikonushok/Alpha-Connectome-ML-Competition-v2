@@ -1,0 +1,21 @@
+{
+  "schema": "h96_a15_r4_source_transfer_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "d2f7e55cde3d9415ab3271210892f5b63efe8d8f1f3fbfbc61b6597129189e79",
+  "achieved_level": "L1 focused continuation validation",
+  "scope": "Validation of the fail-closed A15-r4 source-transfer envelope before continuation.",
+  "checked": [
+    "source-transfer freeze payload and parent bindings verify",
+    "verify_freeze accepts exactly the two declared source deltas and rejects undeclared drift",
+    "completed G96 artifact hashes verify before reuse",
+    "focused H96/GRU/neural suite passed: 37 passed, 7 deliberately deselected",
+    "verify_authorization remains fail-closed until a separate source-transfer authorization exists"
+  ],
+  "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r4-transfer tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py -k not-a15-r3-and-known-unrelated-selectors",
+  "missing_evidence": [
+    "separate user authorization bound to this source-transfer freeze",
+    "current host/resource admission at continuation time",
+    "E1 and downstream real-data execution evidence"
+  ],
+  "residual_risk": "Focused tests establish the continuation contract, not model quality or long-run runtime stability."
+}

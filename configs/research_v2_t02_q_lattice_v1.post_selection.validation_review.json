@@ -1,0 +1,96 @@
+{
+  "schema": "research_v2_t02_q_lattice_post_selection_validation_review_v1",
+  "task_id": "T02",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 realistic exact-Meta selection scenario with durable output verification",
+  "scientific_result_scope": "exploratory Meta2048 selection only; no matched U512 result",
+  "created_utc": "2026-11-06T02:38:19.7584913Z",
+  "validated_claims": {
+    "selection_evidence_verifier_passed": true,
+    "selected_alpha_is_0_25": true,
+    "raw_wp_replays_saved_a16_meta_exactly": true,
+    "raw_moments_sha_replays_saved_a16_meta_exactly": true,
+    "all_three_predicted_q_shrink_scores_were_observed": true,
+    "selected_alpha_is_the_deterministic_maximum_on_meta": true,
+    "selected_predicted_q_shrink_delta_to_raw_is_negative": true,
+    "selected_delta_whole_sequence_bootstrap_ci_excludes_zero_below": true,
+    "hard_snap_delta_to_raw_is_negative": true,
+    "oracle_diagnostics_are_separate_from_selection": true,
+    "post_selection_evaluation_freeze_static_inspection_passed": true,
+    "u512_was_not_read_or_scored": true,
+    "post_run_non_lifecycle_focused_tests_passed": true,
+    "full_post_run_focused_suite_green": false
+  },
+  "observed_selection": {
+    "membership": "exact ordered Meta2048",
+    "processed_rows": 40960000,
+    "scored_rows": 40757248,
+    "raw_wp": 0.44012471864045244,
+    "predicted_shrink_025_wp": 0.4392289235655987,
+    "predicted_shrink_050_wp": 0.43632763731913615,
+    "predicted_shrink_075_wp": 0.43151988568152777,
+    "predicted_hard_wp": 0.4249751447741358,
+    "selected_alpha": 0.25,
+    "selected_delta_wp": -0.0008957950748537669,
+    "selected_delta_ci95": [
+      -0.0011043439220401255,
+      -0.0006895615837635823
+    ],
+    "hard_delta_wp": -0.015149573866316657,
+    "predicted_q_accuracy": 0.974609375,
+    "misroute_count": 52,
+    "u512_read": false,
+    "u512_scored": false
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_t02_q_lattice.py preflight --freeze configs/research_v2_t02_q_lattice_v1.freeze.json",
+      "exit_code": 0,
+      "result": "selection request admitted: 1 CPU, 2 GiB RAM, 64 MiB disk, GPU not requested"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_t02_q_lattice.py run-selection --freeze configs/research_v2_t02_q_lattice_v1.freeze.json --authorization configs/research_v2_t02_q_lattice_v1.selection_authorization.json",
+      "exit_code": 0,
+      "result": "complete; alpha 0.25; result SHA 3c5c2b7077f583ae004daf33c961db12c2e0d40ba7a09fa24d2900c19a7b2fe5; U512 false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_t02_q_lattice.py verify-selection --freeze configs/research_v2_t02_q_lattice_v1.freeze.json",
+      "exit_code": 0,
+      "result": "selection_evidence_pass; alpha 0.25; U512 false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_t02_q_lattice.py inspect-evaluation --freeze configs/research_v2_t02_q_lattice_v1.freeze.json --evaluation-freeze configs/research_v2_t02_q_lattice_v1.evaluation.freeze.json",
+      "exit_code": 0,
+      "result": "evaluation_candidate_metadata_pass; exact 512 sequences; U512 permission false; no external data read"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_t02_q_lattice.py tests/test_metric.py tests/test_research_scale.py -q",
+      "exit_code": 1,
+      "result": "22 passed, 1 failed: the pre-run static-inspection test deliberately requires the durable T02 output path not to exist"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_t02_q_lattice.py tests/test_metric.py tests/test_research_scale.py -q -k 'not frozen_candidate_inspection_is_static_and_keeps_scoring_closed'",
+      "exit_code": 0,
+      "result": "22 passed, 1 deselected in 0.29s"
+    }
+  ],
+  "bug_reproducer_classification": {
+    "label": "NO_BUG_PROVEN",
+    "mode": "read-only existing-test investigation",
+    "reason": "the failure is the documented require_unused_output precondition after durable selection evidence exists; verify-selection and the post-selection inspection paths explicitly use require_unused_output=false and pass",
+    "bug_reproducer_files_created_or_production_code_changed": false
+  },
+  "evidence_sha256": {
+    "selection_result": "3c5c2b7077f583ae004daf33c961db12c2e0d40ba7a09fa24d2900c19a7b2fe5",
+    "selection_complete": "b2209dbbd47a78ee3673ae0cda7767813e74cdc7e52f4b17fba86f515ee9ac53",
+    "evaluation_freeze": "abef4b1b7439e96f33c2344606fc3f980f5684f1deed5fbbcad3f2b574b0d084"
+  },
+  "missing_checks": [
+    "No exact U512 transformed-prediction score, matched delta, paired interval, oracle ceiling or T04 escalation decision exists.",
+    "The full focused suite is intentionally stage-dependent: one pre-run-only test is red after durable output exists; evidence was not deleted to make it green.",
+    "Screen, Confirm, platform, submission, commit and push were intentionally not run.",
+    "A fresh live preflight and separate exact U512 authorization remain mandatory."
+  ],
+  "residual_risk": "Meta2048 is reused by A16 model selection; the negative Meta result is evidence against the family, not a final matched U512 claim. Local full-suite green status is unavailable while the durable evidence remains in place because one test asserts the pre-run unused-output state.",
+  "review_does_not_grant_permission": true
+}

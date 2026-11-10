@@ -1,0 +1,14 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "86cf0e872c142e462c29737e12361498c1ef1bfaef2720155a2a1916e7ccad09",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r12 OOF result and complete append-only ledger prefix preserved",
+    "only CatBoost worker RAM limit changed from 28 to 36 GiB in scientific config and resource policy",
+    "split, folds, features, training-only quantization, CatBoost parameters, scorer and U512 comparison binding unchanged",
+    "resource policy migration appended one journal transition after the prior lease closed"
+  ],
+  "risks": ["final fit may still exceed 36 GiB", "U512 remains reused development comparison"],
+  "scientific_recipe_changed": false
+}

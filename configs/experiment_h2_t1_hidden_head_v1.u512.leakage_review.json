@@ -1,0 +1,40 @@
+{
+  "schema": "h2_t1_hidden_head_u512_leakage_review_v1",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "stage": "exact_u512_development_evaluation",
+  "protocol_sha256": "37d26070269dc3fec940a06d8dd3f81e73f1210222bf576c2950088cf490788f",
+  "implementation_sha256": "d1dca87d5244c3673ef584993e5e0e1c517f9264b364d90b8afc6b8fc88d6b0c",
+  "preflight_sha256": "76fcafa06815cd9492e07b9ed4727847b9c961ca3e7a39ee8b020cc44db30fa0",
+  "membership": "exact ordered U512",
+  "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "run_allowed": true,
+  "U512_read_or_score": true,
+  "verdict": "PASS_WITH_RISKS_FOR_ONE_EXACT_DEVELOPMENT_SCORE",
+  "checked": [
+    "U512 exact ordered membership is immutable and bound by manifest SHA",
+    "U512 has zero overlap with frozen Base6144, Meta2048 and E10 fit memberships per frozen recipe evidence",
+    "fit model is already immutable; evaluation has model_fit=false and replaces only t1",
+    "all 20000 rows advance causal state; need_prediction masks scoring only",
+    "same-run FAST and recomputed E10 must be bitwise equal to frozen U512 arrays before quality result",
+    "canonical pooled Global WP and paired whole-sequence bootstrap are fixed",
+    "any source, backend, membership or replay drift stops the run"
+  ],
+  "risks": [
+    "U512 is reused adaptive development evidence, never independent confirmation",
+    "H2 head was trained on OOF FAST features but evaluated with final all-Meta FAST runtime",
+    "historical upstream provenance remains partial as already recorded",
+    "research CUDA replay does not establish future production C++ parity"
+  ],
+  "blocked_actions": [
+    "refit",
+    "retune",
+    "alternate membership",
+    "Meta",
+    "Screen",
+    "Confirm",
+    "submission",
+    "results table edit",
+    "Git publication"
+  ],
+  "payload_sha256": "847d1e219366ed628078af976b2f318ddea4aa1a47f881a3ff7a439a76bdd2ab"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "catboost_specialists_validation_review_v11",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "bf466b9021bea4f8a72c499e9212e6709e9b780c5debcb4d55367f8913e588b2",
+  "evidence": {
+    "native_crash": "REPRODUCED: Windows Application Error 1000, _catboost.pyd, exception 0xc0000005 after closing label mmap",
+    "mapping_isolation": "PASS: 5 subprocess cases; closing features or weight is safe, closing label causes native failure",
+    "runtime_fix": "FIX_PROVEN by red-green direct-branch test: 1 passed, 29 deselected",
+    "research_catboost_specialists_sha256": "5bfc1382ab6b1fb7127df8cabeef425688bd5acb211a8e5251cd3116f3ea9efb",
+    "tests_test_research_catboost_specialists_sha256": "6d26d31c36fa1f1530d98f26f35b6a2621b59a36aaff407b073a3ad9c6b67567",
+    "risk": "full-scale A12C remains the decisive validation of peak RAM and native stability"
+  }
+}

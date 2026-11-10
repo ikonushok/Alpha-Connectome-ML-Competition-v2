@@ -1,0 +1,87 @@
+{
+  "authorized_at_local": "2026-11-08 Asia/Sakhalin",
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "train_bytes": 29240219011,
+  "train_mtime_ns": 1577833200000000000,
+  "train_footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+  "run_permission": true,
+  "data_access_permission": true,
+  "fit_permission": true,
+  "selection_scoring_permission": true,
+  "evaluation_scoring_permission": true,
+  "authorized_data_roles": [
+    "fit8485",
+    "fit8192",
+    "gru_scaler2048",
+    "selection122",
+    "evaluation146"
+  ],
+  "schema": "research_v2_t01_refit_stages_authorization_v1",
+  "created_utc": "2026-11-08T05:15:01.865939+00:00",
+  "status": "BOUND_PREPARATION_COMPLETE_NUMERICAL_EXECUTION_DISABLED",
+  "freeze_sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "previous_run_authorization": "configs/research_v2_t01_refit_v2.authorization.json",
+  "previous_run_authorization_sha256": "399d31c1ceddc5c0dea67189ca73ac0b10670abc993684dc5bf19b424c3d6f6a",
+  "current_dispatch": "Connect T01 r2 to the exact T07 shared reviewed WorkerPool contract and validate synthetically; numerical launch not required/in scope for this preparation.",
+  "prior_scientific_permission_preserved": true,
+  "numerical_execution_enabled": false,
+  "source_amendment": "configs/research_v2_t01_refit_v2.stages.amendment.json",
+  "source_amendment_sha256": "816a8ccdc9020f3c53a9a8a9e864957f45af130fbf7e21eba4345c71444a1e7a",
+  "leakage_review": "artifacts/runs/research_v2/T01/refit_v2_20261108.stage_wiring.leakage_review.json",
+  "leakage_review_sha256": "c16d7aba923b2ef6b6d8bbd524915e57c599df1a973faa61de9471aa2959eee8",
+  "validation_review": "artifacts/runs/research_v2/T01/refit_v2_20261108.stage_wiring.validation_review.json",
+  "validation_review_sha256": "61a93df1619fd929d7be6241873b1fa28e3ceeeb37986791ce8920d89b391b56",
+  "stage_admission": {
+    "policy": "configs/research_v2_stage_admission_v1.json",
+    "policy_sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+    "review": "configs/research_v2_stage_admission_v1.review.json",
+    "review_sha256": "217598a8329dc0c59911c3563ae8176c15d6faa2e8b22034b32e85a5afc95c0b",
+    "bindings": {
+      "t168_prepare": {
+        "worker": "T01_R_t168_prepare",
+        "stage": "t168_prepare"
+      },
+      "t168_fit": {
+        "worker": "T01_R_t168_fit",
+        "stage": "t168_fit"
+      },
+      "sealing": {
+        "worker": "T01_R_sealing",
+        "stage": "sealing"
+      },
+      "neural_cache": {
+        "worker": "T01_R_neural_cache",
+        "stage": "neural_cache"
+      },
+      "scalers": {
+        "worker": "T01_R_scalers",
+        "stage": "scalers"
+      },
+      "neural_fit": {
+        "worker": "T01_R_neural_fit",
+        "stage": "neural_fit"
+      },
+      "prediction": {
+        "worker": "T01_R_prediction",
+        "stage": "prediction"
+      },
+      "learned_blend": {
+        "worker": "T01_R_learned_blend",
+        "stage": "learned_blend"
+      },
+      "diagnostics": {
+        "worker": "T01_R_diagnostics",
+        "stage": "diagnostics"
+      }
+    }
+  },
+  "u512_prediction_permission": false,
+  "u512_scoring_permission": false,
+  "confirm_permission": false,
+  "submission_permission": false,
+  "git_publish_permission": false,
+  "research_device": "gpu_only_no_fallback",
+  "no_new_seeds_epochs_models_or_split": true
+}

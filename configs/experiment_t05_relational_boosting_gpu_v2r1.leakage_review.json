@@ -1,0 +1,32 @@
+{
+  "schema": "alpha_connectome_t05_catboost_gpu_leakage_review_v2",
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-06T17:38:28+11:00",
+  "scope": "v2r1 static recipe, split bindings, causal features, GPU-only execution and U512 comparison binding",
+  "checks": {
+    "whole_sequence_roles_disjoint": true,
+    "fit_tune_compare_u512_overlap": 0,
+    "seq_ix_used_as_feature": false,
+    "future_rows_used": false,
+    "all_20000_rows_update_state": true,
+    "state_reset_at_seq_boundary": true,
+    "learned_preprocessing_fit_only": true,
+    "tune_selects_checkpoint": false,
+    "compare_selects_only_one_preregistered_finalist": true,
+    "u512_post_selection_retune": false,
+    "candidate_and_control_u512_membership_match": true,
+    "cpu_model_fit_or_research_inference": false
+  },
+  "bindings": {
+    "split_sha256": "7b26ac9d0af04cce97cec82d94137c3396814474b053dec981fbcb11297560b4",
+    "membership_sha256": "6b1de4988c52fd8e4c83047836b68607f8695b3b3558f47070bd50669897fdaa",
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+  },
+  "residual_risks": [
+    "U512 is development/reused and is not an independent holdout",
+    "full-scale source and row-order checks execute after authorized data open",
+    "GPU reductions are not bitwise deterministic; produced artifacts must be retained"
+  ],
+  "external_data_read": false,
+  "fit_started": false
+}

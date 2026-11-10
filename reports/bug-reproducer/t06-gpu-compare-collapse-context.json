@@ -1,0 +1,71 @@
+{
+  "title": "T06 GPU Tune-to-Compare collapse has no proven runtime bug",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-06",
+  "mode": "reproduce-only",
+  "original_report": "The r4 GPU models scored about 0.39-0.41 on Tune128 but about 0.02 on Compare256, suggesting a possible GPU inference, model-save or reload defect.",
+  "discovery_scope": [
+    "src/alpha_connectome/research_t06_gpu_backend.py",
+    "scripts/t06_lgb_gpu_worker.py",
+    "src/alpha_connectome/research_lgb.py",
+    "r4 X1 model and exact Compare/Tune memberships"
+  ],
+  "candidates": [
+    {
+      "candidate": "nvForest GPU predictions differ from LightGBM reference predictions",
+      "location": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/src/alpha_connectome/research_t06_gpu_backend.py",
+      "contract": "Research inference must preserve the frozen LightGBM model function.",
+      "trigger": "Predict the first exact Compare256 X1 feature matrix through both backends.",
+      "confidence": "high",
+      "outcome": "NOT_REPRODUCED"
+    },
+    {
+      "candidate": "The saved X1 models fail to reproduce their Tune-selected WP",
+      "location": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/src/alpha_connectome/research_lgb.py:460",
+      "contract": "The serialized best-iteration models must reproduce the metrics used for selection.",
+      "trigger": "Stream exact Tune128 through the saved X1 models and canonical scorer.",
+      "confidence": "high",
+      "outcome": "NOT_REPRODUCED"
+    }
+  ],
+  "expected": "A runtime defect would produce a deterministic parity or Tune-replay failure.",
+  "actual": "Both focused tests passed. The saved models and nvForest runtime behave consistently; Compare256 remains genuinely low.",
+  "environment": "Windows 11 host, Docker Desktop Linux, Python 3.12, LightGBM 4.7.0 CUDA129, nvForest 26.10, NVIDIA GeForce RTX 5080",
+  "reproduction": "Two approved tests use the real r4 models and exact frozen sequence memberships.",
+  "failure_signal": "No runtime-defect assertion failed; both candidates were rejected.",
+  "root_cause": "No software root cause was proven. Evidence supports a model generalization failure rather than an inference or serialization defect.",
+  "fix_summary": "No production fix proposed or applied.",
+  "why_causal": "Not applicable; the suspected defects did not reproduce.",
+  "reproduction_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_t06_gpu_parity.py",
+      "line": 30,
+      "summary": "Approved LightGBM-versus-nvForest exact Compare parity test."
+    },
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_t06_gpu_parity.py",
+      "line": 58,
+      "summary": "Approved streamed Tune128 model-replay test."
+    }
+  ],
+  "fix_files": [],
+  "checks": [
+    {"name": "Exact Compare backend parity", "status": "passed", "detail": "1 passed in 12.71s."},
+    {"name": "Tune128 saved-model replay", "status": "passed", "detail": "2 passed in 77.88s total."}
+  ],
+  "reproduce": [
+    ".venv\\Scripts\\python.exe -m pytest tests\\test_research_t06_gpu_parity.py -q"
+  ],
+  "limitations": [
+    "The checks reject the two concrete runtime-defect hypotheses; they do not prove the absence of every possible bug.",
+    "GPU training remains non-bitwise-deterministic by contract."
+  ],
+  "residual_risks": [
+    "The T06 retrieval hypothesis failed its frozen Compare256 gate and should not proceed to U512.",
+    "Compare256 is development evaluation and cannot establish independent holdout performance."
+  ],
+  "notes": [
+    "No production code was changed during bug reproduction.",
+    "U512 remained closed."
+  ]
+}

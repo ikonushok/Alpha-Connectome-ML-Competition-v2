@@ -1,0 +1,145 @@
+[experiment]
+id = "T04-q-normalized-lgb-v1"
+task_id = "T04"
+status = "closed_negative_T02_gate_not_authorized"
+canonical_plan = "docs/working_plans/post_a16_parallel_research_20261106.md"
+task_spec = "configs/research_v2_t00_t06.spec.json#T04"
+non_goals = ["four independent experts", "oracle-q working result", "simultaneous tree and neural HPO", "U512 scoring", "Screen", "submission"]
+
+[dependencies]
+t02 = "sealed T02 U512 evaluation; observed escalation signal is false, so T04 execution is closed"
+t03 = "sealed T03 q_gate_v2_r2 with positive T04 escalation signal"
+
+[split]
+candidate = "configs/research_v2_t04_q_normalized_v1.split.candidate.json"
+fit_source = "configs/research_wave2_split.json#memberships.fit"
+fit_sequences = 512
+tune_source = "configs/research_wave2_split.json#memberships.tune"
+tune_sequences = 128
+evaluation_source = "configs/research_v2_t03_q_gate_v2.split.json#evaluation_seq_ix"
+evaluation_sequences = 2048
+selection = "per-target earliest maximum Tune128 predicted-q reconstructed Global WP"
+evaluation = "exact ordered T03 Meta2048 opens only after all four selected tree counts are sealed"
+u512 = "closed"
+u512_membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+u512_overlap_fit_tune_evaluation = 0
+
+[features]
+layout = "RAW112"
+count = 112
+dtype = "float32"
+order = "src/alpha_connectome/features.py:FEATURE_NAMES"
+learned_preprocessing = "none"
+causality = "current row only; all 20000 rows are read and state resets per seq_ix"
+
+[targets]
+order = ["t0", "t1"]
+dtype = "float32"
+control = "raw float32 y"
+candidate = "raw float32 y/q_true"
+fit_weight = "abs(clip(float32 y,-2,2)); no renormalization"
+mask_train = "need_prediction"
+
+[census]
+scope = "Fit-only whole sequences after separate data-read permission"
+normalization = "raw float32 y/q_true computed in float64 for census"
+mask = "need_prediction"
+integer_tolerance = 0.0001
+outputs = ["per-target integer-index histogram", "min/max and unique support", "per-q counts", "off-lattice count", "maximum integer residual", "outside-metric-clip count"]
+ordinal_gate = "off-lattice count must be zero; observed support then requires a separate ordinal recipe freeze"
+ordinal_recipe_frozen = false
+
+[routing]
+fit_q = "frozen true q label"
+tune_q = "T03 whole-sequence Base OOF hard predicted q"
+evaluation_q = "T03 sealed Meta2048 hard predicted q"
+soft_q = "posterior from the same sealed T03 causal prefix gate; evaluation ablation only"
+oracle_q = "diagnostic only; never selects a working result"
+q_values = [0.12543313205242157, 0.24132972955703735, 0.4685360789299011, 0.6568676829338074]
+
+[inference]
+primary = "clip(q_hat_hard*z_hat,-2,2)"
+soft_ablation = "posterior mean of clip(q_k*z_hat,-2,2) over causal q posterior"
+control = "clip(y_hat_raw,-2,2)"
+oracle = "clip(q_true*z_hat,-2,2); diagnostic only"
+warmup_predictions = "zero on rows 0..98"
+
+[lightgbm]
+family = "lightgbm"
+version = "4.7.0"
+models = "one independent booster per target and formulation; four total"
+boosting_type = "gbdt"
+objective = "regression_l2"
+metric = "None; custom canonical raw-space global clipped Weighted Pearson"
+num_boost_round = 300
+learning_rate = 0.05
+num_leaves = 31
+max_depth = 8
+min_data_in_leaf = 1000
+min_sum_hessian_in_leaf = 0.001
+min_gain_to_split = 0.0
+lambda_l1 = 0.0
+lambda_l2 = 1.0
+max_bin = 63
+bin_construct_sample_cnt = 200000
+feature_fraction = 1.0
+bagging_fraction = 1.0
+bagging_freq = 0
+boost_from_average = true
+linear_tree = false
+extra_trees = false
+feature_pre_filter = false
+zero_as_missing = false
+use_missing = false
+device_type = "cpu"
+num_threads = 2
+deterministic = true
+force_col_wise = true
+seed = 17
+data_random_seed = 17
+feature_fraction_seed = 17
+bagging_seed = 17
+early_stopping_rounds = 30
+early_stopping_min_delta = 0.0
+dataset_backend = "bounded float32 Sequence blocks; Tune references Fit bins"
+sequence_batch_rows = 65536
+
+[gates]
+primary = "Meta2048 predicted-q mean Global WP delta versus matched raw-y control > 0"
+target_floor = "each target delta >= -0.001"
+optional_shared_gru = "allowed only after both tree checks pass and a separate freeze/authorization"
+working_result = "predicted q only"
+
+[resources]
+cpu_threads = 2
+cpu_threads_cap = 2
+ram_bytes_cap = 4294967296
+gpu_or_vram = 0
+fit_tune_scored_rows = 12736640
+scratch_feature_spool_bytes = 5706014720
+estimated_binned_ram_upper_bytes = 1925779968
+durable_prediction_bytes = 1310720000
+minimum_free_disk_bytes = 10737418240
+writer_slots = 1
+release = "delete only T04-owned feature spools after LightGBM bins are durable"
+
+[u512_comparison]
+status = "draft_closed_to_T04; separate coordinator only"
+membership_config = "configs/universal_compare_u512.json"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+overlap_fit_tune_evaluation = 0
+control = "freeze the then-current accepted U512 control artifact, metric and SHA before scoring"
+control_artifact_sha256 = "required_not_yet_frozen"
+scorer = "src/alpha_connectome/metric.py:GlobalWeightedPearson"
+mask = "need_prediction AND is_scored"
+coordinator = "external U512 coordinator; T04 runner cannot score U512"
+
+[execution]
+data_read = false
+fit = false
+meta_prediction = false
+u512_scoring = false
+screen_scoring = false
+submission = false
+run_permission = false
+required_before_run = ["sealed positive T02", "sealed positive T03", "final exact split and recipe freeze", "PASS leakage review", "fresh live resource preflight", "separate exact user authorization"]

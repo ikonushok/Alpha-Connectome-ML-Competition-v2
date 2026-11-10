@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "FIX_PROVEN",
+  "reason": "The same focused X1 publication test changed from failing to passing, the complete X1 test module passed, and the existing A09 U512 result was published successfully.",
+  "reproduction": "confirmed",
+  "full_suite": "passed",
+  "same_command": true,
+  "before": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_x1_specialists.py -k publish -q",
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 5400,
+    "stdout": "2 failed, 11 deselected in 3.38s; ValueError: model_results must retain one canonical table",
+    "stderr": ""
+  },
+  "after": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_x1_specialists.py -k publish -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 6600,
+    "stdout": "2 passed, 11 deselected in 4.22s",
+    "stderr": ""
+  },
+  "broader_check": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_x1_specialists.py -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 9000,
+    "stdout": "13 passed in 6.54s",
+    "stderr": ""
+  }
+}

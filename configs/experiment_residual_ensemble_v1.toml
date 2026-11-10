@@ -1,0 +1,35 @@
+[experiment]
+id = "residual_ensemble_v1"
+status = "specified_pending_freeze_review"
+user_command = "Выполни исследование ансамблей A10C + A10L + 5+2 LIN и калибровки residual отдельно для t0/t1; лучшие Meta/OOF варианты оцени на exact U512 и опубликуй."
+
+[task_spec]
+goal = "Максимизировать Global WP сохранённых A10C/A10L/LIN без новых model fits."
+non_goals = "Новые Base/residual fits, seeds, families, Screen, submission, остановка чужих процессов."
+source_of_truth = "docs/data_contract.md; exact Meta2048/folds; configs/universal_compare_u512.json."
+knowledge_destination = "artifacts/runs/residual_ensemble_a14r11_20261104 scientific evidence; artifacts/runs/residual_ensemble_a14r12_20261104 publication envelope; exact U512 rows in docs/model_results.md."
+primary_role = "agents/experiment_manager.md"
+reviewer = "agents/leakage_reproducibility_reviewer.md"
+validation_target = "Scientific evidence for saved-prediction selection and exact U512 development comparison."
+stop_conditions = "Any SHA/order/fold/mask/scorer mismatch; missing raw residual replay; U512 opened before leaders freeze."
+
+[permissions]
+implementation = true
+saved_meta_oof_read = true
+external_train_parquet_read_for_exact_meta_targets = true
+saved_booster_replay = true
+exact_u512_read_and_score = true
+docs_model_results_update = true
+new_fit = false
+new_seed = false
+screen = false
+submission = false
+stop_other_workers = false
+
+[resources]
+policy = "configs/experiment_residual_ensemble_resources_v1.json"
+worker = "residual_ensemble"
+cpu_threads = 4
+max_ram_bytes = 8589934592
+max_disk_bytes = 10737418240
+

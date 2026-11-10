@@ -1,0 +1,97 @@
+{
+  "schema": "research_v2_stage_admission_review_v1",
+  "reviewed_local_date": "2026-11-08",
+  "timezone": "Asia/Sakhalin",
+  "verdict": "PASS",
+  "scope": "Resource contract and synthetic admission/release for exact enrolled T01-R and T05-next stages only. No scientific run, source/recipe permission or full-size resource viability is granted.",
+  "policy_path": "configs/research_v2_stage_admission_v1.json",
+  "policy_sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+  "implementation_sha256": "e2b8f3da0be8d06b0ee8750c1c14e45ac514c67db465c792ac2c8a0c6f8b6ef4",
+  "grants_run_permission": false,
+  "scientific_stage_started": false,
+  "global_dispatcher_enabled": false,
+  "review_method": "Separate implementation, leakage/reproducibility and validation passes in the coordinator chat; not an independent-subagent review.",
+  "leakage_review": {
+    "verdict": "PASS",
+    "scope": "Admission layer opens no competition/legacy data and fits/predicts no models. It cannot substitute for source-specific scientific freeze/review.",
+    "source_scope": "T01 preserves 64 listed scientific stages and nine profiles; T05 has eight exact workers; no U512/Confirm/submission stage is added.",
+    "device_rule": "Model fit, inference and learned blend profiles reject CPU; nontraining preparation/scoring/sealing may use CPU."
+  },
+  "validation_review": {
+    "verdict": "PASS",
+    "achieved_level": "L0 plus focused synthetic concurrency/integration checks",
+    "command": ".venv/Scripts/python.exe -B -m pytest -q --basetemp .venv/test-tmp-t07-stage-admission-final-20261108 tests/test_research_stage_requests.py tests/test_research_parallel.py tests/test_research_queue_v3.py",
+    "exit_code": 0,
+    "passed": 46,
+    "seconds": 3.31,
+    "checks": [
+      "Three real subprocesses sharing only a synthetic registry: two compatible GPU requests admitted, third blocked; all leases closed",
+      "RAM resident credit, pending VRAM reservation, CPU backfill, GPU absence, owner-only task admission",
+      "Exception/probe-failure release; no time budget expiry; shrink-only resize and quiesced GPU yield",
+      "Existing legacy WorkerPool and queue planner tests still pass",
+      "Exact enrolled worker/task/output/stage bindings and T01 ordered stage-plan digest verified",
+      "Read-only Windows host snapshot obtained through existing system_snapshot; registry remains absent"
+    ],
+    "not_claimed": [
+      "scientific model quality",
+      "actual full-data fit resource peak",
+      "real multi-model GPU co-run timing",
+      "T01/T06 scientific permission",
+      "automatic dispatcher"
+    ]
+  },
+  "resource_sample": {
+    "kind": "read-only system_snapshot earlier this preparation turn; not reusable as live run admission",
+    "logical_cpus": 20,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 47945531392,
+    "disk_free_bytes": 128546861056,
+    "gpu_total_bytes": 17094934528,
+    "gpu_free_bytes": 15747514368,
+    "host_visibility_confirmed": true,
+    "registry_created": false
+  },
+  "source_hashes": {
+    "src/alpha_connectome/research_parallel.py": "e2b8f3da0be8d06b0ee8750c1c14e45ac514c67db465c792ac2c8a0c6f8b6ef4",
+    "tests/test_research_stage_requests.py": "ac39c6e255914a295650b2429567f0ebd01323bfc9ab23e800a754d965209863",
+    "tests/test_research_parallel.py": "0b5ef234b1ce83bc905d75a83ad2522e7c68a7cb3502b5f785e53282cc3bfbc9",
+    "tests/test_research_queue_v3.py": "51407ee375b9757517794825d28a08e126ff0236836a6a4a5f1659a08334083a",
+    "src/alpha_connectome/research_queue_v3.py": "38c5e6a63fafd27b60e990084525c4556e693d4e126066ed0176c566057430f0"
+  },
+  "consumer_contracts": {
+    "T01_R": {
+      "policy_json_pointer": "#/consumer_bindings/T01_R",
+      "resource_profiles": 9,
+      "scientific_stages": 64,
+      "ordered_scientific_stages_sha256": "e8290f67e44352f051a6bb5cccbe7ffe3b7a7ecf112b43b52e27cd295464fb7f",
+      "owner_responsibility": "bind final source amendment, this exact policy and review, resource projections, exact scientific authorization before any stage"
+    },
+    "T05_NEXT": {
+      "policy_json_pointer": "#/stage_workers",
+      "stages": 8,
+      "owner_responsibility": "bind exact policy/review/implementation SHA and own scientific freeze/permissions; numerical work is outside this preparation"
+    }
+  },
+  "compatibility": {
+    "legacy_schema_unchanged": true,
+    "legacy_registries_modified": false,
+    "live_stage_leases_modified": false,
+    "frozen_t06_source_files_edited_by_this_task": false,
+    "T06_enrolled": false,
+    "queue_v3_execution_flag_changed": false,
+    "plan_sha256_unchanged_during_this_admission_preparation": "77aa39b76e7d8972f25978b43fe3bad0adff34bf4e1b8ad1e27eabd8d28695ea"
+  },
+  "remaining_gates": [
+    "Owner-specific final scientific source/recipe review and exact authorization",
+    "Fresh host preflight per admitted stage, especially unmeasured full T168 RAM/VRAM peaks",
+    "T06 remains under its current owner/local preflight; no duplicate worker or source changes",
+    "Future shared policy edits require no active enrolled lease and explicit registry reconciliation; do not overwrite a live policy"
+  ],
+  "limitations": [
+    "No automatic dispatcher or waiting queue executor. Owners retry READY stages at a new live admission.",
+    "RAM counts only not-yet-resident reservations. WDDM VRAM and growing disk reservations are conservative and can delay a late co-run; they never credit unattributed foreign allocation.",
+    "Existing T06 uses local preflight; this contract only enrolls T01-R and T05-next. No claim that all historical consumers share a registry.",
+    "Full T168 RAM/VRAM peaks remain unmeasured; its scientific owner must close resource preflight before launching model fit.",
+    "Policy is immutable while any enrolled stage is active; future profile changes require a reviewed boundary with all enrolled leases closed and registry policy reconciliation."
+  ]
+}

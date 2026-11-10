@@ -1,0 +1,114 @@
+{
+  "authorized_at_local": "2026-11-08 Asia/Sakhalin",
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "train_path": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition\\datasets\\train.parquet",
+  "train_bytes": 29240219011,
+  "train_mtime_ns": 1577833200000000000,
+  "train_footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+  "run_permission": true,
+  "data_access_permission": true,
+  "fit_permission": false,
+  "selection_scoring_permission": false,
+  "evaluation_scoring_permission": false,
+  "authorized_data_roles": [
+    "fit8485"
+  ],
+  "schema": "research_v2_t01_refit_stages_authorization_v1",
+  "created_utc": "2026-11-08T23:16:07.672502+00:00",
+  "status": "AUTHORIZED_T168_PREPARE_RETRY_ONLY",
+  "freeze_sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "previous_run_authorization": "configs/research_v2_t01_refit_v2.authorization.json",
+  "previous_run_authorization_sha256": "399d31c1ceddc5c0dea67189ca73ac0b10670abc993684dc5bf19b424c3d6f6a",
+  "current_dispatch": "2026-11-09: «так исправляй!!! нельзя останавливаться после сбоя - надо найти ошибку исправить и продолжить»; retry of the previously authorized exact t168_prepare only",
+  "prior_scientific_permission_preserved": true,
+  "numerical_execution_enabled": true,
+  "source_amendment": "configs/research_v2_t01_refit_v2.recovery_20261109.amendment.json",
+  "source_amendment_sha256": "791bcc3d0b469f48762caca74f38b27d911aa72151ed65c75047a8a837ba1537",
+  "leakage_review": "configs/research_v2_t01_refit_v2.recovery_20261109.leakage_review.json",
+  "leakage_review_sha256": "c6d56ded8d919ab3b77dc8b0f77164dafb251de1caec7c6a9edc2e353db7a651",
+  "validation_review": "configs/research_v2_t01_refit_v2.recovery_20261109.validation_review.json",
+  "validation_review_sha256": "1e52f18955cbc329d4f39dda7b4c6141608edabb88467e8cbe4e1358d01c4fde",
+  "stage_admission": {
+    "policy": "configs/research_v2_stage_admission_v1.json",
+    "policy_sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+    "review": "configs/research_v2_t01_refit_v2.recovery_20261109.admission.review.json",
+    "review_sha256": "1aca48c1afc78706eeaabc184f7f720aa8142fa2fde8ed657295824f4c449f27",
+    "bindings": {
+      "t168_prepare": {
+        "worker": "T01_R_t168_prepare",
+        "stage": "t168_prepare"
+      },
+      "t168_fit": {
+        "worker": "T01_R_t168_fit",
+        "stage": "t168_fit"
+      },
+      "sealing": {
+        "worker": "T01_R_sealing",
+        "stage": "sealing"
+      },
+      "neural_cache": {
+        "worker": "T01_R_neural_cache",
+        "stage": "neural_cache"
+      },
+      "scalers": {
+        "worker": "T01_R_scalers",
+        "stage": "scalers"
+      },
+      "neural_fit": {
+        "worker": "T01_R_neural_fit",
+        "stage": "neural_fit"
+      },
+      "prediction": {
+        "worker": "T01_R_prediction",
+        "stage": "prediction"
+      },
+      "learned_blend": {
+        "worker": "T01_R_learned_blend",
+        "stage": "learned_blend"
+      },
+      "diagnostics": {
+        "worker": "T01_R_diagnostics",
+        "stage": "diagnostics"
+      }
+    }
+  },
+  "u512_prediction_permission": false,
+  "u512_scoring_permission": false,
+  "confirm_permission": false,
+  "submission_permission": false,
+  "git_publish_permission": false,
+  "research_device": "gpu_only_no_fallback",
+  "no_new_seeds_epochs_models_or_split": true,
+  "authorized_stage_ids": [
+    "t168_prepare"
+  ],
+  "activation_parent_authorization": "configs/research_v2_t01_refit_v2.stages.authorization.json",
+  "activation_parent_authorization_sha256": "29b7b904147e6d8218c2c4bed826753acabb1cfe978ae640ff447d0c0d9459fd",
+  "stop_after_stage": "t168_prepare",
+  "automatically_continue": false,
+  "dispatch_provenance": {
+    "source_thread_id": "01a1b975-ba50-7122-83ef-3571a7bce91d",
+    "received_instruction": "Launch only the first stage of existing T01-R r2 after preflight; do not transition to the next stage or open U512.",
+    "authority_kind": "Delegated direct user command; narrower latest scope applied."
+  },
+  "supersedes_activation_authorization": "configs/research_v2_t01_refit_v2.first_stage_20261108.authorization.json",
+  "supersedes_activation_authorization_sha256": "3d0de1161c6c24432e99d19a41cce108fce5ff2b51eec165b624bea9077ece44",
+  "t168_recovery": {
+    "ledger_sha256": "70efc394fd7d05a730f1c55baee391e9a656ed43c214aae1a0ed91a077e8f5f4",
+    "started_sha256": "bf895aeb8149e85b5c53e948382be8f8b3cc7ae1eef52a579e1c52568e47f152",
+    "features_sha256": "55e56e852de6f819f6814e19f077a5ceed144045aaff331b46078ebecb01e148",
+    "file_stat": {
+      "x.npy": {
+        "bytes": 113473910048,
+        "mtime_ns": 1794115803025919700
+      },
+      "y.npy": {
+        "bytes": 1350880008,
+        "mtime_ns": 1794115803238590700
+      }
+    }
+  },
+  "previous_stage_execution_authorization": "configs/research_v2_t01_refit_v2.first_stage_plan2_20261108.authorization.json",
+  "previous_stage_execution_authorization_sha256": "de0cd49abd9e2090b6c45919dd5ce87388dcbd492abf1d16a6d6323f349980d0"
+}

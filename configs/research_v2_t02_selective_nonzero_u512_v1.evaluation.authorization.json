@@ -1,0 +1,39 @@
+{
+  "schema": "research_v2_t02_selective_nonzero_evaluation_authorization_v1",
+  "task_id": "T02-selective-nonzero-u512-v1",
+  "evaluation_freeze_sha256": "6d42a38b01398eb3d538c984c4cf0c176b1beab4d9cd7f8d8f411f1ae3f55c3a",
+  "user_command": "так сделай T02-v на U512; предикт можно сделать быстрее",
+  "authorized_scope": "generate and score exactly policy [0.25,0,0,0] on exact ordered U512 with four CPU workers",
+  "split_accepted": true,
+  "recipe_accepted": true,
+  "budget_accepted": true,
+  "run_permission": true,
+  "data_access_permission": true,
+  "u512_scoring_permission": true,
+  "meta_gate_override_permission": true,
+  "fit_permission": false,
+  "screen_permission": false,
+  "confirm_permission": false,
+  "submission_permission": false,
+  "commit_push_permission": false,
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "path_config_sha256": "05a69ce13162b5d47f074529b59924b2cb095615c7077a5b1860b631558e84c1",
+  "resource_scope": {
+    "cpu_threads": 4,
+    "ram_bytes": 8589934592,
+    "worker_processes": 4
+  },
+  "created_utc": "2026-11-06T03:47:00+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "research_v2_t03_q_gate_validation_review_v1",
+  "task_id": "T03",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1 synthetic implementation and retry-integrity evidence",
+  "scientific_result_level": "L0; r2 real-data result not yet executed",
+  "freeze_path": "configs/research_v2_t03_q_gate_v2_r2.freeze.json",
+  "freeze_sha256": "259addba8afe5c439102a359e4f12e8b82d15a3c28be8d9a3b0b9c02ab80c25d",
+  "created_utc": "2026-11-06T02:04:45.0203503Z",
+  "validated_claims": {
+    "r1_failed_before_dataset_row_read": true,
+    "r1_evidence_preserved": true,
+    "permission_bug_fix_is_proven_red_to_green": true,
+    "relevant_targeted_suite_passes": true,
+    "replacement_freeze_is_statically_valid": true,
+    "replacement_freeze_binds_fixed_source_sha": true,
+    "split_recipe_seed_and_data_scope_unchanged": true,
+    "run_permission_still_false_in_freeze": true,
+    "external_data_not_read_by_r2_preparation": true,
+    "u512_screen_submission_closed": true
+  },
+  "commands_run": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_q_gate_v2.py::test_open_reader_passes_explicit_closed_non_base_permissions -q",
+      "before_exit_code": 1,
+      "after_exit_code": 0,
+      "result": "FIX_PROVEN"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_research_q_gate_v2.py tests/test_research_scale.py -q",
+      "exit_code": 0,
+      "result": "21 passed in 0.98s after binding tests to preserved r2 attempt"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m py_compile src/alpha_connectome/research_q_gate_v2.py scripts/prepare_q_gate_v2.py tests/test_research_q_gate_v2.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_q_gate_v2.py inspect --freeze configs/research_v2_t03_q_gate_v2_r2.freeze.json",
+      "exit_code": 0,
+      "result": "candidate_metadata_pass; Base6144; Meta2048; four folds of 1536; no data read"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_q_gate_v2.py authorization-context --freeze configs/research_v2_t03_q_gate_v2_r2.freeze.json",
+      "exit_code": 0,
+      "result": "exact source/path/Base+Meta membership binding; permissions_granted=false; external_data_read=false"
+    }
+  ],
+  "evidence_sha256": {
+    "configs/research_v2_t03_q_gate_v2_r2.freeze.json": "259addba8afe5c439102a359e4f12e8b82d15a3c28be8d9a3b0b9c02ab80c25d",
+    "configs/research_v2_t03_q_gate_v2.split.json": "5cdba30007a051623772c14479e9a4834941c66a2b2446387bfbd9dca88835cf",
+    "src/alpha_connectome/research_q_gate_v2.py": "87e62d0a273003710ecd46bc561a62cdae32b32a84446d2f228384008609d352",
+    "scripts/prepare_q_gate_v2.py": "1a4edbcc57d6ce8fae36218f7ec5a9403cf3a9c28f25f0945a68f4caeff560bc",
+    "tests/test_research_q_gate_v2.py": "8e4493da9c6fafbc413baa1a259004766680b03e844686931b303ff84bef921d",
+    "reports/bug-reproducer/t03-q-gate-evidence.json": "8482cb991f5653936cf48750c78957cf4eb954f476521d8bd921381ed68974ce"
+  },
+  "missing_checks": [
+    "No r2 real-data prefix cache, Base OOF model, final Base model, Meta routes or downstream WP result exists yet.",
+    "No scientific acceptance-gate claim is currently supported.",
+    "Fresh live resource admission is required immediately before launch and at each stage.",
+    "U512, Screen, platform and submission checks were intentionally not run."
+  ],
+  "review_does_not_grant_permission": true
+}

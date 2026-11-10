@@ -1,0 +1,39 @@
+{
+  "schema": "research_v2_t01_refit_v3_review_v1",
+  "verdict": "PASS",
+  "scope": "Technical and scientific readiness to request the separately authorized t168_s00_t0 stage only",
+  "created_utc": "2026-11-09T03:56:32.325906+00:00",
+  "freeze_sha256": "710d02b558379333bc16708322255ee4fa644ed9d0b9d02f987109c9409274c0",
+  "preflight": "configs/research_v2_t01_refit_v3.t168_s00_t0.preflight.json",
+  "preflight_sha256": "b3e869327246d92f72c1413264567deae2905e42ae3553d5c9eda47f8cd99779",
+  "leakage_reproducibility": {
+    "verdict": "PASS",
+    "review_basis": "agents/leakage_reproducibility_reviewer.md",
+    "checks": [
+      "8 whole-sequence contiguous shards concatenate to exact Fit8485 cache order",
+      "No U512 overlap with Fit8485/Fit8192/Selection122/Evaluation146",
+      "T168 scaler and selector are inherited from Fit8485; each LightGBM model reads only its own shard",
+      "Exact ordered U512 and sealed A16-GPU-R1 predictions and metric hashes are pinned",
+      "Selection weights are fixed before Evaluation146; separate successful gate and authorization required for U512"
+    ]
+  },
+  "execution_validation": {
+    "verdict": "PASS",
+    "review_basis": "agents/validation_reviewer.md",
+    "checks": [
+      "53 existing stage, T01 and WorkerPool tests passed",
+      "Invalid stage reservation expansions and zero GPU/CPU requests rejected; out-of-order launch refused",
+      "Shared WorkerPool admitted and released actual synthetic OpenCL fit and CUDA prediction",
+      "Frozen shard estimates below physical single-buffer limit and reservation with host reserve"
+    ],
+    "evidence": "Static contract and live synthetic GPU preflight. No full shard fit or peak-memory validation."
+  },
+  "next_stage": "t168_s00_t0",
+  "further_blockers": [
+    "Separate user command for this exact freeze and first stage",
+    "Fresh atomic WorkerPool admission at actual launch",
+    "Fit8192 neural-cache disk reservation requires 70.58 GiB plus 4 GiB host reserve; first T168 fit preflight does not cover it",
+    "Exact U512 is conditional on positive Evaluation146 gate and separate U512 approval; no publication approval"
+  ],
+  "run_permission": false
+}

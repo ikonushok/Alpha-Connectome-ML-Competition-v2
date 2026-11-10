@@ -1,0 +1,1243 @@
+{
+  "schema": "parallel_stage_requests_v1",
+  "status": "REVIEWED_RESOURCE_CONTRACT_T07_ENROLLED",
+  "execution_enabled": true,
+  "validation_status": "passed_synthetic_100_resource_contract_only",
+  "budget": "open",
+  "no_future_stage_reservations": true,
+  "registry_directory": "artifacts/coordination/research_v2_queue_v3",
+  "limits": {
+    "lock_timeout_seconds": 10,
+    "health_poll_seconds": 5
+  },
+  "host_reserve": {
+    "cpu_threads": 0,
+    "ram_bytes": 8589934592,
+    "vram_bytes": 2147483648,
+    "disk_bytes": 4294967296
+  },
+  "reserve_provenance": {
+    "ram_vram": "existing parallel_workers_v1 minimum_available_ram_bytes / minimum_free_vram_bytes",
+    "disk": "existing T01 _admit authorized 4GiB free-disk guard",
+    "cpu": "strict total requests below live logical CPUs; no new fixed worker count"
+  },
+  "reservation_semantics": "Current-stage capacity estimates, not enforced CPU/RAM/VRAM/disk or training-time caps. No Windows Job memory limit, process termination, task-wide resource holding, or scientific execution authority.",
+  "request_basis": {
+    "T05_NEXT": "Two preparation threads; at most one full 20000-row sequence (640 float32 features = 51200000 bytes), immutable model artifacts, bounded batch GPU tree evaluation. Conservative 4/8GiB RAM and 2/4GiB VRAM requests; not measured peak claims. Each CLI stage exits. Reassess next stage if telemetry disproves estimate.",
+    "T01_R": "Declared current-stage requests, not measured peaks or hard caps. T168 preparation disk = 8485*19901*170*4 plus 1GiB output allowance; neural cache disk = 8192*20000*114*4 plus 1GiB. T168 GPU fit preserves frozen 8 CPU threads; neural fits use one fixed epoch per acquisition. RAM/VRAM estimates require fresh owner preflight before each numerical stage; synthetic admission is not proof that full T168 fits physical memory.",
+    "T07": "2 CPU threads; 4GiB RAM incl Python/CUDA context and streaming one 20000-row sequence; 2GiB VRAM for CUDA context and <4MiB numerical scratch. Disk: 32MiB prep/solve/score, 128MiB Eval (3x23.36MB arrays), 512MiB U512 (3x81.92MB arrays). Reservations, not caps; real preflight required."
+  },
+  "implementation_path": "src/alpha_connectome/research_parallel.py",
+  "implementation_sha256": "527a8ca7e68392b3e9a31a6122187103054344c12ac46e94304964bf7e6173b4",
+  "workers": {
+    "T05_NEXT_selection122_a16": {
+      "task_id": "T05_NEXT",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108",
+      "stages": {
+        "selection122_a16": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 8589934592,
+            "vram_bytes": 4294967296,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T05_NEXT_selection122_x1": {
+      "task_id": "T05_NEXT",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108",
+      "stages": {
+        "selection122_x1": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T05_NEXT_selection122_rolling": {
+      "task_id": "T05_NEXT",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108",
+      "stages": {
+        "selection122_rolling": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T05_NEXT_evaluation146_a16": {
+      "task_id": "T05_NEXT",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108",
+      "stages": {
+        "evaluation146_a16": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 8589934592,
+            "vram_bytes": 4294967296,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T05_NEXT_evaluation146_x1": {
+      "task_id": "T05_NEXT",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108",
+      "stages": {
+        "evaluation146_x1": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T05_NEXT_evaluation146_rolling": {
+      "task_id": "T05_NEXT",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108",
+      "stages": {
+        "evaluation146_rolling": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T05_NEXT_select": {
+      "task_id": "T05_NEXT",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108",
+      "stages": {
+        "select": {
+          "kind": "learned_blend",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T05_NEXT_evaluate": {
+      "task_id": "T05_NEXT",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T05/t05_next_a16_rolling_268_gpu_v1_20261108",
+      "stages": {
+        "evaluate": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T01_R_t168_prepare": {
+      "task_id": "T01_R",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "t168_prepare": {
+          "kind": "preparation",
+          "gpu": false,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 8589934592,
+            "vram_bytes": 0,
+            "disk_bytes": 115898531624
+          }
+        }
+      }
+    },
+    "T01_R_t168_fit": {
+      "task_id": "T01_R",
+      "cpu_threads": 8,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "t168_fit": {
+          "kind": "fit",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 8,
+            "ram_bytes": 34359738368,
+            "vram_bytes": 12884901888,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T01_R_sealing": {
+      "task_id": "T01_R",
+      "cpu_threads": 1,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "sealing": {
+          "kind": "sealing",
+          "gpu": false,
+          "request": {
+            "cpu_threads": 1,
+            "ram_bytes": 2147483648,
+            "vram_bytes": 0,
+            "disk_bytes": 0
+          }
+        }
+      }
+    },
+    "T01_R_neural_cache": {
+      "task_id": "T01_R",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "neural_cache": {
+          "kind": "preparation",
+          "gpu": false,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 0,
+            "disk_bytes": 75784781824
+          }
+        }
+      }
+    },
+    "T01_R_scalers": {
+      "task_id": "T01_R",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "scalers": {
+          "kind": "preparation",
+          "gpu": false,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 0,
+            "disk_bytes": 0
+          }
+        }
+      }
+    },
+    "T01_R_neural_fit": {
+      "task_id": "T01_R",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "neural_fit": {
+          "kind": "fit",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 8589934592,
+            "vram_bytes": 6442450944,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T01_R_prediction": {
+      "task_id": "T01_R",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "prediction": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 8589934592,
+            "vram_bytes": 4294967296,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T01_R_learned_blend": {
+      "task_id": "T01_R",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "learned_blend": {
+          "kind": "learned_blend",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T01_R_diagnostics": {
+      "task_id": "T01_R",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T01/refit_v2",
+      "stages": {
+        "diagnostics": {
+          "kind": "scoring",
+          "gpu": false,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 0,
+            "disk_bytes": 1073741824
+          }
+        }
+      }
+    },
+    "T07_preflight": {
+      "task_id": "T07",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T07/ridge_simplex_v1",
+      "stages": {
+        "preflight": {
+          "kind": "preparation",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 33554432
+          }
+        }
+      }
+    },
+    "T07_selection_moments": {
+      "task_id": "T07",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T07/ridge_simplex_v1",
+      "stages": {
+        "selection_moments": {
+          "kind": "preparation",
+          "gpu": false,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 0,
+            "disk_bytes": 33554432
+          }
+        }
+      }
+    },
+    "T07_selection_solve_seal": {
+      "task_id": "T07",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T07/ridge_simplex_v1",
+      "stages": {
+        "selection_solve_seal": {
+          "kind": "learned_blend",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 33554432
+          }
+        }
+      }
+    },
+    "T07_evaluation_apply": {
+      "task_id": "T07",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T07/ridge_simplex_v1",
+      "stages": {
+        "evaluation_apply": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 134217728
+          }
+        }
+      }
+    },
+    "T07_evaluation_score_seal": {
+      "task_id": "T07",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T07/ridge_simplex_v1",
+      "stages": {
+        "evaluation_score_seal": {
+          "kind": "scoring",
+          "gpu": false,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 0,
+            "disk_bytes": 33554432
+          }
+        }
+      }
+    },
+    "T07_u512_apply": {
+      "task_id": "T07",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T07/ridge_simplex_v1",
+      "stages": {
+        "u512_apply": {
+          "kind": "inference",
+          "gpu": true,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 2147483648,
+            "disk_bytes": 536870912
+          }
+        }
+      }
+    },
+    "T07_u512_score_seal": {
+      "task_id": "T07",
+      "cpu_threads": 2,
+      "output_directory": "artifacts/runs/research_v2/T07/ridge_simplex_v1",
+      "stages": {
+        "u512_score_seal": {
+          "kind": "scoring",
+          "gpu": false,
+          "request": {
+            "cpu_threads": 2,
+            "ram_bytes": 4294967296,
+            "vram_bytes": 0,
+            "disk_bytes": 33554432
+          }
+        }
+      }
+    }
+  },
+  "stage_workers": {
+    "selection122_a16": "T05_NEXT_selection122_a16",
+    "selection122_x1": "T05_NEXT_selection122_x1",
+    "selection122_rolling": "T05_NEXT_selection122_rolling",
+    "evaluation146_a16": "T05_NEXT_evaluation146_a16",
+    "evaluation146_x1": "T05_NEXT_evaluation146_x1",
+    "evaluation146_rolling": "T05_NEXT_evaluation146_rolling",
+    "select": "T05_NEXT_select",
+    "evaluate": "T05_NEXT_evaluate"
+  },
+  "scientific_permissions": {
+    "fit": false,
+    "inference": false,
+    "data_read": false,
+    "scoring": false,
+    "u512": false,
+    "confirm": false,
+    "submission": false
+  },
+  "consumer_coverage": {
+    "T05_NEXT": "All eight stage workers mapped; source owner must bind the final policy/review in its exact scientific freeze/authorization.",
+    "T07": "One ridge-simplex contrast: separate moments, CUDA solve/seal, CUDA apply, CPU score; U512 separately authorized. Preflight only uses synthetic arrays.",
+    "T01": "Nine resource profiles mapped to the exact 64-stage plan; owner binds policy/review in the exact scientific authorization. No scientific stage launched in this preparation.",
+    "T06": "not registered; current owner/stage untouched, active telemetry counted; next-stage adoption needs its own freeze amendment"
+  },
+  "queue_v3_execution_flag_changed": false,
+  "automatic_dispatcher_claim": false,
+  "legacy_registries_modified": false,
+  "shared_registry_created": false,
+  "scope": "Resource-only successor at closed-lease boundary. Preserve every prior worker profile. No scientific authority or automatic dispatcher. All owners need exact current policy binding before another stage.",
+  "consumer_bindings": {
+    "T01_R": {
+      "entrypoint": "scripts/run_t01_refit.py",
+      "implementation": "src/alpha_connectome/research_t01_refit_runner.py",
+      "bindings": {
+        "t168_prepare": {
+          "worker": "T01_R_t168_prepare",
+          "stage": "t168_prepare"
+        },
+        "t168_fit": {
+          "worker": "T01_R_t168_fit",
+          "stage": "t168_fit"
+        },
+        "sealing": {
+          "worker": "T01_R_sealing",
+          "stage": "sealing"
+        },
+        "neural_cache": {
+          "worker": "T01_R_neural_cache",
+          "stage": "neural_cache"
+        },
+        "scalers": {
+          "worker": "T01_R_scalers",
+          "stage": "scalers"
+        },
+        "neural_fit": {
+          "worker": "T01_R_neural_fit",
+          "stage": "neural_fit"
+        },
+        "prediction": {
+          "worker": "T01_R_prediction",
+          "stage": "prediction"
+        },
+        "learned_blend": {
+          "worker": "T01_R_learned_blend",
+          "stage": "learned_blend"
+        },
+        "diagnostics": {
+          "worker": "T01_R_diagnostics",
+          "stage": "diagnostics"
+        }
+      },
+      "ordered_scientific_stages": [
+        {
+          "id": "t168_prepare",
+          "request": "t168_prepare"
+        },
+        {
+          "id": "t168_fit_t0",
+          "request": "t168_fit",
+          "target": 0
+        },
+        {
+          "id": "t168_fit_t1",
+          "request": "t168_fit",
+          "target": 1
+        },
+        {
+          "id": "t168_cleanup",
+          "request": "sealing"
+        },
+        {
+          "id": "neural_cache",
+          "request": "neural_cache"
+        },
+        {
+          "id": "scalers",
+          "request": "scalers"
+        },
+        {
+          "id": "gru_order1_s17_e01",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 1,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e02",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 2,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e03",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 3,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e04",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 4,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e05",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 5,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e06",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 6,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e07",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 7,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e08",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 8,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e09",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 9,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e10",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 10,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e01",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 1,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e02",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 2,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e03",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 3,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e04",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 4,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e05",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 5,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e06",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 6,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e07",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 7,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e08",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 8,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e09",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 9,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s19_e10",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 10,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e01",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 1,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e02",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 2,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e03",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 3,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e04",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 4,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e05",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 5,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e06",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 6,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e07",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 7,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e08",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 8,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e09",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 9,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s17_e10",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s17",
+          "seed": 17,
+          "epoch": 10,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e01",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 1,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e02",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 2,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e03",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 3,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e04",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 4,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e05",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 5,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e06",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 6,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e07",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 7,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e08",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 8,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e09",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 9,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "gru_order2_s19_e10",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order2_s19",
+          "seed": 19,
+          "epoch": 10,
+          "order_seed": 2026102402,
+          "chunk": 512,
+          "learning_rate": 0.0003,
+          "continuation": false
+        },
+        {
+          "id": "mingru_s17_e01",
+          "request": "neural_fit",
+          "family": "mingru",
+          "folder": "mingru",
+          "seed": 17,
+          "epoch": 1,
+          "order_seed": 0,
+          "chunk": 1024,
+          "learning_rate": 0.001,
+          "continuation": false
+        },
+        {
+          "id": "mingru_s17_e02",
+          "request": "neural_fit",
+          "family": "mingru",
+          "folder": "mingru",
+          "seed": 17,
+          "epoch": 2,
+          "order_seed": 0,
+          "chunk": 1024,
+          "learning_rate": 0.001,
+          "continuation": false
+        },
+        {
+          "id": "mingru_s17_e03",
+          "request": "neural_fit",
+          "family": "mingru",
+          "folder": "mingru",
+          "seed": 17,
+          "epoch": 3,
+          "order_seed": 0,
+          "chunk": 1024,
+          "learning_rate": 0.001,
+          "continuation": false
+        },
+        {
+          "id": "mingru_s17_e04",
+          "request": "neural_fit",
+          "family": "mingru",
+          "folder": "mingru",
+          "seed": 17,
+          "epoch": 4,
+          "order_seed": 0,
+          "chunk": 1024,
+          "learning_rate": 0.001,
+          "continuation": false
+        },
+        {
+          "id": "mingru_s17_e05",
+          "request": "neural_fit",
+          "family": "mingru",
+          "folder": "mingru",
+          "seed": 17,
+          "epoch": 5,
+          "order_seed": 0,
+          "chunk": 1024,
+          "learning_rate": 0.001,
+          "continuation": false
+        },
+        {
+          "id": "mingru_s17_e06",
+          "request": "neural_fit",
+          "family": "mingru",
+          "folder": "mingru",
+          "seed": 17,
+          "epoch": 6,
+          "order_seed": 0,
+          "chunk": 1024,
+          "learning_rate": 0.001,
+          "continuation": false
+        },
+        {
+          "id": "mingru_s17_e07",
+          "request": "neural_fit",
+          "family": "mingru",
+          "folder": "mingru",
+          "seed": 17,
+          "epoch": 7,
+          "order_seed": 0,
+          "chunk": 1024,
+          "learning_rate": 0.001,
+          "continuation": false
+        },
+        {
+          "id": "mingru_s17_e08",
+          "request": "neural_fit",
+          "family": "mingru",
+          "folder": "mingru",
+          "seed": 17,
+          "epoch": 8,
+          "order_seed": 0,
+          "chunk": 1024,
+          "learning_rate": 0.001,
+          "continuation": false
+        },
+        {
+          "id": "gru_order1_s17_e11",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 11,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0001,
+          "continuation": true
+        },
+        {
+          "id": "gru_order1_s17_e12",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s17",
+          "seed": 17,
+          "epoch": 12,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0001,
+          "continuation": true
+        },
+        {
+          "id": "gru_order1_s19_e11",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 11,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0001,
+          "continuation": true
+        },
+        {
+          "id": "gru_order1_s19_e12",
+          "request": "neural_fit",
+          "family": "gru",
+          "folder": "gru_order1_s19",
+          "seed": 19,
+          "epoch": 12,
+          "order_seed": 2026102401,
+          "chunk": 512,
+          "learning_rate": 0.0001,
+          "continuation": true
+        },
+        {
+          "id": "neural_cleanup",
+          "request": "sealing"
+        },
+        {
+          "id": "selection_predict",
+          "request": "prediction",
+          "role": "selection122"
+        },
+        {
+          "id": "selection_fit",
+          "request": "learned_blend",
+          "role": "selection122"
+        },
+        {
+          "id": "evaluation_predict",
+          "request": "prediction",
+          "role": "evaluation146"
+        },
+        {
+          "id": "evaluation_apply",
+          "request": "learned_blend",
+          "role": "evaluation146"
+        },
+        {
+          "id": "diagnostics",
+          "request": "diagnostics"
+        }
+      ],
+      "ordered_scientific_stages_sha256": "e8290f67e44352f051a6bb5cccbe7ffe3b7a7ecf112b43b52e27cd295464fb7f",
+      "stage_plan_ast_sha256": "35ad94bb95825d202cf1d568c62adff2b73f7d082f525c1eafd3000cd8940cab",
+      "stage_count": 64,
+      "u512_exposed": false,
+      "binding_rule": "auth.stage_admission.policy/policy_sha256 plus bindings copied exactly from this consumer contract; each authorization also binds its current source amendment/reviews"
+    },
+    "T05_NEXT": {
+      "entrypoint": "scripts/run_t05_next.py",
+      "implementation": "src/alpha_connectome/research_t05_next.py",
+      "stage_workers_json_pointer": "#/stage_workers",
+      "stage_count": 8,
+      "u512_exposed": false,
+      "binding_rule": "freeze.shared_admission binds this policy SHA, the common review SHA and exact stage_workers; stage-specific scientific authorization remains separate"
+    },
+    "T07": {
+      "entrypoint": "scripts/run_t07.py",
+      "implementation": "src/alpha_connectome/research_t07_runner.py",
+      "stages": [
+        "selection_moments",
+        "selection_solve_seal",
+        "evaluation_apply",
+        "evaluation_score_seal",
+        "u512_apply",
+        "u512_score_seal"
+      ],
+      "preflight": "synthetic arrays only",
+      "scientific_authority": "separate exact freeze SHA authorization; U512 separate positive-gate transaction"
+    }
+  },
+  "validation": {
+    "command": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp .venv/test-tmp-t07-resource-review-20261110 tests/test_research_t07_runner.py tests/test_research_t07.py tests/test_metric.py tests/test_research_stage_requests.py tests/test_research_parallel.py tests/test_research_queue_v3.py",
+    "passed": 100,
+    "seconds": 7.34,
+    "exit_code": 0,
+    "scientific_stages_run": false
+  },
+  "known_limits": [
+    "No automatic dispatcher or waiting queue executor. Owners retry READY stages at a new live admission.",
+    "RAM counts only not-yet-resident reservations. WDDM VRAM and growing disk reservations are conservative and can delay a late co-run; they never credit unattributed foreign allocation.",
+    "Existing T06 uses local preflight; this contract only enrolls T01-R and T05-next. No claim that all historical consumers share a registry.",
+    "Full T168 RAM/VRAM peaks remain unmeasured; its scientific owner must close resource preflight before launching model fit.",
+    "Policy is immutable while any enrolled stage is active; future profile changes require a reviewed boundary with all enrolled leases closed and registry policy reconciliation."
+  ],
+  "review_path": "configs/research_v2_stage_admission_v2.review.json",
+  "predecessor": {
+    "path": "configs/research_v2_stage_admission_v1.json",
+    "sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+    "canonical_sha256": "425d9c0f68d8ed0aca9c91aec788d87f471c32b27dc8e4dc0b4caa29c3b6db21"
+  }
+}

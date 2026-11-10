@@ -1,0 +1,189 @@
+{
+  "schema": "h96_a15_r4_leakage_reproducibility_review_v1",
+  "created_utc": "2026-11-04T10:56:17.539649+00:00",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "6dd6e5b05d9ecdcd41b118244b380759f16aae5fd5cd4d71788cb4393b9ce025",
+  "freeze_payload_sha256": "1425e69ed0f91a6feb2b6a69ff79840e0eba10ddcbed2d1b8e5eddedc4d0fde6",
+  "reviewer_independence": {
+    "scope": "independent leakage and reproducibility review only",
+    "production_code_changed_by_reviewer": false,
+    "tests_changed_by_reviewer": false,
+    "config_freeze_or_resource_policy_changed_by_reviewer": false,
+    "data_opened_by_reviewer": false,
+    "fit_run_by_reviewer": false,
+    "scoring_run_by_reviewer": false,
+    "authorization_issued_by_reviewer": false
+  },
+  "evidence": {
+    "freeze_integrity": {
+      "schema": "h96_a15_r4_scientific_freeze_v1",
+      "file_sha256_matches_reviewed_freeze": true,
+      "stored_payload_sha256_matches_independent_recomputation": true,
+      "scientific_input_count": 28,
+      "all_frozen_source_hashes_match_current_files": true,
+      "source_mismatches": [],
+      "implementation_sha256": "8868f15d2ab0a3831a2cb39fb0736621cf8f3ee293aa7838212704e2d09cd08a",
+      "native_wrapper_sha256": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+      "runner_sha256": "e019576208cc0d9fcbb691e65ebf23ec335ec741b430b797b8849c4ef76f0967",
+      "tests_sha256": "7ed879728cb2577f4155c5767636cb69d277b88cebe7d2a51a84ed16191f7b66",
+      "config_sha256": "e4bfba68f9d8335dc4108f40418754ee50f0940445968a8c0cf8d70c75b4adf6"
+    },
+    "r3_to_r4_delta": {
+      "scientific_config_sections_equal": true,
+      "ordered_folds_equal": true,
+      "epoch_selection_memberships_equal": true,
+      "training_plan_equal": true,
+      "membership_sha256_equal": true,
+      "folds_sha256_equal": true,
+      "comparison_membership_sha256_equal": true,
+      "changed_config_domains": [
+        "experiment identity/evidence path",
+        "resource worker/policy paths",
+        "current native wrapper parity receipt"
+      ],
+      "scientific_delta": "zero"
+    },
+    "current_wrapper_receipt": {
+      "path": "artifacts/runs/native_gru_v2_20261103/parity/5b1a43eb6ec42fb8c4d58971364f00961dead321a2ad8f719f9548b0ab642064.json",
+      "receipt_file_sha256": "08422e86747ea1cef55e26bd3fe922c4baaac676e5158dc480abdb73aa3334aa",
+      "receipt_status": "passed",
+      "receipt_shape": [112, 96, 2, 2],
+      "receipt_steps": 20000,
+      "receipt_full_chunk_warmup_reset_causal": "pass",
+      "receipt_python_source_sha256": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+      "current_wrapper_sha256": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+      "receipt_matches_current_wrapper": true,
+      "receipt_and_wrapper_are_frozen_inputs": true
+    },
+    "runtime_source_guard": {
+      "guard": "_verify_native_runtime_source",
+      "checks_current_wrapper_against_inspected_frozen_sha256": true,
+      "checks_passed_parity_record_python_source_sha256": true,
+      "coverage": [
+        "before and after candidate native parity",
+        "selection start and every resumed selection parity record",
+        "refit start, completed-marker resume, existing final parity and final completion",
+        "base checkpoint load before downstream Meta/OOF/final consumers"
+      ],
+      "fail_closed_regressions_present": [
+        "candidate parity rejects source drift",
+        "completed refit rejects recorded source drift"
+      ],
+      "status": "pass_static_with_focused_regression_evidence"
+    },
+    "attempt_isolation_and_no_reuse": {
+      "r3_evidence_path": "artifacts/runs/h96_a15_r3_20261104",
+      "r4_evidence_path": "artifacts/runs/h96_a15_r4_20261104",
+      "r4_worker_id": "h96_a15_r4",
+      "r4_registry_path": "artifacts/coordination/h96_a15_r4_parallel_worker",
+      "r4_evidence_exists_at_review": false,
+      "r4_authorization_exists_at_review": false,
+      "r3_mixed_source_parity_inventory": {
+        "passed_current_wrapper_sha256": 14,
+        "passed_old_wrapper_sha256": 5,
+        "failed_without_python_source_sha256": 11
+      },
+      "r3_artifacts_present_in_r4_evidence": false,
+      "r3_mixed_source_evidence_reused": false,
+      "status": "pass_observed_state"
+    },
+    "memberships_and_comparison": {
+      "base_sequences": 6144,
+      "meta_sequences": 2048,
+      "screen_sequences": 256,
+      "fold_sizes": [512, 512, 512, 512],
+      "epoch_fit_sequences": 4917,
+      "epoch_validation_sequences": 1227,
+      "epoch_fit_sha256": "58b502d0e909c114a0477856e5182b1dc01432b678c98fbe4384601d90cdaf6e",
+      "epoch_validation_sha256": "5a35d6970be174b095e269fabff6ef23514af514452a9edd6d25d90efb70a3b4",
+      "epoch_fit_validation_overlap": 0,
+      "epoch_fit_union_validation_equals_base": true,
+      "base_meta_overlap": 0,
+      "base_screen_overlap": 0,
+      "meta_screen_overlap": 0,
+      "training_u512_overlap": 0,
+      "base_u512_overlap": 0,
+      "meta_u512_overlap": 0,
+      "screen_u512_overlap": 0,
+      "u512_sequences": 512,
+      "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+    },
+    "permissions_and_resources": {
+      "config_data_access_permission": false,
+      "config_run_permission": false,
+      "config_u512_permission": false,
+      "config_screen_permission": false,
+      "config_confirm_permission": false,
+      "config_independent_confirm_permission": false,
+      "config_submission_permission": false,
+      "active_resource_policy_file_sha256": "eec1d12b4a76259e8c3cf952960fc60583ba8383afb1974d879cfe17ffc39325",
+      "active_resource_policy_canonical_sha256": "be065b22733444431fba5999be7d8f26d5a9ee543c7cc9f4a5277ae5dd880cc7",
+      "active_policy_structurally_valid": true,
+      "active_policy_execution_enabled": true,
+      "active_policy_embedded_run_permission": false,
+      "pending_resource_policy_file_sha256": "c06498c3821b10aae1c75797b3d7cb3eabf33d49fce3c7fc05ce3a035e8850dc",
+      "pending_policy_execution_enabled": false,
+      "pending_policy_embedded_run_permission": false,
+      "experiment_authorization_file_exists": false,
+      "review_grants_fit_permission": false
+    },
+    "focused_validation_evidence": {
+      "source": "configs/parallel_worker_h96_a15_r4.json validation_evidence",
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-r4-final tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py -k \"not a15_r3_isolated_attempt and not inspect_binds_original and not a08_plan_has_five and not a15_freezes_base_only and not a15_paired_one_se and not pending_resource_registration and not native_contract_is_versioned\"",
+      "reported_exit_code": 0,
+      "reported_result": "37 passed, 7 deselected",
+      "raw_data_opened": false,
+      "fit_run": false,
+      "rerun_by_this_reviewer": false
+    }
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol a15r4",
+      "exit_code": 0,
+      "result": "exact memberships/U512/native receipt inspected; training-U512 overlap 0; data_opened=false; r4 evidence absent"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py status --protocol a15r4",
+      "exit_code": 0,
+      "result": "freeze present with exact SHA; authorization/evidence absent; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <independent freeze/payload/source-hash and membership checks>",
+      "exit_code": 0,
+      "result": "payload recomputed exactly; all 28 frozen inputs match; Base/Meta/Screen/EpochFit/EpochVal/U512 overlap checks pass"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <r3/r4 config/freeze delta and evidence inventory>",
+      "exit_code": 0,
+      "result": "scientific delta zero; r3 parity evidence is mixed-source; r4 evidence path is absent and distinct"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <construct WorkerPool from r4 active policy>",
+      "exit_code": 0,
+      "result": "policy structurally valid; sole worker h96_a15_r4; embedded run permission false"
+    }
+  ],
+  "risks": [
+    "No r4 raw-data access, preprocessing, fit, trained-checkpoint parity, Meta generation or U512 scoring was performed; runtime scientific behavior remains unobserved.",
+    "The reported 37 passed and 7 deselected result is embedded in a mutable active resource policy rather than a separate immutable command receipt; this reviewer verified the frozen test source and static guard paths but did not rerun pytest under the single-output read-only scope.",
+    "The two source-drift regressions demonstrate fail-closed behavior, but their synthetic fixtures fail on the current-wrapper mismatch before independently isolating every recorded-parity mismatch branch; the latter branch is confirmed statically.",
+    "R4 path isolation and an empty r4 evidence directory prove no observed reuse at review time, but A15 checkpoint records do not independently encode the originating experiment ID; manual copying of current-wrapper r3 artifacts would require provenance review to detect.",
+    "A single EpochVal split and 14 inspected epochs retain selection multiplicity, and the selected epoch is heuristically transferred from 80% EpochFit to a fresh 100% Base refit.",
+    "The active resource policy is mutable and outside the scientific freeze; it is structurally valid and has embedded run_permission=false at review time."
+  ],
+  "missing_evidence": [
+    "independent validation review bound to the exact r4 freeze",
+    "separate explicit user run command and r4 authorization after both reviews",
+    "immutable focused-test execution receipt bound to exact source hashes",
+    "real r4 candidate/refit ledgers and trained-checkpoint native parity",
+    "actual Meta and exact-U512 metrics",
+    "runtime recovery and resource-accounting evidence"
+  ],
+  "next_step": {
+    "status": "recommendation_not_authorized_by_this_review",
+    "action": "complete the independent validation review bound to this r4 freeze; require a separate explicit run authorization before any data access or fit",
+    "goal": "preserve isolation from mixed-source r3 evidence and review/authorization separation"
+  },
+  "authorization_effect": "PASS_WITH_RISKS does not authorize data access, fit, scoring, artifact reuse or any run stage."
+}

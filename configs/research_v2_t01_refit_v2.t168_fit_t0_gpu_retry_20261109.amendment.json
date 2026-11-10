@@ -1,0 +1,192 @@
+{
+  "schema": "research_v2_t01_refit_stage_source_amendment_v1",
+  "created_utc": "2026-11-09T03:42:08.199815+00:00",
+  "status": "REVIEWED_T168_GPU_FIT_T0_ONLY",
+  "freeze": "configs/research_v2_t01_refit_v2.freeze.json",
+  "freeze_sha256": "cb6476443075814566ed61fb6b52c0ef1974598e4c29312f4ae31e36dd302a77",
+  "split": "configs/research_v2_t01_refit_v1.split.candidate.json",
+  "split_sha256": "8ea3002a9c38d7b8fc0dd32ddcf0420e7bc639fb97c1a1bf679311354fa02c7d",
+  "parent_source_amendment": "configs/research_v2_t01_refit_v2.recovery_20261109.amendment.json",
+  "parent_source_amendment_sha256": "791bcc3d0b469f48762caca74f38b27d911aa72151ed65c75047a8a837ba1537",
+  "canonical_plan": "docs/working_plans/post_a16_parallel_research_20261106.md",
+  "canonical_plan_sha256": "ea0efd382b627f246a0a1f4502c394c0af901dbcf7bfb0b408924f5bcf169ff4",
+  "result_destination": "docs/model_results_v2.md",
+  "current_user_scope": "2026-11-09: «го» after exact proposed stage t168_fit_t0",
+  "execution_source_sha256": {
+    "src/alpha_connectome/features.py": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085",
+    "src/alpha_connectome/data.py": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f",
+    "src/alpha_connectome/paths.py": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "src/alpha_connectome/research_t01_legacy.py": "b0318db9682c272c31ed5644b3c270fc66eee8d969ea22319ac0da242db84976",
+    "src/alpha_connectome/research_t01_refit_runner.py": "f8ce14a027ae08b6411957390a06c2373a3ee3b3b9f4f67c2394b9f6b22c7582",
+    "src/alpha_connectome/research_gpu_trees.py": "2aa498cfe32685cbdb83944b9c39c92b20f43aff07cee00a47839a9866248ce7",
+    "src/alpha_connectome/research_t01_gpu.py": "db6db7d8a37d37d884f74e8a5bb57aa108372303a2f028391c621ffcff99f5c6",
+    "src/alpha_connectome/research_gru.py": "eafe063a2af27ed548a3d5fb7209b35177872f244f6fb6f1fc4a7aaa8e293bed",
+    "src/alpha_connectome/research_shared.py": "ae35d83c6872161a779b050b2d3283cbd874313ccfb0c72af6ce0d70582d6bf4",
+    "src/alpha_connectome/research_x1_specialists.py": "ff25f778cf49f9f5f005d7a94a3b1688bc310fa0589d7b8ee9678ec9da916fcd",
+    "src/alpha_connectome/research_scale.py": "5052e149237706059fd370472e0960aa84264cca0a2f7a038b3663c412552c36",
+    "src/alpha_connectome/research_scale_resources.py": "980a7dcf89546be4e28827f4e2adbb0ca06840e5162364275223e445339c20e3",
+    "src/alpha_connectome/research_residual.py": "608fc07d1dd758d1c622120a63a00770d3fc93b351cf027202225365eca35e51",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_t05.py": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122",
+    "src/alpha_connectome/research_parallel.py": "986dc4990eb8ad64272dfba566fb4270a664c556aea3367ea2c3bcd0305e5d63",
+    "scripts/run_t01_refit.py": "a41242b7681acbeafe8cc70d2385b1a831e1d98a3584f8171dbbe332b145dbe1"
+  },
+  "control_calibration_freeze": "configs/research_v2_t01_gpu_control_calibration_v1.freeze.json",
+  "control_calibration_freeze_sha256": "3dbc6ddd41c0d65da532c4bbd76d6beeb30b199bdbc13a212b6fedca1a74d1b7",
+  "control_artifact_sha256": {
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/G.pt": "4484ec0855cb56ca57b71439b5cd19d1c2dd4804333823dd53a543be81067fec",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E1.pt": "7db57b2f0e8722cd4fff93b730e00fe27311d051cb45e9fe32472179c2f6d83b",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E2.pt": "2237b709a9d572b9648e4b92156fff356a061767f790fc73e8a696eda5e698a4",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E3.pt": "90bca92c1634227d031173db359eb36e48fece51ddf8c8694e3ac6d2f85cd327",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/E4.pt": "a986d7ead6eea369c8c2f61eb61b7da2ab3e4237eb665e5560486bba56c55f69",
+    "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz": "318d8b7537aae479c6de72fa1cfe58d90d31543d6ec7da871278dfd8fb057dee",
+    "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz": "d2bb0d1728ca681f422e63b4edc1072c6006420f34a8d4792de2f393f6647b63",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/complete.json": "94d914518cd1aa2d087ba4bb2b8e4670de418421207db3663a67d1372e1c51fe",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t0.cbm": "090445bc90a79a7777a1142011dc13bfd01a2814ae587439c1993d75e98c7eaa",
+    "artifacts/runs/residual_catboost_a10c_20261102/final/A10C/attempt_003/t1.cbm": "c6f5edf6483e8ffd6f92ed3b7837c71b90e1e862ae840dce283bb51a636ba93f",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/complete.json": "657911bcfde734dec77331aa1eb05896e83b8c9ec4fc99c62ac7a936497d772e",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t0.txt": "33b299bdd70db4b5eac6ef616a2178433b69513bff0b9f8a35bccae9f519784d",
+    "artifacts/runs/residual_lgb_a10l_20261102_r2/final/A10L/attempt_001/t1.txt": "dddf020f366d4ac0b686f827d917d80ee7571e1ff8a7f8755ecf1feb450d6c38",
+    "artifacts/runs/global_scale_specialists_residual_20261101/comparable_confirm_v4/LIN.npz": "58d947f838b501669f1aaf8de5a956d86d2c01a1a507ec54169043ad605b164d",
+    "artifacts/runs/residual_ensemble_a14r11_20261104/meta_selection/leaders.json": "8c9e214131a18fe8a617c9d79b0753ae92b2ffb52a9b3531703221ac2e8f169d",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/complete.json": "86befc4987e74f7af53ccc862b97b98e825108ed85764301ee71686d77869677",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/binding.json": "7548f477f20d3484103af8c2c4d6ccac8031894cdf76dbe15eaadb63b03b4913",
+    "artifacts/runs/x1_a09_a09s_20261103/shared_scaler/scaler_X1.npz": "652b529e4afdc68706d7e76c05c2089c6f8577e42efdb7c87fb5c187c099e9b6",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/complete.json": "c0ab1a7e2c1541d3d4d706d9f0a83bb9d0cd9f1ba34e34b7eb228cf84ddf47a2",
+    "artifacts/runs/x1_a09_a09s_20261103/A09S/base/G/attempts/attempt_01/epoch_03.pt": "0b267e50d47160b7cbba5d4ad6b8b1d1427e7e919bed41fff28a718031ddfac3",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/complete.json": "e398fd9f629aaeecfe180b76a3442084d15d5ea521095cd0da964c2f07a9268a",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t0.txt": "8e57c2f215eae60ffe645abb2d17a2480cd25d4193b8480a87515e3b2c52df76",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E1/t1.txt": "11ebc7a7496fa4fc583562e13255001674f5b83a2f7c56e3e9a70c9610a866e9",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/complete.json": "c11e2ebcc8a0d58e928dd6fa701074f6c6eabac621ced6e18ed3af653587e19c",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t0.txt": "19e488306bc3508b1517d54c8735fe2cd2a6373847581fea8a813999219796ad",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E2/t1.txt": "9986c84bf9765df010d273426dad1916a6b22049aaa0cab1173128a9d83ece25",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/complete.json": "f30e6273f0e76d1455121b875283e6bb21532862a3d2a76fba8ff905309190f0",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t0.txt": "b05e2b07d5f65f7c89b5d3b415ea05d3bd04c87200bc57a82ae37749d3af9152",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E3/t1.txt": "01a918fd6d1ca3048a09c1611aa950b1349ebab6a031dacb8cdbe4670ae9d284",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/complete.json": "f7df329ad638bf9ad9feb16c7867691eba12165d27d59c73737b0f7dca60eb97",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t0.txt": "dc62104a5fb70d8710b6f8f2b13fbb1b1e760af87492af6f6b08a78146c69eaa",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/base/E4/t1.txt": "c65761cd4b279ce6b424d37332ce150e991f2698dbaa516c00faa474d895e427",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/final/full/LIN.npz": "cb002b333f1d8a2c8476ee66f585a7bb52825ddc09a87913e410e0da7bd6ad02",
+    "artifacts/runs/lgb_specialists_a11l_a12l_20261103/A11L/final/full/pair_complete.json": "b49e71a77c7b0333b97fabd492058028baf05b1d814e36552e572d9efcfbb7d8",
+    "artifacts/runs/residual_ensemble_a14r12_20261104/pair_a11l_a16/meta/selection.json": "5a09490c96553beb100d8ee9541bcbf549731db43f895b45533ffbdd1472d1bb"
+  },
+  "comparison_binding": {
+    "u512_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "control": "A16-GPU-R1",
+    "control_exact_mean": 0.4299493412493086,
+    "control_prediction_sha256": "8272e1d74a9087091da78066b0169361a18b246803882e4d28d4318cd22148d7",
+    "control_metric_artifact_sha256": "6d816cf39defc9a7001dfb2387c786702b22715765c87c07a7cae29b94d105ec",
+    "same_scorer_mask_dtype_clip": true,
+    "status": "frozen_exact_gpu_control",
+    "superseded_cpu_control_reference": {
+      "name": "A16-ENS",
+      "mean": 0.429949358224216,
+      "reason": "CUDA GRU replay is deterministic but not numerically identical to the old CPU C++ kernel"
+    },
+    "control_exact_t0": 0.4219284464613096,
+    "control_exact_t1": 0.4379702360373076,
+    "calibration_result": "artifacts/runs/research_v2/T01/a16_gpu_u512_calibration_20261106/complete.json",
+    "calibration_result_sha256": "8d6d62dc7ce97f56a40fea4f03d0cacf4b6d89ad895bee6b5609410f26b1fde5",
+    "calibration_freeze_sha256": "3dbc6ddd41c0d65da532c4bbd76d6beeb30b199bdbc13a212b6fedca1a74d1b7",
+    "calibration_authorization_sha256": "74b7dca6fd5f46afeefdf1f99c7e1fc5c9aa454190b00e82154282bc25faa6c1"
+  },
+  "stage_contract": {
+    "policy": "configs/research_v2_stage_admission_v1.json",
+    "policy_sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+    "review": "configs/research_v2_stage_admission_v1.review.json",
+    "review_sha256": "217598a8329dc0c59911c3563ae8176c15d6faa2e8b22034b32e85a5afc95c0b",
+    "consumer_pointer": "#/consumer_bindings/T01_R",
+    "stage_count": 64,
+    "resource_profiles": 9,
+    "ordered_stages_sha256": "e8290f67e44352f051a6bb5cccbe7ffe3b7a7ecf112b43b52e27cd295464fb7f",
+    "registry_directory": "artifacts/coordination/research_v2_queue_v3"
+  },
+  "changes": [
+    "One process executes exactly one next stage after reviewed shared admission; no private registry.",
+    "64 technical stages preserve exactly 52 original neural epochs and two original 300-tree target fits.",
+    "T168 feature cache preparation and model target fits are separated; each neural epoch seals full model/optimizer/RNG state and releases its stage lease.",
+    "Exact stage-scoped data capability, Selection weight seal before Evaluation146, and no U512 entrypoint.",
+    "Frozen CUDA versions/device/dtype/determinism enforced before model work; no CPU fallback.",
+    "Canonical GlobalWeightedPearson scorer reused with complete-sequence update order.",
+    "Evaluation includes existing paired whole-sequence intervals and weighted error diversity; no additional model search.",
+    "Large-cache SHA is streamed; cache identity checked, full SHA rechecked before owned cleanup; predictions verified before selection/scoring.",
+    "Current preparation explicitly disables numerical execution while preserving previous r2 user run permission."
+  ],
+  "scientific_recipe_expanded": false,
+  "new_model_seeds": false,
+  "extra_epochs": false,
+  "u512_exposed": false,
+  "implementation_limits": [
+    "No automatic dispatcher; each run command executes only one admitted stage.",
+    "No full-data fit or physical peak-memory viability claim.",
+    "Interrupted stages stop for provenance review; no silent retries or extra epochs.",
+    "A changed plan/source/policy requires a new reviewed immutable binding."
+  ],
+  "original_r2_bytes_preserved": {
+    "artifacts/runs/research_v2/T01/refit_v2_original_legacy.source.txt": "8bb5cdf9ab1b200ecb8f89999a4f0c90cf6adab2fff0946eb1de5b7538f60b81",
+    "artifacts/runs/research_v2/T01/refit_v2_original_runner.source.txt": "31fb77f95dfdeeed9249399a48d45076bca44b4e10365fd02081c5d213b0d611"
+  },
+  "execution_source_snapshot": {
+    "artifacts/runs/research_v2/T01/refit_v2_stage_runner.source.txt": "f2d29238d55a37f9df315dc343f4c1783fe80f9d62bcaa26e607e5308a16dad6",
+    "artifacts/runs/research_v2/T01/refit_v2_stage_cli.source.txt": "155931273f8740f335344d05fd9f58f584fa53b03b02051c024f3d51f30b2324"
+  },
+  "activation_changes": [
+    "Retry exact authorized t168_fit_t0 after missing GPU backend.",
+    "Isolated same-version OpenCL DLL verified on RTX 5080 and pinned. Guard checks minimum VRAM before model allocation.",
+    "Preserve previous failure and sealed Fit8485 cache. Shared policy, device choice and scientific recipe unchanged."
+  ],
+  "authorized_stage_ids": [
+    "t168_fit_t0"
+  ],
+  "task_spec": {
+    "goal": "Retry exact T01 t168_fit_t0 using probed OpenCL GPU backend",
+    "inputs": "Sealed Fit8485 cache only",
+    "scope": "Same freeze, split, WorkerPool and t0 stage. No external data, later stages or scoring.",
+    "validation": "SHA review, 53 existing tests, one-tree RTX 5080 probe, capacity check, live WorkerPool",
+    "acceptance": "Durable t0 model receipt or exact demonstrated capacity blocker with lease closed",
+    "permission": "User go for t168_fit_t0 and explicit instruction to fix failures and continue"
+  },
+  "canonical_plan_snapshot": "artifacts/runs/research_v2/T01/refit_v2_20261108.first_stage_plan2.snapshot.md",
+  "canonical_plan_snapshot_sha256": "ea0efd382b627f246a0a1f4502c394c0af901dbcf7bfb0b408924f5bcf169ff4",
+  "docs_policy_transfer": {
+    "old_plan_sha256": "e79983da897cf9e98338765cf82d489d3c82da1753a9fb6183dd8ed91dfbb6fc",
+    "new_plan_sha256": "ea0efd382b627f246a0a1f4502c394c0af901dbcf7bfb0b408924f5bcf169ff4",
+    "reviewed_changes": [
+      "T06 Compare256 is sealed and primary STOPPED_BY_GATE; no T06 result is admitted to T01.",
+      "T07 conditional source set is A16-GPU-R1, clean T01-MG14-R and T05-ROLLING-EW.",
+      "Shared admission PASS is reflected in current T01 gates; first-stage source/recipe/resource contract is unchanged."
+    ],
+    "scientific_freeze_changed": false,
+    "split_changed": false,
+    "execution_source_changed": false,
+    "shared_admission_policy_changed": false,
+    "prior_CLI_inspect": {
+      "exit_code": 1,
+      "exception": "PermissionError: canonical plan changed; reviewed policy amendment required",
+      "before_admission": true,
+      "data_opened": false
+    }
+  },
+  "previous_cache_checkpoint": {
+    "path": "artifacts/runs/research_v2/T01/refit_v2/stages/t168_prepare.complete.json",
+    "sha256": "c15f890b952fa631281bc9e9e2ad8ef3a906b25a09d625002e7052faae3ce296"
+  },
+  "checkpoint_source_transfer": {
+    "t168_prepare": "c15f890b952fa631281bc9e9e2ad8ef3a906b25a09d625002e7052faae3ce296"
+  },
+  "t168_gpu_runtime": {
+    "path": ".venv/t01-lightgbm-gpu-4.7.0/runtime/lightgbm/bin/lib_lightgbm.dll",
+    "sha256": "baed948a265e947e7628c689fa7f4544d5676a6a12d7d909fbabd1c73bdb1cf7",
+    "version": "4.7.0",
+    "source_commit": "8f7036f03627054d5a54a6f965b13f4b9ff2cb63",
+    "backend": "OpenCL",
+    "platform_id": 0,
+    "device_id": 0,
+    "probe_sha256": "71a22fc8766cd0a91d2048301ee892a9fcc9e86aada80530ddb8565e0aab9cc3"
+  },
+  "t168_gpu_retry": {
+    "started_sha256": "09591698a00436122f40fd5d39f966622102235c69edb60efc3cab735740561a",
+    "ledger_sha256": "25289820011f0b3c33c263a67cc46c31ddc5eeeb1be1acb0f1577fcd16d23c23"
+  }
+}

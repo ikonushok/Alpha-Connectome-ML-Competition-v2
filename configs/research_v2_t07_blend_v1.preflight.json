@@ -1,0 +1,3762 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-09T21:50:20.752243+00:00",
+  "backend": {
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.4",
+      "torch": "2.11.0+cu128",
+      "lightgbm": "4.7.0",
+      "pyarrow": "18.1.0"
+    },
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "device": "NVIDIA GeForce RTX 5080",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "driver_uuid": "576.88, GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cublas_workspace_config": ":4096:8",
+    "fit_dtype": "float64",
+    "inference_dtype": "float32",
+    "cpu_fallback": false
+  },
+  "before": {
+    "gpu_available": true,
+    "gpu_uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "gpu_total_bytes": 17094934528,
+    "gpu_free_bytes": 15420358656,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 58319052800,
+    "disk_free_bytes": 36630544384,
+    "foreign_processes": [],
+    "telemetry_warnings": [
+      {
+        "pid": 1856,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": "dwm.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11532,
+        "reported_name": "C:\\Windows\\System32\\ShellHost.exe",
+        "native_name": "ShellHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11696,
+        "reported_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe",
+        "native_name": "CrossDeviceResume.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 12576,
+        "reported_name": "C:\\Program Files\\LogiOptionsPlus\\logioptionsplus_agent.exe",
+        "native_name": "logioptionsplus_agent.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 16896,
+        "reported_name": "C:\\Program Files\\WindowsApps\\AppUp.IntelArcSoftware_26.36.2702.0_x64__8j3eq9eme6ctt\\VFS\\ProgramFilesX64\\Intel\\Intel Graphics Software\\IntelGraphicsSoftware.exe",
+        "native_name": "IntelGraphicsSoftware.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 17844,
+        "reported_name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1103.3517.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe",
+        "native_name": "ChatGPT.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 9992,
+        "reported_name": "C:\\Users\\Ilya\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\c4873bdffed0b168\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe",
+        "native_name": "codex-computer-use-swift.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 19392,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": "v2RayTun.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 21344,
+        "reported_name": "C:\\Users\\Ilya\\AppData\\Roaming\\Telegram Desktop\\Telegram.exe",
+        "native_name": "Telegram.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 8972,
+        "reported_name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1103.3517.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe",
+        "native_name": "ChatGPT.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 7736,
+        "reported_name": "C:\\Windows\\explorer.exe",
+        "native_name": "explorer.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 21944,
+        "reported_name": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe",
+        "native_name": "StartMenuExperienceHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 22748,
+        "reported_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe",
+        "native_name": "SearchHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10808,
+        "reported_name": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe",
+        "native_name": "ShellExperienceHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10908,
+        "reported_name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\156.0.4314.58\\msedgewebview2.exe",
+        "native_name": "msedgewebview2.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 15592,
+        "reported_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe",
+        "native_name": "TextInputHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10112,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": "Taskmgr.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 29100,
+        "reported_name": "C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe",
+        "native_name": "Docker Desktop.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 25136,
+        "reported_name": "C:\\Windows\\System32\\OpenWith.exe",
+        "native_name": "OpenWith.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      }
+    ],
+    "driver_model": "WDDM",
+    "process_inventory_backend": "Windows Tool Help API",
+    "probe_ancestor_pids": [
+      6504,
+      25420,
+      18968,
+      17952,
+      4140,
+      2588,
+      1604,
+      1524
+    ],
+    "processes": [
+      {
+        "pid": 0,
+        "name": "[System Process]",
+        "parent_pid": 0
+      },
+      {
+        "pid": 4,
+        "name": "System",
+        "parent_pid": 0
+      },
+      {
+        "pid": 284,
+        "name": "Secure System",
+        "parent_pid": 4
+      },
+      {
+        "pid": 328,
+        "name": "Registry",
+        "parent_pid": 4
+      },
+      {
+        "pid": 620,
+        "name": "smss.exe",
+        "parent_pid": 4
+      },
+      {
+        "pid": 1404,
+        "name": "csrss.exe",
+        "parent_pid": 1252
+      },
+      {
+        "pid": 1524,
+        "name": "wininit.exe",
+        "parent_pid": 1252
+      },
+      {
+        "pid": 1532,
+        "name": "csrss.exe",
+        "parent_pid": 1516
+      },
+      {
+        "pid": 1604,
+        "name": "services.exe",
+        "parent_pid": 1524
+      },
+      {
+        "pid": 1632,
+        "name": "winlogon.exe",
+        "parent_pid": 1516
+      },
+      {
+        "pid": 1684,
+        "name": "LsaIso.exe",
+        "parent_pid": 1524
+      },
+      {
+        "pid": 1692,
+        "name": "lsass.exe",
+        "parent_pid": 1524
+      },
+      {
+        "pid": 1840,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 1872,
+        "name": "fontdrvhost.exe",
+        "parent_pid": 1632
+      },
+      {
+        "pid": 1880,
+        "name": "fontdrvhost.exe",
+        "parent_pid": 1524
+      },
+      {
+        "pid": 1900,
+        "name": "WUDFHost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2004,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 1200,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 1856,
+        "name": "dwm.exe",
+        "parent_pid": 1632
+      },
+      {
+        "pid": 2060,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2072,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2108,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2128,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2172,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2392,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2400,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2408,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2444,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2588,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2596,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2668,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2800,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2892,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3096,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3104,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3328,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3384,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3468,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3484,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3540,
+        "name": "vmms.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3572,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3624,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3660,
+        "name": "NVDisplay.Container.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3720,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3736,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3784,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3776,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3856,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3888,
+        "name": "Memory Compression",
+        "parent_pid": 4
+      },
+      {
+        "pid": 3944,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3948,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3992,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4020,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3136,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4108,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4264,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4272,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4548,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4604,
+        "name": "dasHost.exe",
+        "parent_pid": 3096
+      },
+      {
+        "pid": 4652,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4684,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4788,
+        "name": "spoolsv.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5020,
+        "name": "NVDisplay.Container.exe",
+        "parent_pid": 3660
+      },
+      {
+        "pid": 5056,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4076,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5184,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5192,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5204,
+        "name": "armsvc.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5228,
+        "name": "ipf_uf.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5236,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5244,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5268,
+        "name": "XtuService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5276,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5288,
+        "name": "wslservice.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5304,
+        "name": "WMIRegistrationService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5312,
+        "name": "logioptionsplus_updater.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5332,
+        "name": "OfficeClickToRun.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5360,
+        "name": "MsMpEng.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5368,
+        "name": "ipfsvc.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5388,
+        "name": "MpDefenderCoreService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6176,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6900,
+        "name": "AggregatorHost.exe",
+        "parent_pid": 5184
+      },
+      {
+        "pid": 6700,
+        "name": "WmiPrvSE.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 7140,
+        "name": "WmiPrvSE.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 7312,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 7640,
+        "name": "vmcompute.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8084,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 7944,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3436,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8284,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8292,
+        "name": "IntelGraphicsSoftware.Service.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8532,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8752,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8852,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 9020,
+        "name": "wlanext.exe",
+        "parent_pid": 4548
+      },
+      {
+        "pid": 9156,
+        "name": "SearchIndexer.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8320,
+        "name": "Intel_PIE_Service.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 9284,
+        "name": "IntelGraphicsSoftware.Service.Graphics.exe",
+        "parent_pid": 8292
+      },
+      {
+        "pid": 9300,
+        "name": "conhost.exe",
+        "parent_pid": 9284
+      },
+      {
+        "pid": 9308,
+        "name": "PresentMonService.exe",
+        "parent_pid": 8292
+      },
+      {
+        "pid": 9340,
+        "name": "conhost.exe",
+        "parent_pid": 9308
+      },
+      {
+        "pid": 9760,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10060,
+        "name": "DefenderAiPlatformHost.exe",
+        "parent_pid": 5360
+      },
+      {
+        "pid": 5804,
+        "name": "NisSrv.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10276,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10716,
+        "name": "WUDFHost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10632,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10804,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 7488,
+        "name": "ipf_helper.exe",
+        "parent_pid": 5228
+      },
+      {
+        "pid": 11232,
+        "name": "DefenderSessionHelper.exe",
+        "parent_pid": 5360
+      },
+      {
+        "pid": 4140,
+        "name": "sihost.exe",
+        "parent_pid": 2588
+      },
+      {
+        "pid": 6824,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6684,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6516,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6828,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6588,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 11332,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 11484,
+        "name": "taskhostw.exe",
+        "parent_pid": 2444
+      },
+      {
+        "pid": 11532,
+        "name": "ShellHost.exe",
+        "parent_pid": 4140
+      },
+      {
+        "pid": 11696,
+        "name": "CrossDeviceResume.exe",
+        "parent_pid": 4140
+      },
+      {
+        "pid": 12524,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 12576,
+        "name": "logioptionsplus_agent.exe",
+        "parent_pid": 5312
+      },
+      {
+        "pid": 13284,
+        "name": "WidgetBoard.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 12420,
+        "name": "RuntimeBroker.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 10440,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 16076,
+        "name": "unsecapp.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 15544,
+        "name": "logioptionsplus_appbroker.exe",
+        "parent_pid": 12576
+      },
+      {
+        "pid": 2528,
+        "name": "SecurityHealthSystray.exe",
+        "parent_pid": 11440
+      },
+      {
+        "pid": 4280,
+        "name": "SecurityHealthService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 7436,
+        "name": "ctfmon.exe",
+        "parent_pid": 4108
+      },
+      {
+        "pid": 11112,
+        "name": "OneDrive.exe",
+        "parent_pid": 11440
+      },
+      {
+        "pid": 16660,
+        "name": "TgWsProxy_windows.exe",
+        "parent_pid": 11440
+      },
+      {
+        "pid": 16692,
+        "name": "TgWsProxy_windows.exe",
+        "parent_pid": 16660
+      },
+      {
+        "pid": 16712,
+        "name": "YandexDisk2.exe",
+        "parent_pid": 11440
+      },
+      {
+        "pid": 16564,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 16896,
+        "name": "IntelGraphicsSoftware.exe",
+        "parent_pid": 4140
+      },
+      {
+        "pid": 17144,
+        "name": "RuntimeBroker.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 17660,
+        "name": "codex-windows-sandbox-service.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 17952,
+        "name": "ChatGPT.exe",
+        "parent_pid": 4140
+      },
+      {
+        "pid": 18040,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 18072,
+        "name": "ChatGPT.exe",
+        "parent_pid": 18040
+      },
+      {
+        "pid": 17844,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 17880,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 2192,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 18448,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 18968,
+        "name": "codex.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 18984,
+        "name": "conhost.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 19272,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 5424,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 6856,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 9992,
+        "name": "codex-computer-use-swift.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 12548,
+        "name": "conhost.exe",
+        "parent_pid": 9992
+      },
+      {
+        "pid": 20452,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 15972,
+        "name": "node.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 10260,
+        "name": "conhost.exe",
+        "parent_pid": 15972
+      },
+      {
+        "pid": 19584,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 19480,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 19392,
+        "name": "v2RayTun.exe",
+        "parent_pid": 20420
+      },
+      {
+        "pid": 20588,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 20860,
+        "name": "WidgetService.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 20964,
+        "name": "MicrosoftStartFeedProvider.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 21032,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 21344,
+        "name": "Telegram.exe",
+        "parent_pid": 21308
+      },
+      {
+        "pid": 21592,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22588,
+        "name": "KillerAnalyticsService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22796,
+        "name": "KillerNetworkService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22892,
+        "name": "KillerProviderDataHelperService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22936,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22972,
+        "name": "KNDBWMService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23032,
+        "name": "conhost.exe",
+        "parent_pid": 22972
+      },
+      {
+        "pid": 23092,
+        "name": "KNDBWM.exe",
+        "parent_pid": 22972
+      },
+      {
+        "pid": 23240,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23332,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23404,
+        "name": "KAPSService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23456,
+        "name": "conhost.exe",
+        "parent_pid": 23404
+      },
+      {
+        "pid": 23512,
+        "name": "KAPS.exe",
+        "parent_pid": 23404
+      },
+      {
+        "pid": 4660,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23048,
+        "name": "IntelNetworkHelperService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23564,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23448,
+        "name": "KNDBWM.exe",
+        "parent_pid": 23092
+      },
+      {
+        "pid": 8972,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 7736,
+        "name": "explorer.exe",
+        "parent_pid": 19060
+      },
+      {
+        "pid": 22748,
+        "name": "SearchHost.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 21944,
+        "name": "StartMenuExperienceHost.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 10808,
+        "name": "ShellExperienceHost.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 3164,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 22748
+      },
+      {
+        "pid": 20152,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 10908,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 21932,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 13044,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 22792,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 15592,
+        "name": "TextInputHost.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 3876,
+        "name": "FileCoAuth.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 3460,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 8376,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 13160,
+        "name": "codex-code-mode-host.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 13724,
+        "name": "conhost.exe",
+        "parent_pid": 13160
+      },
+      {
+        "pid": 10112,
+        "name": "Taskmgr.exe",
+        "parent_pid": 26356
+      },
+      {
+        "pid": 26872,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6412,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 28428,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 26772,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 27608,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 12656,
+        "name": "conhost.exe",
+        "parent_pid": 26772
+      },
+      {
+        "pid": 8224,
+        "name": "conhost.exe",
+        "parent_pid": 27608
+      },
+      {
+        "pid": 26280,
+        "name": "node.exe",
+        "parent_pid": 27608
+      },
+      {
+        "pid": 28612,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 7180,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 26648,
+        "name": "conhost.exe",
+        "parent_pid": 28612
+      },
+      {
+        "pid": 15044,
+        "name": "conhost.exe",
+        "parent_pid": 7180
+      },
+      {
+        "pid": 24860,
+        "name": "node_repl.exe",
+        "parent_pid": 7180
+      },
+      {
+        "pid": 18256,
+        "name": "xraycore.exe",
+        "parent_pid": 19392
+      },
+      {
+        "pid": 28312,
+        "name": "conhost.exe",
+        "parent_pid": 18256
+      },
+      {
+        "pid": 14912,
+        "name": "libhost.exe",
+        "parent_pid": 19392
+      },
+      {
+        "pid": 11660,
+        "name": "conhost.exe",
+        "parent_pid": 14912
+      },
+      {
+        "pid": 24948,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 24852,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 8508,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 27424,
+        "name": "conhost.exe",
+        "parent_pid": 24852
+      },
+      {
+        "pid": 6468,
+        "name": "conhost.exe",
+        "parent_pid": 8508
+      },
+      {
+        "pid": 28348,
+        "name": "node_repl.exe",
+        "parent_pid": 8508
+      },
+      {
+        "pid": 4496,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 22284,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 13428,
+        "name": "conhost.exe",
+        "parent_pid": 22284
+      },
+      {
+        "pid": 12364,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 24096,
+        "name": "conhost.exe",
+        "parent_pid": 12364
+      },
+      {
+        "pid": 10524,
+        "name": "node_repl.exe",
+        "parent_pid": 22284
+      },
+      {
+        "pid": 16072,
+        "name": "RNIdleTask.exe",
+        "parent_pid": 2444
+      },
+      {
+        "pid": 26384,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 29512,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 26496,
+        "name": "conhost.exe",
+        "parent_pid": 26384
+      },
+      {
+        "pid": 28544,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 29220,
+        "name": "conhost.exe",
+        "parent_pid": 29512
+      },
+      {
+        "pid": 12120,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 25304,
+        "name": "conhost.exe",
+        "parent_pid": 28544
+      },
+      {
+        "pid": 12728,
+        "name": "conhost.exe",
+        "parent_pid": 12120
+      },
+      {
+        "pid": 28820,
+        "name": "node.exe",
+        "parent_pid": 29512
+      },
+      {
+        "pid": 26244,
+        "name": "node.exe",
+        "parent_pid": 12120
+      },
+      {
+        "pid": 14988,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 28384
+      },
+      {
+        "pid": 13632,
+        "name": "com.docker.backend.exe",
+        "parent_pid": 14988
+      },
+      {
+        "pid": 15960,
+        "name": "conhost.exe",
+        "parent_pid": 13632
+      },
+      {
+        "pid": 29448,
+        "name": "com.docker.backend.exe",
+        "parent_pid": 13632
+      },
+      {
+        "pid": 7788,
+        "name": "com.docker.build.exe",
+        "parent_pid": 29448
+      },
+      {
+        "pid": 26668,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 29448
+      },
+      {
+        "pid": 29100,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 26668
+      },
+      {
+        "pid": 26912,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 26668
+      },
+      {
+        "pid": 27344,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 26668
+      },
+      {
+        "pid": 28368,
+        "name": "docker-agent.exe",
+        "parent_pid": 29448
+      },
+      {
+        "pid": 12968,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 25136,
+        "name": "OpenWith.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 3232,
+        "name": "RuntimeBroker.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 26960,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 20524,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 3320,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 16556,
+        "name": "conhost.exe",
+        "parent_pid": 26960
+      },
+      {
+        "pid": 19844,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 21560,
+        "name": "conhost.exe",
+        "parent_pid": 20524
+      },
+      {
+        "pid": 28992,
+        "name": "conhost.exe",
+        "parent_pid": 3320
+      },
+      {
+        "pid": 11412,
+        "name": "conhost.exe",
+        "parent_pid": 19844
+      },
+      {
+        "pid": 17548,
+        "name": "node.exe",
+        "parent_pid": 3320
+      },
+      {
+        "pid": 10512,
+        "name": "node_repl.exe",
+        "parent_pid": 26960
+      },
+      {
+        "pid": 28296,
+        "name": "OneDrive.Sync.Service.exe",
+        "parent_pid": 28636
+      },
+      {
+        "pid": 19280,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 24368,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 24624,
+        "name": "conhost.exe",
+        "parent_pid": 19280
+      },
+      {
+        "pid": 18832,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 23228,
+        "name": "conhost.exe",
+        "parent_pid": 24368
+      },
+      {
+        "pid": 13544,
+        "name": "conhost.exe",
+        "parent_pid": 18832
+      },
+      {
+        "pid": 26588,
+        "name": "node.exe",
+        "parent_pid": 18832
+      },
+      {
+        "pid": 3392,
+        "name": "node_repl.exe",
+        "parent_pid": 19280
+      },
+      {
+        "pid": 22060,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 10480,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 15116,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 26032,
+        "name": "conhost.exe",
+        "parent_pid": 22060
+      },
+      {
+        "pid": 18144,
+        "name": "conhost.exe",
+        "parent_pid": 10480
+      },
+      {
+        "pid": 26136,
+        "name": "conhost.exe",
+        "parent_pid": 15116
+      },
+      {
+        "pid": 12912,
+        "name": "node.exe",
+        "parent_pid": 15116
+      },
+      {
+        "pid": 28792,
+        "name": "node_repl.exe",
+        "parent_pid": 22060
+      },
+      {
+        "pid": 20056,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 19452,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 18428,
+        "name": "conhost.exe",
+        "parent_pid": 20056
+      },
+      {
+        "pid": 548,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 4000,
+        "name": "conhost.exe",
+        "parent_pid": 19452
+      },
+      {
+        "pid": 14100,
+        "name": "conhost.exe",
+        "parent_pid": 548
+      },
+      {
+        "pid": 25400,
+        "name": "node.exe",
+        "parent_pid": 19452
+      },
+      {
+        "pid": 29608,
+        "name": "node_repl.exe",
+        "parent_pid": 548
+      },
+      {
+        "pid": 26376,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 4120,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 17532,
+        "name": "conhost.exe",
+        "parent_pid": 26376
+      },
+      {
+        "pid": 29660,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 12844,
+        "name": "conhost.exe",
+        "parent_pid": 4120
+      },
+      {
+        "pid": 20944,
+        "name": "conhost.exe",
+        "parent_pid": 29660
+      },
+      {
+        "pid": 26012,
+        "name": "node.exe",
+        "parent_pid": 29660
+      },
+      {
+        "pid": 13232,
+        "name": "node_repl.exe",
+        "parent_pid": 26376
+      },
+      {
+        "pid": 28336,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 9012,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 12588,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 13372,
+        "name": "conhost.exe",
+        "parent_pid": 28336
+      },
+      {
+        "pid": 26752,
+        "name": "conhost.exe",
+        "parent_pid": 9012
+      },
+      {
+        "pid": 29588,
+        "name": "conhost.exe",
+        "parent_pid": 12588
+      },
+      {
+        "pid": 28156,
+        "name": "node.exe",
+        "parent_pid": 9012
+      },
+      {
+        "pid": 16028,
+        "name": "node_repl.exe",
+        "parent_pid": 12588
+      },
+      {
+        "pid": 27792,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 18216,
+        "name": "SearchProtocolHost.exe",
+        "parent_pid": 9156
+      },
+      {
+        "pid": 3548,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 3008,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 29464,
+        "name": "conhost.exe",
+        "parent_pid": 3548
+      },
+      {
+        "pid": 12360,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 24492,
+        "name": "conhost.exe",
+        "parent_pid": 3008
+      },
+      {
+        "pid": 28416,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 29380,
+        "name": "conhost.exe",
+        "parent_pid": 12360
+      },
+      {
+        "pid": 17692,
+        "name": "conhost.exe",
+        "parent_pid": 28416
+      },
+      {
+        "pid": 13532,
+        "name": "node.exe",
+        "parent_pid": 12360
+      },
+      {
+        "pid": 14620,
+        "name": "node_repl.exe",
+        "parent_pid": 28416
+      },
+      {
+        "pid": 22068,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 14836,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 18404,
+        "name": "conhost.exe",
+        "parent_pid": 22068
+      },
+      {
+        "pid": 14752,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 27748,
+        "name": "conhost.exe",
+        "parent_pid": 14836
+      },
+      {
+        "pid": 2348,
+        "name": "conhost.exe",
+        "parent_pid": 14752
+      },
+      {
+        "pid": 13644,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 2152,
+        "name": "conhost.exe",
+        "parent_pid": 13644
+      },
+      {
+        "pid": 20316,
+        "name": "node.exe",
+        "parent_pid": 13644
+      },
+      {
+        "pid": 1772,
+        "name": "node_repl.exe",
+        "parent_pid": 14752
+      },
+      {
+        "pid": 22596,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 25420,
+        "name": "pwsh.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 11672,
+        "name": "conhost.exe",
+        "parent_pid": 25420
+      },
+      {
+        "pid": 6504,
+        "name": "python.exe",
+        "parent_pid": 25420,
+        "created": "134387346165846847",
+        "rss_bytes": 4288512,
+        "cpu_seconds": 0.0
+      },
+      {
+        "pid": 17436,
+        "name": "python.exe",
+        "parent_pid": 6504,
+        "created": "134387346165954933",
+        "rss_bytes": 756559872,
+        "cpu_seconds": 2.359375
+      }
+    ],
+    "host_visibility_confirmed": true,
+    "logical_cpus": 20
+  },
+  "after": {
+    "gpu_available": true,
+    "gpu_uuid": "GPU-47b29766-c2d4-b001-4c8c-ce248bd6ce5b",
+    "gpu_total_bytes": 17094934528,
+    "gpu_free_bytes": 15126757376,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 57598959616,
+    "disk_free_bytes": 36626464768,
+    "foreign_processes": [],
+    "telemetry_warnings": [
+      {
+        "pid": 1856,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": "dwm.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11532,
+        "reported_name": "C:\\Windows\\System32\\ShellHost.exe",
+        "native_name": "ShellHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 11696,
+        "reported_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe",
+        "native_name": "CrossDeviceResume.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 12576,
+        "reported_name": "C:\\Program Files\\LogiOptionsPlus\\logioptionsplus_agent.exe",
+        "native_name": "logioptionsplus_agent.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 16896,
+        "reported_name": "C:\\Program Files\\WindowsApps\\AppUp.IntelArcSoftware_26.36.2702.0_x64__8j3eq9eme6ctt\\VFS\\ProgramFilesX64\\Intel\\Intel Graphics Software\\IntelGraphicsSoftware.exe",
+        "native_name": "IntelGraphicsSoftware.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 17844,
+        "reported_name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1103.3517.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe",
+        "native_name": "ChatGPT.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 9992,
+        "reported_name": "C:\\Users\\Ilya\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\c4873bdffed0b168\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe",
+        "native_name": "codex-computer-use-swift.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 19392,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": "v2RayTun.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 21344,
+        "reported_name": "C:\\Users\\Ilya\\AppData\\Roaming\\Telegram Desktop\\Telegram.exe",
+        "native_name": "Telegram.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 8972,
+        "reported_name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1103.3517.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe",
+        "native_name": "ChatGPT.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 7736,
+        "reported_name": "C:\\Windows\\explorer.exe",
+        "native_name": "explorer.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 21944,
+        "reported_name": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe",
+        "native_name": "StartMenuExperienceHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 22748,
+        "reported_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe",
+        "native_name": "SearchHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10808,
+        "reported_name": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe",
+        "native_name": "ShellExperienceHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10908,
+        "reported_name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\156.0.4314.58\\msedgewebview2.exe",
+        "native_name": "msedgewebview2.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 15592,
+        "reported_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe",
+        "native_name": "TextInputHost.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 10112,
+        "reported_name": "[Insufficient Permissions]",
+        "native_name": "Taskmgr.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 29100,
+        "reported_name": "C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe",
+        "native_name": "Docker Desktop.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      },
+      {
+        "pid": 25136,
+        "reported_name": "C:\\Windows\\System32\\OpenWith.exe",
+        "native_name": "OpenWith.exe",
+        "kind": "WDDM GPU client; compute activity unconfirmed",
+        "compute_activity_confirmed": false
+      }
+    ],
+    "driver_model": "WDDM",
+    "process_inventory_backend": "Windows Tool Help API",
+    "probe_ancestor_pids": [
+      6504,
+      25420,
+      18968,
+      17952,
+      4140,
+      2588,
+      1604,
+      1524
+    ],
+    "processes": [
+      {
+        "pid": 0,
+        "name": "[System Process]",
+        "parent_pid": 0
+      },
+      {
+        "pid": 4,
+        "name": "System",
+        "parent_pid": 0
+      },
+      {
+        "pid": 284,
+        "name": "Secure System",
+        "parent_pid": 4
+      },
+      {
+        "pid": 328,
+        "name": "Registry",
+        "parent_pid": 4
+      },
+      {
+        "pid": 620,
+        "name": "smss.exe",
+        "parent_pid": 4
+      },
+      {
+        "pid": 1404,
+        "name": "csrss.exe",
+        "parent_pid": 1252
+      },
+      {
+        "pid": 1524,
+        "name": "wininit.exe",
+        "parent_pid": 1252
+      },
+      {
+        "pid": 1532,
+        "name": "csrss.exe",
+        "parent_pid": 1516
+      },
+      {
+        "pid": 1604,
+        "name": "services.exe",
+        "parent_pid": 1524
+      },
+      {
+        "pid": 1632,
+        "name": "winlogon.exe",
+        "parent_pid": 1516
+      },
+      {
+        "pid": 1684,
+        "name": "LsaIso.exe",
+        "parent_pid": 1524
+      },
+      {
+        "pid": 1692,
+        "name": "lsass.exe",
+        "parent_pid": 1524
+      },
+      {
+        "pid": 1840,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 1872,
+        "name": "fontdrvhost.exe",
+        "parent_pid": 1632
+      },
+      {
+        "pid": 1880,
+        "name": "fontdrvhost.exe",
+        "parent_pid": 1524
+      },
+      {
+        "pid": 1900,
+        "name": "WUDFHost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2004,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 1200,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 1856,
+        "name": "dwm.exe",
+        "parent_pid": 1632
+      },
+      {
+        "pid": 2060,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2072,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2108,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2128,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2172,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2392,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2400,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2408,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2444,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2588,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2596,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2668,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2800,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 2892,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3096,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3104,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3328,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3384,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3468,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3484,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3540,
+        "name": "vmms.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3572,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3624,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3660,
+        "name": "NVDisplay.Container.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3720,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3736,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3784,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3776,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3856,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3888,
+        "name": "Memory Compression",
+        "parent_pid": 4
+      },
+      {
+        "pid": 3944,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3948,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3992,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4020,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3136,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4108,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4264,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4272,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4548,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4604,
+        "name": "dasHost.exe",
+        "parent_pid": 3096
+      },
+      {
+        "pid": 4652,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4684,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4788,
+        "name": "spoolsv.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5020,
+        "name": "NVDisplay.Container.exe",
+        "parent_pid": 3660
+      },
+      {
+        "pid": 5056,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 4076,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5184,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5192,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5204,
+        "name": "armsvc.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5228,
+        "name": "ipf_uf.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5236,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5244,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5268,
+        "name": "XtuService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5276,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5288,
+        "name": "wslservice.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5304,
+        "name": "WMIRegistrationService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5312,
+        "name": "logioptionsplus_updater.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5332,
+        "name": "OfficeClickToRun.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5360,
+        "name": "MsMpEng.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5368,
+        "name": "ipfsvc.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 5388,
+        "name": "MpDefenderCoreService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6176,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6900,
+        "name": "AggregatorHost.exe",
+        "parent_pid": 5184
+      },
+      {
+        "pid": 6700,
+        "name": "WmiPrvSE.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 7140,
+        "name": "WmiPrvSE.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 7312,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 7640,
+        "name": "vmcompute.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8084,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 7944,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 3436,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8284,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8292,
+        "name": "IntelGraphicsSoftware.Service.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8532,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8752,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8852,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 9020,
+        "name": "wlanext.exe",
+        "parent_pid": 4548
+      },
+      {
+        "pid": 9156,
+        "name": "SearchIndexer.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 8320,
+        "name": "Intel_PIE_Service.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 9284,
+        "name": "IntelGraphicsSoftware.Service.Graphics.exe",
+        "parent_pid": 8292
+      },
+      {
+        "pid": 9300,
+        "name": "conhost.exe",
+        "parent_pid": 9284
+      },
+      {
+        "pid": 9308,
+        "name": "PresentMonService.exe",
+        "parent_pid": 8292
+      },
+      {
+        "pid": 9340,
+        "name": "conhost.exe",
+        "parent_pid": 9308
+      },
+      {
+        "pid": 9760,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10060,
+        "name": "DefenderAiPlatformHost.exe",
+        "parent_pid": 5360
+      },
+      {
+        "pid": 5804,
+        "name": "NisSrv.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10276,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10716,
+        "name": "WUDFHost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10632,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 10804,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 7488,
+        "name": "ipf_helper.exe",
+        "parent_pid": 5228
+      },
+      {
+        "pid": 11232,
+        "name": "DefenderSessionHelper.exe",
+        "parent_pid": 5360
+      },
+      {
+        "pid": 4140,
+        "name": "sihost.exe",
+        "parent_pid": 2588
+      },
+      {
+        "pid": 6824,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6684,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6516,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6828,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6588,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 11332,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 11484,
+        "name": "taskhostw.exe",
+        "parent_pid": 2444
+      },
+      {
+        "pid": 11532,
+        "name": "ShellHost.exe",
+        "parent_pid": 4140
+      },
+      {
+        "pid": 11696,
+        "name": "CrossDeviceResume.exe",
+        "parent_pid": 4140
+      },
+      {
+        "pid": 12524,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 12576,
+        "name": "logioptionsplus_agent.exe",
+        "parent_pid": 5312
+      },
+      {
+        "pid": 13284,
+        "name": "WidgetBoard.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 12420,
+        "name": "RuntimeBroker.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 10440,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 16076,
+        "name": "unsecapp.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 15544,
+        "name": "logioptionsplus_appbroker.exe",
+        "parent_pid": 12576
+      },
+      {
+        "pid": 2528,
+        "name": "SecurityHealthSystray.exe",
+        "parent_pid": 11440
+      },
+      {
+        "pid": 4280,
+        "name": "SecurityHealthService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 7436,
+        "name": "ctfmon.exe",
+        "parent_pid": 4108
+      },
+      {
+        "pid": 11112,
+        "name": "OneDrive.exe",
+        "parent_pid": 11440
+      },
+      {
+        "pid": 16660,
+        "name": "TgWsProxy_windows.exe",
+        "parent_pid": 11440
+      },
+      {
+        "pid": 16692,
+        "name": "TgWsProxy_windows.exe",
+        "parent_pid": 16660
+      },
+      {
+        "pid": 16712,
+        "name": "YandexDisk2.exe",
+        "parent_pid": 11440
+      },
+      {
+        "pid": 16564,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 16896,
+        "name": "IntelGraphicsSoftware.exe",
+        "parent_pid": 4140
+      },
+      {
+        "pid": 17144,
+        "name": "RuntimeBroker.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 17660,
+        "name": "codex-windows-sandbox-service.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 17952,
+        "name": "ChatGPT.exe",
+        "parent_pid": 4140
+      },
+      {
+        "pid": 18040,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 18072,
+        "name": "ChatGPT.exe",
+        "parent_pid": 18040
+      },
+      {
+        "pid": 17844,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 17880,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 2192,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 18448,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 18968,
+        "name": "codex.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 18984,
+        "name": "conhost.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 19272,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 5424,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 6856,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 9992,
+        "name": "codex-computer-use-swift.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 12548,
+        "name": "conhost.exe",
+        "parent_pid": 9992
+      },
+      {
+        "pid": 20452,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 15972,
+        "name": "node.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 10260,
+        "name": "conhost.exe",
+        "parent_pid": 15972
+      },
+      {
+        "pid": 19584,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 19480,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 19392,
+        "name": "v2RayTun.exe",
+        "parent_pid": 20420
+      },
+      {
+        "pid": 20588,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 20860,
+        "name": "WidgetService.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 20964,
+        "name": "MicrosoftStartFeedProvider.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 21032,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 21344,
+        "name": "Telegram.exe",
+        "parent_pid": 21308
+      },
+      {
+        "pid": 21592,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22588,
+        "name": "KillerAnalyticsService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22796,
+        "name": "KillerNetworkService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22892,
+        "name": "KillerProviderDataHelperService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22936,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 22972,
+        "name": "KNDBWMService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23032,
+        "name": "conhost.exe",
+        "parent_pid": 22972
+      },
+      {
+        "pid": 23092,
+        "name": "KNDBWM.exe",
+        "parent_pid": 22972
+      },
+      {
+        "pid": 23240,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23332,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23404,
+        "name": "KAPSService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23456,
+        "name": "conhost.exe",
+        "parent_pid": 23404
+      },
+      {
+        "pid": 23512,
+        "name": "KAPS.exe",
+        "parent_pid": 23404
+      },
+      {
+        "pid": 4660,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23048,
+        "name": "IntelNetworkHelperService.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23564,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 23448,
+        "name": "KNDBWM.exe",
+        "parent_pid": 23092
+      },
+      {
+        "pid": 8972,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 7736,
+        "name": "explorer.exe",
+        "parent_pid": 19060
+      },
+      {
+        "pid": 22748,
+        "name": "SearchHost.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 21944,
+        "name": "StartMenuExperienceHost.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 10808,
+        "name": "ShellExperienceHost.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 3164,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 22748
+      },
+      {
+        "pid": 20152,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 10908,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 21932,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 13044,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 22792,
+        "name": "msedgewebview2.exe",
+        "parent_pid": 3164
+      },
+      {
+        "pid": 15592,
+        "name": "TextInputHost.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 3876,
+        "name": "FileCoAuth.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 3460,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 8376,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 13160,
+        "name": "codex-code-mode-host.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 13724,
+        "name": "conhost.exe",
+        "parent_pid": 13160
+      },
+      {
+        "pid": 10112,
+        "name": "Taskmgr.exe",
+        "parent_pid": 26356
+      },
+      {
+        "pid": 26872,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 6412,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 28428,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 26772,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 27608,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 12656,
+        "name": "conhost.exe",
+        "parent_pid": 26772
+      },
+      {
+        "pid": 8224,
+        "name": "conhost.exe",
+        "parent_pid": 27608
+      },
+      {
+        "pid": 26280,
+        "name": "node.exe",
+        "parent_pid": 27608
+      },
+      {
+        "pid": 28612,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 7180,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 26648,
+        "name": "conhost.exe",
+        "parent_pid": 28612
+      },
+      {
+        "pid": 15044,
+        "name": "conhost.exe",
+        "parent_pid": 7180
+      },
+      {
+        "pid": 24860,
+        "name": "node_repl.exe",
+        "parent_pid": 7180
+      },
+      {
+        "pid": 18256,
+        "name": "xraycore.exe",
+        "parent_pid": 19392
+      },
+      {
+        "pid": 28312,
+        "name": "conhost.exe",
+        "parent_pid": 18256
+      },
+      {
+        "pid": 14912,
+        "name": "libhost.exe",
+        "parent_pid": 19392
+      },
+      {
+        "pid": 11660,
+        "name": "conhost.exe",
+        "parent_pid": 14912
+      },
+      {
+        "pid": 24948,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 24852,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 8508,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 27424,
+        "name": "conhost.exe",
+        "parent_pid": 24852
+      },
+      {
+        "pid": 6468,
+        "name": "conhost.exe",
+        "parent_pid": 8508
+      },
+      {
+        "pid": 28348,
+        "name": "node_repl.exe",
+        "parent_pid": 8508
+      },
+      {
+        "pid": 4496,
+        "name": "ChatGPT.exe",
+        "parent_pid": 17952
+      },
+      {
+        "pid": 22284,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 13428,
+        "name": "conhost.exe",
+        "parent_pid": 22284
+      },
+      {
+        "pid": 12364,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 24096,
+        "name": "conhost.exe",
+        "parent_pid": 12364
+      },
+      {
+        "pid": 10524,
+        "name": "node_repl.exe",
+        "parent_pid": 22284
+      },
+      {
+        "pid": 16072,
+        "name": "RNIdleTask.exe",
+        "parent_pid": 2444
+      },
+      {
+        "pid": 26384,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 29512,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 26496,
+        "name": "conhost.exe",
+        "parent_pid": 26384
+      },
+      {
+        "pid": 28544,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 29220,
+        "name": "conhost.exe",
+        "parent_pid": 29512
+      },
+      {
+        "pid": 12120,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 25304,
+        "name": "conhost.exe",
+        "parent_pid": 28544
+      },
+      {
+        "pid": 12728,
+        "name": "conhost.exe",
+        "parent_pid": 12120
+      },
+      {
+        "pid": 28820,
+        "name": "node.exe",
+        "parent_pid": 29512
+      },
+      {
+        "pid": 26244,
+        "name": "node.exe",
+        "parent_pid": 12120
+      },
+      {
+        "pid": 14988,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 28384
+      },
+      {
+        "pid": 13632,
+        "name": "com.docker.backend.exe",
+        "parent_pid": 14988
+      },
+      {
+        "pid": 15960,
+        "name": "conhost.exe",
+        "parent_pid": 13632
+      },
+      {
+        "pid": 29448,
+        "name": "com.docker.backend.exe",
+        "parent_pid": 13632
+      },
+      {
+        "pid": 7788,
+        "name": "com.docker.build.exe",
+        "parent_pid": 29448
+      },
+      {
+        "pid": 26668,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 29448
+      },
+      {
+        "pid": 29100,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 26668
+      },
+      {
+        "pid": 26912,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 26668
+      },
+      {
+        "pid": 27344,
+        "name": "Docker Desktop.exe",
+        "parent_pid": 26668
+      },
+      {
+        "pid": 28368,
+        "name": "docker-agent.exe",
+        "parent_pid": 29448
+      },
+      {
+        "pid": 12968,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 25136,
+        "name": "OpenWith.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 3232,
+        "name": "RuntimeBroker.exe",
+        "parent_pid": 1840
+      },
+      {
+        "pid": 26960,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 20524,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 3320,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 16556,
+        "name": "conhost.exe",
+        "parent_pid": 26960
+      },
+      {
+        "pid": 19844,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 21560,
+        "name": "conhost.exe",
+        "parent_pid": 20524
+      },
+      {
+        "pid": 28992,
+        "name": "conhost.exe",
+        "parent_pid": 3320
+      },
+      {
+        "pid": 11412,
+        "name": "conhost.exe",
+        "parent_pid": 19844
+      },
+      {
+        "pid": 17548,
+        "name": "node.exe",
+        "parent_pid": 3320
+      },
+      {
+        "pid": 10512,
+        "name": "node_repl.exe",
+        "parent_pid": 26960
+      },
+      {
+        "pid": 28296,
+        "name": "OneDrive.Sync.Service.exe",
+        "parent_pid": 28636
+      },
+      {
+        "pid": 19280,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 24368,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 24624,
+        "name": "conhost.exe",
+        "parent_pid": 19280
+      },
+      {
+        "pid": 18832,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 23228,
+        "name": "conhost.exe",
+        "parent_pid": 24368
+      },
+      {
+        "pid": 13544,
+        "name": "conhost.exe",
+        "parent_pid": 18832
+      },
+      {
+        "pid": 26588,
+        "name": "node.exe",
+        "parent_pid": 18832
+      },
+      {
+        "pid": 3392,
+        "name": "node_repl.exe",
+        "parent_pid": 19280
+      },
+      {
+        "pid": 22060,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 10480,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 15116,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 26032,
+        "name": "conhost.exe",
+        "parent_pid": 22060
+      },
+      {
+        "pid": 18144,
+        "name": "conhost.exe",
+        "parent_pid": 10480
+      },
+      {
+        "pid": 26136,
+        "name": "conhost.exe",
+        "parent_pid": 15116
+      },
+      {
+        "pid": 12912,
+        "name": "node.exe",
+        "parent_pid": 15116
+      },
+      {
+        "pid": 28792,
+        "name": "node_repl.exe",
+        "parent_pid": 22060
+      },
+      {
+        "pid": 20056,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 19452,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 18428,
+        "name": "conhost.exe",
+        "parent_pid": 20056
+      },
+      {
+        "pid": 548,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 4000,
+        "name": "conhost.exe",
+        "parent_pid": 19452
+      },
+      {
+        "pid": 14100,
+        "name": "conhost.exe",
+        "parent_pid": 548
+      },
+      {
+        "pid": 25400,
+        "name": "node.exe",
+        "parent_pid": 19452
+      },
+      {
+        "pid": 29608,
+        "name": "node_repl.exe",
+        "parent_pid": 548
+      },
+      {
+        "pid": 26376,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 4120,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 17532,
+        "name": "conhost.exe",
+        "parent_pid": 26376
+      },
+      {
+        "pid": 29660,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 12844,
+        "name": "conhost.exe",
+        "parent_pid": 4120
+      },
+      {
+        "pid": 20944,
+        "name": "conhost.exe",
+        "parent_pid": 29660
+      },
+      {
+        "pid": 26012,
+        "name": "node.exe",
+        "parent_pid": 29660
+      },
+      {
+        "pid": 13232,
+        "name": "node_repl.exe",
+        "parent_pid": 26376
+      },
+      {
+        "pid": 28336,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 9012,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 12588,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 13372,
+        "name": "conhost.exe",
+        "parent_pid": 28336
+      },
+      {
+        "pid": 26752,
+        "name": "conhost.exe",
+        "parent_pid": 9012
+      },
+      {
+        "pid": 29588,
+        "name": "conhost.exe",
+        "parent_pid": 12588
+      },
+      {
+        "pid": 28156,
+        "name": "node.exe",
+        "parent_pid": 9012
+      },
+      {
+        "pid": 16028,
+        "name": "node_repl.exe",
+        "parent_pid": 12588
+      },
+      {
+        "pid": 27792,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 18216,
+        "name": "SearchProtocolHost.exe",
+        "parent_pid": 9156
+      },
+      {
+        "pid": 3548,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 3008,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 29464,
+        "name": "conhost.exe",
+        "parent_pid": 3548
+      },
+      {
+        "pid": 12360,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 24492,
+        "name": "conhost.exe",
+        "parent_pid": 3008
+      },
+      {
+        "pid": 28416,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 29380,
+        "name": "conhost.exe",
+        "parent_pid": 12360
+      },
+      {
+        "pid": 17692,
+        "name": "conhost.exe",
+        "parent_pid": 28416
+      },
+      {
+        "pid": 13532,
+        "name": "node.exe",
+        "parent_pid": 12360
+      },
+      {
+        "pid": 14620,
+        "name": "node_repl.exe",
+        "parent_pid": 28416
+      },
+      {
+        "pid": 22068,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 14836,
+        "name": "node_repl.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 18404,
+        "name": "conhost.exe",
+        "parent_pid": 22068
+      },
+      {
+        "pid": 14752,
+        "name": "node.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 27748,
+        "name": "conhost.exe",
+        "parent_pid": 14836
+      },
+      {
+        "pid": 2348,
+        "name": "conhost.exe",
+        "parent_pid": 14752
+      },
+      {
+        "pid": 13644,
+        "name": "cmd.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 2152,
+        "name": "conhost.exe",
+        "parent_pid": 13644
+      },
+      {
+        "pid": 20316,
+        "name": "node.exe",
+        "parent_pid": 13644
+      },
+      {
+        "pid": 1772,
+        "name": "node_repl.exe",
+        "parent_pid": 14752
+      },
+      {
+        "pid": 22596,
+        "name": "svchost.exe",
+        "parent_pid": 1604
+      },
+      {
+        "pid": 25420,
+        "name": "pwsh.exe",
+        "parent_pid": 18968
+      },
+      {
+        "pid": 11672,
+        "name": "conhost.exe",
+        "parent_pid": 25420
+      },
+      {
+        "pid": 6504,
+        "name": "python.exe",
+        "parent_pid": 25420,
+        "created": "134387346165846847",
+        "rss_bytes": 4288512,
+        "cpu_seconds": 0.0
+      },
+      {
+        "pid": 17436,
+        "name": "python.exe",
+        "parent_pid": 6504,
+        "created": "134387346165954933",
+        "rss_bytes": 1514827776,
+        "cpu_seconds": 3.21875
+      },
+      {
+        "pid": 26300,
+        "name": "conhost.exe",
+        "parent_pid": 13104
+      }
+    ],
+    "host_visibility_confirmed": true,
+    "logical_cpus": 20
+  },
+  "synthetic_cuda": {
+    "status": "PASS",
+    "checks": [
+      "analytic interior solution",
+      "boundary solution",
+      "collinear sources",
+      "bit-exact repeated CUDA solve",
+      "20000-row float32 blend",
+      "raw legacy comparator arithmetic"
+    ],
+    "weights": [
+      [
+        0.2500250041484833,
+        0.7499750256538391
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "diagnostics": [
+      {
+        "support": 3,
+        "ridge": 0.0001,
+        "objective": -0.6249875012498752
+      },
+      {
+        "support": 2,
+        "ridge": 0.0001,
+        "objective": -2.99995
+      }
+    ],
+    "cuda_max_allocated_bytes": 34520064,
+    "cuda_max_reserved_bytes": 35651584,
+    "scientific_arrays_opened": false
+  },
+  "request": {
+    "cpu_threads": 2,
+    "ram_bytes": 4294967296,
+    "vram_bytes": 2147483648,
+    "disk_bytes": 33554432
+  },
+  "policy": {
+    "path": "configs/research_v2_stage_admission_v2.json",
+    "sha256": "3996ec183ce5323b96a7d2e799cfcf90aa16062b1e2947caaa806b43c8ff49df"
+  },
+  "review": {
+    "path": "configs/research_v2_stage_admission_v2.review.json",
+    "sha256": "b73e846e231963747d7791c292a3d95217ac1e2672baa52efa0de110f482b499"
+  },
+  "implementation": [
+    {
+      "path": "scripts/run_t07.py",
+      "sha256": "e54fdd787b808a822ed9815a2acfe0e6e1d4c53d15f83b0d867113b7269af242"
+    },
+    {
+      "path": "src/alpha_connectome/research_t07_runner.py",
+      "sha256": "3072bcec8162db9d993c950251729d2194f6773edd023dd2472b78c21811d549"
+    },
+    {
+      "path": "src/alpha_connectome/research_t07.py",
+      "sha256": "12138b7164bbfa4cc63af7d6a6a23efb6d54bcbacaa27eae186b4bd3acedef11"
+    },
+    {
+      "path": "src/alpha_connectome/research_t05.py",
+      "sha256": "43807644b241cb98518b19d5501ff9b2fe61e95b0f729f5052e900ab40b76122"
+    },
+    {
+      "path": "src/alpha_connectome/metric.py",
+      "sha256": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5"
+    },
+    {
+      "path": "src/alpha_connectome/features.py",
+      "sha256": "3d9baeb5e7d4507dfdb131929e18f29ceece8f08fc4be97e02f0fd6d99bc6085"
+    },
+    {
+      "path": "src/alpha_connectome/research.py",
+      "sha256": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271"
+    },
+    {
+      "path": "src/alpha_connectome/data.py",
+      "sha256": "41aa099715016720d5793f9469af03faec70818571bfdd6e60c10d6d0a65767f"
+    },
+    {
+      "path": "src/alpha_connectome/paths.py",
+      "sha256": "280ad796a8bd3f49d4d4a70d1f23b1fd9813d96f1d7c8166b15a3e89d8777818"
+    },
+    {
+      "path": "src/alpha_connectome/research_parallel.py",
+      "sha256": "527a8ca7e68392b3e9a31a6122187103054344c12ac46e94304964bf7e6173b4"
+    },
+    {
+      "path": "src/alpha_connectome/research_scale_resources.py",
+      "sha256": "980a7dcf89546be4e28827f4e2adbb0ca06840e5162364275223e445339c20e3"
+    },
+    {
+      "path": "src/alpha_connectome/research_scale_io.py",
+      "sha256": "197ae7ff5c768bc77e062e263a196a1e9ab9c6231fc8b0b9f9afcadbc4db50fb"
+    }
+  ],
+  "lease": "eb2c40fa3ef3403b94b2133775ef45e4",
+  "scope": "host/backend and synthetic CUDA only; no scientific fit/inference/scoring",
+  "fresh_atomic_admission_required_at_run": true,
+  "lease_closed": true
+}

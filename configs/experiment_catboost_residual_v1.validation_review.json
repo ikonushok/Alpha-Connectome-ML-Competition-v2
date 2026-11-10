@@ -1,0 +1,30 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "aec99fcf42dbb6de8a0e539b5961f7c13443dc33c40ad467b1c60db2e3f368fb",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_resource_freeze tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py",
+      "exit_code": 0,
+      "result": "11 passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py inspect",
+      "exit_code": 0,
+      "result": "membership e1d32a7b..., folds 30def681..., U512 f9b2ab52..., raw_read=false"
+    }
+  ],
+  "checked": [
+    "recipe/config exactness",
+    "Fortran-order training spool and bounded transpose",
+    "training-only quantization and NOE exact-zero behavior",
+    "resource caps and fail-closed synthetic admission",
+    "frozen split/folds/comparison SHA bindings"
+  ],
+  "achieved_level": "L1 synthetic and metadata pre-fit evidence",
+  "risks": [
+    "no real CatBoost fit, peak RSS, final replay or U512 score yet",
+    "scientific quality remains unmeasured"
+  ]
+}

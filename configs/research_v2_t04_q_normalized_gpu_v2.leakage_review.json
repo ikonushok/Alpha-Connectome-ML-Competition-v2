@@ -1,0 +1,32 @@
+{
+  "schema": "research_v2_t04_q_normalized_gpu_leakage_review_v2",
+  "status": "complete",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_path": "configs/research_v2_t04_q_normalized_gpu_v2.freeze.json",
+  "freeze_sha256": "d9c986ec3b2df737f353d356c0a72d0e2a313cff576c3f238e14253cf420eea2",
+  "freeze_payload_sha256": "8ff755766e4afae3b59d3ce76d64d0d83768682145a225e57a77d70100fda8d0",
+  "review_scope": "static recipe, split, device policy, comparison binding and synthetic GPU parity; no real fit or Meta/U512 claims",
+  "checks": {
+    "whole_sequence_split": "PASS: Fit512, Tune128 and Meta2048 are exact ordered whole-sequence lists and pairwise disjoint",
+    "u512_overlap": "PASS: exact ordered U512 overlap with Fit/Tune/Meta is zero",
+    "feature_contract": "PASS: RAW112 in FEATURE_NAMES order; seq_ix, targets and is_scored are not model features",
+    "causality": "PASS: current-row RAW112 model; q routing uses only causal prefix rows 0..98",
+    "target_transform": "PASS: control uses raw float32 y; candidate uses raw float32 y/q_true only on Fit",
+    "weights": "PASS: abs(clip(float32 y,-2,2)) per target without renormalization",
+    "tune_selection": "PASS: all four models use fixed iteration300; Tune128 is diagnostic only",
+    "meta_binding": "PASS: exact ordered T03 Meta2048; hard route is recomputed on GPU and must equal the sealed T03 route",
+    "working_route": "PASS: predicted hard q is primary; soft q and true-q oracle remain diagnostics",
+    "training_device": "PASS: CatBoost task_type=GPU, devices=0; CPU fit and fallback are rejected",
+    "research_inference_device": "PASS: CatBoost predictions and T03 softmax inference are GPU-only; CPU scoring and feature preparation are non-training work",
+    "comparison_control": "PASS: matched raw-y CatBoost-GPU differs only in target formulation/reconstruction",
+    "u512_binding": "PASS: membership, A16 control artifacts, scorer, mask and no post-U512 selection are frozen before any new fit"
+  },
+  "residual_risks": [
+    "CatBoost GPU floating reductions are not bitwise deterministic; one seed, one attempt and exact artifacts must be retained.",
+    "The sealed T03 weights are a historical dependency created before the new device policy; T04 performs no T03 refit and executes all new T03 routing inference on GPU.",
+    "Full-data memory/VRAM behavior and all four 10.19M-row fits remain unobserved until the separately authorized run.",
+    "Negative T02 remains negative; proceeding is an explicit user override and does not revise the T02 result."
+  ],
+  "run_permission": false,
+  "required_next_action": "separate user authorization bound to freeze SHA d9c986ec3b2df737f353d356c0a72d0e2a313cff576c3f238e14253cf420eea2"
+}

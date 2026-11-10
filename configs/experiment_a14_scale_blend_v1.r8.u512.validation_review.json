@@ -1,0 +1,19 @@
+{
+  "schema": "a14_scale_blend_posthoc_u512_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "1d90d830ba7a3e110e5d52ee29433c1048d312ba1402442aef4afe56a3f5669e",
+  "achieved_level": "L0 static pre-run validation",
+  "scope": "Validation of the frozen post-hoc U512 scoring envelope before data read and scoring.",
+  "checked": [
+    "r7 parent freeze SHA, completed K1 selection and observed negative Meta delta are bound",
+    "exact U512 control is A14 BLEND-RAW with mean WP 0.42198327234613653",
+    "all source predictions, control predictions/moments, implementation, CLI and metric have frozen SHA bindings",
+    "the result schema must retain posthoc_after_negative_meta_gate=true and independent_holdout_claim=false",
+    "the stage forbids new fit and docs/model_results.md modification"
+  ],
+  "missing_before_run": [
+    "explicit SHA-bound authorization record",
+    "actual exact U512 metrics, paired comparison and completed artifact hashes"
+  ],
+  "residual_risk": "A successful run proves numerical comparability on reused U512, not independent generalization or a passed predeclared Meta gate."
+}

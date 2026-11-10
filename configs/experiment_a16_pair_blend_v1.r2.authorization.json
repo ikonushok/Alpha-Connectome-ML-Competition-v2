@@ -1,0 +1,19 @@
+{
+  "schema": "a16_pair_blend_authorization_v2",
+  "status": "authorized",
+  "user_command": "Проверь ансамбль A14-ENS + A11L-LIN: подбери веса отдельно для t0/t1 на Meta/OOF, оцени лучший вариант на U512 и внеси результат в docs/model_results.md. Текущие процессы не прерывай.",
+  "freeze_sha256": "3e8591a6a39fbae6f1665a4c8de123d0a4fc20d2a7f22bcc96ce1d91e2389699",
+  "preflight_sha256": "12749a185dbc02ea23ab22b2735503d1eb8bc29f09cb895d76e312a147ae0c05",
+  "scope": {
+    "saved_meta_oof_read": true,
+    "external_train_parquet_read_for_exact_meta_targets": true,
+    "exact_u512_read_and_score": true,
+    "docs_model_results_update": true,
+    "new_fit": false,
+    "new_seed": false,
+    "screen": false,
+    "submission": false,
+    "stop_other_workers": false
+  },
+  "created_utc": "2026-11-04T12:08:55.369234+00:00"
+}

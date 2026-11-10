@@ -1,0 +1,26 @@
+{
+  "schema": "a14_scale_blend_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "78a0ab8a39cb910a3d0b6954dc3bfe59ef8d7407925004699fe20e1509ef11f7",
+  "achieved_level": "L0",
+  "scope": "Independent static validation review; no fit, data read, scoring or U512 access.",
+  "evidence": {
+    "source_bindings_verified": "41/41 SHA and byte size matches",
+    "runtime_closure_complete_for_observed_graph": true,
+    "r5_runtime_gap_closed": true,
+    "scientific_recipe_unchanged_from_r5": true,
+    "preflight_producer_order": "admission then freeze envelope; no inspect_sources",
+    "execution_order": "lease then reviews/freeze/authorization then source open",
+    "resume_and_completion_sha_fail_closed": true,
+    "authorization_absent": true,
+    "u512_and_fit_absent": true
+  },
+  "limitations": [
+    "A current admissible R6 preflight receipt is still required before authorization or execution.",
+    "No scientific result exists; acceptance and control replay are unverified.",
+    "Any future result is Meta-only development evidence, not an independent holdout claim."
+  ],
+  "data_scoring_executed": false,
+  "reviewer": "independent provenance_audit agent",
+  "created_utc": "2026-11-04T01:57:00+00:00"
+}

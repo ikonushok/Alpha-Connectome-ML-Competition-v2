@@ -1,0 +1,132 @@
+{
+  "schema": "h96_a08_v2_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1_synthetic_checkpoint_policy_plus_L0_frozen_bindings",
+  "scope": "validation of the frozen A08-v2 preparation contract only; this review is not run authorization",
+  "freeze_sha256": "b89511356d89960f38380b40eb58f812e69c1236cfdd8471f883209fb290d624",
+  "freeze_payload_sha256": "e2fd40ca489a1bbfbde6da4ca9613a45e83e3b4a6aa2bbdaffcca6dec6e2f476",
+  "reviewer_independence": {
+    "independent_from_a08_v2_implementation_owner": true,
+    "role": "validation reviewer",
+    "leakage_review_performed": false,
+    "production_code_changed_by_reviewer": false,
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol v2",
+      "exit_code": 0,
+      "result": "exact Base/Meta/folds/U512 bindings inspected; overlap 0; pending execution disabled; data_opened=false; evidence_exists=false"
+    },
+    {
+      "command": "research_h96.select_protocol('v2'); research_h96.verify_freeze()",
+      "exit_code": 0,
+      "result": "freeze payload and 28 frozen source hashes matched; WorkerPool active-policy constructor validation passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "18 passed in 7.03s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+      "exit_code": 1,
+      "result": "25 passed, 1 failed, 6 errors: parallel reviewers collided on the shared configured .venv/test-tmp directory; failures were missing-directory errors, not assertion failures in A08-v2"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a08-v2-validation-review tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "32 passed in 8.13s with reviewer-isolated in-repository temporary directory"
+    },
+    {
+      "command": "structural TOML comparison of experiment_h96_v1.toml and experiment_h96_v2.toml",
+      "exit_code": 0,
+      "result": "scientific recipe fields remained unchanged except checkpoint compatibility; expected identity, publication labels, permissions, paths and planning resource values differ"
+    },
+    {
+      "command": "SHA256 and existence audit for freeze/config/source/runner/tests/resource policies/authorization/evidence",
+      "exit_code": 0,
+      "result": "all reviewed hashes matched the freeze; authorization and A08-v2 evidence directory were absent"
+    }
+  ],
+  "evidence": {
+    "freeze": {
+      "status": "verified",
+      "source_hash_count": 28,
+      "experiment_id": "h96_a08_v2",
+      "recipe": "A08-V2",
+      "config_sha256": "2d17363e8f5dec13ab8edae3f72d38c58c5443bc3306e7df4b92918061f952d0",
+      "implementation_sha256": "9ce36a26332d195631203980414e13063a99c44fa0482c8a55e539d4cdd1a258",
+      "runner_sha256": "4212c4c2815b583044448bc900f561250ad614e3f1122aa1304493700561c464",
+      "tests_sha256": "821c8ad1be559192774f621ea0e7bc0ffc75e1aa96ce541d5782cad8a1672ff8"
+    },
+    "protocol_selection": {
+      "runner_requires_explicit_protocol_choice": true,
+      "reviewed_protocol": "v2",
+      "experiment_id": "h96_a08_v2",
+      "recipe": "A08-V2",
+      "evidence_directory": "artifacts/runs/h96_a08_v2_20261103",
+      "v1_checkpoint_reuse": false,
+      "python_fallback": false
+    },
+    "checkpoint_policy": {
+      "candidate_epochs": [1, 2, 3],
+      "selection": "latest passing epoch; no quality metric participates",
+      "none_pass": "raises before Meta",
+      "helper_selection_cases_tested": [
+        "epoch3 selected when epochs1 and3 pass",
+        "epoch1 selected when only epoch1 passes",
+        "no passing epoch raises"
+      ],
+      "candidate_record_load_tested": true,
+      "candidate_checkpoint_hash_tamper_tested": true,
+      "full_fit_stage_selection_tested": false,
+      "real_interrupted_resume_tested": false,
+      "trained_checkpoint_native_parity_tested": false
+    },
+    "permissions": {
+      "config_data_access_permission": false,
+      "config_run_permission": false,
+      "config_u512_permission": false,
+      "config_screen_permission": false,
+      "config_confirm_permission": false,
+      "config_independent_confirm_permission": false,
+      "config_submission_permission": false,
+      "authorization_exists": false,
+      "evidence_directory_exists": false,
+      "review_grants_run_permission": false
+    },
+    "resource_policy": {
+      "active_policy": "configs/parallel_worker_h96_a08_v2.json",
+      "active_policy_sha256": "9dbb5483ad3b3fd97967c69c672e1e6b0e651aeaae1b89f013c19ee84afcd122",
+      "active_policy_constructor_validation": "passed",
+      "active_embedded_authorization_run_permission": false,
+      "pending_policy": "configs/parallel_worker_h96_a08_v2.pending.json",
+      "pending_policy_sha256": "e69b18bd9284d84fa26f11e50da9f8db221186b56126438dfab73c5b8612c1db",
+      "pending_execution_enabled": false,
+      "actual_host_preflight_run": false
+    },
+    "comparison_binding": {
+      "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "training_ancestor_overlap": 0,
+      "data_opened": false,
+      "u512_scored": false
+    }
+  },
+  "risks": [
+    "The synthetic tests prove helper-level checkpoint selection and candidate hash binding, but do not execute _fit_base_native_compatible end to end, its compatibility_failure marker, final checkpoint promotion, or a real interrupted resume.",
+    "No trained A08-v2 checkpoint exists, so the v1 numerical failure is not yet proven fixed for real training; this remains FIX_UNVERIFIED until an authorized base run reaches per-epoch native parity.",
+    "The test named test_v2_changes_only_checkpoint_policy_and_stays_non_authorized validates selected fields rather than performing a complete v1/v2 recipe equivalence proof; the reviewer performed a separate structural TOML comparison.",
+    "The v2 authorization path was not executed. The existing authorization unit test runs under the default v1 protocol and does not prove v2 authorization provenance or bind a future separate run command.",
+    "The active resource policy is structurally valid, but actual GPU/VRAM/RAM/disk preflight is dynamic and was not performed.",
+    "The shared suite uses a repository-wide configured basetemp and is not concurrency-safe across parallel pytest processes; an isolated basetemp was required for independent reproduction.",
+    "No raw-data check, fit, Meta generation, U512 scoring, Screen, submission, model quality, or platform runtime was validated."
+  ],
+  "next_step": {
+    "status": "recommendation_not_authorized_by_this_review",
+    "action": "complete the independent leakage/reproducibility review; before any authorization, require a separate explicit run command, current host preflight, and v2-specific authorization provenance validation",
+    "goal": "keep review evidence separate from run permission and prevent L1 synthetic evidence from being treated as proof of a real trained-checkpoint fix"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema": "h96_a15_validation_review_v1",
+  "created_utc": "2026-11-03T23:16:02.0753765Z",
+  "verdict": "PASS_WITH_RISKS",
+  "achieved_level": "L1_synthetic_epoch_selection_plus_L0_frozen_bindings",
+  "scope": "independent validation of the frozen A15 pre-run contract only; no data access, fit, scoring or run authorization",
+  "freeze_sha256": "f1f1d0f42e531dc8eefa0ed261d09f17896d3591111e489c723e562319117420",
+  "freeze_payload_sha256": "5449f216950d78225e217eeee8653c176179af76c152ede7b9bfd344df0c2dec",
+  "reviewer_independence": {
+    "independent_from_a15_implementation_owner": true,
+    "role": "validation reviewer",
+    "leakage_review_performed": false,
+    "production_code_changed_by_reviewer": false,
+    "protocol_config_freeze_tests_or_docs_changed_by_reviewer": false,
+    "only_review_artifact_written": "configs/experiment_h96_a15_v1.validation_review.json",
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false,
+    "run_authorization_issued": false
+  },
+  "evidence": {
+    "freeze": {
+      "status": "verified",
+      "schema": "h96_a15_scientific_freeze_v1",
+      "source_hash_count": 28,
+      "all_frozen_source_hashes_match": true,
+      "experiment_id": "h96_a15_v1",
+      "recipe": "A15",
+      "config_sha256": "b37d9e7c4512204d85a9921b1eb13a78a1274a2e0c28b6538ede4d3d8b0bec88",
+      "implementation_sha256": "00da04a8b16e8d8bc3e10c88a7549fff744756b6c7215e011cbf251aa98465e0",
+      "runner_sha256": "860ad942163b3fe7062b12d25d78b4ac1a1a0bc186f3313fe81c97ab4119500f",
+      "tests_sha256": "95ca3d14e9e2683179569add6b541f08eb803b64bf164ba048cf4b2e532bda66"
+    },
+    "protocol_and_cli": {
+      "explicit_cli_protocol": "a15",
+      "experiment_id": "h96_a15_v1",
+      "variants": ["A15", "A15-NOE"],
+      "separate_evidence_directory": "artifacts/runs/h96_a15_20261104",
+      "evidence_directory_exists": false,
+      "authorization_exists": false,
+      "data_opened": false,
+      "candidate_epochs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "fit_count": 30,
+      "python_fallback": false
+    },
+    "epoch_selection": {
+      "epoch_fit_sequences": 4917,
+      "epoch_validation_sequences": 1227,
+      "epoch_fit_sha256": "58b502d0e909c114a0477856e5182b1dc01432b678c98fbe4384601d90cdaf6e",
+      "epoch_validation_sha256": "5a35d6970be174b095e269fabff6ef23514af514452a9edd6d25d90efb70a3b4",
+      "joint_sha256": "c81883824dea2692eb6cb3a761c325a0e734ec1b9f41c03c8221d82fd5528a17",
+      "class_stratified": true,
+      "whole_sequence_membership": true,
+      "selection_metric": "pooled Global WP on EpochVal",
+      "selection_rule": "earliest epoch within paired one-standard-error of raw-best for mean,t0,t1",
+      "bootstrap_repetitions": 1000,
+      "bootstrap_seed": 17,
+      "fresh_full_base_refit": true,
+      "helper_selection_tested": true,
+      "actual_14_epoch_training_and_selection_tested": false
+    },
+    "a08_v2_equivalence_except_selection": {
+      "reuse_equal": true,
+      "base_architecture_input_initialization_equal": true,
+      "optimizer_profile_equal_except_epochs_checkpoint_epoch_order": true,
+      "residual_core_equal": true,
+      "linear_equal": true,
+      "meta_equal": true,
+      "comparison_equal": true,
+      "execution_permissions_equal": true,
+      "a08_v1_inspect_passed": true,
+      "a08_v2_inspect_passed": true
+    },
+    "synthetic_tests": {
+      "a15_focused": "21 passed",
+      "shared_gru_trainer_h96": "35 passed",
+      "isolated_basetemp_used": true,
+      "covered": [
+        "explicit A15 selection and closed permissions",
+        "deterministic membership hashes",
+        "paired one-SE earliest eligible helper",
+        "current eight-column publication insertion",
+        "existing H96 authorization and marker guards",
+        "generic native GRU and neural trainer contracts"
+      ]
+    },
+    "resource_preflight": {
+      "active_policy_sha256": "c0dd626f50f457a0c49e4eed13e915d3aaa28d5787020f486d306074fd7965ce",
+      "pending_policy_sha256": "d872495f0e2cf9a924e1990896a31c47e94acccba7d3da7ca39b306224169165",
+      "active_policy_execution_enabled": true,
+      "active_policy_embedded_run_permission": false,
+      "timeouts_enforced": false,
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "gpu_free_mib_observed": 14262,
+      "ram_available_bytes_observed": 40631443456,
+      "disk_free_bytes_observed": 115125727232,
+      "thresholds_satisfied_at_review": true,
+      "foreign_processes_are_telemetry_only": true
+    },
+    "permissions": {
+      "config_data_access_permission": false,
+      "config_run_permission": false,
+      "config_u512_permission": false,
+      "config_screen_permission": false,
+      "config_confirm_permission": false,
+      "config_independent_confirm_permission": false,
+      "config_submission_permission": false,
+      "authorization_file_exists": false,
+      "review_grants_run_permission": false
+    }
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -c <select a15; verify_freeze; verify all frozen source hashes>",
+      "exit_code": 0,
+      "result": "freeze payload valid; all 28 hashes matched; fit_count=30; EpochFit=4917; EpochVal=1227; evidence absent; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py status --protocol a15",
+      "exit_code": 0,
+      "result": "freeze present; authorization absent; evidence absent; data_opened=false"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol a15",
+      "exit_code": 0,
+      "result": "Base/Meta/Screen and exact U512 binding inspected; overlap=0; pending execution disabled; native binding passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py plan --protocol a15",
+      "exit_code": 0,
+      "result": "five selection fits, five fresh Base refits, 16 residual OOF fits and four final fits; total=30"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-validation-review tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "21 passed in 8.23s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp=.venv/test-tmp-a15-validation-review-shared tests/test_research_gru.py tests/test_research_neural.py tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "35 passed in 11.35s"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_h96.py inspect --protocol v1; inspect --protocol v2",
+      "exit_code": 0,
+      "result": "both historical protocols still inspect successfully with the same membership/folds/U512 bindings"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <structural experiment_h96_v2 versus experiment_h96_a15_v1 comparison>",
+      "exit_code": 0,
+      "result": "reuse, base architecture/input/initialization, optimizer profile, residual core, linear, Meta, comparison and closed execution permissions matched; epoch-selection identity and coverage differ explicitly"
+    },
+    {
+      "command": "nvidia-smi; Windows GlobalMemoryStatusEx; shutil.disk_usage",
+      "exit_code": 0,
+      "result": "current GPU/VRAM/RAM/disk telemetry independently reproduced and exceeded configured minimums"
+    }
+  ],
+  "risks": [
+    "No parquet/data check, A15 fit, real 14-epoch checkpoint grid, Meta generation, U512 scoring, Screen, Confirm, submission or model-quality validation was performed.",
+    "The one-SE unit test uses synthetic metrics and a mocked bootstrap helper with two passing epochs; it does not exercise real sufficient moments across all 14 checkpoints or validate statistical calibration.",
+    "Epoch selection and full-Base refit resume only from fully committed per-epoch artifacts. A crash between checkpoint, record and parity writes leaves partial evidence that fails closed; no authorized automatic repair or end-to-end interrupted CUDA recovery was tested.",
+    "A15-specific preprocessing fit on EpochFit is visible in code but was not executed on real data; absence of target/scaler leakage therefore still requires the independent leakage review and runtime evidence.",
+    "Actual trained-checkpoint native parity, causal streaming equivalence and state transitions remain unverified for A15.",
+    "The CLI module docstring still calls the runner an A08 branch although its parser explicitly supports a15; this is a documentation inconsistency, not an execution ambiguity.",
+    "The active resource policy enables lease infrastructure but embeds run_permission=false. It is mutable and outside the scientific source hash set; current resource telemetry must be rechecked by the lease at execution time.",
+    "The frozen user command describes doing the separate experiment but is not by itself the separately required explicit run authorization. The authorize action must not be invoked without a new direct user command for frozen A15.",
+    "Only the focused 35-test scope was independently run; no full-repository green claim is made."
+  ],
+  "missing_evidence": [
+    "independent leakage/reproducibility verdict bound to this exact freeze",
+    "separate explicit user run command and freeze-bound authorization",
+    "real EpochFit preprocessing, all candidate checkpoints, validation moments and selected epochs",
+    "real full-Base refits and native parity for every selected checkpoint",
+    "actual interrupted-run recovery evidence",
+    "Meta OOF/final evidence and exact-U512 metrics",
+    "full repository test-suite result",
+    "Screen, Confirm, full valid and submission evidence"
+  ],
+  "next_step": {
+    "status": "recommendation_not_authorized_by_this_review",
+    "action": "complete the independent leakage/reproducibility review; if it is non-blocking, require a separate direct user command before creating A15 authorization or any evidence directory",
+    "goal": "keep static/synthetic validation separate from run permission and from scientific-result claims"
+  },
+  "authorization_effect": "This review does not authorize data access, fit, scoring, evidence creation or any run stage."
+}

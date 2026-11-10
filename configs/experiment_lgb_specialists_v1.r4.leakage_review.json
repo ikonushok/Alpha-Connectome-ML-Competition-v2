@@ -1,0 +1,28 @@
+{
+  "schema": "lgb_specialists_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "2842859bc32c4266bc8d9fb989a3137d6908ffb582158d519945a8f85993004a",
+  "evidence": {
+    "review_scope": "independent read-only A11L fit-only r4",
+    "frozen_sources": "34 checked; 0 mismatches",
+    "membership_folds_labels_u512_recomputed": true,
+    "training_u512_overlap": 0,
+    "a09s_dependency_chains_valid": true,
+    "meta_noe_children_checked": 2048,
+    "recipes": ["A11L"],
+    "allowed_stages": ["preparation", "A11L_base", "A11L_meta", "A11L_oof", "A11L_final", "A11L_native"],
+    "deferred_stages": ["A11L_benchmark"],
+    "deferred_recipes": ["A12L"],
+    "recovery": "E1/E2 complete and hash-bound; E3 spool and t0 checkpoint verified",
+    "dead_lease_status": "abandoned_accounted",
+    "policy_state_sha_match": true,
+    "active_leases": 0,
+    "tests": "45 passed in 8.54s",
+    "data_opened_by_review": false,
+    "fit_or_scoring_run_by_review": false,
+    "risks": [
+      "recovery artifacts are point-in-time reviewed rather than frozen sources",
+      "runtime/native parity and scientific result are not yet available"
+    ]
+  }
+}

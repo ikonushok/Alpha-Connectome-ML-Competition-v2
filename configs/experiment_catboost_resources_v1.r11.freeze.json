@@ -1,0 +1,24 @@
+{
+  "schema": "catboost_cpu_bridge_freeze_v1",
+  "status": "validated",
+  "created_utc": "2026-11-03T00:22:03.425495+00:00",
+  "execution_enabled": true,
+  "files_sha256": {
+    "configs/experiment_catboost_resources_v1.json": "f6aff03e38f02de027d9550dd104c21cc2b1eadf28ee37f44e5fb8fb86589ae8",
+    "src/alpha_connectome/research_catboost_resources.py": "20582810391a301f61fb822e5a2ff979f2faaa070002721140fcac0c99e10007",
+    "src/alpha_connectome/research_queue_resources.py": "bd5645b348ec1058ff9471180fcc78f6aef4a7c00c3807735f109832fa491b22",
+    "tests/test_research_catboost_resources.py": "1628e87ed159aa515d46db9c790f2279c9bcb26bd96636c445cdc2cb89313ca7",
+    "configs/experiment_finetune_resources_v1.r11.freeze.json": "01998e48cba6c9708e146bb3ad3859bd2b01e20ee624bf557963ea7cd67151d0",
+    "configs/experiment_finetune_resources_v1.r12.freeze.json": "2f085f935ddef236f92a6db3386e6a3f839bf546c670a97bc8fb2657fba4644a",
+    "configs/experiment_finetune_resources_v1.r13.freeze.json": "36864bc9e42d6b9bce56d2de357c84ad62f55df0022bedec80c1081432af449c",
+    "configs/parallel_workers_a05p_v1.freeze.json": "04379f52bd5933172fb019dbea159897474b605f2db6e04b049b93404c747a94"
+  },
+  "command": "C:\\Users\\Ilya\\PycharmProjects\\Alpha-Connectome-ML-Competition-v2\\.venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_resource_freeze tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py",
+  "exit_code": 0,
+  "tests_passed": 15,
+  "existing_journals_read_only": true,
+  "foreign_processes_modified": false,
+  "data_opened": false,
+  "fit_or_scoring_run": false,
+  "payload_sha256": "0dc9d84bb456ce269996584012f307a37b19dcf8ad0ec4d4f12858cedbcbefb3"
+}

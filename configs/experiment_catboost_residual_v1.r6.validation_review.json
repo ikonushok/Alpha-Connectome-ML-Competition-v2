@@ -1,0 +1,33 @@
+{
+  "schema": "catboost_residual_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "104f74fcc0980fa482bf95e98c66a021aa3c59d15141a938682cf26373128346",
+  "reviewer": "agents/validation_reviewer.md",
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest_tmp_a10c_r6 tests/test_research_catboost_resources.py tests/test_research_catboost_residual.py",
+      "exit_code": 0,
+      "result": "14 passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze-resources",
+      "exit_code": 0,
+      "result": "resource r5 frozen; 14 passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py migrate-resources",
+      "exit_code": 0,
+      "result": "journal sequence 26; cumulative CPU/wall expenses preserved"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/prepare_catboost_residual.py freeze",
+      "exit_code": 0,
+      "result": "scientific continuation r6 frozen without raw-data read"
+    }
+  ],
+  "achieved_level": "L1 pre-fit plus real 30,567,936-row spool and append-only coordinator transition evidence",
+  "risks": [
+    "real CatBoost fit, final replay and U512 score remain pending",
+    "28 GiB remains an estimate until the retry"
+  ]
+}

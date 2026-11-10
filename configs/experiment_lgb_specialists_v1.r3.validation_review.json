@@ -1,0 +1,30 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "3b93b46ccbba21136a9dd18b9ab1e3beeb3c8ae06ed7d1f9b371e08f8ceda363",
+  "evidence": {
+    "scope": "freeze r3 authorization readiness for A11L only",
+    "achieved_level": "L0 static integrity plus targeted unit evidence; no scientific result claim",
+    "observed": [
+      "r3 freeze is immutable and re-running freeze returned the identical value",
+      "freeze binds config, code, split, folds, labels, U512 control and A09S reused artifacts",
+      "inspect reports exact membership SHAs, zero U512 overlap, bound ancestor and registered worker",
+      "targeted tests passed 11/11",
+      "Python compilation and diff checks passed",
+      "A12L is deferred and excluded from active worker stages"
+    ],
+    "commands": [
+      "prepare_lgb_specialists.py freeze: exit 0",
+      "prepare_lgb_specialists.py inspect: exit 0",
+      "pytest tests/test_research_lgb_specialists.py: 11 passed in 3.70s",
+      "py_compile: exit 0",
+      "git diff --check: exit 0"
+    ],
+    "missing_checks": [
+      "no A11L data reading/training evidence",
+      "no OOF/final/native artifacts",
+      "no exact U512 metrics or publication evidence"
+    ],
+    "residual_risk": "unit/static evidence cannot establish runtime correctness, resource sufficiency, metric values, or model quality"
+  }
+}

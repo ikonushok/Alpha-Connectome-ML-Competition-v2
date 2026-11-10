@@ -1,0 +1,30 @@
+{
+  "verdict": "PASS_WITH_RISKS",
+  "reviewed_local": "2026-11-08T16:24:10.641963+11:00",
+  "candidate_sha256": "d2dd9394002f8ceba0e884d068faf48c7548d3cb21cef81ef65a0121e2bd8820",
+  "recipe_sha256": "3777a2e97f6c7a52d0962dd34f9ee4342b5658daea5cc1d6a8fd1208f5d9beca",
+  "reviewed_files_sha256": "aaa9f898dc9cafdddd6fe84a864678075a90557fa93218ee318a3cd7628c7036",
+  "policy_sha256": "23ade23665cf0e53e270ddd81383c41171b159b83fdd79a717f496adf4be607d",
+  "policy_review_sha256": "217598a8329dc0c59911c3563ae8176c15d6faa2e8b22034b32e85a5afc95c0b",
+  "grants_run_permission": false,
+  "real_data_read": false,
+  "review_method": "Separate owner review passes. No independent reviewer claimed.",
+  "role": "agents/leakage_reproducibility_reviewer.md",
+  "scope": "Prospective scientific recipe and leakage review against bound code and repository manifests.",
+  "checks": [
+    "Exact ordered Selection122/Evaluation146 and row groups checked. Neither cohort overlaps the other, A16 Base/Meta/Screen, T05 pilot Fit/Tune/Compare/Confirm, or U512.",
+    "A16-GPU-R1 and matched T05-r7 X1/ROLLING-EW fixed source artifacts are pinned. Source fit is out of scope.",
+    "AuthorizedReader checks cohort capability, footer, group, order, length and warm-up mask. Features are causal and reset per sequence. Source inference is GPU-only.",
+    "Both target-wise convex weights selected on Selection122. Selection seal precedes Evaluation146 inference and binds its receipts. Identical pooled Global WP and fixed-average controls.",
+    "Evaluation gate frozen before reading results. No post-evaluation retune, U512, or independent holdout claim."
+  ],
+  "reader_transfer": {
+    "old_file_sha256": "f2d29238d55a37f9df315dc343f4c1783fe80f9d62bcaa26e607e5308a16dad6",
+    "new_file_sha256": "dbf6287b67287ddf85c12d1b8bd1aba110071a57f974cbc1f5632972005b8da9",
+    "unchanged_reader_ast_sha256": "e6ee3f48936c41a1637345c43ae0d453b9e210479e056a3d81bba8773b1893f6"
+  },
+  "risks": [
+    "Reused development cohorts and descriptive bootstrap intervals.",
+    "Actual Parquet identity and end-to-end inference remain unobserved until a separately authorized run."
+  ]
+}

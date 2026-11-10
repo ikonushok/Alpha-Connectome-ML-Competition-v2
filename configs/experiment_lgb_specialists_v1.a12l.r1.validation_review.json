@@ -1,0 +1,19 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "fe180bb5452730393317ccb3f389668998d83e3eeb22db8f1e469ef4dc8abb1d",
+  "evidence": {
+    "validation_level": "L1",
+    "frozen_sources": "53/53 SHA match",
+    "inspect": "ancestors bound; worker registered; overlap 0",
+    "tests": "52 passed in 5.44s",
+    "publisher": "exact U512 and canonical A14 control bound",
+    "resource_status": "wait for CatBoost E4 cleanup and fresh preflight",
+    "unverified": [
+      "actual A12L fit",
+      "native parity",
+      "U512 score",
+      "publication"
+    ]
+  }
+}

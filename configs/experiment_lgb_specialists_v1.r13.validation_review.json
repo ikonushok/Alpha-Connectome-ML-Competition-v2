@@ -1,0 +1,27 @@
+{
+  "schema": "lgb_specialists_validation_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "cc7bb529b57164fd01c8167f2317ad63c9207d2b57fecda66726022035a5d860",
+  "evidence": {
+    "scope": "r13 readiness for parallel 4-CPU A11L_benchmark continuation only",
+    "achieved_level": "project-specific contract and synthetic concurrent-admission evidence; no completed U512 quality claim",
+    "commands": [
+      "pytest research_lgb_specialists plus research_gru: 22 passed in 10.37s",
+      "prepare_lgb_specialists.py inspect: exit 0; overlap 0; worker registered; data_opened false",
+      "all r13 frozen source SHA: matched",
+      "base policy canonical SHA equals live registry policy SHA"
+    ],
+    "bindings": [
+      "freeze SHA cc7bb529b57164fd01c8167f2317ad63c9207d2b57fecda66726022035a5d860",
+      "source SHA 63038743e5f2d9faba6614a86a24515d256d0793bf3b72fede25b7013500baee",
+      "config SHA 804f9fedd434975be0b288420034e155b09a6bd1cbce589cce5fc7d7eb07ded0",
+      "progress next_index 40; no completed result or stage marker"
+    ],
+    "missing_checks": [
+      "real lease records 4 CPU and 8 GiB caps while A11C remains active",
+      "completed exact U512 rows, metrics and paired comparison",
+      "atomic replacement of the two A11L placeholders in docs/model_results.md"
+    ],
+    "residual_risk": "synthetic admission proves scheduler behavior but not full real-host completion or final ranking"
+  }
+}

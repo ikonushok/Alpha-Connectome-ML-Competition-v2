@@ -1,0 +1,75 @@
+{
+  "schema": "alpha_connectome_t05_split_candidate_v1",
+  "status": "candidate_complete_pending_user_freeze",
+  "frozen": false,
+  "run_permission": false,
+  "adoption": "Explicit T05 pilot adoption of only fit/tune/compare from the frozen wave2 manifest; confirm is excluded.",
+  "source_manifest": "configs/research_wave2_split.json",
+  "source_manifest_sha256": "20ba61747365f63594498f6a6e015538307a939f29b9ad96892b8f70070703e4",
+  "source_roles": [
+    "fit",
+    "tune",
+    "compare"
+  ],
+  "ordered_memberships": "Exact ordered lists are source.memberships.fit/tune/compare under source_manifest_sha256; no list is inferred or reordered.",
+  "membership_counts": {
+    "fit": 512,
+    "tune": 128,
+    "compare": 256
+  },
+  "membership_sha256": "6b1de4988c52fd8e4c83047836b68607f8695b3b3558f47070bd50669897fdaa",
+  "seed": 17,
+  "algorithm": "sha256_rank_v1 inherited as provenance; T05 performs no reselection",
+  "whole_sequences_only": true,
+  "roles_disjoint": true,
+  "q_distribution": {
+    "fit": [67, 50, 186, 209],
+    "tune": [13, 21, 41, 53],
+    "compare": [34, 31, 78, 113]
+  },
+  "q_distribution_source": {
+    "path": "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json",
+    "file_sha256": "78b88cd9b3cd3888ff28f6fc0a2d4649aa1d8984ee5866ab63ba93051ef34d73",
+    "labels_sha256": "c0127a4c61cff17b00a72117c9c9cb065ab75e8a051c14d4c419a6ba6b710695",
+    "source_footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "all_10607_labels_present": true,
+    "declared_and_recounted_global_q_counts": [1305, 1257, 3488, 4557],
+    "role_order_bindings": {
+      "fit": {
+        "ordered_ids_sha256": "c40f6c59441d320aa63e7b28112be53beb8f5aa89b842d051a7a517c3d672efb",
+        "ordered_labels_sha256": "7f9261269355b19ecc6e64d2731eb9cc3ba063037dc4088ea84ae863839fb244",
+        "ordered_pairs_sha256": "4fad1f2b70837dc9331d9e2ef9447689fe5b73cd07e0715f3aef5a341aa82264"
+      },
+      "tune": {
+        "ordered_ids_sha256": "b8cace419380aa6747c167ca71c4c5f443edac38a14e292f9a6a7d911c4b9e45",
+        "ordered_labels_sha256": "84579b218fc878cce5bd0ddafc889ff3e062f01eb4468547b1bad8d877bef7cc",
+        "ordered_pairs_sha256": "1daf70577fa6f0083e96f7f5d9592dd02fbed38c930b7c968770c174d0aa7666"
+      },
+      "compare": {
+        "ordered_ids_sha256": "14651c82f903bc7a157881b9d894be55a2b93f140b982476a9dc5f48efa9ab50",
+        "ordered_labels_sha256": "8739af9af4ddabda32952dfc950701af5223421e700f2d2e9163cab7de2f2240",
+        "ordered_pairs_sha256": "10eae98be68b4907e8138d2a415712249ca8581c8fe4e1c1ac95ada972a03bbe"
+      }
+    }
+  },
+  "comparison_manifest": "configs/universal_compare_u512.json",
+  "comparison_manifest_sha256": "dcfb030a19372917637826f01e790ef4b708b943ae4496b62d19ee2c0f440874",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "u512_overlap": {
+    "fit": 0,
+    "tune": 0,
+    "compare": 0,
+    "verified_from_repository_manifests_only": true
+  },
+  "excluded_source_roles": [
+    "confirm"
+  ],
+  "freeze_blockers": [
+    "candidate requires explicit user acceptance; prior wave2 run_permission does not authorize T05"
+  ],
+  "external_data_read": false,
+  "artifact_read": true,
+  "artifact_read_scope": [
+    "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
+  ]
+}

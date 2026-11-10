@@ -1,0 +1,59 @@
+{
+  "schema": "alpha_connectome_t05_u512_reporting_amendment_v1",
+  "status": "preregistered_before_compare",
+  "experiment_id": "T05-relational-multihorizon-lgb-v1",
+  "accepted_local": "2026-11-06 Asia/Sakhalin",
+  "user_command": "не задуть что в конце мне мне нужна метрика на U512 для сопоставления с контролем в docs/model_results_v2.md в Зарегистрированные направления и результаты для сопоставления результатов",
+  "base_freeze": "configs/experiment_t05_relational_boosting_v1.freeze.json",
+  "base_freeze_sha256": "c3cd15156fd0dfe836197bd0819edaab200ab1a88f4044041533a4ba4dc47c2d",
+  "fit_authorization": "configs/experiment_t05_relational_boosting_v1.authorization.json",
+  "fit_authorization_sha256": "725ba36ae8f755987ac2248b77a68990abf5b875eede60daddc45e9205a959b3",
+  "timing": "Frozen while fit layout X1+REL-LINEAR was running and before Compare256 was opened or observed.",
+  "selection": {
+    "cohort": [
+      "X1+REL-LINEAR",
+      "X1+REL-NONLINEAR",
+      "X1+LAGS",
+      "X1+ROLLING-EW",
+      "X1+STATE-A",
+      "X1+PREFIX"
+    ],
+    "inputs": "sealed Compare256 metrics and weighted error correlations only",
+    "rule": "Primary-gate pass first; otherwise highest Compare256 mean delta versus X1. Ties use lower mean weighted error correlation versus X1, then frozen cohort order.",
+    "finalist_limit": 1,
+    "u512_used_for_selection": false,
+    "post_u512_recipe_or_weight_changes": false
+  },
+  "u512": {
+    "required_even_if_internal_gate_fails": true,
+    "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+    "sequence_count": 512,
+    "processed_rows": 10240000,
+    "scored_rows": 10189312,
+    "development_reused": true,
+    "control_id": "A16-ENS",
+    "control_mean_exact": 0.429949358224216,
+    "report_fields": ["t0", "t1", "mean", "delta_to_A16", "internal_gate_status"]
+  },
+  "publication": {
+    "path": "docs/model_results_v2.md",
+    "section": "Зарегистрированные направления и результаты",
+    "row_id": "T05",
+    "requires_exact_binding_validation": true,
+    "legacy_docs_model_results_md_update": false,
+    "research_report_v2_update": false
+  },
+  "scope": {
+    "u512_scoring": true,
+    "submission": false,
+    "commit_or_push": false,
+    "delete_shared_evidence": false
+  },
+  "review_required_before_u512": [
+    "exact finalist model SHA and selected tree counts",
+    "Compare256 seal and selection-rule replay",
+    "zero Fit/Tune/Compare overlap with U512",
+    "exact U512 membership, scorer, mask, dtype and clipping binding",
+    "live CPU/RAM/disk preflight"
+  ]
+}

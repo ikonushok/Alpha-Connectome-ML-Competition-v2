@@ -1,0 +1,64 @@
+{
+  "title": "X1 U512 publisher rejected the canonical table after the Submissions column was added",
+  "project": "Alpha-Connectome-ML-Competition-v2",
+  "generated_at": "2026-11-03",
+  "mode": "prove-fix",
+  "original_report": "A09 exact U512 scoring completed, but publication failed with ValueError: model_results must retain one canonical table.",
+  "discovery_scope": [
+    "src/alpha_connectome/research_x1_specialists.py:_publish_u512",
+    "docs/model_results.md canonical U512 table",
+    "tests/test_research_x1_specialists.py publication test"
+  ],
+  "candidates": [],
+  "expected": "The publisher replaces only the predeclared A09/A09-NOE rows in the current eight-column canonical table and leaves Submissions empty.",
+  "actual": "The publisher required an obsolete seven-column header and raised before updating either row.",
+  "environment": "Windows, repository .venv, pytest",
+  "reproduction": "The focused unit test uses the real _publish_u512 path with the current eight-column model-results table shape.",
+  "failure_signal": "Both A09 and A09S cases raised the same canonical-table ValueError observed in the admitted benchmark stage.",
+  "root_cause": "_publish_u512 hard-coded the prior seven-column header and emitted seven-column rows after docs/model_results.md gained the Submissions column.",
+  "fix_summary": "Updated the required header to the canonical eight-column form and emitted an empty Submissions cell for newly published X1 rows.",
+  "why_causal": "Header recognition now matches the document contract, and the generated row has exactly the same column count while preserving existing submission data.",
+  "reproduction_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/tests/test_research_x1_specialists.py",
+      "line": 334,
+      "summary": "Current eight-column publication fixture approved at Gate 1."
+    }
+  ],
+  "fix_files": [
+    {
+      "path": "C:/Users/Ilya/PycharmProjects/Alpha-Connectome-ML-Competition-v2/src/alpha_connectome/research_x1_specialists.py",
+      "line": 1433,
+      "summary": "Canonical header and empty Submissions cell correction approved at Gate 2."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Focused publication regression",
+      "status": "passed",
+      "detail": "Same command changed from two failures to two passes."
+    },
+    {
+      "name": "Complete X1 test module",
+      "status": "passed",
+      "detail": "13 passed in 6.54s."
+    },
+    {
+      "name": "A09 publication stage",
+      "status": "passed",
+      "detail": "Existing exact U512 result published and bound to publication.json."
+    }
+  ],
+  "reproduce": [
+    ".\\.venv\\Scripts\\python.exe -m pytest tests\\test_research_x1_specialists.py -k publish -q"
+  ],
+  "limitations": [
+    "This evidence proves publication compatibility; it does not independently revalidate model quality."
+  ],
+  "residual_risks": [
+    "Future schema changes still require the publication fixture to be updated with the canonical document contract."
+  ],
+  "notes": [
+    "No benchmark predictions or metrics were recomputed; publication reused the exact saved A09 U512 result."
+  ]
+}

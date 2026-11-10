@@ -1,0 +1,75 @@
+{
+  "schema": "research_v2_t04_override_preflight_v1",
+  "status": "pass",
+  "created_local": "2026-11-06 Asia/Sakhalin",
+  "user_command": "запусти U512 - мне нужна заполненная таблица; но результат на U512 все равно надо добавить в таблицу",
+  "scope": "T04 negative-T02 override: frozen Fit512/Tune128, Meta2048 diagnostic, then one unconditional exact U512 transaction",
+  "cpu_threads_cap": 2,
+  "ram_bytes_cap": 4294967296,
+  "gpu_requested": false,
+  "future_resources_reserved": false,
+  "foreign_processes_are_telemetry_only": true,
+  "host": {
+    "method": "kernel32 GlobalMemoryStatusEx/GetSystemTimes + shutil.disk_usage + direct nvidia-smi",
+    "logical_cpu": 20,
+    "cpu_load_pct": 36.2,
+    "ram_total_bytes": 68043718656,
+    "ram_available_bytes": 37232738304,
+    "commit_available_bytes": 39806996480,
+    "disk_total_bytes": 1023142785024,
+    "disk_free_bytes": 130574864384,
+    "gpu": "0, NVIDIA GeForce RTX 5080, 16303 MiB total, 1441 MiB used, 14449 MiB free, 1% utilization"
+  },
+  "data_metadata_check": {
+    "command": ".venv/Scripts/python.exe scripts/check_data.py",
+    "exit_code": 0,
+    "status": "ok",
+    "feature_or_target_values_read": false,
+    "train": {
+      "bytes": 29240219011,
+      "rows": 212140000,
+      "row_groups": 10607,
+      "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd"
+    },
+    "valid": {
+      "bytes": 5615509128,
+      "rows": 37460000,
+      "row_groups": 1873,
+      "footer_sha256": "ff1ab99c3654238e03fe41394eb1e01b6fc3066a6bc5e0a7cb7e27043c135a90"
+    },
+    "valid_mask": {
+      "bytes": 91972846,
+      "rows": 37460000,
+      "row_groups": 1873,
+      "footer_sha256": "0a1f893a8566c6fb1c1f002a6f048089c32e76c0e18545c6b37c317aaf436c73"
+    }
+  },
+  "admission": {
+    "fit_tree_pilot": {
+      "cpu_threads": 2,
+      "ram_bytes": 4294967296,
+      "minimum_free_disk_bytes": 10737418240,
+      "gpu": false
+    },
+    "meta2048": {
+      "cpu_threads": 2,
+      "ram_bytes": 4294967296,
+      "minimum_free_disk_bytes": 10737418240,
+      "gpu": false
+    },
+    "exact_u512": {
+      "cpu_threads": 2,
+      "ram_bytes": 4294967296,
+      "minimum_free_disk_bytes": 2147483648,
+      "gpu": false,
+      "separate_freeze_and_authorization_required_after_fit": true
+    }
+  },
+  "paths": {
+    "fit_output_exists": false,
+    "fit_scratch_exists": false,
+    "u512_output_exists": false,
+    "cleanup_scope": "only exact T04-owned scratch/spool paths; no globs or ancestor deletion"
+  },
+  "preflight_does_not_authorize_run": true
+}

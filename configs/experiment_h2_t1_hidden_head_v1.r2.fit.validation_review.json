@@ -1,0 +1,40 @@
+{
+  "schema": "h2_t1_hidden_head_fit_validation_review_v1",
+  "status": "PASS_WITH_RISKS_FOR_EXACT_FIT",
+  "reviewed_utc": "2026-11-09T06:03:43.4775145Z",
+  "experiment_id": "H2-T1-HIDDEN-RIDGE-S17-L001",
+  "fit_scope": "one t1-only ridge",
+  "recipe_sha256": "9b8fcd79eea1353ce6963a60c04cdde7085f3fe06ebb403f4e4313fcfc4a8806",
+  "implementation_freeze_sha256": "d637e9f53c3fdee4ca9c9f79c47d4ec87a29dfb6a0d900bbf85155c21ab542fe",
+  "preflight_sha256": "e2f5aad2ad125c12c70f9493b03dc30374a01ae43b497a2408997f93c09c7e0c",
+  "evidence": {
+    "H2_suite": "9 passed after source amendment and R3 implementation seal",
+    "H2_inspect": "PASS; target [1], fit_count 1, exact U512 SHA, fit/U512 permissions false",
+    "changed_H1_test": "1 passed",
+    "source_inventory": "Exactly one test-only drift among 247 recipe bindings; 246 unchanged",
+    "preflight": "RTX 5080, CUDA 12.8, pinned libraries, 15.6 GB free VRAM, 20.4 GB free RAM, 51.6 GB free disk"
+  },
+  "validated_claims": [
+    "R3 fails closed on any source drift outside the single exact test-only amendment.",
+    "No model/cache/evaluation source was amended.",
+    "The fit runner remains t1-only, CUDA-only and evaluation-closed.",
+    "Preflight and reviews are exact-R3-bound and fresh."
+  ],
+  "missing_until_execution": [
+    "real cache numerical audit",
+    "one real t1 model and numerical residual",
+    "fit ledger and artifact hashes",
+    "real FAST replay/t0 parity and any U512 score"
+  ],
+  "achieved_level": "L0 plus narrow synthetic checks; no model-quality claim",
+  "U512_read_or_score": false,
+  "permissions": {
+    "cached_statistics_fit_read": false,
+    "model_fit": false,
+    "Meta_score": false,
+    "U512_read_or_score": false,
+    "submission": false,
+    "git_publish": false
+  },
+  "payload_sha256": "5bbdb56633932411fbe07fffe8851299543ba33a24eca40cbcebb9671b594092"
+}

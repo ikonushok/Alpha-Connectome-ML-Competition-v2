@@ -1,0 +1,30 @@
+{
+  "status": "FIX_PROVEN",
+  "reason": "CatBoost 1.2.10 resets n_features_in_ to zero after load_model(); validating canonical feature_names_ preserves the intended 112-feature contract.",
+  "same_command": true,
+  "full_suite": "16 passed in 11.43s",
+  "before": {
+    "command": ".venv\\Scripts\\python.exe -m pytest tests\\test_research_q_normalized.py -q -k saved_model_reload",
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 11373,
+    "stdout": "FAILED tests/test_research_q_normalized.py::test_catboost_saved_model_reload_preserves_112_feature_contract - ValueError: T04 loaded model differs; 1 failed, 15 deselected in 10.01s",
+    "stderr": ""
+  },
+  "after": {
+    "command": ".venv\\Scripts\\python.exe -m pytest tests\\test_research_q_normalized.py -q -k saved_model_reload",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 9378,
+    "stdout": "1 passed, 15 deselected in 7.93s",
+    "stderr": ""
+  },
+  "broader": {
+    "command": ".venv\\Scripts\\python.exe -m pytest tests\\test_research_q_normalized.py -q",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 13361,
+    "stdout": "16 passed in 11.43s",
+    "stderr": ""
+  }
+}

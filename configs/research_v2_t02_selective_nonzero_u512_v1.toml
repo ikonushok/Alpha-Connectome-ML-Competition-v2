@@ -1,0 +1,44 @@
+[experiment]
+id = "T02-selective-nonzero-u512-v1"
+status = "draft_until_exact_freeze"
+parent = "T02-selective-shrink-v2"
+scope = "one forced nonzero q-route alpha map selected on Meta2048, then exact U512"
+limitation = "post-hoc development experiment after the unconstrained selector chose raw"
+non_goals = ["fit", "new base predictions", "oracle selection", "Screen", "Confirm", "submission"]
+
+[selection]
+membership = "exact ordered Meta2048"
+alpha_grid = [0.0, 0.25, 0.50, 0.75]
+candidate_count = 255
+constraint = "at least one predicted-q route has alpha > 0"
+metric = "maximum pooled Global WP mean"
+tie_break = "smaller sum(alpha), then lexicographically smaller q1..q4"
+true_q_influences_selection = false
+
+[evaluation]
+membership = "exact ordered U512"
+control = "A16-ENS: A14 + A11L-LIN"
+transform = "selected alpha by causal predicted-q route"
+prediction_source = "frozen A16 U512 predictions"
+scorer = "GlobalWeightedPearson"
+paired_bootstrap_repetitions = 1000
+bootstrap_seed = 17
+development_reused = true
+independent_holdout_claim = false
+
+[resources]
+worker_processes = 4
+cpu_threads = 4
+ram_bytes = 8589934592
+disk_bytes = 268435456
+gpu_requested = false
+per_worker_arrow_threads = 1
+
+[permissions]
+selection_requires_authorization = true
+u512_requires_separate_post_selection_freeze = true
+fit = false
+screen = false
+confirm = false
+submission = false
+commit_push = false

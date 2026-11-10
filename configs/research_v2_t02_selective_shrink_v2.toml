@@ -1,0 +1,47 @@
+[experiment]
+id = "T02-selective-shrink-v2"
+status = "draft_until_exact_freeze"
+parent = "T02-q-lattice-v1"
+scope = "saved Meta2048 sufficient moments only"
+non_goals = ["external data read", "model fit", "new predictions", "U512 scoring", "Screen", "submission"]
+
+[inputs]
+membership = "exact ordered Meta2048"
+folds = "existing frozen four whole-sequence Meta folds"
+routes = "saved predicted q routes"
+variants = ["raw", "predicted_shrink_025", "predicted_shrink_050", "predicted_shrink_075"]
+true_q = "diagnostic grouping only"
+
+[recipe]
+alpha_grid = [0.0, 0.25, 0.50, 0.75]
+alpha_scope = "one alpha per predicted q route, shared by t0 and t1"
+candidate_count = 256
+outer_folds = 4
+fold_selection = "for each held-out fold, maximize pooled mean Global WP on the other three folds"
+tie_break = "smaller sum(alpha), then lexicographically smaller [q1,q2,q3,q4]"
+oof_score = "stitch held-out per-sequence moments and compute one pooled Global WP"
+final_map = "same deterministic selection on all Meta2048; never selected from U512"
+bootstrap = "1000 paired whole-sequence replicates, seed 17"
+
+[acceptance_gate]
+pooled_oof_delta_mean_positive = true
+pooled_oof_delta_each_target_positive = true
+paired_ci95_mean_lower_bound_positive = true
+minimum_positive_heldout_folds = 3
+final_map_must_change_at_least_one_route = true
+
+[resources]
+cpu_threads = 1
+ram_bytes = 1073741824
+disk_bytes = 67108864
+gpu_requested = false
+
+[permissions]
+saved_artifact_analysis_requires_authorization = true
+external_data_read = false
+fit = false
+new_prediction_inference = false
+u512_scoring = false
+screen = false
+submission = false
+commit_push = false

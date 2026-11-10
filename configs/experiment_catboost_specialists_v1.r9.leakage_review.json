@@ -1,0 +1,15 @@
+{
+  "schema": "catboost_specialists_leakage_reproducibility_review_v9",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "ea18c64752e58560c2f3c3059f69a53891899e22e3bf3f5e465c7b7d0c9de50a",
+  "evidence": {
+    "training_u512_overlap": 0,
+    "membership_unchanged": true,
+    "recipe_unchanged": true,
+    "seed_unchanged": true,
+    "quantization_unchanged": "same in-memory CatBoost Pool, borders and parameters; raw feature/label/weight mmap handles are closed only after quantization and before fit",
+    "a11c_result_sha256": "9ecd74220498af8e9f9a61337913eb2a84fdaea00df5ce7287d3719b6f6c5d28",
+    "rescore_permission": false,
+    "risk": "full-scale direct-quantized fit under the 32 GiB process-tree cap remains the decisive memory-feasibility check"
+  }
+}

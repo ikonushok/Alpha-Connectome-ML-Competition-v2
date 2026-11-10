@@ -1,0 +1,132 @@
+{
+  "schema": "h96_a08_leakage_reproducibility_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "8336d89a92e1bf0bb1df6622bc9a3ca59947a652e7087fd6b16ca2c8df95cb25",
+  "freeze_payload_sha256": "b536855b95740dab8ac460d098b8f496648f0c339cf1742ce9678ad1c2f848ec",
+  "reviewer_independence": {
+    "independent_from_a08_implementation_owner": true,
+    "scope": "leakage and reproducibility review only",
+    "production_code_changed_by_reviewer": false,
+    "tests_changed_by_reviewer": false,
+    "protocol_or_policy_changed_by_reviewer": false,
+    "data_opened": false,
+    "fit_run": false,
+    "scoring_run": false
+  },
+  "evidence": {
+    "freeze_integrity": {
+      "file_sha256_matches_requested_freeze": true,
+      "canonical_payload_sha256_valid": true,
+      "all_frozen_source_hashes_match_current_files": true,
+      "research_h96_sha256": "839e68802965772d3b44351b6c8555a51bed184ba779d94b110b9876256f9ea3",
+      "test_research_h96_sha256": "75462daf42a241e8b91d1a5f63d13cf103d3d4ddc047b3dac986d6764dc5d5af"
+    },
+    "memberships_and_folds": {
+      "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+      "base_meta_membership_sha256": "22fd7975dd1c1d35f8b24b3055b2726872d9d3052138bba90ffbbe0e1e0d6d3a",
+      "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+      "base_sequences": 6144,
+      "meta_sequences": 2048,
+      "screen_sequences": 256,
+      "fold_sizes": [512, 512, 512, 512],
+      "whole_sequence_order_bound": true,
+      "pairwise_training_memberships_disjoint": true,
+      "training_ancestor_u512_overlap": 0,
+      "base_class_counts_q1_q4": [771, 719, 2008, 2646]
+    },
+    "causal_and_stage_contracts": {
+      "seq_ix_is_feature": false,
+      "canonical_feature_count": 112,
+      "complete_rows_per_sequence": 20000,
+      "state_reset_at_sequence_boundary": true,
+      "warmup_rows": "0..98 update state and are not scored",
+      "scale_route": "frozen Base-only gate over raw112 causal prefix rows0..98; predicted route outside Base",
+      "specialist_transition": "all four E states consume rows0..98; only the predicted selected E consumes rows99..19999",
+      "base_fit_membership": "G96 and E1-E4 consume only ordered Base6144 or their Base scale partition",
+      "meta_prediction_membership": "all five frozen Base models predict ordered Meta2048 without refit",
+      "residual_oof": "four whole-sequence folds; each fold trains on ordered Meta minus its 512 holdout",
+      "noe_contract": "A08-NOE specialist channels are exact float32 zeros",
+      "scaler_contract": "the reused scaler is frozen and applied without refit; residual fold weight means are fit only on that fold's training ids"
+    },
+    "metric_contract": {
+      "target_order": ["t0", "t1"],
+      "mask": "need_prediction for internal train/U512; need_prediction AND is_scored where is_scored exists",
+      "input_cast": "float32 before clipping",
+      "clipping": [-2.0, 2.0],
+      "weight": "abs(clipped target) independently for t0 and t1",
+      "aggregation": "one pooled Global Weighted Pearson per target, then arithmetic mean; no sequence-WP averaging"
+    },
+    "native_binding": {
+      "status": "passed_repeatable_H96_factory_gate",
+      "shape": [112, 96, 2, 2],
+      "steps": 20000,
+      "parameter_sha256": "1bfe939c75248045e2d5677f3864aee064fc2c19bd75b96e8709d5a237dc2839",
+      "library_sha256": "0e87278a7f1a2937b075569e4edec0c6997c506c4775d5446e9716ad6d3f7de7",
+      "parity_evidence_sha256": "4154a157638d31878fe1504ef7b4bd6974211c73bdfb81949a91bfb7a40b9731",
+      "full_chunk_warmup_reset_causal": "pass"
+    },
+    "permissions_and_comparison": {
+      "screen_permission": false,
+      "confirm_permission": false,
+      "independent_confirm_permission": false,
+      "submission_permission": false,
+      "comparison_membership": "exact ordered U512",
+      "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+      "sequence_count": 512,
+      "processed_rows": 10240000,
+      "scored_rows": 10189312,
+      "control": "saved LightGBM + GRU17, 50/50",
+      "control_t0": 0.4051609883465764,
+      "control_t1": 0.4213181149789339,
+      "control_mean": 0.41323955166275517,
+      "development_reused": true,
+      "independent_holdout_claim": false
+    },
+    "resource_and_reader_admission": {
+      "resource_policy": "configs/parallel_worker_h96_a08.json",
+      "resource_policy_sha256": "d3e988fd474e3e5b8e27514ebfd28ae332bffcc079955d313b2b9e92f02bf7ab",
+      "scientific_freeze_includes_mutable_policy": false,
+      "policy_effect": "worker identity, stages, atomic leases and resource envelopes only; no scientific recipe selection",
+      "authorization_binds_confirm_false": true,
+      "authorization_binds_canonical_base_meta_membership": true,
+      "reader_wrapper_authorized": true,
+      "reader_wrapper_check_delegation": "strict passthrough to the already verified WorkerLease; it adds no data, stage, membership or run permission"
+    },
+    "stale_archive_handling": {
+      "archive_glob": "configs/experiment_h96_v1.pre_reader_admission_wrapper.*",
+      "referenced_by_current_source_config_or_tests": false,
+      "accepted_as_current_evidence": false
+    }
+  },
+  "commands": [
+    {
+      "command": "Get-FileHash -Algorithm SHA256 configs/experiment_h96_v1.freeze.json,src/alpha_connectome/research_h96.py,tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "all three SHA256 values matched the requested current freeze/source/test bindings"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -c <research_h96.verify_freeze and membership summary with src on sys.path>",
+      "exit_code": 0,
+      "result": "payload valid; 6144/2048/256; four folds of 512; training ancestor intersection with U512=0; data_opened=False; native repeatability binding passed"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_research_h96.py",
+      "exit_code": 0,
+      "result": "15 passed in 5.41s"
+    }
+  ],
+  "risks": [
+    "No raw data, A08 fit, Meta generation, Screen, Confirm, U512 scoring or submission was run; this review establishes only the frozen pre-run contract and synthetic behavior.",
+    "The reused Base-only scaler and gate are accepted through frozen hashes and loader/provenance checks; this review did not refit or independently recompute them from raw data.",
+    "The active h96_a08 resource policy is deliberately mutable and outside the scientific hash binding; every stage must still obtain and recheck an atomic h96_a08 lease.",
+    "Only the focused H96 synthetic test module was rerun; no full-repository green claim is made.",
+    "Native repeatability is bound to frozen synthetic parity evidence and current source/library hashes; actual trained A08 checkpoints do not yet exist."
+  ],
+  "missing_evidence": [
+    "real A08 execution ledger, checkpoints, predictions and stage manifests",
+    "runtime parity for future trained H96 checkpoints",
+    "actual pooled Meta and exact-U512 metrics",
+    "real interrupted-run recovery evidence",
+    "full repository test-suite result"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "lgb_specialists_a11l_freeze_v1",
+  "status": "frozen_pending_reviews",
+  "recipes": [
+    "A11L"
+  ],
+  "deferred_recipes": [
+    "A12L"
+  ],
+  "config_sha256": "66dc050e98305230a943103a6ccad07e1f749fffd609824a432cdedb0865bf91",
+  "membership_sha256": "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8",
+  "folds_sha256": "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c",
+  "comparison_membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "training_u512_overlap": 0,
+  "source_sha256": {
+    "configs/experiment_lgb_specialists_v1.toml": "66dc050e98305230a943103a6ccad07e1f749fffd609824a432cdedb0865bf91",
+    "src/alpha_connectome/research_lgb_specialists.py": "825eb3809ed669fc183b180de1b7f7ffb1da67831c0896e86284dd654cb8c0a8",
+    "scripts/prepare_lgb_specialists.py": "b58ced440e199f13fd92534f144f298d21dd72ca4d27a40f0ef344146e2c330e",
+    "src/alpha_connectome/research.py": "46eb0787ec02ea684a1d272cec771107e269347f3753dbc1a3eb069b9e9c3271",
+    "src/alpha_connectome/research_lgb.py": "24be3d3e843b732821a3dc070b17355b124977e8ed144a2a1db8bcbe3e9c1f28",
+    "src/alpha_connectome/research_x1_specialists.py": "f34e04e3429f7ca8a09369cd40ec461c720e6ed2fd8daa1bf15908efa903bed3",
+    "src/alpha_connectome/research_residual.py": "608fc07d1dd758d1c622120a63a00770d3fc93b351cf027202225365eca35e51",
+    "src/alpha_connectome/research_scale_experiment.py": "f192354ccf8939327276a5a5e16beb56ffe8b0f448d9e66146c38926630f17a0",
+    "src/alpha_connectome/research_gru.py": "9fc6c21661be760ef368e4c2541f13077214496ff5e10a4f40dacef5870822fc",
+    "src/alpha_connectome/native_gru.cpp": "c2d2a01c445eabef193dd7c297c8fe9fcc12488eef591345f5884996b83abb4a",
+    "src/alpha_connectome/metric.py": "5770a779b048bc80f35f56d896cdbe40acc87978b207fd5a17b6b5935b2ec0d5",
+    "configs/parallel_workers_v1.json": "39fc94f3e1325b60c8851795a4caf107a6ad098d0bf12db206e44152263f27de",
+    "artifacts/runs/x1_a09_a09s_20261103/stages/A09S_benchmark.complete.json": "74e31930ac837ec3f123ee72ccbb35a7fc9a92eaf0f7ead2d906bd1ae9fe3846"
+  },
+  "ancestor_complete_sha256": "74e31930ac837ec3f123ee72ccbb35a7fc9a92eaf0f7ead2d906bd1ae9fe3846",
+  "recipe_binding": "9386ca45a77a9225c86cd3ecaad4250fb84530f20a10e640747ff0f0d3a70a80",
+  "run_permission": false,
+  "screen_permission": false
+}

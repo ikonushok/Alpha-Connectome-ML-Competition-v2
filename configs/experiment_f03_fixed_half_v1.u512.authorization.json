@@ -1,0 +1,31 @@
+{
+  "schema": "alpha-connectome.f03-u512-authorization.v1",
+  "status": "authorized",
+  "run_permission": true,
+  "data_access_permission": true,
+  "inference_permission": true,
+  "scoring_permission": true,
+  "u512_permission": true,
+  "fit_permission": false,
+  "submission_permission": false,
+  "recipe_file_sha256": "7365678bc4b3858af6b3fd1a9deaa278bbd297fd2d1132e1fec3989587986908",
+  "recipe_payload_sha256": "c471ecca932aa07e022ab29d40ca9a3b6540e34da1599392befabd655fe28bf7",
+  "preflight_file_sha256": "5b69c40561c78d64975fba8595a6f0eece4c3d48b8667f08a9cc3611f22d0d05",
+  "membership_sha256": "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d",
+  "control_predictions_sha256": "74a98f3e52ef52780eefeb4f03fb4cb8fec5cf8afc616745bd838dcf4e35170b",
+  "source_binding": {
+    "source_manifest_sha256": "18de4c5ed8cb67e5dd5f129b0a113f792c17133db2d58c4e92b7d09a5f52f14b",
+    "source_index_sha256": "cfd5c18b9c19d4cd4b8e220767b6efb14c3dea23c0419b4a51ba8011cb2a66d3",
+    "census_sha256": "1b94ea7bac0cb458c034b9ec2d04ecf12a70e31a42b7b39b334841d3ad179109",
+    "footer_sha256": "98006ccd48bce08686386ee65c63bcb3544e02913bdb564ff87dfe9262084efd",
+    "bytes": 29240219011,
+    "row_groups": 10607,
+    "rows": 212140000,
+    "path_config": "configs/paths.local.toml",
+    "dataset": "train.parquet",
+    "contract": "docs/data_contract.md",
+    "contract_sha256": "ef6a93014d984dda11f556f3def6beb6860793d45d41b3e00e9df41042517f7b"
+  },
+  "user_command": "2026-11-10: user said 'го' immediately after the exact F03 U512 freeze payload c471ecca932aa07e022ab29d40ca9a3b6540e34da1599392befabd655fe28bf7 and PASS preflight were reported.",
+  "authorized_utc": "2026-11-10T00:49:38.1146266Z"
+}

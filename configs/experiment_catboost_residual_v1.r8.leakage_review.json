@@ -1,0 +1,15 @@
+{
+  "schema": "catboost_residual_leakage_review_v1",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "44d27a053523da8184bbc875b3a73cf38f65697c0c8c854e5706583a95d889cf",
+  "reviewer": "agents/leakage_reproducibility_reviewer.md",
+  "checked": [
+    "r7 ledger prefix, fold0 commit and fold1 failures preserved",
+    "v1 journal policy accepted only through the immutable A05P resource freeze or the base v1 policy",
+    "foreign coordinator journals remain read-only",
+    "whole-sequence Meta folds and exact U512 binding unchanged",
+    "training-only quantization and A10C-NOE zeroed E columns unchanged"
+  ],
+  "risks": ["fold1 incomplete target must restart", "U512 is reused development comparison"],
+  "scientific_recipe_changed": false
+}

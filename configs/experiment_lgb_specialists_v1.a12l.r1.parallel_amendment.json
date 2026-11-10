@@ -1,0 +1,53 @@
+{
+  "schema": "lgb_specialists_a12l_parallel_amendment_v1",
+  "status": "authorized",
+  "created_utc": "2026-11-05T00:47:13.4934096Z",
+  "user_commands": [
+    "надо его запустить",
+    "текущие процессы останавливать нельзя",
+    "почему Политика разрешает только один GPU-worker ? для обучения можно использовать больше - важно эффеетивное использование ресурсов!!!!",
+    "надо поменять политику"
+  ],
+  "scope": "resource admission only; complete the remaining frozen A12L stages without stopping live workers; parallel GPU admission applies only to A12L_oof and A12L_final; scientific recipe, memberships, seeds and artifacts unchanged",
+  "allowed_stages": [
+    "A12L_oof",
+    "A12L_final",
+    "A12L_native",
+    "A12L_benchmark"
+  ],
+  "scientific_freeze": {
+    "path": "configs/experiment_lgb_specialists_v1.a12l.r1.freeze.json",
+    "sha256": "fe180bb5452730393317ccb3f389668998d83e3eeb22db8f1e469ef4dc8abb1d"
+  },
+  "base_policy_sha256": "bd802f9e23af725ab514774053bc30666883560ad52696af29b40ff337fa7e01",
+  "derived_limits": {
+    "max_workers": 2,
+    "max_gpu_workers": 2,
+    "max_cpu_threads": 20,
+    "max_vram_bytes": 12884901888,
+    "minimum_free_vram_bytes": 2147483648
+  },
+  "worker_overrides": {
+    "worker_id": "lgb_a11",
+    "max_ram_bytes": 17179869184,
+    "max_disk_bytes": 34359738368
+  },
+  "stage_overrides": {
+    "A12L_native": {
+      "max_ram_bytes": 4294967296,
+      "max_disk_bytes": 6442450944
+    }
+  },
+  "frozen_runtime_source": {
+    "logical_path": "src/alpha_connectome/research_x1_specialists.py",
+    "snapshot_path": ".a12l_frozen_r1_runtime/src/alpha_connectome/research_x1_specialists.py",
+    "git_blob": "8799e626b9faeece32d7ccca100bdbe01015bb0e",
+    "sha256": "f34e04e3429f7ca8a09369cd40ec461c720e6ed2fd8daa1bf15908efa903bed3"
+  },
+  "constraints": {
+    "do_not_stop_or_signal_existing_processes": true,
+    "preserve_base_policy_identity_for_live_peers": true,
+    "technical_amendment_is_not_new_fit_permission": true,
+    "screen_confirm_submission_permission": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "research_v2_t01_gpu_control_calibration_authorization_v1",
+  "status": "authorized",
+  "authorized_at_local": "2026-11-06",
+  "user_command": "да",
+  "scope": "exact A16-GPU-R1 inference and scoring on ordered U512 only; no fit, selection, submission or git publication",
+  "freeze_sha256": "3dbc6ddd41c0d65da532c4bbd76d6beeb30b199bdbc13a212b6fedca1a74d1b7",
+  "data_read": true,
+  "gpu_inference": true,
+  "target_read": true,
+  "scoring": true,
+  "fit": false,
+  "selection": false,
+  "submission": false,
+  "git_publish": false
+}

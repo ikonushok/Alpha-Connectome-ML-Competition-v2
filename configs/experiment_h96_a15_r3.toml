@@ -1,0 +1,176 @@
+[experiment]
+id = "h96_a15_r3"
+recipe = "A15"
+variants = ["A15", "A15-NOE"]
+seed = 17
+evidence = "artifacts/runs/h96_a15_r3_20261104"
+user_command = "го (запуск A15-r2 был разрешён; r3 исправляет только optimizer hook после fail-closed технической остановки до первой завершённой эпохи)"
+status = "implementation_revision_pending_freeze_and_repeat_independent_reviews"
+
+[reuse]
+split = "artifacts/runs/global_scale_specialists_residual_20261101/split.json"
+folds = "artifacts/runs/global_scale_specialists_residual_20261101/folds.json"
+scale_labels = "artifacts/runs/global_scale_specialists_residual_20261101/scale_labels.json"
+base_scaler = "artifacts/runs/global_scale_specialists_residual_20261101/base_meta/scaler.npz"
+gate_model = "artifacts/runs/global_scale_specialists_residual_20261101/gate/model.npz"
+membership_sha256 = "e1d32a7b8c87ec6ec4f7afb78ec0ec63c862a40edd2639df669ef5996081c7f8"
+folds_sha256 = "30def6815be923654a24c4ce70a13eec61a8c68c29e7b39f31ba93793aaff82c"
+refit_scaler = false
+refit_gate = false
+
+[base]
+roles = ["G96", "E1", "E2", "E3", "E4"]
+architecture = "GRU(input=112,hidden=96,layers=2,bias=true,batch_first=true,unidirectional)+Linear(96,2)"
+input = "X0 scaled raw112 in canonical order"
+global_training = "EpochFit for selection; ordered full Base6144 for fresh refit"
+specialist_training = "corresponding frozen q within EpochFit for selection; corresponding q within full Base for fresh refit"
+initialization = "fresh CPU Generator(seed17); GRU tensors ordered per layer weight_ih,weight_hh,bias_ih,bias_hh Uniform(+/-1/sqrt(96)); head Xavier uniform gain1; head bias0"
+
+[neural]
+dtype = "float32"
+initialization_device = "cpu"
+seed = 17
+epochs = 14
+checkpoint = "validation-selected epoch1..14 then fresh full-Base refit"
+batch_sequences = 8
+chunk_steps = 256
+tbptt_detach = true
+gradient_accumulation = 1
+optimizer = "AdamW"
+learning_rate = 0.001
+betas = [0.9, 0.999]
+epsilon = 1e-8
+weight_decay_ndim_ge_2 = 0.0001
+weight_decay_bias = 0.0
+amsgrad = false
+foreach = false
+fused = false
+scheduler = "none"
+gradient_norm_clip = 1.0
+gradient_norm_type = 2.0
+gradient_norm_reduction = "float64 L2 only; gradients and optimizer remain float32; nonfinite fails closed"
+dropout = 0.0
+amp = false
+tf32 = false
+deterministic_algorithms = true
+cudnn_benchmark = false
+intraop_threads = 4
+interop_threads = 4
+epoch_order = "research_neural.epoch_order with epochs1..14 and seed17"
+
+[epoch_selection]
+candidate_epochs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+membership_namespace = "A15-epoch-validation-v1"
+validation_fraction_denominator = 5
+validation_count_rule = "floor(class_count/5), minimum1"
+membership_order = "preserve frozen Base order after class-stratified SHA256 selection"
+selection_metric = "pooled Global WP on whole EpochVal sequences"
+selection_rule = "earliest epoch within paired one-standard-error of raw-best for mean,t0,t1"
+bootstrap_repetitions = 1000
+bootstrap_seed = 17
+tie_break = "earliest epoch"
+parity_steps = 20000
+none_pass = "BLOCK before full-Base refit and Meta"
+final_refit = "fresh seed17 on ordered full Base for selected epoch"
+python_fallback = false
+
+[epoch_selection_membership]
+fit_count = 4917
+validation_count = 1227
+fit_q_counts = [617, 576, 1607, 2117]
+validation_q_counts = [154, 143, 401, 529]
+fit_sha256 = "58b502d0e909c114a0477856e5182b1dc01432b678c98fbe4384601d90cdaf6e"
+validation_sha256 = "5a35d6970be174b095e269fabff6ef23514af514452a9edd6d25d90efb70a3b4"
+joint_sha256 = "c81883824dea2692eb6cb3a761c325a0e734ec1b9f41c03c8221d82fd5528a17"
+preprocessing = "selection scaler and target-weight means fit on EpochFit only; final refit reuses frozen full-Base scaler and target-weight means"
+
+[residual]
+architecture = "two independent GRU(input=120,hidden=32,layers=2)+Linear(32,1)"
+variants = ["A15", "A15-NOE"]
+inputs = "Base-scaled raw112 + predicted scale one-hot4 + clipped selected full-Base-refit G96(2) + clipped selected E(2)"
+noe = "same z120 with E channels exactly zero"
+warmup = "rows0..98 update G96 and all four E states; scale4 and E2 are zero in z120; after route only selected E advances"
+target = "clipped float32 original target minus clipped float32 G96; residual is not clipped"
+weight = "abs(clipped original target)/training-part mean"
+profile = "same neural profile N"
+
+[linear]
+ridge_lambda = 0.001
+features = "predicted scale one-hot4 + clipped G96(2) + clipped selected E(2)"
+fit = "weighted centered float64 normal equations/Cholesky; intercept unpenalized"
+
+[coverage]
+base_fits = 10
+base_selection_fits = 5
+base_refits = 5
+oof_folds = 4
+oof_variants = 2
+oof_heads = 2
+residual_oof_fits = 16
+residual_final_fits = 4
+total_scientific_fits = 30
+lin_variants = ["A15", "A15-NOE"]
+negative_meta_skips_final_or_u512 = false
+publication_rows = ["A15: G/E H96, epoch selected on Base-only EpochVal", "A15-NOE: G96, epoch selected on Base-only EpochVal"]
+
+[meta]
+sequences = 2048
+folds = 4
+fold_train_sequences = 1536
+fold_holdout_sequences = 512
+route = "frozen Base-only gate; raw112 causal prefix rows0..98; predicted route outside Base"
+state = "all four specialists warm on rows0..98; only selected specialist advances afterwards; reset per seq_ix"
+evaluation = "pooled Global WP on ordered Meta; no sequence-WP averaging"
+
+[comparison]
+name = "U512"
+config = "configs/universal_compare_u512.json"
+membership_sha256 = "f9b2ab526d1b78efb248eb6ca9741a0c41aeb9e0c22ea129b9f61b9f4b33502d"
+sequence_count = 512
+processed_rows = 10240000
+scored_rows = 10189312
+mask = "need_prediction"
+scorer = "src/alpha_connectome/metric.py; float32 clip[-2,2], abs(clipped target), pooled Global WP"
+control = "saved LightGBM + GRU17, 50/50"
+control_t0 = 0.4051609883465764
+control_t1 = 0.4213181149789339
+control_mean = 0.41323955166275517
+control_predictions_sha256 = "fe6af6e30a8c46cb679c0e690bd661f0f3c9d28b4f6ca2bf7b83e82909fd3152"
+control_directory = "artifacts/runs/universal_compare_u512_20261102/control_lgb_gru17"
+development_reused = true
+independent_holdout_claim = false
+
+[resources]
+worker_id = "h96_a15_r3"
+requested_stages = ["preparation", "base", "meta", "oof", "final", "benchmark"]
+cpu_threads = 4
+max_worker_ram_bytes = 12884901888
+max_worker_vram_bytes = 6442450944
+max_worker_disk_bytes = 34359738368
+timeouts_enabled = false
+foreign_processes_are_telemetry_only = true
+active_policy = "configs/parallel_worker_h96_a15_r3.json"
+pending_policy = "configs/parallel_worker_h96_a15_r3.pending.json"
+existing_generic_pool = "reviewed WorkerPool(active_policy).acquire('h96_a15_r3', stage, cuda=explicit_bool)"
+
+[native]
+library = "artifacts/runs/native_gru_v2_20261103/native_gru_v2.dll"
+build_metadata = "artifacts/runs/native_gru_v2_20261103/native_gru_v2.build.json"
+factory = "alpha_connectome.research_gru.make_generic_predictor"
+predictor = "NativeParameterizedGRUPredictor"
+interface = "__call__; forward_chunk(x,state); parity; provenance; close"
+parity_steps = 20000
+h96_seed17_parameter_sha256 = "1bfe939c75248045e2d5677f3864aee064fc2c19bd75b96e8709d5a237dc2839"
+h96_seed17_parity_evidence = "artifacts/runs/native_gru_v2_20261103/parity/a5ca80b07b5d3bdd9223fca35d23ef873304252e4d849e98467da76efb8a7f2f.json"
+h96_seed17_parity_evidence_sha256 = "4154a157638d31878fe1504ef7b4bd6974211c73bdfb81949a91bfb7a40b9731"
+
+[execution]
+data_access_permission = false
+run_permission = false
+u512_permission = false
+screen_permission = false
+confirm_permission = false
+independent_confirm_permission = false
+submission_permission = false
+resource_admission_required = true
+native_h96_required_before_meta_predictions = true

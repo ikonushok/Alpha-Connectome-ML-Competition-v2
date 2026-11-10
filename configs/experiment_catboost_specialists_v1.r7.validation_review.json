@@ -1,0 +1,15 @@
+{
+  "schema": "catboost_specialists_validation_review_v7",
+  "verdict": "PASS_WITH_RISKS",
+  "freeze_sha256": "95c83d9cb5dfb13117381d8c0e69830bedd0d7b74fbb190a05adbda395f80452",
+  "evidence": {
+    "red_test": "bounded-spool focused test failed with TypeError before the production change",
+    "focused_green": "1 passed in 4.20s",
+    "preauthorization_suite": "22 passed, 1 deselected in 17.49s",
+    "authorized_catboost_and_parallel_suite": "49 passed in 21.02s",
+    "research_catboost_specialists_sha256": "f48384b0621d54cf35175ff4e9d33bdd32a0f67c76575d4fef554cf8c8c332de",
+    "tests_test_research_catboost_specialists_sha256": "61f19747846c5030c0b1c1420a044b0a0e4c1a711470804f3d58b04fe0f1d140",
+    "result_reuse_sha256": "d03a240f0519b4e27a34d535b30a79bc26ee467cd6c5440c90cbecb4c22a1ebb",
+    "risk": "full-scale RAM behavior remains to be verified by the authorized A12C run"
+  }
+}
